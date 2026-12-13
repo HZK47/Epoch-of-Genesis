@@ -1,10 +1,16 @@
 # Successor notebook — bootstrap checkpoint
 
-- Project root: `C:\EoG`; authorized origin: `https://github.com/HZK47/Epoch-of-Genesis`; branch: `bootstrap/agent-workspace`. The tested bootstrap commit `8ebf9f7f151dd41b44f9a5fd1d9ebaca7f81c2e0c6affb0f3add615608fcd7b6` was pushed and its remote SHA verified. Run `git rev-parse HEAD` for the current evidence-only successor commit; a commit cannot contain its own SHA.
-- **Bootstrap preflight passed:** the final fresh-shell full gate exited 0; verify the final pushed commit with `git rev-parse HEAD` and `git ls-remote --heads origin bootstrap/agent-workspace`. Initial Go telemetry was moved reversibly into ignored project-local recovery; scoped Go configuration now remains inside the project. A bounded future headless workflow is configured but hard-disabled pending authorized runtime verification. See `READINESS.md`.
+- Project root: `C:\EoG`; authorized origin: `https://github.com/HZK47/Epoch-of-Genesis`; current branch: `task/mod-research-index`, based on verified bootstrap commit `054cca82379c7d9fb9ea7eee0f54512159708302653f930686daa2aeeb28b9d5`. The earlier tested bootstrap commit `8ebf9f7f151dd41b44f9a5fd1d9ebaca7f81c2e0c6affb0f3add615608fcd7b6` was pushed and its remote SHA verified. Run `git rev-parse HEAD` for the current research checkpoint; a commit cannot contain its own SHA.
+- **Bootstrap preflight passed:** the final fresh-shell full gate exited 0; verify the current pushed commit with `git rev-parse HEAD` and `git ls-remote --heads origin task/mod-research-index`. Initial Go telemetry was moved reversibly into ignored project-local recovery; scoped Go configuration now remains inside the project. A bounded future headless workflow is configured but hard-disabled pending authorized runtime verification. See `READINESS.md`.
 - Host observed: Windows x64, Python 3.13.17 with SQLite FTS5, JDK 21.0.13.1, Git 2.56.1, Node 24.24.0, Claude Code 2.1.334. Project-local Go 1.27.5, pinned Packwiz, NeoForge 21.1.268 and Gradle 9.2.1. Exact sources and hashes: `tools/toolchain/lock.json`.
 - Full compile and pure JUnit passed; canonical empty Packwiz metadata, fixture refresh/export and pinned installer acquisition passed. Final full preflight passed, including 17 agent and five format tests. No Minecraft runtime, gameplay implementation, release package or interactive Claude session was launched. LOC-001 is a recorded decision only; Phase 0.1 remains pending.
 - Latest owner language rule: English only, `en_us` for current scope; preserve OD-008 as history and apply OD-009. The EOG resource pack should have a distinct original look and eventual item-wide coverage; preserve the installed original appearance as a separate fallback. Visual references and coverage limits: `skills/eog-textures/STYLE_GUIDE.md`.
+
+## Mod research index checkpoint
+
+- `docs/research/mod-index.jsonl` contains 2,216 separately identified source-list rows: 1,378 manifest research entries, 619 excluded rows and 219 reserve rows. It preserves atlas details, dependency/connection/system evidence, source references and clearly labeled possible design-text mentions. It does not approve or install mods.
+- `docs/research/mod-index.sources.json` records LF-canonical source hashes and coverage; `docs/research/mod-index-unresolved.jsonl` records 373 references requiring review. The supplied atlas has 602 manifest rows without main-feature details and 100 without summaries/licenses; 96 manifest rows lack provider links. These are unknowns, not proof of absence. No live compatibility, exact artifact hashes or runtime behavior were verified.
+- Run `python tools/agent/mod_index.py build --check` and `python tools/agent/mod_index.py find "Mekanism" --limit 3 --summary`. See `docs/research/README.md`. Row-position IDs may change if the source lists are reordered.
 
 ## Commands
 
@@ -20,7 +26,7 @@ Project skills are authored in `skills/` and synchronized to `.agents/skills/` a
 
 ## Next actions
 
-1. Verify the current pushed branch SHA, then run the full preflight from the prepared checkout; see `READINESS.md` for the containment recovery and evidence.
-2. From the tested bootstrap checkpoint, create the first real `version/` branch under the constitution; use the task selector and complete Phase 0.1 only when its actual criteria pass.
-3. Obtain authoritative exact-version item registries and approved pack entries, then use `tools/agent/item_coverage.py` to plan the two appearances. Do not treat the fixture as completed art.
-4. Resolve exact approved mods and legal acquisition/side metadata incrementally; do not bulk-install the unpinned research inventory. Continue with the selected next plan step and task-specific context.
+1. Verify the current branch and remote checkpoint; run the index regression suite and `build --check` after any source changes.
+2. Review the unresolved references and identity collisions against authoritative sources; do not treat optional or external dependencies as confirmed missing mods.
+3. Research missing feature, provider and license details and resolve exact approved artifact IDs, hashes, sides and lawful delivery before treating any candidate as installed.
+4. Start the first development version branch from this tested checkpoint or integrate it; continue Phase 0.1 only when its actual criteria pass, and preserve the two requested visual appearances.

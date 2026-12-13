@@ -36,3 +36,7 @@ The 14 remaining original questions retain delegated defaults. No new mod is app
 ## Owner visual direction — 2026-12-13
 
 The owner requested two selectable appearances: a distinct, original EOG resource-pack look with eventual coverage of all game items, and the original installed appearance as fallback. The later warm copper ingot image governs EOG direction where it conflicts with the earlier gray example; the supplied Minecraft texture repository is a visual reference, not a redistribution license. The complete item registry, actual assets, pack priority and client acceptance remain unverified. See `skills/eog-textures/STYLE_GUIDE.md`; no gameplay assets were implemented during bootstrap.
+
+## AD-001 — mod research index identity
+
+2026-12-13 UTC; agent decision for research retrieval, not an owner approval of mods. Keep one record per original manifest, excluded or reserve source row rather than merging names: several identical names have different provider links, and one duplicate lacks enough identity evidence. Join the atlas within its manifest scope and other ledgers only on unique exact names; store uncertain targets in an unresolved report. Optional design-text matches are lexical leads, explicitly unverified. Preserve original fields and LF-canonical source fingerprints. Rebuild from the original CSVs if matching rules or inputs change; a later verified project identifier can support a documented reconciliation. No installation, license, compatibility or gameplay status was changed.

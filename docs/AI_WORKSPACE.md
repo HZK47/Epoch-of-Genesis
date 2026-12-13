@@ -14,6 +14,8 @@ Source snapshot: 13 December 2026; owner policy update OD-001–009, including t
 - Cross-mod research on demand: `spec/csv/atlas_mods.csv`, `atlas_connections.csv`, `atlas_dependencies.csv`, `atlas_system_members.csv`, `gaps.csv`, `mod_changes.csv`, `glossary.csv`. Do not ingest all rows every session.
 - `spec/README.md` retains the original handoff with a supersession notice and describes the original paths/Excel files; the curated CSV exports are present here, the redundant workbooks and historical review are not. Retrieve original archive only if workbook-specific metadata is needed.
 
+For mod-specific research, `research/mod-index.jsonl` consolidates source rows and relationships. Use `python tools/agent/mod_index.py find "MOD NAME" --summary` for concise matches, then query the exact record ID for full evidence. `research/mod-index-unresolved.jsonl` lists references that could not be joined safely; `research/mod-index.sources.json` records source hashes and data gaps. The index is historical research, not an approved mod lockfile.
+
 ## Task packet and evidence
 
 Use requirement IDs, explicit scope, relevant sources, file ownership, decisions, test plan and timeout budget. Update the single requirements ledger in `spec/csv/requirements.csv`. Record test evidence in `evidence/`, material decisions in `decisions/LOG.md`, and continuation state in `agent/NOTEBOOK.md` plus journal checkpoints. All file paths inside the project root. Verify Git push and package status; do not mark runtime gates passed without the applicable headless or external client/manual evidence. See the constitution for full release workflow, model selection and decision authority.

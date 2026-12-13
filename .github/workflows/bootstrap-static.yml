@@ -21,6 +21,9 @@ jobs:
       - name: Test agent tools
         timeout-minutes: 5
         run: python -m unittest discover -s tests/agent -v
+      - name: Verify research index integrity
+        timeout-minutes: 3
+        run: python -m unittest discover -s tests/mod_index -v
 
   companion-build:
     runs-on: windows-latest

@@ -1,0 +1,299 @@
+{
+  "ambiguous_casefold_names": {
+    "advent of ascension": [
+      "excluded:000428",
+      "reserve:000200"
+    ],
+    "clumps": [
+      "manifest:000085",
+      "reserve:000059"
+    ],
+    "dynamic lights": [
+      "excluded:000359",
+      "reserve:000111"
+    ],
+    "mindful darkness": [
+      "excluded:000478",
+      "excluded:000615"
+    ],
+    "paper doll": [
+      "manifest:000889",
+      "reserve:000164"
+    ]
+  },
+  "ambiguous_exact_names": {
+    "Clumps": [
+      "manifest:000085",
+      "reserve:000059"
+    ],
+    "Dynamic Lights": [
+      "excluded:000359",
+      "reserve:000111"
+    ],
+    "Mindful Darkness": [
+      "excluded:000478",
+      "excluded:000615"
+    ],
+    "Paper Doll": [
+      "manifest:000889",
+      "reserve:000164"
+    ]
+  },
+  "data_quality": {
+    "interpretation": "Counts describe blank or absent fields in supplied historical sources, not the actual existence of features or rights.",
+    "manifest_atlas_fields": {
+      "missing_atlas_row": 0,
+      "missing_licenses": 100,
+      "missing_main_features": 602,
+      "missing_summaries": 100,
+      "missing_version_dates": 100,
+      "records": 1378
+    },
+    "research_lists": {
+      "excluded": {
+        "missing_links": 27,
+        "records": 619
+      },
+      "manifest": {
+        "missing_links": 96,
+        "records": 1378
+      },
+      "reserve": {
+        "missing_links": 0,
+        "records": 219
+      }
+    }
+  },
+  "description": "Deterministic index of supplied source rows; no external data or runtime verification.",
+  "generator": "tools/agent/mod_index.py",
+  "joins": {
+    "atlas_rows_attached": 1378,
+    "changes_rows_attached": 14,
+    "configurations_rows_attached": 21,
+    "connection_endpoints_attached": 3908,
+    "dependency_rows_incoming": 1290,
+    "dependency_rows_outgoing": 1561,
+    "requirements_rows_attached": 22,
+    "system_members_attached": 2093
+  },
+  "matching_policy": "Atlas relationships: exact case-sensitive names scoped to manifest; atlas additionally requires matching source link. Other ledgers: unique exact name across all lists. Casefold is used only to flag potential collisions.",
+  "output_by_research_list": {
+    "excluded": 619,
+    "manifest": 1378,
+    "reserve": 219
+  },
+  "output_comparison_scheme": "Generated LF and CRLF line endings are equivalent for build --check; embedded JSON strings remain escaped.",
+  "output_records": 2216,
+  "possible_design_mentions": {
+    "eligible_unique_distinctive_entries": 2178,
+    "entries_with_mentions": 266,
+    "interpretation": "Lexical leads only: may be false positives; omissions do not imply absence.",
+    "matched_fields": 938,
+    "matching_policy": "Case-sensitive literal whole-name text match; only names unique by exact and casefold comparison and containing at least five alphanumeric characters are eligible."
+  },
+  "schema": "eog-mod-research-index/v1",
+  "source_fingerprint_scheme": "SHA-256 of source bytes after replacing CRLF with LF, including embedded quoted newlines. Field text is compared after the same normalization; other text is preserved.",
+  "source_tables": {
+    "atlas": {
+      "columns": [
+        "Mod",
+        "Area",
+        "Decision",
+        "Era",
+        "Side",
+        "Role in the pack",
+        "What it does (summary)",
+        "Main features",
+        "Categories",
+        "Pack systems",
+        "Requires",
+        "Optional integrations",
+        "Required by (in pack)",
+        "Linked mods (strongest first)",
+        "Link count",
+        "NeoForge 1.21.1 version",
+        "Version date",
+        "Jar size (MB)",
+        "Downloads",
+        "Followers",
+        "License",
+        "Source",
+        "Link",
+        "Notes"
+      ],
+      "path": "docs/spec/csv/atlas_mods.csv",
+      "record_count": 1378,
+      "sha256_lf_canonical": "79aa35ddafde6dd9a9920a30b0c0e2c209122893cbaad421464004f0da8a2dd7"
+    },
+    "changes": {
+      "columns": [
+        "Change",
+        "Mod",
+        "Area",
+        "Reason"
+      ],
+      "path": "docs/spec/csv/mod_changes.csv",
+      "record_count": 21,
+      "sha256_lf_canonical": "31d42682965d8225e6ab6700f58cee11dd36a0958fb965c82e8c80ebe3ee9fd3"
+    },
+    "configurations": {
+      "columns": [
+        "Mod",
+        "Setting (confirm the exact key in the mod)",
+        "Value",
+        "Why",
+        "Requirement"
+      ],
+      "path": "docs/spec/csv/config_changes.csv",
+      "record_count": 27,
+      "sha256_lf_canonical": "17f8dbe6ec13fa7493db8ce0976d4a8debc342c0471bdcd4cdc47f97fd2c58ea"
+    },
+    "connections": {
+      "columns": [
+        "Mod A",
+        "Mod B",
+        "Kind",
+        "Weight",
+        "Where",
+        "Context"
+      ],
+      "path": "docs/spec/csv/atlas_connections.csv",
+      "record_count": 1954,
+      "sha256_lf_canonical": "3a8c2783ac7d90039c8c960ee4c21f5865c251fedf22548253fc4a825beb168a"
+    },
+    "custom_content": {
+      "columns": [
+        "Registry ID (proposed)",
+        "Name",
+        "Kind",
+        "Era",
+        "What it does",
+        "Built with",
+        "Designed in"
+      ],
+      "path": "docs/spec/csv/custom_content.csv",
+      "record_count": 42,
+      "sha256_lf_canonical": "6cc8fe0f92291bd48ea68d33b607b6561bc3536c5002fb300cc353d3382b68c3"
+    },
+    "dependencies": {
+      "columns": [
+        "Mod",
+        "Area",
+        "Depends on",
+        "Type",
+        "In pack"
+      ],
+      "path": "docs/spec/csv/atlas_dependencies.csv",
+      "record_count": 1561,
+      "sha256_lf_canonical": "71cc04a8a8a085c61632dab6963a4195cfd69e555dfcae2e26b2f07607538631"
+    },
+    "design_items": {
+      "columns": [
+        "ID",
+        "Doc",
+        "Section",
+        "Item",
+        "Full text",
+        "Built with",
+        "Status"
+      ],
+      "path": "docs/spec/csv/design_items.csv",
+      "record_count": 464,
+      "sha256_lf_canonical": "88be4aa97238e9c975fc29451d80adcb029cd1cd2c81f838b0952cbe5954bd13"
+    },
+    "excluded": {
+      "columns": [
+        "Mod",
+        "Reason",
+        "Link",
+        "Downloads"
+      ],
+      "path": "docs/spec/csv/mods_excluded.csv",
+      "record_count": 619,
+      "sha256_lf_canonical": "f59deb5fc5d45df19bf5228f7ab628559e6c7cbc78d4705542ff0cafb3776546"
+    },
+    "manifest": {
+      "columns": [
+        "Mod",
+        "Area",
+        "Decision",
+        "Purpose and role in the pack",
+        "Era",
+        "Side",
+        "Source",
+        "Link",
+        "NeoForge 1.21.1 build",
+        "Channel",
+        "Downloads",
+        "Notes"
+      ],
+      "path": "docs/spec/csv/mod_manifest.csv",
+      "record_count": 1378,
+      "sha256_lf_canonical": "a58627e417f037a46b7db2d6e7f2b5b17f64c00aa40678397c53f52bcce27e16"
+    },
+    "requirements": {
+      "columns": [
+        "ID",
+        "Area",
+        "Requirement",
+        "Details and numbers",
+        "Source",
+        "Priority",
+        "Built with",
+        "Mods involved",
+        "Depends on",
+        "Acceptance check",
+        "Phase",
+        "Status"
+      ],
+      "path": "docs/spec/csv/requirements.csv",
+      "record_count": 111,
+      "sha256_lf_canonical": "eadf175b21beb82eb5e4522184f44673164bbb5a7ed587c7db26df6982d2dde5"
+    },
+    "reserve": {
+      "columns": [
+        "Mod",
+        "Area",
+        "Link",
+        "NeoForge 1.21.1 build",
+        "Downloads"
+      ],
+      "path": "docs/spec/csv/mods_reserve.csv",
+      "record_count": 219,
+      "sha256_lf_canonical": "54b17ed18d4111acac4e8d930078fe47c44a37e9b419b2f81776b6a65b00db09"
+    },
+    "spec_tables": {
+      "columns": [
+        "Table",
+        "Row",
+        "Doc",
+        "Section",
+        "Columns",
+        "Row content"
+      ],
+      "path": "docs/spec/csv/spec_tables.csv",
+      "record_count": 984,
+      "sha256_lf_canonical": "09306dc25ac1ecf8ba321944851c2f03910814c08299ca510beeaeb170a6c767"
+    },
+    "systems": {
+      "columns": [
+        "System",
+        "Mod",
+        "Area",
+        "Decision",
+        "Why it joins"
+      ],
+      "path": "docs/spec/csv/atlas_system_members.csv",
+      "record_count": 2093,
+      "sha256_lf_canonical": "0fe364f0f85c1db610b80b2f6e20a9f87ad4893ec3fa30c23ab137bb2c98bf74"
+    }
+  },
+  "unresolved_by_kind": {
+    "changes_reference": 7,
+    "configurations_reference": 6,
+    "dependency_target": 271,
+    "requirements_reference": 89
+  },
+  "unresolved_references": 373,
+  "verification": "Source data is historical research and has not been independently verified by this generator. No installed mods, exact artifact pins, permissions or runtime success are inferred."
+}

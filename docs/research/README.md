@@ -1,0 +1,24 @@
+# Mod research index
+
+`mod-index.jsonl` contains one record for every row of the supplied research lists: 1,378 manifest candidates, 619 excluded-list entries and 219 reserve-list entries. These are historical research categories, not proof a mod is installed, approved, compatible or legally redistributable. Different entries with the same name remain separate. Source text is retained in full; a blank field means unknown or undocumented, not that a mod has no features or dependencies.
+
+Each line is a JSON object with a deterministic source-list row-position ID (which can change if source rows are reordered); the complete original list row; an atlas row when an exact source-scoped name and link agree; directed outgoing and exact in-pack incoming dependency rows; every incident connection with its A/B endpoint; pack-system memberships; and uniquely matched requirement, configuration and historical-change rows. Every source row carries its original CSV path, `sha256_lf_canonical`, logical record number and inclusive physical line range. The fingerprint is SHA-256 of the original source bytes after replacing CRLF with LF, so it matches both Windows and LF checkouts. The same normalization applies to embedded newlines in quoted fields: CRLF becomes LF while other field text is preserved. The generator checks normalized parsed fields against the normalized original values. A source CSV record can span multiple physical lines.
+
+`possible_design_mentions` adds lexical leads from the supplied design-item, specification-table and custom-content rows. It scans every field for a case-sensitive whole-name literal, only when the source-list name is unique under both exact and case-folded comparison and contains at least five alphanumeric characters. Each match includes the matched field and literal, complete original row, source hash and physical line range. A match may be a false positive and is not a verified mod association or functionality; aliases, different capitalization, collisions and other omitted matches mean absence is not evidence of no association. The original source remains authoritative.
+
+`research_analysis` reports source-field presence, relationship counts and possible lexical-mention counts only. It does not independently verify the source's claims, invent recipes, configurations, contents, versions, licenses, APIs or runtime behavior, or establish that the descriptions are complete. Names that coincide across lists can represent different projects. Exact and case-folded name collisions are flagged without merging. An atlas link is joined within its manifest source scope; other optional ledger joins require a unique exact name across all three lists. Strings containing aliases, multiple mods or group labels are not split or guessed.
+
+`mod-index.sources.json` contains the exact source hashes, input counts, join rules, collision groups, output coverage aggregate counts of missing links and atlas details, and the lexical-mention matching policy and counts. `mod-index-unresolved.jsonl` retains references that cannot be resolved under those rules, including external or ambiguously named dependency targets and composite ledger references. Review an unresolved record against authoritative upstream metadata before acting. Some source descriptions are abbreviated, and some entries lack provider links or descriptive metadata; the index cannot supply details absent from the evidence.
+
+## Rebuild, verify and retrieve
+
+```powershell
+cd C:\EoG
+python tools/agent/mod_index.py build --check
+python tools/agent/mod_index.py find "Mekanism" --limit 3 --summary
+python tools/agent/mod_index.py find "manifest:000001" --limit 1
+```
+
+`build --check` recomputes the index and reports whether its generated files match the current source CSVs. A first-time `build` creates missing outputs. If an existing generated file differs after a deliberate source change, inspect the change and use `build --force` to regenerate; it refuses to overwrite differing generated files without that option. The generator accesses no network and emits stable UTF-8 JSONL with no timestamp. `build --check` treats CRLF and LF line endings in generated JSON/JSONL files as equivalent; embedded newlines in JSON strings are escaped. Lookup returns complete records by default; `--summary` returns the record ID, name, source list and link, relationship counts, possible-mention counts and source-field presence. Lookup uses case-insensitive name-substring matching or an exact record ID and emits ASCII-escaped JSON to work on Windows consoles without losing Unicode text.
+
+The original CSVs and governing decisions remain authoritative for this snapshot. To establish current features, exact versions and artifact hashes, dependency closure, licensing or actual compatibility, perform a separate bounded upstream audit; never infer those properties from this index alone.
