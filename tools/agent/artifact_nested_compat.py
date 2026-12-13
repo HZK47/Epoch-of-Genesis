@@ -1,0 +1,91 @@
+"""Compare observed NeoForge dependency declarations with embedded JAR metadata.
+
+Pairwise static leads only: candidates and embedded versions are not selected,
+and loader negotiation, sides, config, transitive closure and runtime are unverified.
+"""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import sys
+import artifact_compat
+
+ROOT=Path(__file__).resolve().parents[2]
+CATALOG=ROOT/'docs/research/artifact-catalog.jsonl'
+INVENTORY=ROOT/'docs/research/artifact-nested-inventory.jsonl'
+OUTPUT=ROOT/'docs/research/artifact-nested-compatibility.jsonl'
+META='META-INF/neoforge.mods.toml'
+
+
+def dependency_kind(dep):
+    # NeoForge 1.21.1 documents type=required by default. A legacy Forge
+    # mandatory field does not by itself establish an optional NeoForge edge.
+    value=dep.get('type','required')
+    return value.lower() if isinstance(value,str) else 'unknown'
+
+
+def classify(kind, version, expression):
+    tested=artifact_compat.in_range(version,expression)
+    if kind not in ('required','optional','incompatible','discouraged'): return 'dependency_type_unknown'
+    if tested is None: return 'range_unknown'
+    if kind in ('required','optional'): return 'within_declared_range' if tested else 'outside_declared_range_if_present'
+    if kind=='incompatible': return 'declared_incompatible_if_present' if tested else 'range_does_not_apply'
+    return 'discouraged_if_present' if tested else 'range_does_not_apply'
+
+
+def build(catalog, inventory):
+    parent={(r['record_id'],r['sha256']):r for r in catalog}
+    if len(parent)!=len(catalog): raise ValueError('Duplicate parent catalog identity')
+    nodes=[]
+    for r in catalog:
+        if r.get('dependency_metadata_source')!=META: continue
+        nodes.append({'record_id':r['record_id'],'parent_sha256':r['sha256'],'parent_source_url':r['source_url'],
+                      'nested_path':None,'nested_sha256':None,'mods':r.get('declared_mod_versions',{}),'dependencies':r.get('declared_dependencies',{})})
+    seen=set()
+    for inv in inventory:
+        key=(inv['record_id'],inv['parent_sha256'])
+        if key not in parent or key in seen: raise ValueError('Nested inventory and catalog identities differ')
+        seen.add(key);src=parent[key]
+        for nested in inv['nested']:
+            meta=nested.get('metadata',{}).get(META)
+            if not isinstance(meta,dict) or not nested.get('sha256'): continue
+            mods={m['modId']:m.get('version') for m in meta.get('mods',[]) if isinstance(m,dict) and isinstance(m.get('modId'),str)}
+            deps=meta.get('dependencies',{})
+            if not isinstance(deps,dict): continue
+            nodes.append({'record_id':src['record_id'],'parent_sha256':src['sha256'],'parent_source_url':src['source_url'],
+                          'nested_path':nested['path'],'nested_sha256':nested['sha256'],'mods':mods,'dependencies':deps})
+    if seen != set(parent): raise ValueError('Nested inventory is missing catalog parents')
+    targets={}
+    for n in nodes:
+        for mod_id,version in n['mods'].items():targets.setdefault(mod_id,[]).append((n,version))
+    results=[]
+    def ref(n):return {k:n[k] for k in ('record_id','parent_sha256','parent_source_url','nested_path','nested_sha256')}
+    for source in nodes:
+        for mod_id,deps in source['dependencies'].items():
+            if not isinstance(deps,list):continue
+            for dep in deps:
+                if not isinstance(dep,dict) or not isinstance(dep.get('modId'),str):continue
+                for target,version in targets.get(dep['modId'],[]):
+                    if source is target or (source['nested_path'] is None and target['nested_path'] is None):continue
+                    kind=dependency_kind(dep); expression=dep.get('versionRange')
+                    results.append({'source':ref(source),'declaring_mod_id':mod_id,'dependency_mod_id':dep['modId'],
+                        'dependency_type':kind,'legacy_mandatory':dep.get('mandatory'),'declared_range':expression,'declared_side':dep.get('side','BOTH'),
+                        'declared_reason':dep.get('reason'),'target':ref(target),'target_declared_version':version,
+                        'status':classify(kind,version,expression),
+                        'scope':'Observed NeoForge metadata only. Parents and nested candidates are unselected; loader negotiation, sides and runtime remain unverified.'})
+    return sorted(results,key=lambda x:(x['source']['record_id'],x['source']['parent_sha256'],x['source']['nested_path'] or '',x['declaring_mod_id'],x['dependency_mod_id'],x['target']['record_id'],x['target']['parent_sha256'],x['target']['nested_path'] or ''))
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true');args=p.parse_args()
+    try:
+        catalog=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
+        inv=[json.loads(x) for x in INVENTORY.read_text(encoding='utf-8').splitlines() if x]
+        output=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for x in build(catalog,inv))
+        if args.write:OUTPUT.write_text(output,encoding='utf-8',newline='\n');print('Wrote nested compatibility comparisons')
+        elif not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8').replace('\r\n','\n')!=output:print('Nested compatibility report is missing or stale.',file=sys.stderr);return 1
+        else:print('Nested compatibility matches catalog and inventory.')
+        return 0
+    except (ValueError,KeyError,TypeError,OSError) as exc:print('ERROR: '+str(exc),file=sys.stderr);return 1
+
+if __name__=='__main__':raise SystemExit(main())
