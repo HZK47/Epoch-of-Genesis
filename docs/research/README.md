@@ -44,3 +44,20 @@ python tools/agent/mod_index.py build --check
 ```
 
 The merge does not access the network or independently verify the recorded observations. Researchers must actually inspect each source, comply with provider restrictions and record truthful outcomes. Test the overlay with `python -m unittest discover -s tests/mod_index -p test_research_overlay.py -v`.
+
+## Compatibility watchlist
+
+`compatibility-watchlist.jsonl` collects actionable cross-mod leads by category, including rendering, integration, storage behavior, API compatibility, save migration, configuration and progression. Each lead points to an existing index record and a source-cited research finding. `source_reported_unverified` means a creator statement or investigation lead, not a tested pack incompatibility; exact artifact identities, versions, configuration and runtime behavior must be checked before changes are made. Excluded entries remain excluded unless an owner decision changes them.
+
+## Local JAR evidence
+
+`artifact-catalog.jsonl` links separately identified candidate artifacts to original download URLs, expected SHA-256 values, source checksum URLs where known, local cache paths, and parsed dependency declarations. JARs and detailed audit reports are ignored project-local cache files, not installed mods and not committed redistribution. Cache contents can be missing on another checkout; validate the digest before reusing any file. A match to a creator-hosted candidate does not prove byte identity with a separately hosted file. License and distribution rights are independent questions.
+
+```powershell
+python tools/agent/jar_audit.py .cache/mod-research/artifacts/<candidate>.jar --source-url <official-source-url> --record-id manifest:000096
+python -m unittest discover -s tests/jar_audit -v
+```
+
+The inspector reads bounded archive entries and selected Java constant-pool strings without extracting or executing code. Declared required, optional and discouraged dependencies, mixins, services, access transformers and resource counts are useful compatibility leads, not proof of behavior. Reports explicitly list scan caps, skipped classes and errors. Nested archives are not scanned. Compare exact versions and configuration and perform appropriate runtime tests separately.
+
+For a previously verified official URL and expected digest, see `FETCH.md` for the resumable project-local `research_fetch.py` command. Its operator supplies the digest; it does not discover files or independently authenticate checksum provenance.
