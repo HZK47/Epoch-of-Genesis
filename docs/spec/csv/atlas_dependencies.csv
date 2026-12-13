@@ -1,0 +1,1562 @@
+Mod,Area,Depends on,Type,In pack
+Bosses of Mass Destruction Forge,Bosses,Geckolib,required,Yes
+Bosses of Mass Destruction Forge,Bosses,Cloth Config API,required,Yes
+Bosses of Mass Destruction Forge,Bosses,CERBON's API,required,Yes
+Bosses'Rise,Bosses,Geckolib,required,Yes
+L_Ender's Cataclysm,Bosses,Lionfish-API,required,Yes
+L_Ender's Cataclysm,Bosses,Curios API,required,Yes
+Amendments,Building & decoration,Moonlight Lib,required,Yes
+Chipped,Building & decoration,Athena,required,Yes
+Chipped,Building & decoration,Resourceful Lib,required,Yes
+Handcrafted,Building & decoration,Resourceful Lib,required,Yes
+Rechiseled,Building & decoration,SuperMartijn642's Config Lib,required,Yes
+Rechiseled,Building & decoration,SuperMartijn642's Core Lib,required,Yes
+Rechiseled,Building & decoration,Fusion (Connected Textures),required,Yes
+Supplementaries,Building & decoration,Moonlight Lib,required,Yes
+Lightman's Currency,Civilisation,Patchouli,optional,Yes
+Lightman's Currency,Civilisation,Curios API,optional,Yes
+Accessories,Combat & gear,oωo (owo-lib),required,Yes
+Apotheosis,Combat & gear,Patchouli,required,Yes
+Apotheosis,Combat & gear,Apothic-Spawners,required,Yes
+Apotheosis,Combat & gear,Just Enough Items (JEI),optional,Yes
+Apotheosis,Combat & gear,Placebo,required,Yes
+Apotheosis,Combat & gear,Apothic Attributes,required,Yes
+Apotheosis,Combat & gear,Apothic-Enchanting,required,Yes
+Apotheosis,Combat & gear,Enchantment Descriptions,optional,Yes
+Apotheosis,Combat & gear,Jade 🔍,optional,Yes
+Apotheosis,Combat & gear,Max Health Fix,optional,Yes
+Apothic Attributes,Combat & gear,Placebo,required,Yes
+Apothic Attributes,Combat & gear,Curios API,optional,Yes
+Apothic-Enchanting,Combat & gear,Apothic Attributes,required,Yes
+Apothic-Enchanting,Combat & gear,Placebo,required,Yes
+Apothic-Spawners,Combat & gear,Placebo,required,Yes
+Artifacts,Combat & gear,Curios API,optional,Yes
+Artifacts,Combat & gear,Cloth Config API,optional,Yes
+Artifacts,Combat & gear,Accessories,optional,Yes
+Better Combat,Combat & gear,Cloth Config API,required,Yes
+Better Combat,Combat & gear,playerAnimator,required,Yes
+Combat Roll,Combat & gear,Cloth Config API,required,Yes
+Combat Roll,Combat & gear,playerAnimator,required,Yes
+Silent Gear,Combat & gear,Silent Lib,required,Yes
+Simply Swords,Combat & gear,Simply Tooltips,required,Yes
+Simply Swords,Combat & gear,Fzzy Config,required,Yes
+Simply Swords,Combat & gear,Better Combat,optional,Yes
+Simply Swords,Combat & gear,Architectury API,required,Yes
+Mystical Agradditions,Farming & food,Cucumber Library,required,Yes
+Mystical Agradditions,Farming & food,Mystical Agriculture,required,Yes
+Mystical Agriculture,Farming & food,Cucumber Library,required,Yes
+Serene Seasons,Farming & food,GlitchCore,required,Yes
+Advanced Peripherals,Logic & computers,CC: Tweaked,required,Yes
+Common Capabilities,Logic & computers,Cyclops Core,required,Yes
+Integrated Dynamics,Logic & computers,Cyclops Core,required,Yes
+Integrated Dynamics,Logic & computers,Common Capabilities,required,Yes
+Integrated Terminals,Logic & computers,Integrated Tunnels,required,Yes
+Integrated Terminals,Logic & computers, Integrated Crafting,optional,Yes
+Integrated Terminals,Logic & computers,Cyclops Core,required,Yes
+Integrated Terminals,Logic & computers,Integrated Dynamics,required,Yes
+Integrated Tunnels,Logic & computers,Cyclops Core,required,Yes
+Integrated Tunnels,Logic & computers,Integrated Dynamics,required,Yes
+Occultism,Magic,SmartBrainLib,required,Yes
+Occultism,Magic,Just Enough Items (JEI),optional,Yes
+Occultism,Magic,Modonomicon,required,Yes
+Occultism,Magic,Curios API,required,Yes
+Occultism,Magic,Theurgy,optional,Yes
+Occultism,Magic,Geckolib,required,Yes
+Occultism,Magic,EMI,optional,Yes
+Reliquary Reincarnations,Magic,Curios API,optional,Yes
+Reliquary Reincarnations,Magic,Jade 🔍,optional,Yes
+Reliquary Reincarnations,Magic,Just Enough Items (JEI),optional,Yes
+Oritech,Megaprojects,Oracle Index,optional,No
+Oritech,Megaprojects,Athena,required,Yes
+Oritech,Megaprojects,Geckolib,required,Yes
+Oritech,Megaprojects,Architectury API,required,Yes
+Creeper Overhaul,Mobs,Resourceful Config,required,Yes
+Creeper Overhaul,Mobs,Geckolib,required,Yes
+Creeper Overhaul,Mobs,Resourceful Lib,required,Yes
+Enderman Overhaul,Mobs,Resourceful Config,required,Yes
+Enderman Overhaul,Mobs,Resourceful Lib,required,Yes
+Enderman Overhaul,Mobs,Geckolib,required,Yes
+Friends&Foes (Forge/NeoForge),Mobs,YetAnotherConfigLib (YACL),optional,Yes
+KubeJS,Pack scripting,Better Advanced Tooltips,required,Yes
+KubeJS,Pack scripting,Rhino,required,Yes
+Controlling,QoL & UI,Searchables,required,Yes
+Corpse,QoL & UI,Jade 🔍,optional,Yes
+Corpse,QoL & UI,OpenHUD,optional,No
+Crafting Tweaks,QoL & UI,Balm,required,Yes
+Enchantment Descriptions,QoL & UI,Prickle,required,Yes
+Enchantment Descriptions,QoL & UI,Bookshelf,required,Yes
+Inventory Essentials,QoL & UI,Balm,required,Yes
+Jade Addons (Neo/Forge),QoL & UI,Jade 🔍,required,Yes
+Jade 🔍,QoL & UI,Just Enough Items (JEI),optional,Yes
+Just Enough Effect Descriptions (JEED),QoL & UI,EMI,optional,Yes
+Just Enough Effect Descriptions (JEED),QoL & UI,Just Enough Items (JEI),optional,Yes
+Just Enough Effect Descriptions (JEED),QoL & UI,Stylish Effects,optional,Yes
+Just Enough Effect Descriptions (JEED),QoL & UI,Roughly Enough Items (REI),optional,No
+Xaero's Minimap,QoL & UI,Open Parties and Claims,optional,No
+Xaero's World Map,QoL & UI,Open Parties and Claims,optional,No
+Astral Dimension,Realms,Geckolib,required,Yes
+Chrono Dawn,Realms,Architectury API,required,Yes
+Deep Aether,Realms,TerraBlender,required,Yes
+Deep Aether,Realms,The Aether,required,Yes
+Deep Aether,Realms,AeroBlender,embedded,Yes
+The Aether,Realms,Accessories,embedded,Yes
+The Aether,Realms,oωo (owo-lib),required,Yes
+The Aether,Realms,Cumulus,embedded,No
+The Bumblezone - NeoForge/Forge,Realms,Better Advancements,optional,Yes
+The Bumblezone - NeoForge/Forge,Realms,Resourceful Lib,required,Yes
+Applied Energistics 2,Storage,GuideME,required,Yes
+Applied Energistics 2,Storage,WTHIT,optional,No
+Applied Energistics 2,Storage,tq47Uqpn,incompatible,No
+Applied Energistics 2,Storage,EMI,optional,Yes
+Applied Energistics 2,Storage,The One Probe,optional,No
+Applied Energistics 2,Storage,Roughly Enough Items (REI),optional,No
+Applied Energistics 2,Storage,Jade 🔍,optional,Yes
+Applied Energistics 2 Wireless Terminals,Storage,Applied Energistics 2,required,Yes
+Applied Flux,Storage,GuideME,required,Yes
+Applied Flux,Storage,Glodium,required,Yes
+Applied Flux,Storage,Applied Energistics 2,required,Yes
+Applied Mekanistics,Storage,Mekanism,required,Yes
+Applied Mekanistics,Storage,Applied Energistics 2,required,Yes
+Extended AE,Storage,GuideME,required,Yes
+Extended AE,Storage,Glodium,required,Yes
+Extended AE,Storage,Applied Energistics 2,required,Yes
+Functional Storage,Storage,Titanium,required,Yes
+MEGA Cells,Storage,Ars Énergistique,optional,Yes
+MEGA Cells,Storage,Applied Botanics,optional,No
+MEGA Cells,Storage,AppliedE,optional,No
+MEGA Cells,Storage,Applied Energistics 2 Wireless Terminals,optional,Yes
+MEGA Cells,Storage,Applied Experienced,optional,No
+MEGA Cells,Storage,Applied Energistics 2,required,Yes
+MEGA Cells,Storage,Applied Flux,optional,Yes
+MEGA Cells,Storage,Applied Mekanistics,optional,Yes
+Pipez,Storage,Just Enough Items (JEI),optional,Yes
+Pipez,Storage,Jade 🔍,optional,Yes
+Pipez,Storage,Mekanism,optional,Yes
+Pipez,Storage,The One Probe,optional,No
+Sophisticated Backpacks,Storage,Sophisticated Core,required,Yes
+Sophisticated Backpacks,Storage,Chipped,optional,Yes
+Sophisticated Backpacks,Storage,TrashSlot,optional,Yes
+Sophisticated Backpacks,Storage,Just Enough Items (JEI),optional,Yes
+Sophisticated Backpacks,Storage,Sawmill,optional,Yes
+Sophisticated Backpacks,Storage,Crafting Tweaks,optional,Yes
+Sophisticated Backpacks,Storage,Curios API,optional,Yes
+Sophisticated Backpacks,Storage,Item Borders,optional,Yes
+Sophisticated Storage,Storage,Item Borders,optional,Yes
+Sophisticated Storage,Storage,TrashSlot,optional,Yes
+Sophisticated Storage,Storage,Just Enough Items (JEI),optional,Yes
+Sophisticated Storage,Storage,Chipped,optional,Yes
+Sophisticated Storage,Storage,Crafting Tweaks,optional,Yes
+Sophisticated Storage,Storage,Sawmill,optional,Yes
+Sophisticated Storage,Storage,Quark,optional,Yes
+Sophisticated Storage,Storage,Sophisticated Core,required,Yes
+XNet,Storage,The One Probe,optional,No
+XNet,Storage,RFTools Base,required,Yes
+XNet,Storage,McJtyLib,required,Yes
+Brandons Core,Tech,CodeChicken Lib,required,Yes
+Create Slice & Dice,Tech,Create: Enchantment Industry,optional,Yes
+Create Slice & Dice,Tech,Farmer's Delight,optional,Yes
+Create Slice & Dice,Tech,Create,required,Yes
+Create Slice & Dice,Tech,Kotlin for Forge,required,Yes
+Create: Connected,Tech,Just Enough Items (JEI),optional,Yes
+Create: Connected,Tech,Create,required,Yes
+Create: Copycats+,Tech,Create,required,Yes
+Create: Copycats+,Tech,Just Enough Items (JEI),optional,Yes
+Create: Enchantment Industry,Tech,Create,required,Yes
+Create: Enchantment Industry,Tech,Create: Dragons Plus,required,Yes
+Draconic Evolution,Tech,Brandons Core,required,Yes
+Draconic Evolution,Tech,CodeChicken Lib,required,Yes
+Hostile Neural Networks,Tech,Placebo,required,Yes
+Hostile Neural Networks,Tech,Curios API,optional,Yes
+Industrial Foregoing,Tech,Titanium,required,Yes
+McJtyLib,Tech,The One Probe,optional,No
+Mekanism,Tech,Applied Energistics 2,optional,Yes
+Mekanism,Tech,CraftTweaker,optional,No
+Mekanism,Tech,WTHIT,optional,No
+Mekanism,Tech,CC: Tweaked,optional,Yes
+Mekanism,Tech,EMI,optional,Yes
+Mekanism,Tech,Recipe Stages,optional,No
+Mekanism,Tech,Jade 🔍,optional,Yes
+Mekanism,Tech,Oh The Biomes We've Gone,optional,Yes
+Mekanism,Tech,Just Enough Items (JEI),optional,Yes
+Mekanism,Tech,Farmer's Delight,optional,Yes
+Mekanism,Tech,JEITweaker,optional,No
+Mekanism,Tech,Female Gender Mod,optional,No
+Mekanism,Tech,The One Probe,optional,No
+Mekanism Additions,Tech,Mekanism,required,Yes
+Mekanism Generators,Tech,Mekanism,required,Yes
+Mekanism Tools,Tech,Mekanism,required,Yes
+PneumaticCraft: Repressurized,Tech,Patchouli,optional,Yes
+Powah!,Tech,Cloth Config API,required,Yes
+Powah!,Tech,GuideME,required,Yes
+RFTools Base,Tech,McJtyLib,required,Yes
+RFTools Base,Tech,The One Probe,optional,No
+RFTools Utility,Tech,The One Probe,optional,No
+RFTools Utility,Tech,RFTools Base,required,Yes
+RFTools Utility,Tech,McJtyLib,required,Yes
+Create Aeronautics,Transport,Create,required,Yes
+Create Aeronautics,Transport,Sable,required,Yes
+Waystones,Transport,Balm,required,Yes
+Biomes O' Plenty,Worldgen & structures,GlitchCore,required,Yes
+Biomes O' Plenty,Worldgen & structures,TerraBlender,required,Yes
+Luminous: Nether,Worldgen & structures,Geckolib,required,Yes
+Luminous: Nether,Worldgen & structures,Blueprint,required,Yes
+Luminous: Nether,Worldgen & structures,Luminous Tag,optional,No
+Tectonic,Worldgen & structures,Lithostitched,required,Yes
+Terralith,Worldgen & structures,Lithostitched,required,Yes
+Towns and Towers,Worldgen & structures,Cristel Lib,required,Yes
+YUNG's Better Desert Temples,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Dungeons,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Jungle Temples,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Mineshafts,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Nether Fortresses,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Ocean Monuments,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Strongholds,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Better Witch Huts,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Bridges,Worldgen & structures,YUNG's API,required,Yes
+YUNG's Extras,Worldgen & structures,YUNG's API,required,Yes
+Boss Checklist DivineRPG Addon,Bosses,DivineRPG,required,Yes
+Boss Checklist DivineRPG Addon,Bosses,Boss Checklist,required,Yes
+Dark Doppelganger - Irons Spells And Spellbooks Addon,Bosses,Iron's Spells 'n Spellbooks,required,Yes
+Gateways to Eternity,Bosses,Placebo,required,Yes
+Gateways to Eternity,Bosses,Apothic Attributes,required,Yes
+IceAndFire Community Edition,Bosses,Jupiter,required,Yes
+IceAndFire Community Edition,Bosses,Uranus,required,Yes
+Iron's Apothic Invaders,Bosses,Iron's Spells 'n Spellbooks,required,Yes
+[Let's Do] Furniture,Building & decoration,[Let's Do] Foundation,required,Yes
+[Let's Do] Furniture,Building & decoration,Architectury API,required,Yes
+AmbientSounds,Building & decoration,CreativeCore,required,Yes
+Armor Stand Arms,Building & decoration,5555ff-lib,optional,No
+Armor Statues,Building & decoration,Puzzles Lib,required,Yes
+Armor Statues,Building & decoration,Forge Config Screens,optional,No
+Auroras,Building & decoration,TerraFirmaCraft,optional,No
+Auroras,Building & decoration,The Aether II,optional,No
+Auroras,Building & decoration,Iris Shaders,optional,Yes
+Auroras,Building & decoration,The Aether,optional,Yes
+Better Clouds,Building & decoration,Sodium,optional,Yes
+Better Clouds,Building & decoration,YetAnotherConfigLib (YACL),required,Yes
+Better Clouds,Building & decoration,Iris Shaders,optional,Yes
+Bibliocraft Legacy,Building & decoration,Just Enough Items (JEI),optional,Yes
+Blur+,Building & decoration,MidnightLib,required,Yes
+Bridging Mod,Building & decoration,YetAnotherConfigLib (YACL),required,Yes
+Building Wands,Building & decoration,Cloth Config API,required,Yes
+Camera Overhaul,Building & decoration,Cloth Config API,required,Yes
+Chisel Reborn,Building & decoration,Architectury API,required,Yes
+Chisel Reborn,Building & decoration,Cryonic Config,required,Yes
+Chunks fade in,Building & decoration,Sodium,required,Yes
+Chunks fade in,Building & decoration,Iris Shaders,optional,Yes
+Clayworks,Building & decoration,Blueprint,required,Yes
+Connected Glass,Building & decoration,SuperMartijn642's Core Lib,required,Yes
+Connected Glass,Building & decoration,Fusion (Connected Textures),required,Yes
+Connected Glass,Building & decoration,Rechiseled,optional,Yes
+Construction Sticks,Building & decoration,Sable,optional,Yes
+Construction Sticks,Building & decoration,Just Enough Items (JEI),optional,Yes
+Construction Sticks,Building & decoration,EMI,optional,Yes
+Create: Design n' Decor,Building & decoration,Create,required,Yes
+Create: Framed,Building & decoration,Create,required,Yes
+Create: Framed,Building & decoration,Dye Depot,optional,No
+Create: Pattern Schematics,Building & decoration,Create,required,Yes
+Create: Sound of Steam,Building & decoration,Create,required,Yes
+Dark Paintings,Building & decoration,Bookshelf,required,Yes
+Dark Paintings,Building & decoration,Prickle,required,Yes
+Dawn of Time,Building & decoration,Fusion (Connected Textures),required,Yes
+Diagonal Fences,Building & decoration,Puzzles Lib,required,Yes
+Diagonal Fences,Building & decoration,Forge Config Screens,optional,No
+Diagonal Walls,Building & decoration,Puzzles Lib,required,Yes
+Diagonal Walls,Building & decoration,Forge Config Screens,optional,No
+Diagonal Windows,Building & decoration,Puzzles Lib,required,Yes
+Diagonal Windows,Building & decoration,Forge Config Screens,optional,No
+Drip Sounds,Building & decoration,Cloth Config API,required,Yes
+Dusty Decorations,Building & decoration,Geckolib,required,Yes
+EnhancedVisuals,Building & decoration,CreativeCore,required,Yes
+Factory Blocks,Building & decoration,Architectury API,required,Yes
+Factory Blocks,Building & decoration,Chisel Reborn,required,Yes
+First-person Model,Building & decoration,Not Enough Animations,required,Yes
+FootprintParticle,Building & decoration,Cloth Config API,optional,Yes
+FootprintParticle,Building & decoration,Pehkui,optional,No
+Grass Seeds,Building & decoration,Collective,required,Yes
+Immersive Furniture,Building & decoration,TAVeQtsG,optional,No
+KleeSlabs,Building & decoration,Balm,required,Yes
+Laser Bridges & Doors,Building & decoration,Deimos,required,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Bridges,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Biomes O' Plenty,required,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Doors,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Paths and Pavings,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Windows,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Fences and Walls,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Roofs,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,GlitchCore,required,Yes
+Macaw's Biomes O' Plenty,Building & decoration,AddonsLib,required,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Trapdoors,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Furniture,optional,Yes
+Macaw's Biomes O' Plenty,Building & decoration,TerraBlender,required,Yes
+Macaw's Biomes O' Plenty,Building & decoration,Macaw's Stairs,optional,Yes
+Make Bubbles Pop,Building & decoration,YetAnotherConfigLib (YACL),optional,Yes
+More Beautiful Torches,Building & decoration,MonoLib,required,Yes
+More Chests Variants (MCV),Building & decoration,Quad,required,Yes
+More Chests Variants (MCV),Building & decoration,YetAnotherConfigLib (YACL),optional,Yes
+More Crafting Tables (MCT),Building & decoration,Quad,required,Yes
+Night Lights,Building & decoration,Architectury API,required,Yes
+Particle Interactions,Building & decoration,YetAnotherConfigLib (YACL),required,Yes
+Pro Placer,Building & decoration,Puzzles Lib,required,Yes
+Pro Placer,Building & decoration,Forge Config Screens,optional,No
+Rechiseled: Create,Building & decoration,Create,required,Yes
+Rechiseled: Create,Building & decoration,Rechiseled,required,Yes
+Reconnectible Chains,Building & decoration,YetAnotherConfigLib (YACL),required,Yes
+Sawmill,Building & decoration,Moonlight Lib,required,Yes
+Scaffolding Drops Nearby,Building & decoration,Collective,required,Yes
+Stoneworks,Building & decoration,Puzzles Lib,required,Yes
+Stoneworks,Building & decoration,Forge Config Screens,optional,No
+Straw Statues,Building & decoration,Forge Config Screens,optional,No
+Straw Statues,Building & decoration,Puzzles Lib,required,Yes
+Subtle Effects,Building & decoration,Fzzy Config,required,Yes
+Supplementaries Squared,Building & decoration,Moonlight Lib,required,Yes
+Supplementaries Squared,Building & decoration,Supplementaries,required,Yes
+Transparent,Building & decoration,Ash API,required,Yes
+Valhelsia Furniture,Building & decoration,Valhelsia Core,required,Yes
+Vertical Slabs Compat,Building & decoration,Moonlight Lib,required,Yes
+Vertical Slabs Compat,Building & decoration,Quark,optional,Yes
+Wakes Reforged,Building & decoration,Create Aeronautics,optional,Yes
+Wakes Reforged,Building & decoration,Create,optional,Yes
+Wakes Reforged,Building & decoration,Sable,optional,Yes
+Whimsy Deco,Building & decoration,Geckolib,required,Yes
+Windy,Building & decoration,YetAnotherConfigLib (YACL),required,Yes
+Woodworks,Building & decoration,Blueprint,required,Yes
+Create: Chemistry,Chemistry,Create,required,Yes
+Create: The Factory Must Grow,Chemistry,Create,required,Yes
+Areas,Civilisation,Collective,required,Yes
+Create: Trading floor,Civilisation,Create,required,Yes
+Modular Golems,Civilisation,L2 Archery,optional,No
+Modular Golems,Civilisation,L_Ender's Cataclysm,optional,Yes
+Modular Golems,Civilisation,Just Enough Items (JEI),optional,Yes
+Modular Golems,Civilisation,L2 Complements,optional,No
+Modular Golems,Civilisation,Botania,optional,No
+Modular Golems,Civilisation,L2 Backpack,optional,No
+Modular Golems,Civilisation,L2 Hostility,optional,No
+Modular Golems,Civilisation,L2 Weaponry,optional,No
+Modular Golems,Civilisation,L2 Library,required,Yes
+Modular Golems,Civilisation,Patchouli,optional,Yes
+Modular Golems,Civilisation,Create,optional,Yes
+Modular Golems,Civilisation,Touhou Little Maid,optional,No
+More Villagers: Re-employed,Civilisation,Villager API,required,Yes
+Ribbits,Civilisation,Geckolib,required,Yes
+Ribbits,Civilisation,YUNG's API,required,Yes
+Spiky Spikes,Civilisation,Forge Config Screens,optional,No
+Spiky Spikes,Civilisation,Puzzles Lib,required,Yes
+Trading Post,Civilisation,Forge Config Screens,optional,No
+Trading Post,Civilisation,Puzzles Lib,required,Yes
+Villager Names,Civilisation,Collective,required,Yes
+VillagersPlus,Civilisation,VillagersTradingPlus,required,Yes
+VillagersTradingPlus,Civilisation,VillagersPlus,optional,Yes
+Accessorify,Combat & gear,Accessories,required,Yes
+Accessorify,Combat & gear,Fzzy Config,required,Yes
+Accessorify,Combat & gear,LambDynamicLights - Dynamic Lights,optional,No
+Animal Armor Trims - Horse & Wolf,Combat & gear,MonoLib,required,Yes
+Archers (RPG Series),Combat & gear,Structure Pool API,required,Yes
+Archers (RPG Series),Combat & gear,Spell Engine,required,Yes
+Archers (RPG Series),Combat & gear,Ranged Weapon API,required,Yes
+Archers (RPG Series),Combat & gear,Armor Model API,required,Yes
+Archers Expansion (RPG Series Plus),Combat & gear,More RPG Classes - Skill Tree (RPG Series Plus),optional,No
+Archers Expansion (RPG Series Plus),Combat & gear,LNE Archers Add-On,optional,No
+Archers Expansion (RPG Series Plus),Combat & gear,Archers (RPG Series),required,Yes
+Archers Expansion (RPG Series Plus),Combat & gear,Armory (RPG Series),optional,No
+Archers Expansion (RPG Series Plus),Combat & gear,Ranged Weapon API,required,Yes
+Archers Expansion (RPG Series Plus),Combat & gear,Better Combat,optional,Yes
+Archers Expansion (RPG Series Plus),Combat & gear,More RPG Library,required,Yes
+Archers Expansion (RPG Series Plus),Combat & gear,Armor Model API,required,Yes
+Archers Expansion (RPG Series Plus),Combat & gear,Spell Engine,required,Yes
+Armor of the Ages,Combat & gear,YetAnotherConfigLib (YACL),required,Yes
+Armor Set Bonuses,Combat & gear,Architectury API,required,Yes
+Artifacts crafting,Combat & gear,Artifacts,required,Yes
+AttributeFix,Combat & gear,Prickle,required,Yes
+AttributeFix,Combat & gear,Bookshelf,required,Yes
+Axes Are Weapons,Combat & gear,Cloth Config API,required,Yes
+Baubley Heart Canisters,Combat & gear,Curios API,required,Yes
+Berserker (RPG Series Plus),Combat & gear,Armory (RPG Series),optional,No
+Berserker (RPG Series Plus),Combat & gear,More RPG Classes - Skill Tree (RPG Series Plus),optional,No
+Berserker (RPG Series Plus),Combat & gear,Armor Model API,required,Yes
+Berserker (RPG Series Plus),Combat & gear,Spell Engine,required,Yes
+Berserker (RPG Series Plus),Combat & gear,More RPG Library,required,Yes
+Berserker (RPG Series Plus),Combat & gear,Arsenal (RPG Series),optional,No
+Better Combat Particle,Combat & gear,Better Combat,required,Yes
+Better Crossbows,Combat & gear,Architectury API,required,Yes
+Better Tridents,Combat & gear,Forge Config Screens,optional,No
+Better Tridents,Combat & gear,Puzzles Lib,required,Yes
+Corpse x Curios API Compat,Combat & gear,Corpse,required,Yes
+Corpse x Curios API Compat,Combat & gear,Curios API,required,Yes
+Corpse x Curios API Compat,Combat & gear,BaguetteLib,required,Yes
+Damage Numbers,Combat & gear,YetAnotherConfigLib (YACL),optional,Yes
+Do a Barrel Roll,Combat & gear,YetAnotherConfigLib (YACL),optional,Yes
+Do a Barrel Roll,Combat & gear,Forgified Fabric API,required,Yes
+Easy Anvils,Combat & gear,Forge Config Screens,optional,No
+Easy Anvils,Combat & gear,Puzzles Lib,required,Yes
+Elytra Slot,Combat & gear,Curios API,required,Yes
+Elytra Slot,Combat & gear,Caelus API,required,Yes
+Elytra Trims,Combat & gear,Kotlin for Forge,required,Yes
+Elytra Trims,Combat & gear,YetAnotherConfigLib (YACL),optional,Yes
+Epic Knights: Shields Armor and Weapons,Combat & gear,Cloth Config API,required,Yes
+Epic Knights: Shields Armor and Weapons,Combat & gear,Architectury API,required,Yes
+Fantasy Armor (Medieval Series),Combat & gear,Fantasy Weapons (Medieval Series),optional,No
+Fantasy Armor (Medieval Series),Combat & gear,Geckolib,required,Yes
+Forcemaster (RPG Series Plus),Combat & gear,More RPG Library,required,Yes
+Forcemaster (RPG Series Plus),Combat & gear,Arsenal (RPG Series),optional,No
+Forcemaster (RPG Series Plus),Combat & gear,More RPG Classes - Skill Tree (RPG Series Plus),optional,No
+Forcemaster (RPG Series Plus),Combat & gear,Armory (RPG Series),optional,No
+Forcemaster (RPG Series Plus),Combat & gear,Spell Engine,required,Yes
+Forcemaster (RPG Series Plus),Combat & gear,Armor Model API,required,Yes
+Grind enchantments,Combat & gear,Tax Free Levels,optional,No
+Iron's Gems 'n Jewelry,Combat & gear,Curios API,required,Yes
+Iron's Gems 'n Jewelry,Combat & gear,Iron's Lib,required,Yes
+Jewelry (RPG Series),Combat & gear,Curios API,required,Yes
+Jewelry (RPG Series),Combat & gear,Structure Pool API,required,Yes
+Jewelry (RPG Series),Combat & gear,Spell Power Attributes,required,Yes
+Jewelry (RPG Series),Combat & gear,Ranged Weapon API,required,Yes
+Malfu Combat Animation,Combat & gear,Better Combat,required,Yes
+Max Health Fix,Combat & gear,Bookshelf,required,Yes
+Max Health Fix,Combat & gear,Prickle,required,Yes
+MmmMmmMmmMmm,Combat & gear,Moonlight Lib,required,Yes
+More Bows and Arrows,Combat & gear,MonoLib,required,Yes
+Reliquified Artifacts,Combat & gear,Relics,required,Yes
+Reliquified Artifacts,Combat & gear,Artifacts,required,Yes
+Rogues & Warriors (RPG Series),Combat & gear,Armor Model API,required,Yes
+Rogues & Warriors (RPG Series),Combat & gear,Structure Pool API,required,Yes
+Rogues & Warriors (RPG Series),Combat & gear,Spell Engine,required,Yes
+Silent's Gems,Combat & gear,Silent Lib,required,Yes
+Silent's Gems,Combat & gear,Silent Gear,optional,Yes
+Simply Bows,Combat & gear,Fzzy Config,required,Yes
+Simply Bows,Combat & gear,Architectury API,required,Yes
+Simply Bows,Combat & gear,Simply Tooltips,required,Yes
+Soul Fire'd,Combat & gear,Prometheus,required,Yes
+Soul Fire'd,Combat & gear,Cobweb,required,Yes
+Toni's Immersive Lanterns,Combat & gear,TxniLib,required,Yes
+Trimmable Tools,Combat & gear,Datapatched,required,Yes
+Witcher (RPG Series Plus),Combat & gear,Arsenal (RPG Series),optional,No
+Witcher (RPG Series Plus),Combat & gear,More RPG Library,required,Yes
+Witcher (RPG Series Plus),Combat & gear,Armor Model API,required,Yes
+Witcher (RPG Series Plus),Combat & gear,Spell Engine,required,Yes
+Witcher (RPG Series Plus),Combat & gear,More RPG Classes - Skill Tree (RPG Series Plus),optional,No
+[Let's Do] Camping,Exploration,Curios API,required,Yes
+[Let's Do] Camping,Exploration,[Let's Do] Foundation,required,Yes
+Ad Astra,Exploration,Athena,optional,Yes
+Ad Astra,Exploration,Odyssey Claims,optional,No
+Ad Astra,Exploration,Odyssey Allies,optional,No
+Ad Astra,Exploration,Resourceful Lib,required,Yes
+Ad Astra,Exploration,Resourceful Config,required,Yes
+Ad Astra,Exploration,Common Storage Lib,required,Yes
+Better Archeology,Exploration,Resourceful Config,required,Yes
+Better Archeology,Exploration,Architectury API,required,Yes
+Enhanced Celestials,Exploration,CorgiLib,required,Yes
+Enhanced Celestials,Exploration,Data Anchor,required,Yes
+Healing Campfire,Exploration,Collective,required,Yes
+More Music Discs,Exploration,Deimos,required,Yes
+Rare Ice,Exploration,Architectury API,required,Yes
+Sound Physics Remastered,Exploration,Cloth Config API,optional,Yes
+Sound Physics Remastered,Exploration,Simple Voice Chat,optional,Yes
+Spyglass Improvements,Exploration,Curios API,optional,Yes
+The Immersive Music Mod,Exploration,Cloth Config API,required,Yes
+The Immersive Music Mod,Exploration,Mod Menu,optional,No
+Traveler's Titles,Exploration,YUNG's API,required,Yes
+[Let's Do Addon] Corn Expansion,Farming & food,Create,optional,Yes
+[Let's Do] Bakery - Farm&Charm Compat,Farming & food,Architectury API,required,Yes
+[Let's Do] Bakery - Farm&Charm Compat,Farming & food,[Let's Do] Foundation,required,Yes
+[Let's Do] Bakery - Farm&Charm Compat,Farming & food,[Let's Do] Farm & Charm,required,Yes
+[Let's Do] Beachparty,Farming & food,Curios API,optional,Yes
+[Let's Do] Beachparty,Farming & food,Accessories,optional,Yes
+[Let's Do] Beachparty,Farming & food,Architectury API,required,Yes
+[Let's Do] Beachparty,Farming & food,[Let's Do] Foundation,required,Yes
+[Let's Do] Brewery - Farm&Charm Compat,Farming & food,[Let's Do] Farm & Charm,required,Yes
+[Let's Do] Brewery - Farm&Charm Compat,Farming & food,[Let's Do] Foundation,required,Yes
+[Let's Do] Brewery - Farm&Charm Compat,Farming & food,Architectury API,required,Yes
+[Let's Do] Candlelight - Farm&Charm compat,Farming & food,Architectury API,required,Yes
+[Let's Do] Candlelight - Farm&Charm compat,Farming & food,[Let's Do] Foundation,required,Yes
+[Let's Do] Candlelight - Farm&Charm compat,Farming & food,[Let's Do] Farm & Charm,required,Yes
+[Let's Do] Farm & Charm,Farming & food,Architectury API,required,Yes
+[Let's Do] Farm & Charm,Farming & food,[Let's Do] Foundation,required,Yes
+[Let's Do] HerbalBrews,Farming & food,Architectury API,required,Yes
+[Let's Do] Vinery,Farming & food,Architectury API,required,Yes
+[NoCube's] Undergarden Delight,Farming & food,Farmer's Delight,required,Yes
+[NoCube's] Undergarden Delight,Farming & food,The Undergarden,required,Yes
+Abnormals Delight,Farming & food,Environmental,optional,No
+Abnormals Delight,Farming & food,Buzzier Bees,optional,Yes
+Abnormals Delight,Farming & food,Upgrade Aquatic,optional,Yes
+Abnormals Delight,Farming & food,Blueprint,required,Yes
+Abnormals Delight,Farming & food,Incubation,optional,Yes
+Abnormals Delight,Farming & food,Pet Cemetery,optional,Yes
+Abnormals Delight,Farming & food,The Endergetic Expansion,optional,No
+Abnormals Delight,Farming & food,Caverns & Chasms,optional,No
+Abnormals Delight,Farming & food,Atmospheric,optional,No
+Abnormals Delight,Farming & food,Farmer's Delight,required,Yes
+Abnormals Delight,Farming & food,Autumnity,optional,No
+Abnormals Delight,Farming & food,Neapolitan,optional,Yes
+Animal Feeding Trough,Farming & food,Architectury API,required,Yes
+Argentina's Delight Reborn,Farming & food,playerAnimator,required,Yes
+Argentina's Delight Reborn,Farming & food,Geckolib,required,Yes
+Argentina's Delight Reborn,Farming & food,Farmer's Delight,optional,Yes
+Ars Nouveau's Flavors & Delight,Farming & food,Diet,optional,No
+Ars Nouveau's Flavors & Delight,Farming & food,Thirst Was Taken,optional,No
+Ars Nouveau's Flavors & Delight,Farming & food,Farmer's Delight,required,Yes
+Ars Nouveau's Flavors & Delight,Farming & food,Ars Nouveau,required,Yes
+Ars Nouveau's Flavors & Delight,Farming & food,Cuisine Delight,optional,Yes
+Barbeque's Delight [Forge/NeoForge],Farming & food,Jade 🔍,optional,Yes
+Barbeque's Delight [Forge/NeoForge],Farming & food,Farmer's Delight,required,Yes
+Botany Pots,Farming & food,Prickle,required,Yes
+Botany Pots,Farming & food,Bookshelf,required,Yes
+Buzzier Bees,Farming & food,Blueprint,required,Yes
+Cooking for Blockheads,Farming & food,Balm,required,Yes
+Corn Delight,Farming & food,Mysterious Mountain Lib,required,Yes
+Corn Delight,Farming & food,Farmer's Delight,required,Yes
+Create Confectionery,Farming & food,Create,required,Yes
+Create: Central Kitchen,Farming & food,Rustic Delight,optional,Yes
+Create: Central Kitchen,Farming & food,Create: Dragons Plus,required,Yes
+Create: Central Kitchen,Farming & food,Hearth and Harvest,optional,No
+Create: Central Kitchen,Farming & food,Festive Delight - Christmas eve,optional,Yes
+Create: Central Kitchen,Farming & food,Cultural Delights,optional,Yes
+Create: Central Kitchen,Farming & food,Create,required,Yes
+Create: Garnished,Farming & food,Create,required,Yes
+Cuisine Delight,Farming & food,Miner's Delight,optional,Yes
+Cuisine Delight,Farming & food,Farmer's Delight,required,Yes
+Cuisine Delight,Farming & food,Ocean's Delight,optional,Yes
+Cuisine Delight,Farming & food,Twilight's Flavor & Delight,optional,No
+Cuisine Delight,Farming & food,Alex's Mobs,optional,No
+Cuisine Delight,Farming & food,End's Delight,optional,Yes
+Cuisine Delight,Farming & food,Nether's Delight,optional,No
+Cultural Delights,Farming & food,Just Enough Items (JEI),optional,Yes
+Cultural Delights,Farming & food,Supplementaries,optional,Yes
+Cultural Delights,Farming & food,AppleSkin,optional,Yes
+Cultural Delights,Farming & food,EMI,optional,Yes
+Cultural Delights,Farming & food,Cook's Collection,incompatible,No
+Cultural Delights,Farming & food,Farmer's Delight,required,Yes
+End's Delight,Farming & food,Farmer's Delight,required,Yes
+Ender's Delight,Farming & food,Farmer's Delight,required,Yes
+Eternal Starlight's Delight,Farming & food,Farmer's Delight,required,Yes
+Eternal Starlight's Delight,Farming & food,Eternal Starlight,required,Yes
+Farmer's Cutting: Biomes O' Plenty,Farming & food,Biomes O' Plenty,required,Yes
+Farmer's Cutting: Biomes O' Plenty,Farming & food,Farmer's Delight,required,Yes
+Farmer's Cutting: Eternal Starlight,Farming & food,Farmer's Delight,required,Yes
+Farmer's Cutting: Eternal Starlight,Farming & food,Eternal Starlight,required,Yes
+Farmer's Knives,Farming & food,Architectury API,required,Yes
+Farmer's Knives,Farming & food,Farmer's Delight,required,Yes
+Farming for Blockheads,Farming & food,Balm,required,Yes
+Fish of Thieves,Farming & food,Aquaculture 2,optional,Yes
+Fish of Thieves,Farming & food,YetAnotherConfigLib (YACL),required,Yes
+Fish of Thieves,Farming & food,Biolith,optional,Yes
+Fish of Thieves,Farming & food,Fishing Real,optional,Yes
+Fruits Delight,Farming & food,Cuisine Delight,optional,Yes
+Fruits Delight,Farming & food,Farmer's Delight,required,Yes
+Fruits Delight,Farming & food,Terralith,optional,Yes
+Fruits Delight,Farming & food,Thirst Was Taken,optional,No
+Fruits Delight,Farming & food,Diet,optional,No
+Fruits Delight,Farming & food,Serene Seasons,optional,Yes
+Fruits Delight,Farming & food,Botany Pots,optional,Yes
+Fruits Delight,Farming & food,Create,optional,Yes
+Fruits Delight,Farming & food,Biomes O' Plenty,optional,Yes
+Incubation,Farming & food,Blueprint,required,Yes
+Incubation,Farming & food,Autumnity,optional,No
+Incubation,Farming & food,Environmental,optional,No
+Jaden's Nether Expansion Delight,Farming & food,Farmer's Delight,required,Yes
+Jaden's Nether Expansion Delight,Farming & food,Jaden's Nether Expansion,required,Yes
+Kaleidoscope World Liquor,Farming & food,Kaleidoscope Tavern,required,Yes
+KaleidoscopeChineseFood,Farming & food,Kaleidoscope Cookery,required,Yes
+Keep My Soil Tilled,Farming & food,Collective,required,Yes
+L_Ender 's Cataclysm Delight,Farming & food,Farmer's Delight,required,Yes
+L_Ender 's Cataclysm Delight,Farming & food,L_Ender's Cataclysm,required,Yes
+Lava Fishing,Farming & food,Aquaculture 2,required,Yes
+Lava Fishing,Farming & food,Kotlin for Forge,required,Yes
+Mama's Herbs and Harvest,Farming & food,Mama's MerryMaking,optional,Yes
+Mama's MerryMaking,Farming & food,Mama's Herbs and Harvest,required,Yes
+Mama's MerryMaking,Farming & food,Patchouli,required,Yes
+Mama's MerryMaking,Farming & food,Geckolib,required,Yes
+Miner's Delight,Farming & food,Farmer's Delight,required,Yes
+Miner's Delight,Farming & food,Lodestone,required,Yes
+More Delight (for Farmer's Delight),Farming & food,Delight Lib,required,Yes
+More Delight (for Farmer's Delight),Farming & food,Farmer's Delight,required,Yes
+Muffin's Thai's Delight,Farming & food,Cloth Config API,required,Yes
+Muffin's Thai's Delight,Farming & food,Muffin's Oven API,required,Yes
+Muffin's Thai's Delight,Farming & food,Farmer's Delight,required,Yes
+My Nether's Delight,Farming & food,Farmer's Delight,required,Yes
+Neapolitan,Farming & food,Blueprint,required,Yes
+Onion Onion,Farming & food,Overweight Farming,optional,Yes
+Onion Onion,Farming & food,Frame Changer,optional,No
+Onion Onion,Farming & food,Farmer's Delight,required,Yes
+Onion Onion,Farming & food,Architectury API,required,Yes
+Pam's HarvestCraft 2 - Food Extended,Farming & food,Pam's HarvestCraft 2: Food Core,required,Yes
+Random Fishing Crates,Farming & food,RRC Resources,optional,No
+Random Fishing Crates,Farming & food,Re-Fished: A Fishing Overhaul,optional,No
+RightClickHarvest,Farming & food,JamLib,required,Yes
+RightClickHarvest,Farming & food,Architectury API,required,Yes
+Rustic Delight,Farming & food,Farmer's Delight,required,Yes
+Seed Delight,Farming & food,Farmer's Delight,required,Yes
+Smarter Farmers (farmers replant),Farming & food,Moonlight Lib,required,Yes
+Sunflower Delight,Farming & food,Farmer's Delight,required,Yes
+Sushi Go Crafting,Farming & food,Patchouli,required,Yes
+Sushi Go Crafting,Farming & food,Titanium,required,Yes
+Trail&Tales Delight,Farming & food,Farmer's Delight,required,Yes
+Trample No More,Farming & food,Bookshelf,required,Yes
+Trample No More,Farming & food,Prickle,required,Yes
+Ube's Delight,Farming & food,Just Enough Items (JEI),optional,Yes
+Ube's Delight,Farming & food,EMI,optional,Yes
+Ube's Delight,Farming & food,Roughly Enough Items (REI),optional,No
+Ube's Delight,Farming & food,Farmer's Delight,required,Yes
+Ube's Delight,Farming & food,MidnightLib,embedded,Yes
+Universal Bone Meal,Farming & food,Puzzles Lib,required,Yes
+Universal Bone Meal,Farming & food,Forge Config Screens,optional,No
+Vanilla Cookbook,Farming & food,Farmer's Delight,optional,Yes
+[Let's Do Addon] Compat,Library,Architectury API,required,Yes
+[Let's Do Addon] Compat,Library,[Let's Do] Farm & Charm,optional,Yes
+Accessories Compatibility Layer,Library,Accessories,required,Yes
+Accessories Compatibility Layer,Library,Curios API,required,Yes
+Accessories Compatibility Layer,Library,oωo (owo-lib),required,Yes
+Accessories Compatibility Layer,Library,[Deprecated] Curios Compat Layer for Accessories,incompatible,No
+Ace's Spell Utils,Library,Iron's Spells 'n Spellbooks,required,Yes
+Azimuth API,Library,Create,required,Yes
+BaguetteLib,Library,YetAnotherConfigLib (YACL),optional,Yes
+Easy NPC: Config UI,Library,Easy NPC: Core,required,Yes
+Easy NPC: Config UI,Library,Easy Model Entities,optional,No
+Easy NPC: Core,Library,Armourer's Workshop,optional,Yes
+Easy NPC: Core,Library,Easy Model Entities,optional,No
+HazentouveLib,Library,Iron's Spells 'n Spellbooks,required,Yes
+HazentouveLib,Library,Caelus API,required,Yes
+InvMoveCompats,Library,InvMove,required,Yes
+InvMoveCompats,Library,Cloth Config API,required,Yes
+Jupiter,Library,Cloth Config API,optional,Yes
+Lexiconfig,Library,Configured,optional,No
+Mechanicals Lib,Library,KubeJS,optional,Yes
+More RPG Library,Library,Spell Engine,optional,Yes
+More RPG Library,Library,Combat Roll,optional,Yes
+More RPG Library,Library,Spell Power Attributes,optional,Yes
+More RPG Library,Library,Better Combat,optional,Yes
+More RPG Library,Library,playerAnimator,optional,Yes
+Nuit Interop,Library,Nuit,required,Yes
+Project Red Core,Library,CodeChicken Lib,required,Yes
+Project Red Core,Library,CB Multipart,required,Yes
+Runes,Library,Bundle API,required,Yes
+Skill Tree (RPG Series),Library,Spell Engine,required,Yes
+Skill Tree (RPG Series),Library,Critical Strike,required,Yes
+Skill Tree (RPG Series),Library,Ranged Weapon API,required,Yes
+Skill Tree (RPG Series),Library,Pufferfish's Skills,required,Yes
+Spell Engine,Library,playerAnimator,required,Yes
+Spell Engine,Library,Curios API,required,Yes
+Spell Engine,Library,Cloth Config API,required,Yes
+Spell Engine,Library,Spell Power Attributes,required,Yes
+ Integrated Crafting,Logic & computers,Cyclops Core,required,Yes
+ Integrated Crafting,Logic & computers,Integrated Dynamics,required,Yes
+ Integrated Crafting,Logic & computers,Integrated Tunnels,required,Yes
+CC:C Bridge,Logic & computers,CC: Tweaked,required,Yes
+CC:C Bridge,Logic & computers,McQoy,optional,No
+CC:C Bridge,Logic & computers,Create,required,Yes
+Integrated Scripting,Logic & computers,Integrated Dynamics,required,Yes
+Integrated Scripting,Logic & computers,Cyclops Core,required,Yes
+Interdimensional Wireless Transmitter,Logic & computers,Refined Storage,required,Yes
+Project Red Expansion,Logic & computers,CodeChicken Lib,required,Yes
+Project Red Expansion,Logic & computers,CB Multipart,required,Yes
+Project Red Expansion,Logic & computers,Project Red Core,required,Yes
+Project Red Fabrication,Logic & computers,CB Multipart,required,Yes
+Project Red Fabrication,Logic & computers,Project Red Integration,required,Yes
+Project Red Fabrication,Logic & computers,Project Red Transmission,required,Yes
+Project Red Fabrication,Logic & computers,Project Red Core,required,Yes
+Project Red Fabrication,Logic & computers,CodeChicken Lib,required,Yes
+Project Red Illumination,Logic & computers,CB Multipart,required,Yes
+Project Red Illumination,Logic & computers,CodeChicken Lib,required,Yes
+Project Red Illumination,Logic & computers,Project Red Core,required,Yes
+Project Red Integration,Logic & computers,CB Multipart,required,Yes
+Project Red Integration,Logic & computers,CodeChicken Lib,required,Yes
+Project Red Integration,Logic & computers,Project Red Core,required,Yes
+Project Red Transmission,Logic & computers,Project Red Core,required,Yes
+Project Red Transmission,Logic & computers,CB Multipart,required,Yes
+Project Red Transmission,Logic & computers,CodeChicken Lib,required,Yes
+Turtle Charging Station,Logic & computers,TelluriumForge,required,Yes
+Turtle Charging Station,Logic & computers,CC: Tweaked,required,Yes
+Arcane Lanterns,Magic,Puzzles Lib,required,Yes
+Arcane Lanterns,Magic,Just Enough Items (JEI),optional,Yes
+Arcane Lanterns,Magic,Forge Config Screens,optional,No
+Ars Additions,Magic,Curios API,required,Yes
+Ars Additions,Magic,Ars Nouveau,required,Yes
+Ars Controle,Magic,Curios API,required,Yes
+Ars Controle,Magic,Ars Nouveau,required,Yes
+Ars Creo,Magic,cC0JkO8i,required,No
+Ars Creo,Magic,Create,required,Yes
+Ars Ocultas,Magic,Ars Nouveau,required,Yes
+Ars Ocultas,Magic,Occultism,required,Yes
+Ars Énergistique,Magic,Applied Energistics 2,required,Yes
+Ars Énergistique,Magic,Ars Nouveau,required,Yes
+Bard (RPG Series Plus),Magic,Ranged Weapon API,required,Yes
+Bard (RPG Series Plus),Magic,Armor Model API,required,Yes
+Bard (RPG Series Plus),Magic,Spell Engine,required,Yes
+Bard (RPG Series Plus),Magic,Structure Pool API,required,Yes
+Bard (RPG Series Plus),Magic,Armory (RPG Series),optional,No
+Bard (RPG Series Plus),Magic,Arsenal (RPG Series),optional,No
+Bard (RPG Series Plus),Magic,More RPG Classes - Skill Tree (RPG Series Plus),optional,No
+Bard (RPG Series Plus),Magic,More RPG Library,required,Yes
+Cataclysm: Spellbooks,Magic,Ace's Spell Utils,required,Yes
+Cataclysm: Spellbooks,Magic,Iron's Spells 'n Spellbooks,required,Yes
+Cataclysm: Spellbooks,Magic,L_Ender's Cataclysm,required,Yes
+Cataclysm: Spellbooks,Magic,AzureLib,required,Yes
+Druids (RPG Series Plus),Magic,Spell Engine,required,Yes
+Druids (RPG Series Plus),Magic,More RPG Library,required,Yes
+Druids (RPG Series Plus),Magic,Skill Tree (RPG Series),required,Yes
+Druids (RPG Series Plus),Magic,Armor Model API,required,Yes
+Dynamic RPG Resource Bars,Magic,Puzzles Lib,required,Yes
+Eidolon:Repraised,Magic,Apotheosis,optional,Yes
+Eidolon:Repraised,Magic,Curios API,required,Yes
+Elemental Wizards (RPG Series Plus),Magic,LNE Wizards Add-On,optional,Yes
+Elemental Wizards (RPG Series Plus),Magic,Wizards (RPG Series),required,Yes
+Elemental Wizards (RPG Series Plus),Magic,More RPG Library,required,Yes
+Elemental Wizards (RPG Series Plus),Magic,Spell Engine,required,Yes
+Elemental Wizards (RPG Series Plus),Magic,Armory (RPG Series),optional,No
+Elemental Wizards (RPG Series Plus),Magic,More RPG Classes - Skill Tree (RPG Series Plus),optional,No
+Elemental Wizards (RPG Series Plus),Magic,Arsenal (RPG Series),optional,No
+EvilCraft,Magic,Cyclops Core,required,Yes
+Forbidden and Arcanus ,Magic,Valhelsia Core,required,Yes
+Goety - The Dark Arts,Magic,Curios API,required,Yes
+Goety - The Dark Arts,Magic,Patchouli,required,Yes
+Goety Cataclysm,Magic,Curios API,required,Yes
+Goety Cataclysm,Magic,Lionfish-API,required,Yes
+Goety Cataclysm,Magic,L_Ender's Cataclysm,required,Yes
+Goety Cataclysm,Magic,Goety - The Dark Arts,required,Yes
+Goety Cataclysm,Magic,Patchouli,required,Yes
+Goety: Mastery of Magic Addon,Magic,Goety - The Dark Arts,required,Yes
+Hexalia,Magic,Accessories,optional,Yes
+Hexalia,Magic,Geckolib,required,Yes
+Hexalia,Magic,Architectury API,required,Yes
+Hexalia,Magic,Patchouli,optional,Yes
+Hexalia,Magic,Curios API,optional,Yes
+Hexalia,Magic,Just Enough Items (JEI),optional,Yes
+Hexalia,Magic,EMI,optional,Yes
+Immersive Hotbar,Magic,YetAnotherConfigLib (YACL),required,Yes
+Iron's Spells 'n Spellbooks Dynamic Skill Trees,Magic,Pufferfish's Skills,required,Yes
+Iron's Spells 'n Spellbooks Dynamic Skill Trees,Magic,Iron's Spells 'n Spellbooks,required,Yes
+Iron's Spells 'n Spellbooks Dynamic Skill Trees,Magic,Pufferfish's Attributes,required,Yes
+Iron's Spells 'n Spellbooks Dynamic Skill Trees,Magic,Pufferfish's Unofficial Additions,required,Yes
+Malum - Arma,Magic,Malum,required,Yes
+Mermod,Magic,Curios API,optional,Yes
+Mermod,Magic,Figura,optional,No
+Mermod,Magic,Architectury API,required,Yes
+Mermod,Magic,Cloth Config API,optional,Yes
+Nature's Aura,Magic,Curios API Continuation,optional,No
+Nature's Aura,Magic,Patchouli,required,Yes
+Not Enough Glyphs,Magic,cC0JkO8i,required,No
+Paladin Spells - Iron's Spells Addon,Magic,playerAnimator,required,Yes
+Paladin Spells - Iron's Spells Addon,Magic,Iron's Spells 'n Spellbooks,required,Yes
+Paladin Spells - Iron's Spells Addon,Magic,Geckolib,required,Yes
+Paladin Spells - Iron's Spells Addon,Magic,Iron's Lib,required,Yes
+Paladin Spells - Iron's Spells Addon,Magic,Curios API,required,Yes
+Paladin Spells - Iron's Spells Addon,Magic,Caelus API,required,Yes
+Paladins & Priests (RPG Series),Magic,Structure Pool API,required,Yes
+Paladins & Priests (RPG Series),Magic,Spell Engine,required,Yes
+Paladins & Priests (RPG Series),Magic,Armor Model API,required,Yes
+Paladins & Priests (RPG Series),Magic,Runes,required,Yes
+Paladins & Priests (RPG Series),Magic,Shield API,required,Yes
+Reliquified Ars Nouveau,Magic,Ars Nouveau,required,Yes
+Reliquified Ars Nouveau,Magic,Relics,required,Yes
+Spellbooks Of Twilight : Iron's Spells x The Twilight Forest Add,Magic,Iron's Spells 'n Spellbooks,required,Yes
+Spellbooks Of Twilight : Iron's Spells x The Twilight Forest Add,Magic,Ace's Spell Utils,required,Yes
+Stars Aligned,Magic,Iron's Spells 'n Spellbooks,required,Yes
+Stars Aligned,Magic,Eternal Starlight,required,Yes
+Stars Aligned,Magic,HazentouveLib,required,Yes
+Theurgy,Magic,Jade 🔍,optional,Yes
+Theurgy,Magic,Geckolib,required,Yes
+Theurgy,Magic,Modonomicon,required,Yes
+Theurgy,Magic,Just Enough Items (JEI),optional,Yes
+Wizards (RPG Series),Magic,Spell Engine,required,Yes
+Wizards (RPG Series),Magic,Runes,required,Yes
+Wizards (RPG Series),Magic,Armor Model API,required,Yes
+Wizards (RPG Series),Magic,Structure Pool API,required,Yes
+Accelerated Decay,Mechanics,Architectury API,required,Yes
+Block Runner,Mechanics,Puzzles Lib,required,Yes
+Block Runner,Mechanics,Forge Config Screens,optional,No
+Dismount Entity,Mechanics,Collective,required,Yes
+Double Doors,Mechanics,Collective,required,Yes
+Early Bedtime,Mechanics,TxniLib,required,Yes
+Easy Elytra Takeoff,Mechanics,Collective,required,Yes
+Etcetera,Mechanics,YetAnotherConfigLib (YACL),required,Yes
+FallingTree,Mechanics,Mod Menu,optional,No
+FallingTree,Mechanics,Fabric API,optional,No
+FallingTree,Mechanics,Cloth Config API,optional,Yes
+Fish On The Line,Mechanics,Collective,required,Yes
+ItemPhysic,Mechanics,CreativeCore,required,Yes
+MiscTweaks,Mechanics,Fzzy Config,required,Yes
+Movement Plus,Mechanics,Architectury API,required,Yes
+NetherPortalFix,Mechanics,Balm,required,Yes
+Particular ✨ Reforged,Mechanics,Tough As Nails,optional,No
+Particular ✨ Reforged,Mechanics,Create Aeronautics,optional,Yes
+Particular ✨ Reforged,Mechanics,TerraFirmaCraft,optional,No
+Particular ✨ Reforged,Mechanics,Sable,optional,Yes
+Particular ✨ Reforged,Mechanics,Iris Shaders,optional,Yes
+Particular ✨ Reforged,Mechanics,Cold Sweat,optional,Yes
+Particular ✨ Reforged,Mechanics,Create,optional,Yes
+Passable Foliage 🌳,Mechanics,Cloth Config API,optional,Yes
+Passable Foliage 🌳,Mechanics,Kiwi 🥝,required,Yes
+Quark,Mechanics,Zeta,required,Yes
+Shrink,Mechanics,PolyLib,required,Yes
+Snow! Real Magic! ⛄,Mechanics,Cloth Config API,optional,Yes
+Snow! Real Magic! ⛄,Mechanics,Kiwi 🥝,required,Yes
+Sounds,Mechanics,YetAnotherConfigLib (YACL),required,Yes
+Sounds,Mechanics,Raise Sound Limit Simplified,optional,Yes
+Sounds,Mechanics,MRU,required,Yes
+Time in a bottle,Mechanics,EMI,optional,Yes
+Time in a bottle,Mechanics,Just Enough Items (JEI),optional,Yes
+Weaker Spiderwebs,Mechanics,Collective,required,Yes
+What The Bucket,Mechanics,Prickle,required,Yes
+What The Bucket,Mechanics,Bookshelf,required,Yes
+Immersive Technology,Megaprojects,Immersive Engineering,required,Yes
+Immersive Technology,Megaprojects,Immersive Convergence,required,Yes
+[EMF] Entity Model Features,Mobs,[ETF] Entity Texture Features,required,Yes
+[ESF] Entity Sound Features,Mobs,[EMF] Entity Model Features,required,Yes
+[ESF] Entity Sound Features,Mobs,[ETF] Entity Texture Features,required,Yes
+[Let's Do] WilderNature,Mobs,Curios API,required,Yes
+[Let's Do] WilderNature,Mobs,Architectury API,required,Yes
+Aquamirae,Mobs,Fragmentum,required,Yes
+Aquamirae,Mobs,Geckolib,required,Yes
+Ben's Sharks,Mobs,Geckolib,required,Yes
+Better Animations Collection,Mobs,Forge Config Screens,optional,No
+Better Animations Collection,Mobs,Puzzles Lib,required,Yes
+Born in Chaos,Mobs,Better Combat,optional,Yes
+Born in Chaos,Mobs,Geckolib,required,Yes
+Born in Chaos,Mobs,Just Enough Items (JEI),optional,Yes
+Companion 🐕,Mobs,Cloth Config API,optional,Yes
+Companion 🐕,Mobs,Kiwi 🥝,required,Yes
+Critters and Companions,Mobs,Geckolib,required,Yes
+Critters and Companions,Mobs,YetAnotherConfigLib (YACL),required,Yes
+Critters and Companions,Mobs,Architectury API,required,Yes
+Distracting Trims,Mobs,Bookshelf,required,Yes
+Distracting Trims,Mobs,Prickle,required,Yes
+EarthMobs,Mobs,Bagus Lib,required,Yes
+Enhanced AI,Mobs,InsaneLib,required,Yes
+Friends&Foes - Flowery Mooblooms (Forge/NeoForge),Mobs,Friends&Foes (Forge/NeoForge),required,Yes
+Hunter's Return,Mobs,Bagus Lib,required,Yes
+Hybrid Aquatic,Mobs,Kotlin for Forge,required,Yes
+Hybrid Aquatic,Mobs,Hybrid API [HAPI],required,Yes
+Hybrid Aquatic,Mobs,Curios API,optional,Yes
+Hybrid Aquatic,Mobs,Lithostitched,required,Yes
+Hybrid Aquatic,Mobs,Geckolib,required,Yes
+Illager Invasion,Mobs,Puzzles Lib,required,Yes
+Illager Invasion,Mobs,Forge Config Screens,optional,No
+Just Mob Heads,Mobs,Collective,required,Yes
+Mobs of Mythology,Mobs,Architectury API,required,Yes
+Mobs of Mythology,Mobs,SmartBrainLib,required,Yes
+Mobs of Mythology,Mobs,AzureLib,required,Yes
+More Axolotl Variants Mod,Mobs,More Axolotl Variants API,required,Yes
+Mowzie's Mobs,Mobs,Geckolib,required,Yes
+Mutant Monsters,Mobs,Puzzles Lib,required,Yes
+Mutant Monsters,Mobs,Forge Config Screens,optional,No
+Naturally Trimmed,Mobs,YetAnotherConfigLib (YACL),optional,Yes
+No Animal Tempt Delay,Mobs,Collective,required,Yes
+Pet Cemetery,Mobs,Blueprint,required,Yes
+Realistic Bees,Mobs,Collective,required,Yes
+Rotten Creatures,Mobs,Platform,required,Yes
+Shulker Drops Two,Mobs,Collective,required,Yes
+The Hordes,Mobs,Game Stages,optional,No
+The Hordes,Mobs,Atlas Lib,required,Yes
+The Hordes,Mobs,Just Enough Items (JEI),optional,Yes
+Tiny Skeletons,Mobs,Puzzles Lib,required,Yes
+Tiny Skeletons,Mobs,Forge Config Screens,optional,No
+Untitled Duck Mod,Mobs,Geckolib,required,Yes
+Unusual Fish,Mobs,Geckolib,required,Yes
+Variants&Ventures,Mobs,YetAnotherConfigLib (YACL),optional,Yes
+Variants&Ventures,Mobs,Resourceful Lib,required,Yes
+Wan's Ancient Beasts,Mobs,Geckolib,required,Yes
+Wither Skeleton Tweaks,Mobs,Placebo,required,Yes
+Zombie Awareness,Mobs,CoroUtil,required,Yes
+Chat Heads,Multiplayer & admin,Cloth Config API,optional,Yes
+Chat Tools,Multiplayer & admin,Cloth Config API,required,Yes
+Iris/Oculus Shader Folder,Multiplayer & admin,Iris Shaders,required,Yes
+Just Player Heads,Multiplayer & admin,Collective,required,Yes
+PlayerRevive,Multiplayer & admin,CreativeCore,required,Yes
+PvP Flag,Multiplayer & admin,Kotlin for Forge,required,Yes
+PvP Flag,Multiplayer & admin,bad packets,required,Yes
+Simple Backups,Multiplayer & admin,Cherished Worlds,optional,Yes
+Simple Radio,Multiplayer & admin,Create,optional,Yes
+Simple Radio,Multiplayer & admin,Simple Voice Chat,required,Yes
+Simple Radio,Multiplayer & admin,Voice Chat Interaction,optional,No
+Simple Radio,Multiplayer & admin,Valkyrien Skies,optional,No
+Simple Radio,Multiplayer & admin,Lexiconfig,required,Yes
+Simple Voice Chat,Multiplayer & admin,Simple Voice Chat,optional,Yes
+Simple Voice Chat,Multiplayer & admin,Cloth Config API,optional,Yes
+Welcome Message,Multiplayer & admin,Collective,required,Yes
+What Are They Up To (Watut),Multiplayer & admin,CoroUtil,required,Yes
+Better Days,Pack scripting,Ready Player Fun,optional,No
+Better Days,Pack scripting,Creeper Fireworks Mod,optional,No
+Better Days,Pack scripting,Tinkers' Survival,optional,No
+Better Days,Pack scripting,Survivalist Essentials,optional,No
+Better Days,Pack scripting,Charged Charms,optional,No
+Better Days,Pack scripting,Overlay: Compass Light Biome Season & More,optional,No
+Better Days,Pack scripting,Homeostatic Seasons,optional,No
+Better Days,Pack scripting,Comforts,optional,Yes
+Better Days,Pack scripting,Magical Psi: Revival,optional,No
+Better Days,Pack scripting,Actually Harvest,optional,No
+Better Days,Pack scripting,Serene Seasons,optional,Yes
+Better Days,Pack scripting,Mob Champions,optional,No
+Better Days,Pack scripting,Steve's Realistic Sleep,incompatible,No
+Better Days,Pack scripting,Immersive Snow,incompatible,No
+Better Days,Pack scripting,Homeostatic,optional,No
+Custom Machinery,Pack scripting,The One Probe,optional,No
+Custom Machinery,Pack scripting,Just Enough Items (JEI),optional,Yes
+Custom Machinery,Pack scripting,KubeJS,optional,Yes
+Custom Machinery,Pack scripting,CraftTweaker,optional,No
+Custom Machinery,Pack scripting,Jade 🔍,optional,Yes
+Custom Machinery Create,Pack scripting,Just Enough Items (JEI),optional,Yes
+Custom Machinery Create,Pack scripting,KubeJS,optional,Yes
+Custom Machinery Create,Pack scripting,Custom Machinery,required,Yes
+Custom Machinery Create,Pack scripting,Create,required,Yes
+Custom Machinery Mekanism,Pack scripting,Jade 🔍,optional,Yes
+Custom Machinery Mekanism,Pack scripting,CraftTweaker,optional,No
+Custom Machinery Mekanism,Pack scripting,KubeJS,optional,Yes
+Custom Machinery Mekanism,Pack scripting,The One Probe,optional,No
+Custom Machinery Mekanism,Pack scripting,Custom Machinery,required,Yes
+Custom Machinery Mekanism,Pack scripting,Mekanism,required,Yes
+Custom Machinery Mekanism,Pack scripting,Just Enough Items (JEI),optional,Yes
+Custom Machinery PneumaticCraft,Pack scripting,PneumaticCraft: Repressurized,required,Yes
+Custom Machinery PneumaticCraft,Pack scripting,The One Probe,optional,No
+Custom Machinery PneumaticCraft,Pack scripting,Custom Machinery,required,Yes
+Custom Machinery PneumaticCraft,Pack scripting,Just Enough Items (JEI),optional,Yes
+Custom Machinery PneumaticCraft,Pack scripting,Jade 🔍,optional,Yes
+Custom Machinery PneumaticCraft,Pack scripting,KubeJS,optional,Yes
+Default Options,Pack scripting,Balm,required,Yes
+Difficulty Lock,Pack scripting,Collective,required,Yes
+Fog Overrides,Pack scripting,Cloth Config API,required,Yes
+Fog Overrides,Pack scripting,Architectury API,required,Yes
+Foolproof,Pack scripting,TxniLib,required,Yes
+Foolproof,Pack scripting,Immersive Messages API,optional,Yes
+In Control!,Pack scripting,The Lost Cities,optional,No
+KubeJS Mekanism,Pack scripting,Mekanism,required,Yes
+KubeJS Mekanism,Pack scripting,KubeJS,required,Yes
+LootJS: KubeJS Addon,Pack scripting,KubeJS,required,Yes
+Lychee,Pack scripting,Cloth Config API,optional,Yes
+Lychee,Pack scripting,Kiwi 🥝,required,Yes
+MoreJS: KubeJS Addon,Pack scripting,KubeJS,required,Yes
+Paxi,Pack scripting,YUNG's API,required,Yes
+Ponder for KubeJS,Pack scripting,KubeJS,required,Yes
+ProbeJS,Pack scripting,KubeJS,required,Yes
+Structurify - Structure Control,Pack scripting,YetAnotherConfigLib (YACL),required,Yes
+Create Smart Bounds,Performance,Create,required,Yes
+Create: LazyTick,Performance,Just Enough Items (JEI),optional,Yes
+Create: LazyTick,Performance,Create,required,Yes
+Create: LazyTick,Performance,Observable,optional,Yes
+Create: Threaded Trains,Performance,Create,required,Yes
+Ender IO: Conduit Optimizer,Performance,Ender IO,required,Yes
+FastFurnace,Performance,Placebo,required,Yes
+FastWorkbench,Performance,Placebo,required,Yes
+Iris Shaders,Performance,Sodium,required,Yes
+Nolijium,Performance,Embeddium,optional,No
+Nolijium,Performance,Zume,optional,No
+NonUpdate Reloaded,Performance,Cloth Config API,required,Yes
+RailOptimization,Performance,Lithium,optional,Yes
+TerraBlenderFix,Performance,TerraBlender,required,Yes
+Certain Questing Additions,Progression,Architectury API,required,Yes
+Completionist's Index,Progression,Puzzles Lib,required,Yes
+Completionist's Index,Progression,Forge Config Screens,optional,No
+Easy NPC,Progression,Easy NPC: Config UI,required,Yes
+Easy NPC,Progression,Easy NPC: Core,required,Yes
+Easy NPC,Progression,Easy Model Entities,optional,No
+Project MMO: Iron's Spells & Spellbooks Compat,Progression,Project MMO,required,Yes
+Project MMO: Iron's Spells & Spellbooks Compat,Progression,Iron's Spells 'n Spellbooks,required,Yes
+Pufferfish's Unofficial Additions,Progression,Pufferfish's Skills,required,Yes
+Pufferfish's Unofficial Additions,Progression,Iron's Spells 'n Spellbooks,optional,Yes
+Starter Kit,Progression,Collective,required,Yes
+Welcome Screen,Progression,FancyMenu,required,Yes
+Welcome Screen,Progression,Necronomicon API,required,Yes
+Advanced Loot Info (ALI),QoL & UI,Roughly Enough Items (REI),optional,No
+Advanced Loot Info (ALI),QoL & UI,LootJS: KubeJS Addon,optional,Yes
+Advanced Loot Info (ALI),QoL & UI,EMI,optional,Yes
+Advanced Loot Info (ALI),QoL & UI,Advanced Core Info (ACI),required,Yes
+Advanced Loot Info (ALI),QoL & UI,Just Enough Items (JEI),optional,Yes
+Audio Improvements,QoL & UI,YetAnotherConfigLib (YACL),required,Yes
+Better ModList,QoL & UI,Better Mods Button,incompatible,No
+Better Statistics Screen,QoL & UI,TCDCommons API,required,Yes
+Better World Loading,QoL & UI,MidnightLib,required,Yes
+BetterF3,QoL & UI,Cloth Config API,required,Yes
+Chat Plus,QoL & UI,Kotlin for Forge,required,Yes
+Chat Plus,QoL & UI,Cloth Config API,required,Yes
+Chat Plus,QoL & UI,Architectury API,required,Yes
+Client Tweaks,QoL & UI,Balm,required,Yes
+Controlify (Controller support),QoL & UI,YetAnotherConfigLib (YACL),required,Yes
+Create: No Scroll,QoL & UI,Create,required,Yes
+Create:SoftMotion,QoL & UI,Create,required,Yes
+Death Finder,QoL & UI,Puzzles Lib,required,Yes
+Ding,QoL & UI,iChunUtil,required,Yes
+Distinct Potions,QoL & UI,Puzzles Lib,required,Yes
+Distinct Potions,QoL & UI,Forge Config Screens,optional,No
+Drippy Loading Screen,QoL & UI,Melody,required,Yes
+Drippy Loading Screen,QoL & UI,Konkrete,required,Yes
+Drippy Loading Screen,QoL & UI,FancyMenu,required,Yes
+Durability Tooltip,QoL & UI,SuperMartijn642's Config Lib,required,Yes
+Effect Timer Plus,QoL & UI,YetAnotherConfigLib (YACL),required,Yes
+EMI Addon: Extra Mod Integrations,QoL & UI,EMI,required,Yes
+EMI Ores,QoL & UI,EMI,required,Yes
+EMI professions (EMIP),QoL & UI,EMI,required,Yes
+EMIffect,QoL & UI,EMI,required,Yes
+Equipment Compare,QoL & UI,Iceberg,required,Yes
+FancyMenu,QoL & UI,Konkrete,required,Yes
+FancyMenu,QoL & UI,Melody,required,Yes
+Fast Scrolling,QoL & UI,Kiwi 🥝,required,Yes
+FindMe,QoL & UI,Architectury API,required,Yes
+Food Effect Tooltips (Forge),QoL & UI,Cloth Config API,optional,Yes
+Gallery,QoL & UI,Blueprint,required,Yes
+Held Item Tooltips,QoL & UI,Puzzles Lib,required,Yes
+Held Item Tooltips,QoL & UI,Forge Config Screens,optional,No
+Immersive Armor HUD,QoL & UI,TxniLib,required,Yes
+Immersive Tips,QoL & UI,TxniLib,required,Yes
+Immersive Tips,QoL & UI,Immersive Messages API,required,Yes
+ImmersiveMC,QoL & UI,MC VR API,optional,No
+InvMove,QoL & UI,Cloth Config API,required,Yes
+InvMove,QoL & UI,InvMoveCompats,optional,Yes
+Item Borders,QoL & UI,Legendary Tooltips,optional,Yes
+Item Borders,QoL & UI,Iceberg,required,Yes
+Item Borders,QoL & UI,Prism,required,Yes
+Item Highlighter,QoL & UI,Iceberg,required,Yes
+ItemLocks,QoL & UI,Cloth Config API,required,Yes
+Just Enough Breeding (JEBr),QoL & UI,Naturalist,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Etcetera,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Jaden's Nether Expansion,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Companions!,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Essentials - A ZAWA Addon,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Sully's Mod,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Galosphere,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Ghost,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Winter Overhaul,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Mineageries Plus,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Alex's Mobs,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Neapolitan,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Quark,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Upgrade Aquatic,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Friends&Foes (Forge/NeoForge),optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Lil' Critters - A ZAWA Addon,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Blue Skies,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Critters and Companions,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,The Ducks,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Chococraft,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Critters n' Crawlers,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Ice and Fire,optional,No
+Just Enough Breeding (JEBr),QoL & UI,TerraFirmaCraft,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Spawn,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Zoo and Wild Animals: Evolved,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Biodiverse,optional,No
+Just Enough Breeding (JEBr),QoL & UI,YDM's Ostrich,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Lil' Wings,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Alex's Caves,optional,No
+Just Enough Breeding (JEBr),QoL & UI,YDM's Glare,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Tameable Beasts,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Untitled Duck Mod,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Environmental,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Atmospheric,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Prehistoric Fauna,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Fish of Thieves,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Blast from the Past,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Supplementaries,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Buzzier Bees,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Snow Pig [Forge],optional,No
+Just Enough Breeding (JEBr),QoL & UI,The Aether,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Biome Makeover,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Unearthed Journey,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Cold Sweat,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,The Aether: Redux,optional,No
+Just Enough Breeding (JEBr),QoL & UI,[Let's Do] Meadow,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Creatures and Beasts,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Duckling,optional,No
+Just Enough Breeding (JEBr),QoL & UI,EMI,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Creatures²,optional,No
+Just Enough Breeding (JEBr),QoL & UI,EarthMobs,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Wan's Ancient Beasts,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Ecologics,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Creeper Overhaul,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,More Critters,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Nether Exotics,optional,No
+Just Enough Breeding (JEBr),QoL & UI,YDM's Red Panda,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Just Enough Items (JEI),optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Roughly Enough Items (REI),optional,No
+Just Enough Breeding (JEBr),QoL & UI,Species,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Snuffles,optional,No
+Just Enough Breeding (JEBr),QoL & UI,YUNG's Cave Biomes,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Kiwi Boi,optional,No
+Just Enough Breeding (JEBr),QoL & UI,The Endergetic Expansion,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Pet Cemetery,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Caracal mob,optional,No
+Just Enough Breeding (JEBr),QoL & UI,[Let's Do] WilderNature,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Brazilian Expansion,optional,No
+Just Enough Breeding (JEBr),QoL & UI,Deep Aether,optional,Yes
+Just Enough Breeding (JEBr),QoL & UI,Windswept,optional,No
+Just Enough Breeding (JEBr),QoL & UI,YDM's Fennec Fox,optional,No
+Just Zoom,QoL & UI,Konkrete,required,Yes
+Leave My Bars Alone,QoL & UI,Forge Config Screens,optional,No
+Leave My Bars Alone,QoL & UI,Puzzles Lib,required,Yes
+Legendary Tooltips,QoL & UI,Iceberg,required,Yes
+Legendary Tooltips,QoL & UI,Prism,required,Yes
+Loot Journal: Pickup Notifier,QoL & UI,Fragmentum,required,Yes
+Map Distance Fix,QoL & UI,Cloth Config API,optional,Yes
+Modern World Creation,QoL & UI,Konkrete,required,Yes
+Obscure Tooltips,QoL & UI,Fragmentum,required,Yes
+Overflowing Bars,QoL & UI,Puzzles Lib,required,Yes
+Overflowing Bars,QoL & UI,Forge Config Screens,optional,No
+Particle Effects,QoL & UI,YetAnotherConfigLib (YACL),optional,Yes
+Pick Up Notifier,QoL & UI,Puzzles Lib,required,Yes
+Pick Up Notifier,QoL & UI,Forge Config Screens,optional,No
+Rebind Narrator,QoL & UI,Modder Name Lib,required,Yes
+Reese's Sodium Options,QoL & UI,Sodium,required,Yes
+Reese's Sodium Options,QoL & UI,Sodium Extra,optional,Yes
+Reese's Sodium Options,QoL & UI,Iris Shaders,optional,Yes
+ResizeableSubtitles,QoL & UI,Architectury API,required,Yes
+Resourcify,QoL & UI,Kotlin for Forge,required,Yes
+Respackopts,QoL & UI,LibJF,required,Yes
+Seamless,QoL & UI,Architectury API,required,Yes
+Seamless Loading Screen ,QoL & UI,YetAnotherConfigLib (YACL),required,Yes
+SeasonHud,QoL & UI,ProtoManly's Weather,optional,No
+SeasonHud,QoL & UI,Xaero's Minimap (Fair-Play),optional,No
+SeasonHud,QoL & UI,Curios API,optional,Yes
+SeasonHud,QoL & UI,Accessories,optional,Yes
+SeasonHud,QoL & UI,TerraFirmaCraft,optional,No
+SeasonHud,QoL & UI,Serene Seasons,optional,Yes
+SeasonHud,QoL & UI,Xaero's Minimap,optional,Yes
+SeasonHud,QoL & UI,JourneyMap,optional,No
+SeasonHud,QoL & UI,Map Atlases [Forge],optional,No
+Shoulder Surfing Reloaded,QoL & UI,YDM's Custom Camera View,incompatible,No
+Shoulder Surfing Reloaded,QoL & UI,Better Third Person,incompatible,No
+Shoulder Surfing Reloaded,QoL & UI,Nimble,incompatible,No
+Simple Magnets,QoL & UI,SuperMartijn642's Config Lib,required,Yes
+Simple Magnets,QoL & UI,SuperMartijn642's Core Lib,required,Yes
+Smithing Template Viewer,QoL & UI,Just Enough Items (JEI),optional,Yes
+Smithing Template Viewer,QoL & UI,EMI,optional,Yes
+Smooth Skies,QoL & UI,YetAnotherConfigLib (YACL),required,Yes
+Sodium Shadowy Path Blocks (SSPB),QoL & UI,Sodium,required,Yes
+Sounds Be Gone!,QoL & UI,Cloth Config API,required,Yes
+Stack Refill,QoL & UI,Collective,required,Yes
+Storage Labels,QoL & UI,Moonlight Lib,required,Yes
+Stylish Effects,QoL & UI,Forge Config Screens,optional,No
+Stylish Effects,QoL & UI,Puzzles Lib,required,Yes
+Toast Control,QoL & UI,Placebo,required,Yes
+Trade Cycling,QoL & UI,Visible Traders,optional,Yes
+TrashSlot,QoL & UI,Balm,required,Yes
+Visual Workbench,QoL & UI,Forge Config Screens,optional,No
+Visual Workbench,QoL & UI,Puzzles Lib,required,Yes
+Xaero Zoomout,QoL & UI,Xaero's World Map,required,Yes
+YUNG's Menu Tweaks,QoL & UI,YUNG's API,required,Yes
+Aether Addon: Beyond Parity,Realms,The Aether,required,Yes
+Aether Addon: Enhanced Extinguishing,Realms,The Aether,required,Yes
+Aether Addon: Protect Your Moa,Realms,The Aether,required,Yes
+Aether Addon: Treasure Reforging,Realms,The Aether,required,Yes
+Aether Villages,Realms,Architectury API,required,Yes
+Dungeons And Villages: Deeper and Darker,Realms,Deeper and Darker,required,Yes
+Resonant Synthesis [Deeper and Darker],Realms,Create,optional,Yes
+Resonant Synthesis [Deeper and Darker],Realms,Deeper and Darker,required,Yes
+AdvancedAE,Storage,Applied Energistics 2,required,Yes
+AdvancedAE,Storage,Geckolib,required,Yes
+AE2 Import Export Card,Storage,Curios API,optional,Yes
+AE2 Import Export Card,Storage,Applied Energistics 2,required,Yes
+AE2 Import Export Card,Storage,Mekanism,optional,Yes
+AE2 Import Export Card,Storage,Applied Mekanistics,optional,Yes
+AEInfinityBooster,Storage,Applied Energistics 2,required,Yes
+Applied Extended Crafting,Storage,Extended Crafting,required,No
+Applied Extended Crafting,Storage,Applied Energistics 2,required,Yes
+Cable Tiers,Storage,Refined Storage,required,Yes
+ClickThrough Plus,Storage,Architectury API,required,Yes
+Colossal Chests,Storage,Cyclops Core,required,Yes
+Create Contraption Terminals,Storage,Tom's Simple Storage Mod,required,Yes
+Create Contraption Terminals,Storage,Create,required,Yes
+Create: Vibrant Vaults,Storage,Create,required,Yes
+DimStorage,Storage,EdivadLib,required,Yes
+Easy Shulker Boxes,Storage,Forge Config Screens,optional,No
+Easy Shulker Boxes,Storage,Puzzles Lib,required,Yes
+Echo Chest,Storage,Forge Config Screens,optional,No
+Echo Chest,Storage,Puzzles Lib,required,Yes
+Ender Storage,Storage,CodeChicken Lib,required,Yes
+Entangled,Storage,SuperMartijn642's Config Lib,required,Yes
+Entangled,Storage,SuperMartijn642's Core Lib,required,Yes
+Extra Disks,Storage,Refined Storage,required,Yes
+Extra Disks,Storage,Refined Storage - Mekanism Integration,optional,No
+ExtraStorage,Storage,Refined Storage,required,Yes
+ExtraStorage,Storage,EdivadLib,required,Yes
+Immersive Energistics,Storage,Immersive Engineering,required,Yes
+Immersive Energistics,Storage,Applied Energistics 2,required,Yes
+Inventory Particles,Storage,Particle Effects,optional,Yes
+Inventory Particles,Storage,MossyLib,required,Yes
+Inventory Particles,Storage,YetAnotherConfigLib (YACL),optional,Yes
+Inventory Particles,Storage,Inventory Interactions,optional,No
+Item Collectors,Storage,SuperMartijn642's Core Lib,required,Yes
+Item Collectors,Storage,SuperMartijn642's Config Lib,required,Yes
+ME Requester,Storage,Applied Energistics 2 Wireless Terminals,optional,Yes
+ME Requester,Storage,Applied Energistics 2,required,Yes
+Nether Chested,Storage,Forge Config Screens,optional,No
+Nether Chested,Storage,Puzzles Lib,required,Yes
+Refined Storage - EMI Integration,Storage,EMI,required,Yes
+Refined Storage - EMI Integration,Storage,Refined Storage,required,Yes
+Refined Storage - Quartz Arsenal,Storage,Refined Storage,required,Yes
+Sophisticated Backpacks Create Integration,Storage,Sophisticated Backpacks,required,Yes
+Sophisticated Backpacks Create Integration,Storage,Sophisticated Core,required,Yes
+Sophisticated Backpacks Create Integration,Storage,Create,required,Yes
+Sophisticated Backpacks Create Integration,Storage,Just Enough Items (JEI),optional,Yes
+Sophisticated Storage Create Integration,Storage,Create,required,Yes
+Sophisticated Storage Create Integration,Storage,Sophisticated Core,required,Yes
+Sophisticated Storage Create Integration,Storage,Sophisticated Storage,required,Yes
+Sophisticated Storage Create Integration,Storage,Just Enough Items (JEI),optional,Yes
+Tom's Simple Storage Mod,Storage,EMI,optional,Yes
+Tom's Simple Storage Mod,Storage,Roughly Enough Items (REI),optional,No
+Tom's Simple Storage Mod,Storage,Polymorph,optional,Yes
+Tom's Simple Storage Mod,Storage,Just Enough Items (JEI),optional,Yes
+Tom's Simple Storage Mod,Storage,Sophisticated Storage,optional,Yes
+Transfer Labels,Storage,Titanium,required,Yes
+Trash Cans,Storage,Mekanism,optional,Yes
+Trash Cans,Storage,SuperMartijn642's Config Lib,required,Yes
+Trash Cans,Storage,SuperMartijn642's Core Lib,required,Yes
+Traveler's Backpack,Storage,Crafting Tweaks,optional,Yes
+Traveler's Backpack,Storage,LambDynamicLights - Dynamic Lights,optional,No
+Traveler's Backpack,Storage,EMI,optional,Yes
+Traveler's Backpack,Storage,Curios API,optional,Yes
+Traveler's Backpack,Storage,Polymorph,optional,Yes
+Traveler's Backpack,Storage,Comforts,optional,Yes
+Traveler's Backpack,Storage,TrashSlot,optional,Yes
+Traveler's Backpack,Storage,Roughly Enough Items (REI),optional,No
+Traveler's Backpack,Storage,Just Enough Items (JEI),optional,Yes
+Traveler's Backpack,Storage,Accessories,optional,Yes
+Universal Grid,Storage,Refined Storage - Quartz Arsenal,required,Yes
+Universal Grid,Storage,Refined Storage,required,Yes
+Universal Grid,Storage,Curios API,optional,Yes
+Actually Additions,Tech,Just Enough Items (JEI),optional,Yes
+Actually Additions,Tech,Patchouli,required,Yes
+Actually Additions,Tech,Curios API,optional,Yes
+Additional Enchanted Miner,Tech,Scalable Cat's Force,required,Yes
+Aeronautics: DriveByPower,Tech,Sable,required,Yes
+Aeronautics: DriveByPower,Tech,Create,required,Yes
+Alloyed,Tech,EMI,optional,Yes
+Alloyed,Tech,McQoy,optional,No
+Bartering Station,Tech,Forge Config Screens,optional,No
+Bartering Station,Tech,Puzzles Lib,required,Yes
+Create Big Cannons,Tech,Ritchie's Projectile Library,required,Yes
+Create Big Cannons,Tech,Create,required,Yes
+Create Encased,Tech,Create,required,Yes
+Create Encased,Tech,Just Enough Items (JEI),optional,Yes
+Create Encased,Tech,Create Slice & Dice,optional,Yes
+Create Encased,Tech,KubeJS,optional,Yes
+Create Goggles,Tech,Create,required,Yes
+Create Goggles,Tech,Mekanism,optional,Yes
+Create Goggles,Tech,Architectury API,required,Yes
+Create Mechanical Extruder,Tech,Mechanicals Lib,required,Yes
+Create Mechanical Extruder,Tech,Just Enough Items (JEI),optional,Yes
+Create Mechanical Extruder,Tech,Create,required,Yes
+Create More: Parallel Pipes,Tech,Create,required,Yes
+Create Ore Excavation,Tech,Just Enough Items (JEI),optional,Yes
+Create Ore Excavation,Tech,Create,required,Yes
+Create Ore Excavation,Tech,CC: Tweaked,optional,Yes
+Create Sifting,Tech,Just Enough Items (JEI),optional,Yes
+Create Sifting,Tech,Mechanicals Lib,required,Yes
+Create Sifting,Tech,Create,required,Yes
+Create: Bits 'n' Bobs,Tech,Azimuth API,required,Yes
+Create: Bits 'n' Bobs,Tech,Strut Your Stuff (Struts),required,Yes
+Create: Bits 'n' Bobs,Tech,Create,required,Yes
+Create: Compatible Storage,Tech,Moonlight Lib,optional,Yes
+Create: Compatible Storage,Tech,[Let's Do] Vinery,optional,Yes
+Create: Compatible Storage,Tech,[Let's Do] Bakery - Farm&Charm Compat,optional,Yes
+Create: Compatible Storage,Tech,Farmer's Delight,optional,Yes
+Create: Compatible Storage,Tech,Hexerei,optional,Yes
+Create: Compatible Storage,Tech,Every Compat (Wood Good),optional,No
+Create: Compatible Storage,Tech,[Let's Do] Furniture,optional,Yes
+Create: Compatible Storage,Tech,[Let's Do] Candlelight - Farm&Charm compat,optional,Yes
+Create: Compatible Storage,Tech,Immersive Engineering,optional,Yes
+Create: Compatible Storage,Tech,Storage Delight,optional,Yes
+Create: Compatible Storage,Tech,TerraFirmaCraft,optional,No
+Create: Compatible Storage,Tech,Handcrafted,optional,Yes
+Create: Compatible Storage,Tech,Chipped,optional,Yes
+Create: Compatible Storage,Tech,Quark,optional,Yes
+Create: Compatible Storage,Tech,Another Furniture,optional,Yes
+Create: Compatible Storage,Tech,Carved Wood,optional,Yes
+Create: Compatible Storage,Tech,Every Compat (Stone Zone),optional,No
+Create: Compatible Storage,Tech,Iron Chests,optional,No
+Create: Compatible Storage,Tech,Ars Nouveau,optional,Yes
+Create: Compatible Storage,Tech,Goety - The Dark Arts,optional,Yes
+Create: Compatible Storage,Tech,More Chests Variants (MCV),optional,Yes
+Create: Compatible Storage,Tech,Create,required,Yes
+Create: Compatible Storage,Tech,Alex's Caves,optional,No
+Create: Compatible Storage,Tech,Iron Shulker Boxes,optional,No
+Create: Compatible Storage,Tech,ArborFirmaCraft (AFC),optional,No
+Create: Compatible Storage,Tech,[Let's Do] Beachparty,optional,Yes
+Create: Compatible Storage,Tech,[Let's Do] Meadow,optional,No
+Create: Compatible Storage,Tech,[Let's Do] Brewery - Farm&Charm Compat,optional,Yes
+Create: Compatible Storage,Tech,Stone Chest,optional,No
+Create: Compatible Storage,Tech,Woodworks,optional,Yes
+Create: Components and Additions,Tech,Create,required,Yes
+Create: Copper & Zinc,Tech,Create,required,Yes
+Create: Diesel Generators,Tech,Strut Your Stuff (Struts),optional,Yes
+Create: Diesel Generators,Tech,Create,required,Yes
+Create: Dragons Plus,Tech,Create,required,Yes
+Create: Electro Energetics,Tech,Create,required,Yes
+Create: Mobile Packages,Tech,Create,required,Yes
+Create: Mobile Packages,Tech,Create Factory Logistics,optional,Yes
+Create: Molten Vents,Tech,Create,required,Yes
+Create: Oxidized,Tech,Create,required,Yes
+Create: Radars,Tech,Create Big Cannons,required,Yes
+Create: Radars,Tech,Create,required,Yes
+Create: Radars,Tech,Sable,optional,Yes
+Create: Shuffle Filter,Tech,Create,required,Yes
+Create: Ultimate Factory,Tech,Create,required,Yes
+Dark Utilities,Tech,Prickle,required,Yes
+Dark Utilities,Tech,Bookshelf,required,Yes
+Ender IO,Tech,Mekanism,optional,Yes
+Ender IO,Tech,CC: Tweaked,optional,Yes
+Ender IO,Tech,Athena,optional,Yes
+Ender IO,Tech,Just Enough Items (JEI),optional,Yes
+Ender IO,Tech,Applied Energistics 2,optional,Yes
+Ender IO: Evolution,Tech,AllTheModium,optional,No
+Ender IO: Evolution,Tech,Ender IO,required,Yes
+Ender IO: Evolution,Tech,Mekanism,optional,Yes
+Ender IO: Evolution,Tech,Ender IO: Pressure Conduits,optional,No
+Ender IO: Evolution,Tech,Industrial Foregoing,optional,Yes
+Ender IO: Evolution,Tech,Ender IO: Conduit Optimizer,required,Yes
+Ender IO: Evolution,Tech,Applied Energistics 2,optional,Yes
+Energy Meter,Tech,GuideME,optional,Yes
+Energy Meter,Tech,CC: Tweaked,optional,Yes
+Extended Crafting,Tech,Cucumber Library,required,Yes
+Extended Industrialization,Tech,Modern Industrialization,required,Yes
+Extended Industrialization,Tech,Tesseract API,required,Yes
+GregTech CEu Modern,Tech,LDLib,required,Yes
+GregTech CEu Modern,Tech,Jade 🔍,optional,Yes
+GregTech CEu Modern,Tech,Configuration,required,Yes
+GregTech CEu Modern,Tech,Just Enough Items (JEI),optional,Yes
+GregTech CEu Modern,Tech,EMI,optional,Yes
+GregTech CEu Modern,Tech,KubeJS,optional,Yes
+Hopper Gadgetry,Tech,Puzzles Lib,required,Yes
+Hopper Gadgetry,Tech,Forge Config Screens,optional,No
+Horse Powered,Tech,EMI,optional,Yes
+Horse Powered,Tech,GuideME,optional,Yes
+Horse Powered,Tech,Just Enough Items (JEI),optional,Yes
+Horse Powered,Tech,Jade 🔍,optional,Yes
+Horse Powered,Tech,Create,optional,Yes
+Modern Industrialization,Tech,GuideME,required,Yes
+Modern Industrialization,Tech,Just Enough Items (JEI),optional,Yes
+Modern Industrialization,Tech,EMI,optional,Yes
+Modern Industrialization,Tech,Roughly Enough Items (REI),optional,No
+Modern Industrialization,Tech,Jade 🔍,optional,Yes
+Modular Force Field Systems,Tech,Voltaic,required,Yes
+Modular Force Field Systems,Tech,Electrodynamics,optional,No
+RFTools Builder,Tech,RFTools Base,required,Yes
+RFTools Builder,Tech,McJtyLib,required,Yes
+RFTools Builder,Tech,The One Probe,optional,No
+RFTools Power,Tech,McJtyLib,required,Yes
+RFTools Power,Tech,RFTools Base,required,Yes
+RFTools Power,Tech,The One Probe,optional,No
+Wireless Chargers,Tech,SuperMartijn642's Core Lib,required,Yes
+Wireless Chargers,Tech,Curios API,optional,Yes
+Wireless Chargers,Tech,SuperMartijn642's Config Lib,required,Yes
+Boat Break Fix,Transport,Necronomicon API,required,Yes
+Boatload,Transport,Blueprint,required,Yes
+Carry On + Create Aeronautics Compat,Transport,Create Aeronautics,optional,Yes
+Carry On + Create Aeronautics Compat,Transport,Carry On,required,Yes
+Copycats+ aeronautics weight,Transport,Sable,required,Yes
+Copycats+ aeronautics weight,Transport,Create: Copycats+,required,Yes
+Create Deep Seas [BETA],Transport,Create,required,Yes
+Create Deep Seas [BETA],Transport,Sable,required,Yes
+Create Deep Seas [BETA],Transport,Iris & Oculus Flywheel Compat,required,Yes
+Create Deep Seas [BETA],Transport,Fusion (Connected Textures),embedded,Yes
+Create Deep Seas [BETA],Transport,Create Aeronautics,required,Yes
+Create Deep Seas [BETA],Transport,Lithostitched,embedded,Yes
+Create Jetpack,Transport,Kotlin for Forge,required,Yes
+Create Jetpack,Transport,Create,required,Yes
+Create Propulsion: Simulated,Transport,Create Aeronautics,required,Yes
+Create Propulsion: Simulated,Transport,Sable,required,Yes
+Create Train Parts,Transport,Create,required,Yes
+Create: Aeroworks,Transport,Sable,required,Yes
+Create: Aeroworks,Transport,Create,required,Yes
+Create: Bells & Whistles,Transport,Create,required,Yes
+Create: Blocks & Bogies,Transport,Create,required,Yes
+Create: Curios Jetpack & Backtank,Transport,Create Jetpack,optional,Yes
+Create: Curios Jetpack & Backtank,Transport,Curios API,required,Yes
+Create: Curios Jetpack & Backtank,Transport,Create,required,Yes
+Create: Escalated,Transport,Create,required,Yes
+Create: Hypertubes,Transport,Create,required,Yes
+CreeperHost Presents Steve's Carts,Transport,PolyLib,required,Yes
+Dragon Mounts Remastered,Transport,Geckolib,required,Yes
+Followers Teleport Too,Transport,Collective,required,Yes
+Horse Expert,Transport,Puzzles Lib,required,Yes
+Horse Expert,Transport,Forge Config Screens,optional,No
+Horse Expert,Transport,Curios API Continuation,optional,No
+Icarus,Transport,Caelus API,required,Yes
+Icarus,Transport,Curios API,required,Yes
+Icarus,Transport,Common Network,required,Yes
+Icarus,Transport,Figura,optional,No
+Icarus,Transport,Resourceful Config,required,Yes
+Icarus,Transport,Sparkweave Engine,required,Yes
+Immersive Aircraft,Transport,rL5g6raM,optional,No
+Immersive Aircraft,Transport,Controlify (Controller support),optional,Yes
+Immersive Aircraft,Transport,MidnightControls,optional,No
+Iron Jetpacks,Transport,Cucumber Library,required,Yes
+Mob Lassos,Transport,Puzzles Lib,required,Yes
+Mob Lassos,Transport,Forge Config Screens,optional,No
+Moving Elevators,Transport,SuperMartijn642's Config Lib,required,Yes
+Moving Elevators,Transport,SuperMartijn642's Core Lib,required,Yes
+Pyrotechnic Elytra,Transport,Cobweb,required,Yes
+Snowy Spirit,Transport,Moonlight Lib,required,Yes
+Steam 'n' Rails Neoforge,Transport,Create,required,Yes
+Tempad,Transport,Resourceful Lib,required,Yes
+Tempad,Transport,Kotlin for Forge,required,Yes
+Tempad,Transport,Resourceful Config,required,Yes
+Tempad,Transport,Jade 🔍,optional,Yes
+Tempad,Transport,Odyssey Claims,optional,No
+Tempad,Transport,Curios API,optional,Yes
+Tempad,Transport,lYGGm3A9,optional,No
+Tempad,Transport,Odyssey Allies,optional,No
+Wings Of Fire!,Transport,Geckolib,required,Yes
+Abridged,Worldgen & structures,Lithostitched,required,Yes
+Additional Structures,Worldgen & structures,Antique Atlas,optional,No
+Awesome Dungeon Ocean,Worldgen & structures,Library Ferret,required,Yes
+ChoiceTheorem's Overhauled Village,Worldgen & structures,Lithostitched,required,Yes
+Create: Easy Structures,Worldgen & structures,Create,required,Yes
+Create: Structures Arise,Worldgen & structures,Create,required,Yes
+Eternal Nether,Worldgen & structures,Puzzles Lib,required,Yes
+Eternal Nether,Worldgen & structures,Forge Config Screens,optional,No
+Formations Nether,Worldgen & structures,Formations (Structure Library),required,Yes
+Formations Overworld,Worldgen & structures,Formations (Structure Library),required,Yes
+Friends&Foes - Beekeeper Hut (Forge/NeoForge),Worldgen & structures,Friends&Foes (Forge/NeoForge),required,Yes
+Gazebos (RPG Series),Worldgen & structures,Structure Pool API,required,Yes
+Improved Village Placement,Worldgen & structures,Lithostitched,required,Yes
+It Takes a Pillage Continuation,Worldgen & structures,YetAnotherConfigLib (YACL),optional,Yes
+It Takes a Pillage Continuation,Worldgen & structures,Resourceful Lib,required,Yes
+Jaden's Nether Expansion,Worldgen & structures,Lodestone,required,Yes
+Jaden's Nether Expansion,Worldgen & structures,Elysium API,required,Yes
+Katters Structures,Worldgen & structures,Nice Mobs Remastered,optional,No
+Katters Structures,Worldgen & structures,Automaticons,optional,No
+LNE Wizards Add-On,Worldgen & structures,Loot & Explore,optional,No
+LNE Wizards Add-On,Worldgen & structures,Elemental Wizards (RPG Series Plus),optional,Yes
+LNE Wizards Add-On,Worldgen & structures,Spell Engine,required,Yes
+LNE Wizards Add-On,Worldgen & structures,More RPG Library,required,Yes
+LNE Wizards Add-On,Worldgen & structures,Spell Power Attributes,required,Yes
+Medieval Buildings,Worldgen & structures,Medieval Buildings [End Edition],optional,Yes
+Medieval Buildings,Worldgen & structures,Medieval Buildings [Nether Edition],optional,Yes
+Medieval Buildings [End Edition],Worldgen & structures,Medieval Buildings,optional,Yes
+Medieval Buildings [End Edition],Worldgen & structures,Medieval Buildings [Nether Edition],optional,Yes
+MES - Moog's End Structures,Worldgen & structures,Moog's Structure Lib (moogs_structures),required,Yes
+MMV - Moog's Missing Villages,Worldgen & structures,Moog's Structure Lib (moogs_structures),required,Yes
+MNS - Moog's Nether Structures,Worldgen & structures,Moog's Structure Lib (moogs_structures),required,Yes
+MSS - Moog's Soaring Structures,Worldgen & structures,Moog's Structure Lib (moogs_structures),required,Yes
+MVS - Moog's Voyager Structures,Worldgen & structures,Moog's Structure Lib (moogs_structures),required,Yes
+Nether Depths Upgrade,Worldgen & structures,Geckolib,required,Yes
+Reintegrated: Chipped,Worldgen & structures,Lithostitched,required,Yes
+Repurposed Structures - Farmer's Delight Compat,Worldgen & structures,Farmer's Delight,required,Yes
+Repurposed Structures - Farmer's Delight Compat,Worldgen & structures,Repurposed Structures - Neoforge/Forge,required,Yes
+Repurposed Structures - Friends and Foes Compat,Worldgen & structures,Repurposed Structures - Fabric,optional,No
+Repurposed Structures - Friends and Foes Compat,Worldgen & structures,Friends&Foes (Forge/NeoForge),optional,Yes
+Repurposed Structures - Friends and Foes Compat,Worldgen & structures,Repurposed Structures - Neoforge/Forge,optional,Yes
+Repurposed Structures - Friends and Foes Compat,Worldgen & structures,Friends&Foes (Fabric/Quilt),optional,No
+The Graveyard (Fabric/Neoforge),Worldgen & structures,VillagersTradingPlus,required,Yes
+The Graveyard (Fabric/Neoforge),Worldgen & structures,Geckolib,required,Yes
+Towers of the Wild Modded,Worldgen & structures,Gliders,optional,Yes
+Towers of the Wild Modded,Worldgen & structures,Create: Cardboard Things,optional,No
+Towers of the Wild Modded,Worldgen & structures,Waystones,optional,Yes
+Towers of the Wild Modded,Worldgen & structures,Blue Skies,optional,No
+Towers of the Wild Modded,Worldgen & structures,The Aether,optional,Yes
+Towers of the Wild Modded,Worldgen & structures,Rats,optional,No
+Towers of the Wild Modded,Worldgen & structures,Hang Glider,optional,No
+Towers of the Wild Modded,Worldgen & structures,Ad Astra,optional,Yes
+Upgrade Aquatic,Worldgen & structures,Blueprint,required,Yes
+Valhelsia Structures,Worldgen & structures,Valhelsia Core,required,Yes
+Valhelsia Structures,Worldgen & structures,Valhelsia Furniture,optional,Yes
+Vanilla Backport,Worldgen & structures,Platform,required,Yes
+Winterly,Worldgen & structures,Cloth Config API,required,Yes
+Winterly,Worldgen & structures,Curios API Continuation,optional,No
+Winterly,Worldgen & structures,Trinkets,optional,No
+YUNG's Better End Island,Worldgen & structures,YUNG's API,required,Yes
+Enhanced Boss Bars (Fabric/Forge/Neoforge),Bosses,Cloth Config API,required,Yes
+Sodium Options Mod Compat,Library,TxniLib,required,Yes
+Sodium Options Mod Compat,Library,Sodium Options API,required,Yes
+Skeleton AI Fix,Mobs,Puzzles Lib,required,Yes
+Skeleton AI Fix,Mobs,Forge Config Screens,optional,No
+Observable,Multiplayer & admin,Kotlin for Forge,required,Yes
+Observable,Multiplayer & admin,Architectury API,required,Yes
+Item Obliterator,Pack scripting,Necronomicon API,required,Yes
+Simple Datapacks,Pack scripting,Cloth Config API,optional,Yes
+Simple Datapacks,Pack scripting,Simple Config Lib,optional,No
+Autochef's Delight,Performance,Farmer's Delight,required,Yes
+Better Block Entities,Performance,Sodium,required,Yes
+Cubes Without Borders,Performance,Borderless Window,incompatible,No
+Cubes Without Borders,Performance,YetAnotherConfigLib (YACL),optional,Yes
+Cubes Without Borders,Performance,Concentration,incompatible,No
+Cubes Without Borders,Performance,Cloth Config API,optional,Yes
+Cubes Without Borders,Performance,Borderless Mining Updated,incompatible,No
+Cull Leaves,Performance,MidnightLib,required,Yes
+Despawn Tweaks,Performance,TxniLib,required,Yes
+Does It Tick?,Performance,TxniLib,required,Yes
+Does It Tick?,Performance,Chunk Activity Tracker,required,Yes
+Dynamic FPS,Performance,Cloth Config API,optional,Yes
+Fast Item Frames,Performance,Forge Config Screens,optional,No
+Fast Item Frames,Performance,Puzzles Lib,required,Yes
+Fast Paintings,Performance,Moonlight Lib,required,Yes
+FastSuite,Performance,Placebo,required,Yes
+Flerovium,Performance,Sodium,required,Yes
+Iris & Oculus Flywheel Compat,Performance,Create,optional,Yes
+Iris & Oculus Flywheel Compat,Performance,Iris Shaders,required,Yes
+Iris & Oculus Flywheel Compat,Performance,Sodium,required,Yes
+Leaves Be Gone,Performance,Puzzles Lib,required,Yes
+Leaves Be Gone,Performance,Forge Config Screens,optional,No
+Let Me Despawn,Performance,Almanac,required,Yes
+Not Enough Recipe Book [NERB],Performance,ShatterLib | OctoLib,required,Yes
+Particle Core,Performance,Fzzy Config,required,Yes
+Particle Core,Performance,Kotlin for Forge,required,Yes
+RenderScale,Performance,Cloth Config API,required,Yes
+Shut Up GL Error,Performance,JamLib,required,Yes
+Shut Up GL Error,Performance,Architectury API,required,Yes
+Sodium Extra,Performance,Sodium,required,Yes
+Sodium Extra,Performance,Greenlight,optional,No
+Sodium Extra,Performance,Iris Shaders,optional,Yes
+Sodium Extra,Performance,Reese's Sodium Options,optional,Yes
+Sodium Leaf Culling,Performance,Sodium,required,Yes
+Sodium Leaf Culling,Performance,TxniLib,required,Yes
+Sodium Leaf Culling,Performance,Sodium Options API,required,Yes
+Structure Layout Optimizer,Performance,Resourceful Config,required,Yes
+Distraction Free Recipes (EMI / REI / JEI),QoL & UI,EMI,optional,Yes
+Distraction Free Recipes (EMI / REI / JEI),QoL & UI,Roughly Enough Items (REI),optional,No
+Distraction Free Recipes (EMI / REI / JEI),QoL & UI,Just Enough Items (JEI),optional,Yes
+Oh The Biomes We've Gone,Worldgen & structures,Geckolib,required,Yes
+Oh The Biomes We've Gone,Worldgen & structures,WTHIT,optional,No
+Oh The Biomes We've Gone,Worldgen & structures,TerraBlender,required,Yes
+Oh The Biomes We've Gone,Worldgen & structures,CorgiLib,required,Yes
+Oh The Biomes We've Gone,Worldgen & structures,Oh The Trees You'll Grow,required,Yes
+Regions Unexplored,Worldgen & structures,Lithostitched,required,Yes
+[Let's Do] Foundation,Library,Architectury API,required,Yes
+AeroBlender,Library,TerraBlender,required,Yes
+AeroBlender,Library,The Aether,required,Yes
+Almanac,Library,7C0Yf4dy,embedded,No
+CB Multipart,Library,CodeChicken Lib,required,Yes
+CERBON's API,Library,CERBON's API,required,Yes
+Chunk Activity Tracker,Library,TxniLib,required,Yes
+Cristel Lib,Library,Cloth Config API,required,Yes
+Delight Lib,Library,Farmer's Delight,required,Yes
+Fzzy Config,Library,Kotlin for Forge,required,Yes
+Hybrid API [HAPI],Library,Geckolib,required,Yes
+Hybrid API [HAPI],Library,Kotlin for Forge,required,Yes
+Immersive Convergence,Library,Immersive Engineering,required,Yes
+JamLib,Library,Architectury API,required,Yes
+Just Enough Items (JEI),Library,MezzConfigGUI,optional,No
+Just Enough Items (JEI),Library,MezzConfig,required,Yes
+Kiwi 🥝,Library,Cloth Config API,optional,Yes
+L2 Library,Library,Geckolib,optional,Yes
+L2 Library,Library,Curios API,optional,Yes
+LDLib,Library,Just Enough Items (JEI),optional,Yes
+MossyLib,Library,YetAnotherConfigLib (YACL),optional,Yes
+MRU,Library,Cloth Config API,optional,Yes
+playerAnimator,Library,bendy-lib,optional,No
+PolyLib,Library,Architectury API,required,Yes
+Prometheus,Library,Cobweb,required,Yes
+Ranged Weapon API,Library,EMI,optional,Yes
+Sable,Library,Veil,embedded,No
+Sable,Library,Create,optional,Yes
+Sable,Library,ImGuiMC,optional,No
+ShatterLib | OctoLib,Library,Architectury API,required,Yes
+Simply Tooltips,Library,Fzzy Config,required,Yes
+Simply Tooltips,Library,Architectury API,required,Yes
+Strut Your Stuff (Struts),Library,Flywheel (Legacy),optional,No
+Tesseract API,Library,Modern Industrialization,optional,Yes
+WATERMEDIA: Binaries,Library,WATERMeDIA: Multimedia API,required,Yes
+WATERMeDIA: Multimedia API,Library,WATERMEDIA: Binaries,required,Yes
+Almost Unified,Pack scripting,KubeJS,optional,Yes
+Almost Unified,Pack scripting,Roughly Enough Items (REI),optional,No
+Almost Unified,Pack scripting,Just Enough Items (JEI),optional,Yes
+Almost Unified,Pack scripting,EMI,optional,Yes
+KubeJS Create,Pack scripting,KubeJS,required,Yes
+KubeJS Create,Pack scripting,Create,required,Yes
+Open Loader,Pack scripting,Prickle,required,Yes
+Open Loader,Pack scripting,Bookshelf,required,Yes
+Ponderer - 思索者,Pack scripting,Just Enough Items (JEI),optional,Yes
+Ponderer - 思索者,Pack scripting,Ponderer Lib,required,Yes
+More Culling,Performance,Cloth Config API,required,Yes
+Immersive Messages API,Progression,TxniLib,required,Yes
+Immersive Messages API,Progression,Caxton,optional,No
+EMI Enchanting,QoL & UI,EMI,required,Yes
+EMI Loot,QoL & UI,Fzzy Config,required,Yes
+EMI Loot,QoL & UI,Symbols 'n' Stuff,optional,No
+EMI Loot,QoL & UI,EMI,required,Yes
+Modonomicon,QoL & UI,Just Enough Items (JEI),optional,Yes

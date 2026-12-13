@@ -1,0 +1,34 @@
+# All project outputs stay local but most do not belong in Git.
+/.cache/
+/.tmp/
+/.worktrees/
+/build/
+**/.gradle/
+**/build/
+**/run/
+**/runs/
+**/logs/
+**/crash-reports/
+**/saves/
+**/world/
+**/world_nether/
+**/world_the_end/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+# Never commit downloaded mods, installers or transient binary packages.
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.mrpack
+!/releases/latest/client.zip
+!/releases/latest/server.zip
+# Explicitly review any intentionally tracked binary exceptions.
+# Project-local tool distributions and NeoForge runtime staging.
+/.tools/
+/companion/run*/

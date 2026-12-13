@@ -1,0 +1,26 @@
+Term,Meaning
+"FE, kFE, MFE, GFE, TFE","Forge Energy, the only energy unit; ×1,000 per step"
+Era I–VIII,"The eight progression stages: Settlement, Industrialization, Dimensional science, End conquest, Convergence, Genesis, Matter and life, Mature civilization"
+Lanes,"Steward (colony, building, food, trade), Engineer (industry, power, logistics), Adventurer (realms, combat, magic)"
+Realm / Eye,One of 16 Eye-bearing dimensions in four tiers; an Eye is earned there by conquest or survey; 12 Eyes (3 per tier) light the End portal
+Authentic victory,"A boss win credited to the players who fought it, recorded in the ledger; Assisted and party wins count"
+Assisted mode,"Easier story-boss fight: 50% health, 40% less damage, half loot, no trophy"
+World Tier,"Apotheosis difficulty and loot level, chosen by the player up to a cap set by their Eye tier"
+Discipline,"The class sigil (Vanguard, Duelist, Ranger, Skyknight, Arcanist, Artificer, Summoner, Stalker)"
+Armour Ceiling,"A player's cap on armour + Protection reduction: 60%, 75%, 90%"
+Aegis Nullifier,Full nullification gadget with a damage budget per minute
+Kinetic Dampener,Partial (percentage) nullification gadget
+Kinetic Ward,Halves the fall bonus of a mace smash
+Heat,The Gadget Belt's shared 100-point limiter
+Gadget Belt,The accessory slots for gadgets
+Lifeline,The gadgets that replace the Totem of Undying
+Grade,Permanent quality tier of crafted gear (Crude to Masterwork)
+Proficiency,A player's level with a weapon family (0–50)
+Binding / god piece,A ritual join of otherwise incompatible enchantments; an item with such bindings
+Combat lock,15 s after player or boss damage during which long teleports and portals fail
+Arrival Shield,"Protection while the world loads, until first movement or 60 s"
+Relay Gate / Rift Anchor / Waystone Capacitor,Travel tiers II and III and the waystone FE buffer
+Potato / Lite profile,The 8 GB preset and the install without client-only cosmetic mods
+LOD,Distant Horizons' far-terrain level of detail
+Proposal,A starting number to tune in playtests
+Companion mod (cdg_core),The pack's own Java mod that implements every mechanic needing code

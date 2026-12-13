@@ -1,0 +1,17 @@
+ID,Question,Why it matters,Proposed default,Affects,Answer
+Q-001,Do you want a thirst system (Thirst Was Taken)?,Open since 12 Dec; affects survival balance and food design,No: temperature (Cold Sweat) and food variety already cover survival needs,Survival needs gap,
+Q-002,Which victory gives the 75% Armour Ceiling step?,You fixed 60% and the Primordial 90%; the middle step is Claude's,The first authentic realm-dragon victory (Era V),CAP-004,
+Q-003,What is the reference hardware and exact timing for the load-time targets?,Targets are meaningless without them,"8-core CPU from 2020+, NVMe SSD, 32 GB RAM, Medium preset, second launch. Main menu: launcher Play → title screen. Single player: Play Selected World on a pre-generated world → first controllable frame. Multiplayer: Join → first controllable frame, LAN server with one player",LOAD-001,
+Q-004,Should Heat apply to defence gadgets too?,Doc 2's Heat meter predates the nullifier rules; Claude kept Heat for all gadgets,Yes (as written),GAD-002,
+Q-005,"Is the Gadget Belt layout right (4 slots, 5 for the Artificer, at most 3 defence)?",Reconciles Doc 2 and Doc 3,Yes,GAD-001,
+Q-006,Do you accept the Discipline counter ring?,Claude's proposal,"Yes, confirm in duels",PVP-009,
+Q-007,"Where will the pack be published: CurseForge, Modrinth or both?",Mods hosted on only one platform can't simply be referenced on the other,GitHub only; lawful official upstream providers for downloads,PKG-007,Owner decision OD-007 (2026-12-13): GitHub only.
+Q-008,JEI or TooManyRecipeViewers behind EMI?,"They are incompatible; JEI is safer, TMRV loads faster",JEI now; test TMRV later if no mod hard-requires JEI,MOD-002,
+Q-009,What hardware will the server run on?,Distant Horizons generation is CPU and disk heavy,"8+ cores, 16–24 GB for the server, NVMe",DH-001,
+Q-010,Which languages ship?,Quests and the Codex are large to translate,"English, then Portuguese (Brazil)",LOC-001,"Owner decision OD-009 (2026-12-13): English only for this scope (en_us); pt_br deferred. OD-008 second-language portion superseded."
+Q-011,Which unlocks do the other weapon families get at proficiency 20/30/40?,"Only sword, mace and dagger unlocks are defined","One signature move per family at 20, 30 and 40, designed in the balance pass",PRF-002,
+Q-012,"Are the per-enchantment caps right (Breach VI, Fortune V and so on)?",Claude's proposal to stop game-breaking levels,Yes,ENC-001,
+Q-013,"Is turning off FTB Essentials' /home, /warp, /spawn, /back, /tpa and /rtp for players right?",Free teleports would bypass the travel network,Yes,TRV-007,
+Q-014,Keep GregTech CEu Modern despite its 1.21.1 line being beta and last updated in July 2025?,Risk of bugs with no fixes,"Keep, test early, drop if it blocks",Risk R-004,
+Q-015,"Is the gadget-battery capacity ladder right (proposal: 10 MFE, 1 GFE, 50 GFE)?",Sets how long gadgets last away from the grid,"Yes, tune in balance",GAD-004,
+Q-016,Which mod is the permission handler: LuckPerms or FTB Ranks?,Both are in the pack and NeoForge uses one permission handler; FTB Essentials and FTB Chunks need permissions to work,LuckPerms; remove FTB Ranks after checking that the FTB mods read permissions through NeoForge's permission API,"MOD-002, TRV-007",

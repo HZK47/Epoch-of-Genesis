@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "check": "Declared dependencies and data format validators",
+      "status": "PASS",
+      "detail": "Five validator tests passed; project scan checked 3 TOML files. No mod artifacts are approved and locked; the candidate inventory is not an install list. JSON, SNBT and JS were tested on fixtures; JS is syntax-only."
+    },
+    {
+      "check": "Agent index, task selection and timeout cleanup",
+      "status": "PASS",
+      "detail": "Index and unchanged refresh, filtered search, task selection, Windows timeout/descendant cleanup, redaction and invalidation tests passed; details in READINESS.md."
+    },
+    {
+      "check": "Pixel art workflow",
+      "status": "PASS",
+      "detail": "Original native-grid, animation/model structural checks and multi-asset nearest-neighbor previews tested and visually inspected; future production art and in-game acceptance remain outside bootstrap."
+    },
+    {
+      "check": "Static CI and future headless workflows",
+      "status": "PASS",
+      "detail": "Static and Java build jobs plus a separate hard-disabled future headless workflow have bounded configurations. Offline task listing and mock stop tests passed; actual runtime and GitHub CI execution are not claimed."
+    },
+    {
+      "check": "Repository checkpoint",
+      "status": "BLOCKED",
+      "detail": "Secret and large-file scan, local commit, authorized branch push and remote SHA verification are pending."
+    },
+    {
+      "check": "Project-local containment",
+      "status": "BLOCKED",
+      "detail": "The initial Go build created telemetry counters and state under %APPDATA%\\go\\telemetry\\local before telemetry was disabled. Potentially shared external files were left untouched; owner review and cleanup are required."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+group = 'org.epochsofgenesis'
+version = '0.0.0-bootstrap'
+base { archivesName = 'cdg_core' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories { mavenCentral() }
+// Run directories are isolated beneath the project and never chosen from arbitrary paths.
+def headlessStage = providers.environmentVariable('EOG_HEADLESS_STAGE').orElse('unconfigured').get()
+if (!(headlessStage ==~ /[A-Za-z0-9_-]{1,64}/)) {
+    throw new GradleException('EOG_HEADLESS_STAGE must contain only letters, digits, underscore or hyphen')
+}
+def headlessRoot = rootProject.file("../.tmp/headless/${headlessStage}")
+neoForge {
+    version = project.neo_version
+    mods { cdg_core { sourceSet sourceSets.main } }
+    // Future, explicitly invoked headless runs; listing tasks does not run Minecraft.
+    runs {
+        configureEach {
+            jvmArgument '-Xms512m'
+            jvmArgument '-Xmx2g'
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = new File(headlessRoot, 'server')
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = new File(headlessRoot, 'gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'cdg'
+        }
+    }
+}
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+// Forward the wrapper's stop request to the forked JavaExec process.
+tasks.named('runServer', JavaExec) { standardInput = System.in }
+tasks.named('runGameTestServer', JavaExec) { standardInput = System.in }
+tasks.named('test', Test) { useJUnitPlatform() }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

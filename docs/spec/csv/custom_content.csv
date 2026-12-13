@@ -1,0 +1,43 @@
+Registry ID (proposed),Name,Kind,Era,What it does,Built with,Designed in
+cdg:aegis_nullifier_1,Aegis Nullifier I,Gadget (defence),IV,"Cancels whole hits up to 1,000 damage per minute; 1 MFE per point; 10 Heat per hit",Companion mod,Artifact gadgets
+cdg:aegis_nullifier_2,Aegis Nullifier II,Gadget (defence),VI,"Budget 10,000 per minute",Companion mod,Artifact gadgets
+cdg:aegis_nullifier_3,Aegis Nullifier III,Gadget (defence),VIII,"Budget 100,000 per minute; needs Flux wireless charging at full use (up to 100 GFE a minute)",Companion mod,Artifact gadgets
+cdg:kinetic_dampener_1/2/3,Kinetic Dampener I–III,Gadget (defence),III / V / VII,Cancels 20 / 40 / 60% of every hit before armour; 50 kFE per heart; 2 Heat per hit,Companion mod,Artifact gadgets
+cdg:kinetic_ward,Kinetic Ward,Gadget (defence),V,Halves the fall bonus of one mace smash; 5 MFE; 15 Heat; 30 s recharge,Companion mod,Artifact gadgets
+cdg:purifier_coil,Purifier Coil,Gadget (defence),III,Cancels a harmful effect as it lands; 250 kFE; 10 Heat; 2 s per effect type,Companion mod,Artifact gadgets
+cdg:thermal_veil,Thermal Veil,Gadget (defence),IV,Cancels fire and freezing damage; 20 kFE/s; 1 Heat/s,Companion mod,Artifact gadgets
+cdg:cleanse_injector … cdg:survey_scanner,15 utility gadgets,Gadget (utility),III+,"Cleanse Injector, Stim Projector, Medi-Beam, Disruptor, EMP Charge, Grav Anchor, Gravity Snare, Blink Module, Grapple Coil, Repulsor Pulse, Thermal Regulator, Pressure Seal, Echo Damper, Void Tether, Survey Scanner (numbers in Pack design doc)",Companion mod,Pack design doc › Gadget Belt
+cdg:gadget_battery,Gadget battery / belt cell,Item,III+,Worn FE store for gadgets; capacities are a proposal,Companion mod,Structure doc › Belt cells
+curios slot: cdg_lifeline / cdg_gadget,Charm slot and Gadget Belt,Slot types,—,1 Lifeline slot; 4 belt slots (+1 Artificer); ≤3 defence,Companion mod (Curios),Artifact gadgets
+cdg:cracked_lifeline,Cracked Lifeline,Item,I,Evoker drop that replaces the totem,Companion mod + LootJS,Artifact gadgets
+cdg:lifeline_charm,Lifeline Charm,Gadget (lifeline),I,"Prevents one death, 2 hearts, single use",Companion mod,Artifact gadgets
+cdg:phoenix_coil,Phoenix Coil,Gadget (lifeline),III,Revive 4 hearts + 2 s Resistance; 2 MFE; 10 min cooldown,Companion mod,Artifact gadgets
+cdg:continuity_anchor,Continuity Anchor,Gadget (lifeline),VI,"Revive half health + 3 s immunity, clears effects; 50 MFE; 20 min cooldown",Companion mod,Artifact gadgets
+cdg:waystone_capacitor,Waystone Capacitor,Block,I,1 MFE buffer; 2 FE per block jumped; dry = warp refused,Companion mod (Waystones requirement),Travel network
+cdg:federation_relay,Federation Relay,Block,III,Links two Relay Gates across dimensions,Companion mod,Travel network; New pack items
+cdg:rift_anchor,Rift Anchor,Item,VI,Personal cross-realm return; 1 GFE per jump; 10 min cooldown; one per player,Companion mod,Travel network
+cdg:reinforced_anvil,Reinforced Anvil,Block,II,Applies up to vanilla maximum +2,Companion mod,Anvil tiers
+cdg:arcane_anvil,Arcane Anvil,Block,III,Applies up to X,Companion mod,Anvil tiers
+enhancedanvil block (renamed),Draconic Anvil,Block (from Enhanced Anvil),V,Applies up to XV; Binding Ritual site,Resource pack rename + KubeJS recipe gate,Anvil tiers
+cdg:primordial_anvil,Primordial Anvil,Block,VII,Applies up to XX; Binding Ritual site,Companion mod,Anvil tiers
+occultism ritual cdg:binding,Binding Ritual,Ritual recipe,V,Joins incompatible enchantments; realm gem + 30 levels + bound spirit; max 3 per item,Occultism ritual datapack + companion mod,The Binding Ritual
+cdg:prospectors_draught_*,Prospector's Draughts (4),Potion / effect,"I, II, III, V",Ore sight by family; radius 24/20/16/12; 90/60/45/30 s; 3 min lockout,Companion mod,Prospector's Draughts
+cdg:arcane_dynamo,Arcane Dynamo,Block,II,Source or mana → FE with ≥10% loss,Companion mod,Player routes (ENG-003)
+cdg:accord_sigil,Accord Sigil,Item,I+,Switches a structure boss fight to Assisted mode within 30 s of its start,Companion mod,Player routes (BOS-001)
+cdg:seismic_charge,Seismic Charge,Item,II,Blast that pings ores in a 9×9×9 cube,Companion mod,New pack items
+cdg:codex_lens,Codex Lens,Item,II,Look at a block to open its Codex and EMI entries,Companion mod,New pack items
+cdg:expedition_beacon,Expedition Beacon,Block,III,Realm camp; respawn point with a 30 min cooldown,Companion mod,New pack items
+cdg:hazard_suit_*,Hazard Suits,Armour,III,"One suit per hazard (8 hazards), FE-powered",Companion mod,New pack items; X-2
+cdg:blueprint_table,Blueprint Table,Block,III,Turns Structurize scans into MineColonies build orders,Companion mod,New pack items
+cdg:field_lab,Field Lab,Item,IV,Portable analysis of realm samples and genes,Companion mod,New pack items
+cdg:chrono_anchor,Chrono Anchor,Block,V,"Keeps one chunk loaded for 1 hour, paid in FE",Companion mod,New pack items
+cdg:resonance_tuner,Resonance Tuner,Block,V,Tunes a gem or element to a realm,Companion mod,New pack items
+cdg:dragon_bond_whistle,Dragon Bond Whistle,Item,V,Calls a bonded dragon from up to 256 blocks,Companion mod,New pack items
+cdg:survey_drone,Survey Drone,Item / entity,VI,"Maps a 512-block area and its ores, then returns",Companion mod,New pack items
+cdg:colony_ledger,Colony Ledger,Item,II,"Shows every colony's stock, needs and trade routes",Companion mod,New pack items
+realm gems ×16,Realm gems,Apotheosis gems,per realm tier,"One per realm: Nether, Aether, Tropics, Undergarden, Twilight Forest, Iceika, Bumblezone, Chrono Dawn, Otherside, Arcana, Divine Twilight, Abyss, Eternal Starlight, Voidscape, Vethea, Astral",Datapack + companion mod,Gems
+cdg enchantments ×6,Unique enchantments,Enchantments (data),found only,"Realmbound, Resonant, Anchored, Cartographer's, Oathkeeper, Phoenix Bond; cap V",Datapack + companion mod,Enchanting beyond vanilla
+cdg:armour_ceiling,Armour Ceiling,Player attribute / data,—,0.60 → 0.75 → 0.90 by victories,Companion mod,No infinites
+cdg:arriving,Arriving (Arrival Shield),Effect,—,See SHD-001,Companion mod,Arrival Shield
+cdg:combat_lock,Combat lock,Player state,—,15 s after player or boss damage,Companion mod,Travel network
+existing design systems,"Primordial Forge, Bio-Spawner, Neural Imprinter, replicator, Codex, Discipline Sigils and Altar, Eyes and the 12-Eye portal, hazard meters, Rift Incursions, Arena Core / Boundary / Spawn Pad, 16 alloys and cores, Dragon modules, Site Office hut, megaproject multiblocks",Systems,various,Designed in the structure and pack design docs; build them from the Design items and Spec tables tabs,Companion mod / Custom Machinery / KubeJS,"Structure doc, Pack design doc"

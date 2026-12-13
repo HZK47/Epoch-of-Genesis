@@ -1,0 +1,22 @@
+Change,Mod,Area,Reason
+Added,CB Multipart,Library,Required by all six Project Red modules; was missing
+Added,Voltaic,Library,Required by Modular Force Field Systems; was missing
+Added,Refined Storage - Quartz Arsenal,Storage,Required by Universal Grid; was missing
+Added,Forgified Fabric API,Library,Required by Do a Barrel Roll on NeoForge; was missing (measure load cost)
+Added,Framework (CurseForge),Library,Required by MrCrayfish's Furniture Mod: Refurbished; was missing
+Added,Bad Packets,Library,Required by PvP Flag
+Added,PvP Flag,Multiplayer & admin,Opt-in PvP (both players must opt in)
+Removed,Monocle,—,"Requires Embeddium, which clashes with Sodium"
+Removed,TooManyRecipeViewers,—,Declared incompatible with JEI (JEI kept as plugin host)
+Removed,Steve's Realistic Sleep,—,Declared incompatible with Better Days and Seamless Sleep
+Removed,Seamless Sleep,—,Duplicates Better Days (one owner for sleep)
+Removed,Immersive Snow,—,Declared incompatible with Better Days
+Removed,Better Mods Button,—,Declared incompatible with Better ModList
+Removed,(Sodium) Chloride,—,"Declared incompatible with Sodium Extra, Smooth Skies, Cubes Without Borders"
+Removed,Colorwheel,—,"Declared incompatible with Iris & Oculus Flywheel Compat, which Create Deep Seas requires"
+Removed,Colorwheel Patcher,—,Patch for Colorwheel
+Side fixed,18 mods → Client only,—,"Chunks fade in, FootprintParticle, Particle Rain, Reactive Music, Spyglass Improvements, The Immersive Music Mod, Dynamic RPG Resource Bars, IMBlocker, Just Enough Breeding, Jump Over Fences, Sounds, Explosive Enhancement: Reforged, Bad Wither No Cookie - Reloaded, Create Smart Bounds, Sodium Shadowy Path Blocks, Yeetus Experimentus, Fast IP Ping, More Culling"
+Side fixed,6 mods → Server only,—,"Config Manager, LootJS: KubeJS Addon, Friends&Foes - Beekeeper Hut, Villages&Pillages, Immersive Optimization, Leaves Be Gone"
+Accepted,Applied Extended Crafting → Extended Crafting,—,Points at a second Modrinth page with the same mod id; the pack's Extended Crafting satisfies it; confirm on first launch
+Accepted,"Ars Creo, Not Enough Glyphs → Ars Nouveau",—,Point at a removed Modrinth page; Ars Nouveau (present) is the real dependency; confirm on first launch
+Result,Pack size,—,"1,378 mods: 192 Core, 981 Include, 71 Include (test), 134 Library. Excluded 619. Reserve 219."

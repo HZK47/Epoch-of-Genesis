@@ -1,0 +1,28 @@
+Mod,Setting (confirm the exact key in the mod),Value,Why,Requirement
+Mekanism,Energy unit (client),FE,One unit,UNIT-001
+Mekanism,Temperature unit,K,Units table,UNIT-005
+Mekanism,Teleporter base / per-distance / dimension penalty,Relay Gate rates; dimension ×4,Travel tiers,TRV-004
+Modern Industrialization,forgeEnergyPerEu,1,1 EU = 1 FE,UNIT-002
+GregTech CEu Modern,eu-to-fe ratio; fe-to-eu ratio,1; 1,1 EU = 1 FE,UNIT-002
+Cold Sweat,units,C,Celsius for everyone,UNIT-005
+Waystones,warpRequirements,Distance-scaled XP; refuse interdimensional before Era III; cdg FE requirement,Travel tier 1,TRV-002
+Waystones,inventory button / cooldown,Off,No free warp,TRV-002
+Waystones Cooldown,baseCooldown; distanceScaling; per-block; TeleportRadiusWithoutCooldown; dimensionPenalty,30; true; 0.1; 100; 60,Travel tier 1,TRV-002
+FTB Essentials,"home, warp, spawn, back, tpa, rtp permissions",Ops only,No free teleports,TRV-007
+Tempad,fuel / cost,FE at Relay Gate rates,Travel rules,TRV-007
+PvP Flag,logic,Both players must have PvP on,Opt-in PvP,PVP-001
+FTB Teams / FTB Chunks,friendly fire; PvP in claims,Off; off,Safe teams and claims,PVP-001
+Apothic Enchanting,per-enchantment max levels; table max,Cap table; era-gated shelves,Enchant caps,ENC-001
+Apotheosis,World Tier cap by Eye tier,Eye I: 1–3; II: 4–5; III: 6–7; IV: 8–9,"Difficulty chosen, not imposed",Structure doc X-1
+Easy Anvils,costs,Fairer costs; base anvil tier,Anvil tier I,ANV-001
+Distant Horizons (server),LOD generation; threads; per-player rate; pause threshold,On; own budget; limited; below 18 t/s,Server DH,DH-001
+Distant Horizons (client),LOD distance per preset,0 / 0 / 32 / 64–128 / 256–512 chunks,Presets,PERF-001
+Sodium / Iris / Memory Settings / FancyMenu,Preset buttons,Five presets,Presets,PERF-001
+Better Days,day length; sleep speed,Pack values,One owner for time and sleep,MOD-002
+JEI,Overlay,Hidden (EMI is the viewer),One recipe viewer,MOD-002
+AntiXray,Engine,"On, with draught reveal hook",Ore hiding,DRA-002
+AttributeFix,Attribute maximums,Raised for pack values; pack clamps apply on top,Caps,CAP-006
+Project MMO,Custom weapon-family skills; Smithing,Families in PRF-001,Proficiency and grades,PRF-001
+Quality API,Tier data,Five tiers in GRD-001,Grades,GRD-001
+Lightman's Currency,—,The only currency,One currency,Structure doc
+ModernFix,Dynamic resources,On,Memory,PERF-001

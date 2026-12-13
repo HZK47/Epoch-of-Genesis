@@ -1,0 +1,19 @@
+ID,Test,Pass condition,When,Requirements
+T-001,Boot,Separate checks: headless dedicated server prints 'Done' with full lockfile; client reaches title screen (external evidence only).,Every runnable build: headless server; external client for full acceptance,"PKG-001, PKG-002"
+T-002,Dependency audit,Script finds zero missing required dependencies and zero declared incompatibilities (known exceptions listed),Every mod-list change,PKG-005
+T-003,Damage worked example,"3,000 smash → 1,600 → 600 → 240 → 24 (90%) / 96 (60%)",Unit test,DMG-002
+T-004,Ceilings,Protection XX set = 50%; armour at ceiling; health ≤200; healing ≤20%/s; speed ≤3×,Headless server-side GameTest,CAP-003…008
+T-005,Nullifier budget,"Hits past 1,000 / 10,000 / 100,000 per minute pass through; FE charged 1 MFE per point",Headless server-side GameTest,GAD-005
+T-006,No stacking,Two Nullifiers: only the strongest acts; the weaker takes over during recharge,Headless server-side GameTest,GAD-003
+T-007,Travel,"Waystone 1,000 blocks: XP, 2,000 FE, 130 s cooldown; cross-dimension refused before Era III; combat lock blocks every source",Headless GameTest + external manual check where needed,TRV-002…007
+T-008,Arrival Shield,Immune until first movement key or 60 s; camera turning keeps it; not re-applied within 15 s of combat,"Manual; headless portions where applicable, external client/manual portions only",SHD-001
+T-009,Combat log,Logout within 15 s of PvP damage leaves a killable body for 15 s,"Manual (two clients); headless portions where applicable, external client/manual portions only",PVP-002
+T-010,Enchanting gates,"Table, anvil, library, loot and villager outputs never exceed their gates per era","Loot scan + manual; headless portions where applicable, external client/manual portions only","ENC-001, ENC-002, ANV-001"
+T-011,Grades,"1,000 crafts at Smithing 0/25/50 match the odds within tolerance",Script,GRD-002
+T-012,Load time,Benchmark protocol on reference hardware; three runs; median reported; record target misses honestly as nonblocking optimization exceptions (OD-006).,Milestone; actual client timings external; headless startup separately,LOAD-001
+T-013,Memory,Potato/Lite on an 8 GB machine: heap use and stability over 30 minutes; record missed numerical target and justified hardware recommendation; functional stability required at supported configuration (OD-006).,Milestone; client benchmark external,PERF-004
+T-014,Distant Horizons,Server LODs stream to a Medium client; no ore positions in LOD data,"Milestone; headless portions where applicable, external client/manual portions only","DH-001, DH-002"
+T-015,Routes,Each era gate passed once by each route,"Playtest; headless portions where applicable, external client/manual portions only",RTE-001
+T-016,Bosses,"Assisted fight: health 50%, damage −40%, item drops, victory counts; party scaling with 1/2/4 players","Playtest; headless portions where applicable, external client/manual portions only","BOS-001, BOS-002"
+T-017,Units,"No screen shows EU, OP, µI or J","Manual sweep; headless portions where applicable, external client/manual portions only",UNIT-001
+T-018,Creative items,Recipe and loot scan finds no creative or infinite items,Script,"CAP-010, STO-001"

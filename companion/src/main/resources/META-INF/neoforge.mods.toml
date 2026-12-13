@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="cdg_core"
+version="0.0.0-bootstrap"
+displayName="Epochs of Genesis Core"
+description="Bootstrap scaffold only; no gameplay content."
+
+[[dependencies.cdg_core]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cdg_core]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,120 @@
+{
+  "platform": "windows-x64",
+  "go": {
+    "required": true,
+    "version": "go1.27.5",
+    "archive": "go1.27.5.windows-amd64.zip",
+    "url": "https://go.dev/dl/go1.27.5.windows-amd64.zip",
+    "sha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+    "verification": "SHA-256 published by https://go.dev/dl/?mode=json",
+    "license": "BSD-3-Clause",
+    "location": ".tools/go"
+  },
+  "packwiz": {
+    "required": true,
+    "commit": "170b22d785959dda5876b54b7f16e1b807a57fb6",
+    "source": "https://github.com/packwiz/packwiz",
+    "verification": "immutable commit and Go module checksum database",
+    "license": "MIT",
+    "location": ".tools/bin/packwiz.exe"
+  },
+  "packwiz_installer_bootstrap": {
+    "required": true,
+    "version": "v0.0.3",
+    "filename": "packwiz-installer-bootstrap-v0.0.3.jar",
+    "url": "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar",
+    "sha256": "a8fbb24dc604278e97f4688e82d3d91a318b98efc08d5dbfcbcbcab6443d116c",
+    "verification": "downloaded from official versioned release; hash calculated locally, no upstream checksum supplied",
+    "license": "MIT",
+    "location": ".tools/bin"
+  },
+  "packwiz_installer": {
+    "required": true,
+    "version": "v0.5.14",
+    "filename": "packwiz-installer-v0.5.14.jar",
+    "url": "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.14/packwiz-installer.jar",
+    "sha256": "c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598",
+    "verification": "downloaded from official versioned release; hash calculated locally, no upstream checksum supplied",
+    "license": "MIT",
+    "location": ".tools/bin"
+  },
+  "neoforge_mdk": {
+    "required": true,
+    "commit": "6440947d1b46d8eab8a29258ab3be4d3bbf43caf",
+    "source": "https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.268",
+    "moddevgradle": "2.0.150",
+    "license": "MIT",
+    "verification": "immutable official MDK commit"
+  },
+  "gradle": {
+    "required": true,
+    "version": "9.2.1",
+    "url": "https://services.gradle.org/distributions/gradle-9.2.1-bin.zip",
+    "sha256": "72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f",
+    "verification": "upstream distribution checksum",
+    "license": "Apache-2.0",
+    "location": ".tools/gradle/wrapper/dists"
+  },
+  "jdk": {
+    "required": true,
+    "version_constraint": "21",
+    "source": "existing host JDK",
+    "license": "GPL-2.0-with-classpath-exception",
+    "location": "host; discovered at activation",
+    "observed_version": "21.0.13.1"
+  },
+  "python": {
+    "required": true,
+    "version_constraint": "CPython 3.13 with SQLite FTS5 (required by pinned Windows wheels)",
+    "source": "existing host Python",
+    "license": "PSF-2.0",
+    "location": "host; PATH",
+    "observed_version": "3.13.17"
+  },
+  "git": {
+    "required": true,
+    "version_constraint": "working Git",
+    "source": "existing host Git",
+    "license": "GPL-2.0-only",
+    "location": "host; PATH",
+    "observed_version": "2.56.1.windows.2"
+  },
+  "claude": {
+    "required": true,
+    "version_constraint": "supported project skills",
+    "source": "existing host Claude Code",
+    "location": "host; PATH",
+    "license": "proprietary",
+    "observed_version": "2.1.334"
+  },
+  "nbtlib": {
+    "required": true,
+    "version": "2.0.4",
+    "filename": "nbtlib-2.0.4-py3-none-any.whl",
+    "sha256": "38d571fbf2f7ebd640639461b47fc79919a8ea8e74633ffcc8aa6b2acfc9c889",
+    "url": "https://files.pythonhosted.org/packages/7f/10/5669f4e5fa24706fa44b2e28e4362429665a8d26f3c18eda7233f1a01772/nbtlib-2.0.4-py3-none-any.whl",
+    "verification": "SHA-256 from PyPI release JSON",
+    "license": "MIT",
+    "location": ".tools/venv"
+  },
+  "numpy": {
+    "required": true,
+    "version": "2.2.6",
+    "filename": "numpy-2.2.6-cp313-cp313-win_amd64.whl",
+    "sha256": "b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c",
+    "url": "https://files.pythonhosted.org/packages/cb/3b/d58c12eafcb298d4e6d0d40216866ab15f59e55d148a5658bb3132311fcf/numpy-2.2.6-cp313-cp313-win_amd64.whl",
+    "verification": "SHA-256 from PyPI release JSON",
+    "license": "BSD-3-Clause and bundled licenses",
+    "location": ".tools/venv"
+  },
+  "node": {
+    "required": true,
+    "version_constraint": "Node.js with --check support",
+    "observed_version": "24.24.0",
+    "source": "existing host Node.js",
+    "license": "MIT and component licenses",
+    "location": "host; PATH"
+  }
+}

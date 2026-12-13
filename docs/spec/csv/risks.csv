@@ -1,0 +1,13 @@
+ID,Risk,Impact,Mitigation
+R-001,"Every mod fact comes from online research, not in-game checks (D-008).","Configs, IDs or behaviour may differ from the docs.",Boot early; verify each system against the docs; log differences as doc fixes.
+R-002,"1,378 mods in 5 GB on an 8 GB machine.",Potato may not fit.,Measure the Lite profile early (PERF-004); cut content by memory cost if needed.
+R-003,Load-time targets (60/40/20 s) are far below what big packs usually manage.,Targets may be missed.,Measure from day one (LOAD-002); cut the slowest mods; set the reference hardware (Q-003).
+R-004,GregTech CEu Modern 1.21.1 is beta and last updated July 2025.,Crashes or bugs without upstream fixes.,Test early; keep Modern Industrialization as the fallback branch.
+R-005,Better Combat for NeoForge 1.21.1 is labelled beta.,Combat bugs.,Pin a tested version; regression-test combat each update.
+R-006,Forgified Fabric API (needed by Do a Barrel Roll) adds load time and may conflict with some mods.,Slower boot; rare conflicts.,Measure (PERF-006); drop Do a Barrel Roll if it costs too much.
+R-007,"Unofficial ports and young mods (Botania Revived, Abyssal Planet, Create Deep Seas beta and others).",Instability.,Pin versions; test the realm or system they carry first.
+R-008,Distribution limits between CurseForge and Modrinth.,Some mods can't be shipped on the chosen platform.,Platform matrix (PKG-007) before release.
+R-009,Distant Horizons LOD data could reveal underground ores past Anti-Xray.,X-ray by LOD.,Ore-leak test (DH-002).
+R-010,The pack depends on a large custom companion mod.,Scope and maintenance.,Build in waves (plan phases 4–5) with unit tests and GameTests.
+R-011,Nine mods were removed for declared conflicts; some docs or quests may still mention them.,Broken references.,Search docs and quests for removed names before release.
+R-012,Two permission mods (LuckPerms and FTB Ranks) compete to be the permission handler.,Commands and claims may ignore the intended permissions.,Decide Q-016 in Phase 0; keep one.

@@ -1,0 +1,33 @@
+Gap,Severity,Status after pass 4,What changed,What to do
+Pack systems with no mod behind them,High,Reduced,"Megaprojects, Replicator, Bio-Spawner, temperature, raids, contracts, parry, dash, grapple and realm spells now run on mods (Custom Machinery, Cold Sweat, The Hordes, Bountiful, Shield Parry, ParCool, KubeJS add-ons)","Prototype the tokamak in Custom Machinery first; keep Java only for the dragon, the Perfect roll, charters and Wards"
+Era VII–VIII content,High,Reduced,Extended Crafting and Applied Extended Crafting for big recipes and singularities; Ender IO: Evolution; Twilight Endgame,"Write the Era VII–VIII recipe tree in KubeJS, one singularity per realm mineral"
+Magic depth,High,Closed,Not Enough Glyphs and Ars Énergistique added; Ars Elemental confirmed for 1.21.1,None
+Realm support is uneven,High,Reduced,"Content kits written for the seven thin realms (guide, bounties, incursion pool, colony style, export); Voidscape confirmed for 1.21.1","Build the kits as data packs, one realm at a time"
+Unverified core mods,High,Reduced,"76 of 92 CurseForge-only rows (51 of them proven by shipping in ATM10 on NeoForge 1.21.1) have a confirmed NeoForge 1.21.1 file (MineColonies and its libraries, FTB, Twilight Forest, Voidscape, Ars Elemental and others); duplicate rows removed","Confirm the other 16 at lockfile time; Configured, Catalogue and Azeotrope first"
+Combat mechanics,Medium,Closed,Parry and posture on Shield Parry; Dash on ParCool; grappling hooks for early mobility,Tune in the combat test
+Ranged progression,Medium,Closed,No change,None
+Story and NPCs,Medium,Reduced,Eight lore chapters with givers and end conditions; dragon-mount quest written,Write the dialogue and quest text
+Discipline support,Medium,Reduced,Parry and dash bases now exist for the melee and movement Disciplines,Write the Pufferfish tree files
+Competing currencies,Medium,Closed,"Numismatics dropped; Lightman's Currency is the one coin for bounties, trade and taxes",None
+Weather and climate,Low,Closed,Cold Sweat now runs heat and cold,Set temperature values per realm biome
+Accessibility,Low,Reduced,Low preset gives weaker PCs a supported path,Add colour-blind and reduced-motion notes to the presets
+Too much of some things,Low,Reduced,"Clutter rules written; Rule: everyday jobs (storage, transport, power, processing, chemistry, farming, automation, logic) get 2–5 mods with different focuses; signature systems and infrastructure keep one. Pass 4 removed 22 true duplicates or clashes",Run the first audit after the playtest
+Mid-late bosses,Low,Closed,"Twilight Endgame, Eternal Hunts soul crystals and Iron's Apothic Invaders added",None
+Mount progression,Low,Reduced,Dragon-mount quest written on Dragon Mounts Remastered,Balance flight speed against elytra and jetpacks
+Performance budget,Medium,Reduced,"Three client presets; every former optional mod is now on by default, and the Low preset switches the cosmetic ones off","Run the benchmark matrix with all cosmetic mods on, then decide the Low preset list"
+Two combat profiles,Low,Closed,Epic Fight and its compat mods removed; Better Combat is the one combat system,None
+Two spell systems,Low,Reduced,"Jobs split between Iron's Spells, Spell Engine and Ars Nouveau; spell power capped at +150%",Write the KubeJS cap and test it
+One energy unit,Medium,Closed,"Every energy mod reads in FE: GregTech and MI set to 1 EU = 1 FE and relabelled, AE2 shown in FE, Draconic OP and Ender IO µI relabelled",Check every relabel in game
+GregTech on 1.21.1,Medium,New,GregTech CEu Modern for 1.21.1 is a beta last updated Jul 2025 and needs GregLink to work with KubeJS 2101.7,Test it first in the benchmark; it is the first mod to drop if it fails
+Startup and join time,High,Reduced,"Lightload, Smooth Boot, NonUpdate Reloaded, 0Pack2Reload, Connectivity and Memory Settings join ModernFix, FerriteCore, AllTheLeaks and Ksyxis; targets: menu under 60 s, single player under 40 s, server under 20 s; the Arrival Shield keeps players safe while loading",Measure every mod's load cost and cut the slowest until the targets hold
+ATM10 parity,Medium,Closed,"Checked against ATM10's ~440 mods: about 140 added, the rest already in or left out with a reason",Recheck when ATM10 updates
+Shared energy storage,Low,Closed,"More Flux Storage lets a Draconic energy core, an Induction Matrix or Applied Flux storage act as a Flux network's battery",None
+Survival needs,Low,New,"Temperature runs on Cold Sweat, but there is no thirst system",Decide whether to add Thirst Was Taken
+No infinites,High,Reduced,"Caps written for protection, healing, energy, storage, speed and durability, the same for PvE and PvP; no per-hit damage cap, so a mace smash can kill; creative items stripped from survival",Write the KubeJS caps and test them in the boss and PvP playtests
+PvP that values every weapon and class,Medium,Reduced,"Role triangle, time-to-kill target, per-hit cap and PvP scaling for spells, gadgets and enchantments written",Run duels for every class pairing in the playtest
+Dependency and conflict audit,High,Closed,"Automated check of every NeoForge 1.21.1 build's declared dependencies and incompatibilities: 6 missing libraries added (CB Multipart, Voltaic, Quartz Arsenal, Forgified Fabric API, Framework, Bad Packets), 8 conflicting mods removed, 24 side flags corrected",CurseForge-only mods' dependencies are resolved by the pack tool at export; confirm on first launch
+Gear grades and proficiency,Medium,New,Quality API tiers set by the crafter's Project MMO Smithing level; per-family weapon proficiency in Project MMO; anvil tiers and the binding ritual gate enchant levels and illegal combinations,Tune grade odds and proficiency bonuses in the first PvP playtest
+Overpowered teleporting,Medium,Reduced,"Travel tiers: waystones cost XP and cooldowns, powered relays and the Mekanism Teleporter cost FE by distance and dimension",Set the FE costs in the first economy test
+8 GB systems,High,New,"Potato preset and Lite install profile written; content mods are shared with servers, so the client floor is the content set",Measure the Lite profile on an 8 GB laptop; cut content mods by load cost if it fails
+Engines need tuning,Medium,New,"Cold Sweat, The Hordes, Bountiful, Shield Parry and Custom Machinery are set up by config, not code",Keep every config in the pack repo and test with the Clock test
+Beta-channel engines,Low,New,"Custom Machinery, Shield Parry, KubeJS Mekanism and Ars Énergistique are beta builds",Pin versions and keep a fallback for each
