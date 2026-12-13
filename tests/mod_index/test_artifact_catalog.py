@@ -26,9 +26,12 @@ class ArtifactCatalogTests(unittest.TestCase):
                 self.assertIsInstance(artifact["declared_mod_versions"], dict)
                 self.assertTrue(artifact["dependency_metadata_source"].strip())
                 findings = index[artifact["record_id"]]["fresh_research"]["findings"]
-                self.assertTrue(any(f["field"] == "artifact_candidate" and
-                                    f["source_url"] == artifact["source_url"] and
-                                    artifact["sha256"] in f["summary"] for f in findings))
+                matching = [f for f in findings if f["field"] in ("artifact_candidate", "alternative_candidate") and
+                            f["source_url"] == artifact["source_url"] and artifact["sha256"] in f["summary"]]
+                self.assertTrue(matching)
+                if all(f["field"] == "alternative_candidate" for f in matching):
+                    self.assertIn("alternative", artifact.get("scope", "").lower())
+                    self.assertTrue(any("alternative" in f.get("scope", "").lower() for f in matching))
 
 
 if __name__ == "__main__":
