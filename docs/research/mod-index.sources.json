@@ -91,6 +91,59 @@
     "matched_fields": 938,
     "matching_policy": "Case-sensitive literal whole-name text match; only names unique by exact and casefold comparison and containing at least five alphanumeric characters are eligible."
   },
+  "research_overlay": {
+    "attempt_count": 216,
+    "by_research_list": {
+      "excluded": {
+        "attempt_count": 18,
+        "finding_count": 32,
+        "records": 619,
+        "status_counts": {
+          "blocked": 0,
+          "failed": 0,
+          "in_progress": 9,
+          "pending": 610,
+          "researched": 0
+        }
+      },
+      "manifest": {
+        "attempt_count": 179,
+        "finding_count": 223,
+        "records": 1378,
+        "status_counts": {
+          "blocked": 0,
+          "failed": 0,
+          "in_progress": 64,
+          "pending": 1314,
+          "researched": 0
+        }
+      },
+      "reserve": {
+        "attempt_count": 19,
+        "finding_count": 30,
+        "records": 219,
+        "status_counts": {
+          "blocked": 0,
+          "failed": 0,
+          "in_progress": 9,
+          "pending": 210,
+          "researched": 0
+        }
+      }
+    },
+    "finding_count": 285,
+    "interpretation": "New source-cited observations remain scoped claims; researched does not mean exhaustive. Failed requires ten distinct definitive negative leads and no success.",
+    "path": "docs/research/research-findings.jsonl",
+    "records_with_research": 82,
+    "sha256_lf_canonical": "c67f1134b57f49f0b7cc6161509cf3c484112fcf4a3406b7287a09830a764cf4",
+    "status_counts_including_pending": {
+      "blocked": 0,
+      "failed": 0,
+      "in_progress": 82,
+      "pending": 2134,
+      "researched": 0
+    }
+  },
   "schema": "eog-mod-research-index/v1",
   "source_fingerprint_scheme": "SHA-256 of source bytes after replacing CRLF with LF, including embedded quoted newlines. Field text is compared after the same normalization; other text is preserved.",
   "source_tables": {
@@ -295,5 +348,5 @@
     "requirements_reference": 89
   },
   "unresolved_references": 373,
-  "verification": "Source data is historical research and has not been independently verified by this generator. No installed mods, exact artifact pins, permissions or runtime success are inferred."
+  "verification": "Historical source data is not independently verified. Research observations are attributed and scoped, not proof of installation, artifact hashes, permissions or runtime success."
 }

@@ -22,3 +22,25 @@ python tools/agent/mod_index.py find "manifest:000001" --limit 1
 `build --check` recomputes the index and reports whether its generated files match the current source CSVs. A first-time `build` creates missing outputs. If an existing generated file differs after a deliberate source change, inspect the change and use `build --force` to regenerate; it refuses to overwrite differing generated files without that option. The generator accesses no network and emits stable UTF-8 JSONL with no timestamp. `build --check` treats CRLF and LF line endings in generated JSON/JSONL files as equivalent; embedded newlines in JSON strings are escaped. Lookup returns complete records by default; `--summary` returns the record ID, name, source list and link, relationship counts, possible-mention counts and source-field presence. Lookup uses case-insensitive name-substring matching or an exact record ID and emits ASCII-escaped JSON to work on Windows consoles without losing Unicode text.
 
 The original CSVs and governing decisions remain authoritative for this snapshot. To establish current features, exact versions and artifact hashes, dependency closure, licensing or actual compatibility, perform a separate bounded upstream audit; never infer those properties from this index alone.
+
+## Additional sourced research
+
+`research-findings.jsonl` is a resumable evidence overlay. The index includes `fresh_research` for every original list entry; absent overlay rows are `pending` with zero attempts, not failures. Historical source rows and their missing-field counts remain unchanged. The metadata reports real attempt and finding counts and status totals by source list. `researched` means at least one sourced finding, not that every detail is complete.
+
+Each overlay line contains the exact source-list `record_id`, `name`, `research_list` and `source_link`, plus `status`, `attempts` and `findings`. These four identity fields must match the historical list row exactly; no same-name merging or guessed provider identity is allowed. Source-list IDs are row-position based, so deliberate source reordering requires review and reconciliation. Each actual attempt has a unique `attempt_id`, `method`, `target` (the URL or search query used), UTC ISO-8601 `observed_at`, `outcome`, and concrete `evidence`. Allowed outcomes are `success`, `not_found`, `no_information`, `irrelevant`, `blocked`, `rate_limited`, and `error`. An optional `http_status` is an integer; HTTP 401, 403, 408, 429 and 5xx responses cannot be classified as success or definitive negative. Do not count planned, skipped, duplicate or fabricated attempts.
+
+Each finding has a `field`, concise original `summary`, HTTP(S) `source_url` without credentials, `scope` (including exact game/mod version when known), UTC `observed_at`, and the `attempt_id` of an actual successful attempt. Cite the source and preserve uncertainty; a discovery result with uncertain identity must not be presented as a verified fact about the EOG entry. Do not reproduce full third-party copyrighted descriptions.
+
+Allowed statuses are `pending`, `in_progress`, `blocked`, `researched`, and `failed`. The `failed` status is rejected unless at least ten distinct targets (URLs or actual search queries, regardless of method label) have actual definitive-negative outcomes (`not_found`, `no_information`, or `irrelevant`) and there are no successful attempts or findings. Blocked, rate-limited, transport/server-error, repeated or inaccessible leads do not count. A temporary external blockage remains `blocked` or `in_progress`; it is never converted into ten fictitious attempts.
+
+Prepare a batch as a project-local JSONL file, one row per original source-list identity. The merge validates every row, preserves prior attempts and findings, rejects conflicting duplicate attempt IDs, and atomically updates the overlay. A repeated identical batch is a no-op. After inspecting new evidence, rebuild the derived index:
+
+```powershell
+python tools/agent/mod_index.py research-merge --input .tmp/research-batch.jsonl
+python tools/agent/mod_index.py build --check
+# After reviewing the expected differences:
+python tools/agent/mod_index.py build --force
+python tools/agent/mod_index.py build --check
+```
+
+The merge does not access the network or independently verify the recorded observations. Researchers must actually inspect each source, comply with provider restrictions and record truthful outcomes. Test the overlay with `python -m unittest discover -s tests/mod_index -p test_research_overlay.py -v`.

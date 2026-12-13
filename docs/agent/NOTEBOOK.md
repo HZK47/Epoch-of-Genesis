@@ -10,7 +10,9 @@
 
 - `docs/research/mod-index.jsonl` contains 2,216 separately identified source-list rows: 1,378 manifest research entries, 619 excluded rows and 219 reserve rows. It preserves atlas details, dependency/connection/system evidence, source references and clearly labeled possible design-text mentions. It does not approve or install mods.
 - `docs/research/mod-index.sources.json` records LF-canonical source hashes and coverage; `docs/research/mod-index-unresolved.jsonl` records 373 references requiring review. The supplied atlas has 602 manifest rows without main-feature details and 100 without summaries/licenses; 96 manifest rows lack provider links. These are unknowns, not proof of absence. No live compatibility, exact artifact hashes or runtime behavior were verified.
-- Run `python tools/agent/mod_index.py build --check` and `python tools/agent/mod_index.py find "Mekanism" --limit 3 --summary`. See `docs/research/README.md`. Row-position IDs may change if the source lists are reordered.
+- Additional upstream research is **incomplete**: `docs/research/research-findings.jsonl` has 82 in-progress source-list records (64 manifest, nine excluded, nine reserve), 216 actual attempts and 285 sourced findings; 2,134 entries still have no fresh research. No entry is marked failed or exhaustively researched. Preserve source identity conflicts, including Mekanism Elements and ColoniesCreate, rather than guessing a project.
+- Resume with pending entries across all three lists. Record real source visits and concise source-linked findings; never declare failure before ten distinct definitive-negative leads, and do not count blocked or repeated requests. Provider restrictions and rate limits apply; exact artifact, version, licensing and runtime checks remain open. See `docs/research/README.md` for the schema and merge procedure.
+- Run `python tools/agent/mod_index.py build --check`, `python -m unittest discover -s tests/mod_index -v`, and `python tools/agent/mod_index.py find "Mekanism" --limit 3 --summary`. Row-position IDs may change if the source lists are reordered.
 
 ## Commands
 

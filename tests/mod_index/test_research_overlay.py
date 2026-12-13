@@ -1,0 +1,154 @@
+"""Regression tests for source-cited resumable mod research."""
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location('eog_mod_index_overlay', ROOT / 'tools/agent/mod_index.py')
+index = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(index)
+
+
+def subject():
+    return {'record_id': 'manifest:000001', 'name': 'Example Mod', 'research_list': 'manifest',
+            'list_entry': {'fields': {'Link': 'https://example.org/project'}}}
+
+
+def row(status='in_progress', attempts=None, findings=None):
+    return {'record_id': 'manifest:000001', 'name': 'Example Mod', 'research_list': 'manifest',
+            'source_link': 'https://example.org/project', 'status': status,
+            'attempts': list(attempts or []), 'findings': list(findings or [])}
+
+
+def attempt(number, outcome='no_information', target=None):
+    return {'attempt_id': 'a' + str(number), 'method': 'official_page',
+            'target': target or ('https://example.org/page/' + str(number)),
+            'observed_at': '2026-12-13T12:00:00Z', 'outcome': outcome,
+            'evidence': 'The requested page was inspected.'}
+
+
+def finding(attempt_id='a1'):
+    return {'field': 'supported_version', 'summary': 'The project documents one compatible version.',
+            'source_url': 'https://example.org/page/1', 'scope': 'Example mod version 1',
+            'observed_at': '2026-12-13T12:00:00Z', 'attempt_id': attempt_id}
+
+
+class ResearchOverlayTests(unittest.TestCase):
+    def test_failure_requires_ten_distinct_definitive_negative_leads(self):
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', [attempt(i) for i in range(9)]), subject())
+        self.assertEqual(index.validate_research(row('failed', [attempt(i) for i in range(10)]), subject()), 10)
+        repeated = [attempt(i, target='https://example.org/same') for i in range(10)]
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', repeated), subject())
+        changed_labels = [dict(attempt(i, target='https://example.org/same'), method='method' + str(i)) for i in range(10)]
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', changed_labels), subject())
+        unavailable = [attempt(i, 'blocked') for i in range(10)]
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', unavailable), subject())
+        rate_limited = [dict(attempt(i), http_status=429) for i in range(10)]
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', rate_limited), subject())
+        unauthorized = [dict(attempt(i), http_status=403) for i in range(10)]
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', unauthorized), subject())
+        with self.assertRaises(ValueError):
+            index.validate_research(row('failed', [attempt(i) for i in range(10)] + [attempt(10, 'success')]), subject())
+
+    def test_identity_guard_rejects_same_name_different_project(self):
+        item = row()
+        item['source_link'] = 'https://different.example/project'
+        with self.assertRaises(ValueError):
+            index.validate_research(item, subject())
+        item = row()
+        item['name'] = 'Other Mod'
+        with self.assertRaises(ValueError):
+            index.validate_research(item, subject())
+        item = row()
+        item['research_list'] = 'reserve'
+        with self.assertRaises(ValueError):
+            index.validate_research(item, subject())
+
+    def test_provenance_and_status_are_required(self):
+        good = row('researched', [attempt(1, 'success')], [finding()])
+        self.assertEqual(index.validate_research(good, subject()), 0)
+        for key in ('source_url', 'scope', 'summary', 'observed_at'):
+            bad = row('researched', [attempt(1, 'success')], [finding()])
+            bad['findings'][0][key] = ''
+            with self.assertRaises(ValueError, msg=key):
+                index.validate_research(bad, subject())
+        bad = row('researched', [attempt(1, 'blocked')], [finding()])
+        with self.assertRaises(ValueError):
+            index.validate_research(bad, subject())
+        bad = row('researched', [attempt(1, 'success')], [finding()])
+        bad['findings'][0]['source_url'] = 'file:///secret'
+        with self.assertRaises(ValueError):
+            index.validate_research(bad, subject())
+        bad = row('researched', [attempt(1, 'success')], [finding()])
+        bad['attempts'][0]['observed_at'] = '2026-12-13'
+        with self.assertRaises(ValueError):
+            index.validate_research(bad, subject())
+
+    def test_merge_resumes_idempotently_and_refuses_conflicting_attempt(self):
+        temp_root = ROOT / '.tmp'
+        temp_root.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='research-test-', dir=temp_root) as temp:
+            out = Path(temp) / 'out'
+            out.mkdir()
+            batch = Path(temp) / 'batch.jsonl'
+            def write(value):
+                batch.write_text(json.dumps(value) + '\n', encoding='utf-8')
+            with mock.patch.object(index, 'OUT', out), mock.patch.object(index, 'research_subjects', return_value={'manifest:000001': subject()}), contextlib.redirect_stdout(io.StringIO()):
+                write(row('in_progress', [attempt(1, 'success')]))
+                index.merge_research(batch)
+                write(row('researched', [attempt(2)], [finding('a1')]))
+                index.merge_research(batch)
+                dest = out / index.RESEARCH_FILE
+                data = dest.read_bytes()
+                merged = json.loads(data)
+                self.assertEqual(len(merged['attempts']), 2)
+                self.assertEqual(len(merged['findings']), 1)
+                index.merge_research(batch)
+                self.assertEqual(dest.read_bytes(), data)
+                conflict = attempt(1, 'success')
+                conflict['evidence'] = 'Different evidence for the same attempt.'
+                write(row('in_progress', [conflict]))
+                with self.assertRaises(ValueError):
+                    index.merge_research(batch)
+                self.assertEqual(dest.read_bytes(), data)
+
+    def test_duplicate_research_id_and_duplicate_json_keys_rejected(self):
+        temp_root = ROOT / '.tmp'
+        temp_root.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='research-test-', dir=temp_root) as temp:
+            path = Path(temp) / 'batch.jsonl'
+            item = json.dumps(row())
+            path.write_text(item + '\n' + item + '\n', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                index.read_research(path, {'manifest:000001': subject()})
+            path.write_text('{"record_id":"a","record_id":"b"}\n', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                index.read_research(path, {'manifest:000001': subject()})
+
+    def test_empty_overlay_defaults_to_pending(self):
+        temp_root = ROOT / '.tmp'
+        temp_root.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='research-test-', dir=temp_root) as temp:
+            with mock.patch.object(index, 'OUT', Path(temp)):
+                output, stats = index.generate()
+        first = json.loads(output['mod-index.jsonl'].splitlines()[0])
+        self.assertEqual(first['fresh_research']['status'], 'pending')
+        self.assertEqual(first['fresh_research']['attempts'], [])
+        self.assertEqual(first['fresh_research']['findings'], [])
+        self.assertEqual(stats['research_overlay']['records_with_research'], 0)
+        self.assertEqual(stats['research_overlay']['status_counts_including_pending']['pending'], stats['output_records'])
+
+
+if __name__ == '__main__':
+    unittest.main()

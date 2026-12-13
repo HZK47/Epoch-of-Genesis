@@ -6,6 +6,7 @@ manifest, or exhaustive description of functionality. No network is accessed.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import csv
 from collections import Counter, defaultdict
 import hashlib
@@ -15,6 +16,8 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'docs/spec/csv'
@@ -82,6 +85,208 @@ def dump_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
 
 
+RESEARCH_FILE = 'research-findings.jsonl'
+RESEARCH_STATUSES = {'pending', 'in_progress', 'blocked', 'researched', 'failed'}
+ATTEMPT_OUTCOMES = {'success', 'not_found', 'no_information', 'irrelevant', 'blocked', 'rate_limited', 'error'}
+NEGATIVE_OUTCOMES = {'not_found', 'no_information', 'irrelevant'}
+
+
+def _required_text(obj, key):
+    value = obj.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f'Research field {key} must be nonempty text')
+    return value
+
+
+def _utc(value):
+    try:
+        parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        if parsed.tzinfo is None or parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+            raise ValueError('not UTC')
+    except (ValueError, TypeError):
+        raise ValueError(f'Research timestamp must be an ISO-8601 UTC timestamp: {value!r}') from None
+
+
+def _source_url(value):
+    parts = urlsplit(value)
+    if parts.scheme not in ('http', 'https') or not parts.hostname or parts.username or parts.password:
+        raise ValueError('Research source_url must be an HTTP(S) URL without credentials')
+
+
+def validate_research(row, subject):
+    if not isinstance(row, dict):
+        raise ValueError('Each research row must be an object')
+    for key in ('record_id', 'name', 'research_list', 'source_link', 'status', 'attempts', 'findings'):
+        if key not in row:
+            raise ValueError(f'Missing research field: {key}')
+    identity = (row['record_id'], row['name'], row['research_list'], row['source_link'])
+    expected = (subject['record_id'], subject['name'], subject['research_list'],
+                subject['list_entry']['fields'].get('Link', ''))
+    if identity != expected:
+        raise ValueError(f'Research identity guard does not match source record: {row["record_id"]!r}')
+    if not isinstance(row['status'], str) or row['status'] not in RESEARCH_STATUSES:
+        raise ValueError(f'Invalid research status: {row["status"]!r}')
+    if not isinstance(row['attempts'], list) or not isinstance(row['findings'], list):
+        raise ValueError('Research attempts and findings must be arrays')
+    attempts = {}
+    negative_leads = set()
+    for attempt in row['attempts']:
+        if not isinstance(attempt, dict):
+            raise ValueError('Each attempt must be an object')
+        aid = _required_text(attempt, 'attempt_id')
+        method = _required_text(attempt, 'method')
+        target = _required_text(attempt, 'target')
+        _utc(_required_text(attempt, 'observed_at'))
+        outcome = _required_text(attempt, 'outcome')
+        _required_text(attempt, 'evidence')
+        if outcome not in ATTEMPT_OUTCOMES:
+            raise ValueError(f'Invalid research attempt outcome: {outcome!r}')
+        http_status = attempt.get('http_status')
+        if http_status is not None:
+            if isinstance(http_status, bool) or not isinstance(http_status, int) or not 100 <= http_status <= 599:
+                raise ValueError('Optional HTTP status must be an integer from 100 to 599')
+            if (http_status in (401, 403, 408, 429) or http_status >= 500) and outcome not in ('blocked', 'rate_limited', 'error'):
+                raise ValueError('An inaccessible, rate-limited or server-error response cannot be a success or definitive negative')
+        if aid in attempts:
+            raise ValueError(f'Duplicate attempt_id: {aid!r}')
+        attempts[aid] = attempt
+        if outcome in NEGATIVE_OUTCOMES:
+            negative_leads.add(target.strip().casefold())  # Changing a method label does not create a new lead.
+    seen_findings = set()
+    for finding in row['findings']:
+        if not isinstance(finding, dict):
+            raise ValueError('Each finding must be an object')
+        field = _required_text(finding, 'field')
+        summary = _required_text(finding, 'summary')
+        source_url = _required_text(finding, 'source_url')
+        scope = _required_text(finding, 'scope')
+        _utc(_required_text(finding, 'observed_at'))
+        aid = _required_text(finding, 'attempt_id')
+        _source_url(source_url)
+        if aid not in attempts or attempts[aid]['outcome'] != 'success':
+            raise ValueError(f'Finding must reference a successful attempt: {aid!r}')
+        fingerprint = (field, summary, source_url, scope, aid)
+        if fingerprint in seen_findings:
+            raise ValueError('Duplicate research finding')
+        seen_findings.add(fingerprint)
+    if row['status'] == 'pending' and (attempts or row['findings']):
+        raise ValueError('Pending records cannot contain attempted research')
+    if row['status'] == 'researched' and not row['findings']:
+        raise ValueError('Researched status requires at least one sourced finding')
+    if row['status'] == 'failed' and (len(negative_leads) < 10 or row['findings'] or
+                                      any(a['outcome'] == 'success' for a in attempts.values())):
+        raise ValueError('Failure requires at least ten distinct definitive negative leads and no success or finding')
+    return len(negative_leads)
+
+
+def _no_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'Duplicate JSON key: {key}')
+        result[key] = value
+    return result
+
+
+def read_research(path, subjects, *, partial=False):
+    if not path.exists():
+        return {}
+    result = {}
+    with path.open(encoding='utf-8-sig', newline='') as handle:
+        for number, line in enumerate(handle, 1):
+            if not line.strip():
+                raise ValueError(f'Blank research JSONL line {number}')
+            try:
+                row = json.loads(line, object_pairs_hook=_no_duplicate_keys)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f'Invalid research JSON at line {number}: {exc.msg}') from None
+            if not isinstance(row, dict) or not isinstance(row.get('record_id'), str):
+                raise ValueError(f'Invalid research row at line {number}')
+            key = row['record_id']
+            if key in result:
+                raise ValueError(f'Duplicate research identity: {key!r}')
+            if key not in subjects:
+                raise ValueError(f'Unknown research record: {key!r}')
+            if partial:
+                required = ('record_id', 'name', 'research_list', 'source_link', 'status', 'attempts', 'findings')
+                if any(field not in row for field in required) or not isinstance(row['attempts'], list) or not isinstance(row['findings'], list):
+                    raise ValueError(f'Invalid partial research row: {key!r}')
+                subject = subjects[key]
+                if (row['record_id'], row['name'], row['research_list'], row['source_link']) != (subject['record_id'], subject['name'], subject['research_list'], subject['list_entry']['fields'].get('Link', '')):
+                    raise ValueError(f'Research identity guard does not match source record: {key!r}')
+            else:
+                validate_research(row, subjects[key])
+            result[key] = row
+    return result
+
+
+def research_subjects():
+    subjects = {}
+    for group in ('manifest', 'excluded', 'reserve'):
+        for item in load_csv(INPUTS[group])['records']:
+            number = item['source']['record']
+            record_id = f'{group}:{number:06d}'
+            subjects[record_id] = {'record_id': record_id, 'name': item['fields']['Mod'],
+                                   'research_list': group, 'list_entry': item}
+    return subjects
+
+
+def merge_research(input_file):
+    input_file = Path(input_file).resolve()
+    if not input_file.is_relative_to(ROOT) or not input_file.is_file():
+        raise ValueError('Research batch must be an existing project-local file')
+    subjects = research_subjects()
+    destination = OUT / RESEARCH_FILE
+    if input_file == destination.resolve():
+        raise ValueError('Research batch must differ from the destination overlay')
+    existing = read_research(destination, subjects)
+    batch = read_research(input_file, subjects, partial=True)
+    for key, incoming in batch.items():
+        batch_ids = [_required_text(attempt, 'attempt_id') for attempt in incoming['attempts'] if isinstance(attempt, dict)]
+        if len(batch_ids) != len(incoming['attempts']) or len(set(batch_ids)) != len(batch_ids):
+            raise ValueError(f'Invalid or duplicate batch attempts: {key!r}')
+        if len({dump_json(item) for item in incoming['findings']}) != len(incoming['findings']):
+            raise ValueError(f'Duplicate batch findings: {key!r}')
+        if key not in existing:
+            validate_research(incoming, subjects[key])
+            existing[key] = incoming
+            continue
+        old = existing[key]
+        attempts = {item['attempt_id']: item for item in old['attempts']}
+        for attempt in incoming['attempts']:
+            aid = attempt['attempt_id']
+            if aid in attempts and attempts[aid] != attempt:
+                raise ValueError(f'Attempt {aid!r} already exists with different evidence')
+            attempts[aid] = attempt
+        findings = list(old['findings'])
+        for finding in incoming['findings']:
+            if finding not in findings:
+                findings.append(finding)
+        merged = dict(incoming)
+        merged['attempts'] = sorted(attempts.values(), key=lambda item: (item['observed_at'], item['attempt_id']))
+        merged['findings'] = sorted(findings, key=lambda item: (item['field'], item['source_url'], item['scope'], item['attempt_id'], item['summary']))
+        validate_research(merged, subjects[key])
+        existing[key] = merged
+    OUT.mkdir(parents=True, exist_ok=True)
+    contents = ''.join(dump_json(existing[key]) + '\n' for key in sorted(existing)).encode('utf-8')
+    current = destination.read_bytes().replace(b'\r\n', b'\n') if destination.exists() else b''
+    changed = contents != current
+    if changed:
+        fd, tmp = tempfile.mkstemp(prefix='.research-', suffix='.tmp', dir=OUT)
+        try:
+            with os.fdopen(fd, 'wb') as handle:
+                handle.write(contents)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(tmp, destination)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+    print(dump_json({'status': 'PASS', 'changed': changed, 'records': len(existing),
+                     'note': 'Run build --check; after reviewing changes run build --force to update derived index.'}))
+    return 0
+
+
 def generate():
     tables = {key: load_csv(value) for key, value in INPUTS.items()}
     entries = []
@@ -114,6 +319,17 @@ def generate():
             folded_names[name.casefold()].append(entry)
             if group == 'manifest':
                 manifest_names[name].append(entry)
+
+    subjects = {entry['record_id']: entry for entry in entries}
+    research = read_research(OUT / RESEARCH_FILE, subjects)
+    for entry in entries:
+        row = research.get(entry['record_id'])
+        if row is None:
+            entry['fresh_research'] = {'status': 'pending', 'attempts': [], 'findings': [], 'distinct_definitive_negative_leads': 0}
+        else:
+            entry['fresh_research'] = {'status': row['status'], 'attempts': row['attempts'],
+                                       'findings': row['findings'],
+                                       'distinct_definitive_negative_leads': validate_research(row, entry)}
 
     unresolved = []
     join_counts = Counter()
@@ -303,7 +519,24 @@ def generate():
         'ambiguous_casefold_names': {name: [entry['record_id'] for entry in values]
                                      for name, values in sorted(folded_names.items()) if len(values) > 1},
         'matching_policy': 'Atlas relationships: exact case-sensitive names scoped to manifest; atlas additionally requires matching source link. Other ledgers: unique exact name across all lists. Casefold is used only to flag potential collisions.',
-        'verification': 'Source data is historical research and has not been independently verified by this generator. No installed mods, exact artifact pins, permissions or runtime success are inferred.',
+        'research_overlay': {
+            'path': 'docs/research/' + RESEARCH_FILE,
+            'sha256_lf_canonical': hashlib.sha256((OUT / RESEARCH_FILE).read_bytes().replace(b'\r\n', b'\n') if (OUT / RESEARCH_FILE).exists() else b'').hexdigest(),
+            'records_with_research': len(research),
+            'attempt_count': sum(len(row['attempts']) for row in research.values()),
+            'finding_count': sum(len(row['findings']) for row in research.values()),
+            'status_counts_including_pending': {status: sum(entry['fresh_research']['status'] == status for entry in entries) for status in sorted(RESEARCH_STATUSES)},
+            'by_research_list': {
+                group: {
+                    'records': sum(entry['research_list'] == group for entry in entries),
+                    'status_counts': {status: sum(entry['research_list'] == group and entry['fresh_research']['status'] == status for entry in entries) for status in sorted(RESEARCH_STATUSES)},
+                    'attempt_count': sum(len(entry['fresh_research']['attempts']) for entry in entries if entry['research_list'] == group),
+                    'finding_count': sum(len(entry['fresh_research']['findings']) for entry in entries if entry['research_list'] == group),
+                } for group in ('manifest', 'excluded', 'reserve')
+            },
+            'interpretation': 'New source-cited observations remain scoped claims; researched does not mean exhaustive. Failed requires ten distinct definitive negative leads and no success.',
+        },
+        'verification': 'Historical source data is not independently verified. Research observations are attributed and scoped, not proof of installation, artifact hashes, permissions or runtime success.',
     }
     rendered = {
         OUTPUTS[0]: ''.join(dump_json(row) + '\n' for row in entries).encode('utf-8'),
@@ -360,6 +593,9 @@ def find(query, limit, summary=False):
         'relationship_counts': row['research_analysis']['relationship_counts'],
         'snapshot_fields_present': row['research_analysis']['snapshot_fields_present'],
         'possible_design_mention_count': row['research_analysis']['possible_design_mention_count'],
+        'fresh_research_status': row['fresh_research']['status'],
+        'research_attempt_count': len(row['fresh_research']['attempts']),
+        'research_finding_count': len(row['fresh_research']['findings']),
     } for row in found] if summary else found)
     print(json.dumps(output, ensure_ascii=True, indent=2))  # Safe on Windows legacy console encodings.
     return 0 if found else 1
@@ -371,6 +607,8 @@ def main():
     make = commands.add_parser('build', help='Build index deterministically from local source CSVs')
     make.add_argument('--check', action='store_true', help='Compare output without modifying files')
     make.add_argument('--force', action='store_true', help='Replace differing generated files after review')
+    merge = commands.add_parser('research-merge', help='Validate and atomically merge a project-local JSONL research batch')
+    merge.add_argument('--input', required=True, help='Project-local JSONL batch file')
     lookup = commands.add_parser('find', help='Find records by name substring or exact record ID')
     lookup.add_argument('query')
     lookup.add_argument('--limit', type=int, default=5)
@@ -381,6 +619,8 @@ def main():
             if args.check and args.force:
                 parser.error('--check and --force cannot be combined')
             return build(args.check, args.force)
+        if args.command == 'research-merge':
+            return merge_research(args.input)
         if not 1 <= args.limit <= 100 or not args.query.strip():
             parser.error('Query must not be blank and limit must be between 1 and 100')
         return find(args.query, args.limit, args.summary)
