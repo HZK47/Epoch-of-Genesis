@@ -92,55 +92,55 @@
     "matching_policy": "Case-sensitive literal whole-name text match; only names unique by exact and casefold comparison and containing at least five alphanumeric characters are eligible."
   },
   "research_overlay": {
-    "attempt_count": 279,
+    "attempt_count": 364,
     "by_research_list": {
       "excluded": {
-        "attempt_count": 28,
-        "finding_count": 52,
+        "attempt_count": 48,
+        "finding_count": 90,
         "records": 619,
         "status_counts": {
           "blocked": 0,
           "failed": 0,
-          "in_progress": 19,
-          "pending": 600,
+          "in_progress": 39,
+          "pending": 580,
           "researched": 0
         }
       },
       "manifest": {
-        "attempt_count": 222,
-        "finding_count": 315,
+        "attempt_count": 267,
+        "finding_count": 397,
         "records": 1378,
         "status_counts": {
           "blocked": 0,
           "failed": 0,
-          "in_progress": 97,
-          "pending": 1281,
+          "in_progress": 123,
+          "pending": 1255,
           "researched": 0
         }
       },
       "reserve": {
-        "attempt_count": 29,
-        "finding_count": 50,
+        "attempt_count": 49,
+        "finding_count": 81,
         "records": 219,
         "status_counts": {
           "blocked": 0,
           "failed": 0,
-          "in_progress": 19,
-          "pending": 200,
+          "in_progress": 39,
+          "pending": 180,
           "researched": 0
         }
       }
     },
-    "finding_count": 417,
+    "finding_count": 568,
     "interpretation": "New source-cited observations remain scoped claims; researched does not mean exhaustive. Failed requires ten distinct definitive negative leads and no success.",
     "path": "docs/research/research-findings.jsonl",
-    "records_with_research": 135,
-    "sha256_lf_canonical": "f28d2d3d8aba8424cb13499d65d525d2b725e992790039bbce154050c8dcbe7a",
+    "records_with_research": 201,
+    "sha256_lf_canonical": "e162bff4d7f87d22654f7a6fd5b2952fa13f8ccab39f873af1bb475df7ac2a33",
     "status_counts_including_pending": {
       "blocked": 0,
       "failed": 0,
-      "in_progress": 135,
-      "pending": 2081,
+      "in_progress": 201,
+      "pending": 2015,
       "researched": 0
     }
   },

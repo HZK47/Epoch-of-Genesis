@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -98,6 +100,45 @@ versionRange="[21.1,)"
         self.assertEqual(result['class_scan']['attempted'], 1)
         self.assertEqual(result['class_scan']['skipped_due_to_limits'], 1)
         self.assertEqual(len(result['errors']), 1)
+
+    def test_explicit_class_limit_and_invalid_class_budget(self):
+        self.create([('a.class', b'invalid'), ('b.class', fake_class('b')),
+                     ('c.class', fake_class('c'))])
+        limited = m.inspect(self.jar, max_classes=2)
+        self.assertEqual(limited['class_scan']['max_classes'], 2)
+        self.assertEqual(limited['class_scan']['attempted'], 2)
+        self.assertEqual(limited['class_scan']['scanned'], 1)
+        self.assertEqual(limited['class_scan']['skipped_due_to_limits'], 1)
+        deeper = m.inspect(self.jar, max_classes=3)
+        self.assertEqual(deeper['class_scan']['attempted'], 3)
+        self.assertEqual(deeper['class_scan']['scanned'], 2)
+        self.assertEqual(deeper['class_scan']['skipped_due_to_limits'], 0)
+        for invalid in (0, -1, m.HARD_MAX_CLASSES + 1, True, '2'):
+            with self.subTest(limit=invalid), self.assertRaisesRegex(ValueError, 'Class scan limit'):
+                m.inspect(self.jar, max_classes=invalid)
+
+    def test_class_bytes_bound_even_with_higher_class_limit(self):
+        old = m.MAX_CLASS_BYTES
+        self.addCleanup(setattr, m, 'MAX_CLASS_BYTES', old)
+        data = fake_class('same')
+        m.MAX_CLASS_BYTES = len(data)
+        self.create([('a.class', data), ('b.class', data)])
+        result = m.inspect(self.jar, max_classes=100)
+        self.assertEqual(result['class_scan']['attempted'], 1)
+        self.assertEqual(result['class_scan']['class_bytes_attempted'], len(data))
+        self.assertEqual(result['class_scan']['max_class_bytes'], len(data))
+        self.assertEqual(result['class_scan']['skipped_due_to_limits'], 1)
+
+    def test_cli_accepts_class_limit_and_rejects_excess(self):
+        self.create([('a.class', fake_class('a')), ('b.class', fake_class('b'))])
+        base = [sys.executable, str(ROOT / 'tools/agent/jar_audit.py'), str(self.jar), '--max-classes']
+        run = subprocess.run(base + ['2'], capture_output=True, text=True, encoding='utf-8', timeout=30)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout)['class_scan']['scanned'], 2)
+        run = subprocess.run(base + [str(m.HARD_MAX_CLASSES + 1)], capture_output=True,
+                             text=True, encoding='utf-8', timeout=30)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('Class scan limit', run.stderr)
 
     def test_provenance_and_input_containment(self):
         self.create([])

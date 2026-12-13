@@ -23,6 +23,8 @@ class ArtifactCatalogTests(unittest.TestCase):
                 self.assertTrue(artifact["path"].startswith(".cache/mod-research/artifacts/"))
                 self.assertEqual("eog-static-jar-audit/v1", artifact["inspection_schema"])
                 self.assertIsInstance(artifact["declared_dependencies"], dict)
+                self.assertIsInstance(artifact["declared_mod_versions"], dict)
+                self.assertTrue(artifact["dependency_metadata_source"].strip())
                 findings = index[artifact["record_id"]]["fresh_research"]["findings"]
                 self.assertTrue(any(f["field"] == "artifact_candidate" and
                                     f["source_url"] == artifact["source_url"] and

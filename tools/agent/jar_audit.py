@@ -28,6 +28,8 @@ MAX_CLASS = 2 * 1024 * 1024
 MAX_MIXIN_CONFIGS = 100
 MAX_MIXIN_BYTES = 32 * 1024 * 1024
 MAX_CLASSES = 500
+HARD_MAX_CLASSES = 20_000
+MAX_CLASS_BYTES = 256 * 1024 * 1024
 MAX_EVIDENCE_PER_CATEGORY = 20
 METADATA = {'META-INF/neoforge.mods.toml', 'META-INF/mods.toml', 'fabric.mod.json',
             'quilt.mod.json', 'META-INF/MANIFEST.MF'}
@@ -142,7 +144,10 @@ def class_utf8(data):
     return strings
 
 
-def inspect(path, source_url=None, record_id=None):
+def inspect(path, source_url=None, record_id=None, max_classes=None):
+    class_limit = MAX_CLASSES if max_classes is None else max_classes
+    if isinstance(class_limit, bool) or not isinstance(class_limit, int) or not 1 <= class_limit <= HARD_MAX_CLASSES:
+        raise ValueError(f'Class scan limit must be an integer between 1 and {HARD_MAX_CLASSES}')
     path = local_path(path)
     validate_url(source_url)
     before = path.stat()
@@ -151,7 +156,7 @@ def inspect(path, source_url=None, record_id=None):
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             digest.update(chunk)
     findings, errors, counters, indicators = {}, [], Counter(), defaultdict(list)
-    scanned, attempted, skipped, mixin_bytes, mixin_attempted = 0, 0, 0, 0, 0
+    scanned, attempted, skipped, class_bytes, mixin_bytes, mixin_attempted = 0, 0, 0, 0, 0, 0
     with zipfile.ZipFile(path) as archive:
         infos = archive.infolist()
         unpacked = validate_entries(infos)
@@ -197,10 +202,12 @@ def inspect(path, source_url=None, record_id=None):
                     counters['data_category:' + parts[2]] += 1
             if name.endswith('.class'):
                 counters['class_files'] += 1
-                if attempted >= MAX_CLASSES or info.file_size > MAX_CLASS:
+                if (attempted >= class_limit or info.file_size > MAX_CLASS or
+                        class_bytes + info.file_size > MAX_CLASS_BYTES):
                     skipped += 1
                     continue
                 attempted += 1
+                class_bytes += info.file_size
                 try:
                     values = class_utf8(read_limited(archive, info, MAX_CLASS))
                     scanned += 1
@@ -224,7 +231,8 @@ def inspect(path, source_url=None, record_id=None):
         'loader_metadata': findings, 'counts': dict(sorted(counters.items())),
         'indicators': dict(sorted(indicators.items())), 'errors': errors,
         'class_scan': {'attempted': attempted, 'scanned': scanned, 'skipped_due_to_limits': skipped,
-                       'order': 'lexicographic archive path', 'max_classes': MAX_CLASSES},
+                       'order': 'lexicographic archive path', 'max_classes': class_limit,
+                       'class_bytes_attempted': class_bytes, 'max_class_bytes': MAX_CLASS_BYTES},
         'limitations': [
             'Static inspection only; no code was run and compatibility or runtime behavior was not verified.',
             'Supplied source URL and record ID are not independently authenticated or matched to this artifact.',
@@ -241,9 +249,11 @@ def main():
     parser.add_argument('jar', help='Project-local JAR to inspect')
     parser.add_argument('--source-url', help='User-supplied provenance URL (not independently verified)')
     parser.add_argument('--record-id', help='User-supplied research row ID (not independently matched)')
+    parser.add_argument('--max-classes', type=int, default=None,
+                        help=f'Maximum attempted class files (default {MAX_CLASSES}, hard ceiling {HARD_MAX_CLASSES})')
     args = parser.parse_args()
     try:
-        result = inspect(args.jar, args.source_url, args.record_id)
+        result = inspect(args.jar, args.source_url, args.record_id, args.max_classes)
     except (OSError, ValueError, zipfile.BadZipFile, NotImplementedError) as exc:
         print('ERROR: ' + str(exc), file=sys.stderr)
         return 1
