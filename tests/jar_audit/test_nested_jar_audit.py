@@ -63,6 +63,12 @@ class NestedAuditTests(unittest.TestCase):
         self.assertEqual(result['nested'][0]['duplicate_documentation_entries'], {'META-INF/LICENSE.txt': 2})
         self.assertFalse(result['scan_incomplete'])
 
+    def test_native_bundle_is_visible_and_marks_scan_incomplete(self):
+        inner = archive([('natives/lib/package.zip.l4z', b'uninspected')])
+        result = audit.inspect_parent(self.row(archive([('inner.jar', inner)])))
+        self.assertEqual(result['nested'][0]['uninspected_native_bundles'], ['natives/lib/package.zip.l4z'])
+        self.assertTrue(result['scan_incomplete'])
+
     def test_invalid_nested_archive_is_not_silent(self):
         result = audit.inspect_parent(self.row(archive([('bad.jar',b'not a jar')])))
         self.assertTrue(result['scan_incomplete']); self.assertTrue(result['nested'][0]['errors'])
@@ -71,6 +77,14 @@ class NestedAuditTests(unittest.TestCase):
         row = self.row(archive([('inner.jar',archive([('file',b'x')]))]))
         with patch.object(audit,'MAX_NESTED',1): result = audit.inspect_parent(row)
         self.assertTrue(result['scan_incomplete']); self.assertIsNone(result['nested'][0]['sha256'])
+
+    def test_nested_class_budget_reports_skipped_classes(self):
+        fake = b'\xca\xfe\xba\xbe\x00\x00\x00\x41\x00\x01'
+        row = self.row(archive([('one.jar', archive([('A.class', fake), ('B.class', fake)]))]))
+        with patch.object(audit, 'MAX_CLASSES', 1): result = audit.inspect_parent(row)
+        scan = result['nested'][0]['class_scan']
+        self.assertEqual(scan['scanned'], 1); self.assertEqual(scan['skipped_due_to_limits'], 1)
+        self.assertTrue(result['scan_incomplete'])
 
     def test_second_level_archive_is_not_claimed_inspected(self):
         row = self.row(archive([('one.jar',archive([('two.jar',archive([]))]))]))

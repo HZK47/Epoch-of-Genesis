@@ -93,6 +93,16 @@ versionRange="[21.1,)"
         self.create([('x/Same.class', b'a'), ('x/Same.class', b'b')])
         with self.assertRaisesRegex(ValueError, 'colliding'): m.inspect(self.jar)
 
+    def test_native_bundle_exception_is_narrow_and_uninspected(self):
+        info = zipfile.ZipInfo('natives/library/package.zip.l4z')
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'other/package.zip.l4z'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([('natives/library/package.zip.l4z', b'not read')])
+        result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_native_bundles'], ['natives/library/package.zip.l4z'])
+
     def test_malformed_class_is_reported_not_executed(self):
         self.create([('META-INF/mods.toml', b'not valid = [toml'), ('Bad.class', b'not a class')])
         result = m.inspect(self.jar)

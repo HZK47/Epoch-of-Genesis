@@ -71,6 +71,11 @@ def validate_url(value):
     return value
 
 
+def is_native_bundle(name):
+    """A narrowly identified native bundle is listed, never read or extracted."""
+    return name.startswith('natives/') and name.endswith('.zip.l4z')
+
+
 def validate_entries(infos):
     if len(infos) > MAX_ENTRIES:
         raise ValueError('Archive has too many entries')
@@ -96,7 +101,8 @@ def validate_entries(infos):
         if total > MAX_TOTAL_UNPACKED:
             raise ValueError('Archive exceeds total expanded-size limit')
         if info.file_size > MAX_METADATA and not (name.endswith('.class') or name.endswith('.jar') or
-                                                   name.startswith(('assets/', 'data/'))):
+                                                   name.startswith(('assets/', 'data/')) or
+                                                   is_native_bundle(name)):
             raise ValueError('Archive member exceeds safe inspection limit')
         if info.file_size > 1024 * 1024 and info.file_size > max(1, info.compress_size) * MAX_RATIO:
             raise ValueError('Archive entry exceeds expansion-ratio limit')
@@ -200,6 +206,8 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
                 indicators['access_transformers_or_wideners'].append(name)
             if name.endswith('.jar'):
                 indicators['nested_archives'].append(name)
+            if is_native_bundle(name):
+                indicators['uninspected_native_bundles'].append(name)
             if name.startswith('assets/'):
                 counters['asset_files'] += 1
             if name.startswith('data/'):
@@ -248,6 +256,7 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
             'Bytecode categories are bounded lexical constant-pool clues; references need not be reachable or incompatible.',
             'Only bounded sets of class files and mixin configurations are inspected; nested archives are not traversed.',
             'Resource counts are archive entries, not a complete runtime registry.',
+            'Listed native .zip.l4z bundles are not read, decompressed, or inspected.',
             'Repeated exact META-INF/LICENSE.txt or META-INF/NOTICE.txt paths are reported but not read; ZIP readers may handle duplicates differently.',
         ],
     }

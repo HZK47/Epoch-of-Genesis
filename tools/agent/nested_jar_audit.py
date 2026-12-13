@@ -26,7 +26,7 @@ MAX_PARENT_NESTED = 256 * 1024 * 1024
 MAX_MEMBERS = 256
 MAX_INNER_ENTRIES = 25000
 MAX_INNER_EXPANDED = 512 * 1024 * 1024
-MAX_CLASSES = 500
+MAX_CLASSES = 1200
 MAX_CLASS_BYTES = 64 * 1024 * 1024
 MAX_DECLARATIONS = 5000
 
@@ -73,7 +73,7 @@ def inspect_parent(row):
         for number, member in enumerate(members):
             entry = {'path':member.filename, 'size_bytes':member.file_size,
                      'declaration':declarations.get(member.filename), 'sha256':None,
-                     'metadata':{}, 'class_scan':None, 'nested_archives':[], 'errors':[]}
+                     'metadata':{}, 'class_scan':None, 'nested_archives':[], 'uninspected_native_bundles':[], 'errors':[]}
             result['nested'].append(entry)
             if number >= MAX_MEMBERS or member.file_size > MAX_NESTED or total + member.file_size > MAX_PARENT_NESTED:
                 entry['errors'].append('Nested archive skipped due to resource limits')
@@ -103,6 +103,7 @@ def inspect_parent(row):
                             except (ValueError, UnicodeError, zipfile.BadZipFile, RecursionError) as exc:
                                 entry['errors'].append(name + ': ' + str(exc)); result['scan_incomplete'] = True
                         if name.lower().endswith('.jar'): entry['nested_archives'].append(name)
+                        if jar_audit.is_native_bundle(name): entry['uninspected_native_bundles'].append(name)
                         if not name.endswith('.class'): continue
                         if attempted >= MAX_CLASSES or info.file_size > jar_audit.MAX_CLASS or used + info.file_size > MAX_CLASS_BYTES:
                             skipped += 1; continue
@@ -116,7 +117,7 @@ def inspect_parent(row):
                     entry['class_scan'] = {'attempted':attempted,'scanned':scanned,'skipped_due_to_limits':skipped,
                                            'class_bytes_attempted':used,'max_classes':MAX_CLASSES,
                                            'max_class_bytes':MAX_CLASS_BYTES,'signal_counts':dict(sorted(counts.items()))}
-                    if skipped or entry['nested_archives']: result['scan_incomplete'] = True
+                    if skipped or entry['nested_archives'] or entry['uninspected_native_bundles']: result['scan_incomplete'] = True
             except (ValueError, OSError, zipfile.BadZipFile, NotImplementedError) as exc:
                 entry['errors'].append(str(exc)); result['scan_incomplete'] = True
     after = path.stat()
