@@ -45,6 +45,7 @@ def inspect_parent(row):
     with zipfile.ZipFile(path) as outer:
         infos = outer.infolist()
         jar_audit.validate_entries(infos)
+        result['duplicate_documentation_entries'] = jar_audit.duplicate_documentation(infos)
         files = {x.filename: x for x in infos}
         declarations = {}
         declaration_path = 'META-INF/jarjar/metadata.json'
@@ -85,6 +86,7 @@ def inspect_parent(row):
                 with zipfile.ZipFile(io.BytesIO(raw)) as inner:
                     inner_infos = inner.infolist()
                     expanded = jar_audit.validate_entries(inner_infos)
+                    entry['duplicate_documentation_entries'] = jar_audit.duplicate_documentation(inner_infos)
                     if len(inner_infos) > MAX_INNER_ENTRIES or expanded > MAX_INNER_EXPANDED:
                         raise ValueError('Nested archive exceeds inner limits')
                     counts = Counter(); scanned = attempted = skipped = used = 0

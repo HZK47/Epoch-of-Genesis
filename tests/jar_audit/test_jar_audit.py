@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,9 +29,11 @@ class JarAuditTests(unittest.TestCase):
         self.jar = Path(self.temp.name) / 'fixture.jar'
 
     def create(self, entries):
-        with zipfile.ZipFile(self.jar, 'w', zipfile.ZIP_DEFLATED) as out:
-            for name, data in entries:
-                out.writestr(name, data)
+        with warnings.catch_warnings():
+            warnings.filterwarnings('ignore', message='Duplicate name:.*', category=UserWarning)
+            with zipfile.ZipFile(self.jar, 'w', zipfile.ZIP_DEFLATED) as out:
+                for name, data in entries:
+                    out.writestr(name, data)
 
     def test_metadata_dependencies_signals_and_hash(self):
         self.create([
@@ -73,6 +76,21 @@ versionRange="[21.1,)"
         entry.filename = 'foo\\bar'
         with self.assertRaisesRegex(ValueError, 'Unsafe'): m.validate_entries([entry])
         self.create([('x/Thing.class', b'a'), ('x/thing.class', b'b')])
+        with self.assertRaisesRegex(ValueError, 'colliding'): m.inspect(self.jar)
+
+    def test_duplicate_documentation_is_reported_without_accepting_ambiguous_code(self):
+        self.create([('META-INF/LICENSE.txt', 'first'), ('META-INF/LICENSE.txt', 'second'),
+                     ('META-INF/NOTICE.txt', 'notice'), ('META-INF/NOTICE.txt', 'other'),
+                     ('example/Good.class', fake_class('java/lang/Object'))])
+        result = m.inspect(self.jar)
+        self.assertEqual(result['archive']['duplicate_documentation_entries'],
+                         {'META-INF/LICENSE.txt': 2, 'META-INF/NOTICE.txt': 2})
+        self.assertEqual(result['class_scan']['scanned'], 1)
+        self.create([('META-INF/LICENSE.txt', 'a'), ('META-INF/license.txt', 'b')])
+        with self.assertRaisesRegex(ValueError, 'colliding'): m.inspect(self.jar)
+        self.create([('META-INF/neoforge.mods.toml', 'a'), ('META-INF/neoforge.mods.toml', 'b')])
+        with self.assertRaisesRegex(ValueError, 'colliding'): m.inspect(self.jar)
+        self.create([('x/Same.class', b'a'), ('x/Same.class', b'b')])
         with self.assertRaisesRegex(ValueError, 'colliding'): m.inspect(self.jar)
 
     def test_malformed_class_is_reported_not_executed(self):

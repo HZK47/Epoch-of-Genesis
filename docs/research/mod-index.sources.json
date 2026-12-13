@@ -92,7 +92,7 @@
     "matching_policy": "Case-sensitive literal whole-name text match; only names unique by exact and casefold comparison and containing at least five alphanumeric characters are eligible."
   },
   "research_overlay": {
-    "attempt_count": 1930,
+    "attempt_count": 2100,
     "by_research_list": {
       "excluded": {
         "attempt_count": 637,
@@ -107,40 +107,40 @@
         }
       },
       "manifest": {
-        "attempt_count": 1133,
-        "finding_count": 1545,
+        "attempt_count": 1243,
+        "finding_count": 1690,
         "records": 1378,
         "status_counts": {
           "blocked": 0,
           "failed": 0,
-          "in_progress": 926,
-          "pending": 452,
+          "in_progress": 1018,
+          "pending": 360,
           "researched": 0
         }
       },
       "reserve": {
-        "attempt_count": 160,
-        "finding_count": 231,
+        "attempt_count": 220,
+        "finding_count": 291,
         "records": 219,
         "status_counts": {
           "blocked": 0,
           "failed": 0,
-          "in_progress": 149,
-          "pending": 70,
+          "in_progress": 209,
+          "pending": 10,
           "researched": 0
         }
       }
     },
-    "finding_count": 2446,
+    "finding_count": 2651,
     "interpretation": "New source-cited observations remain scoped claims; researched does not mean exhaustive. Failed requires ten distinct definitive negative leads and no success.",
     "path": "docs/research/research-findings.jsonl",
-    "records_with_research": 1694,
-    "sha256_lf_canonical": "c524571ca0723fc53d5a383231a94cbb90850e8eb73162dd88d50816174c50c5",
+    "records_with_research": 1846,
+    "sha256_lf_canonical": "0768146e2a63088bd638b0a1da5272984e17ca16daad3d721b224edae15b1c19",
     "status_counts_including_pending": {
       "blocked": 0,
       "failed": 0,
-      "in_progress": 1694,
-      "pending": 522,
+      "in_progress": 1846,
+      "pending": 370,
       "researched": 0
     }
   },

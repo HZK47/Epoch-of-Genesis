@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import warnings
 from unittest.mock import patch
 import zipfile
 
@@ -53,6 +54,14 @@ class NestedAuditTests(unittest.TestCase):
         row = self.row(archive([('META-INF/jarjar/metadata.json', b'[]')]))
         result = audit.inspect_parent(row)
         self.assertTrue(result['scan_incomplete']); self.assertTrue(result['declaration_errors'])
+
+    def test_duplicate_documentation_inside_nested_archive_is_reported(self):
+        with warnings.catch_warnings():
+            warnings.filterwarnings('ignore', message='Duplicate name:.*', category=UserWarning)
+            inner = archive([('META-INF/LICENSE.txt', b'first'), ('META-INF/LICENSE.txt', b'second')])
+        result = audit.inspect_parent(self.row(archive([('inner.jar', inner)])))
+        self.assertEqual(result['nested'][0]['duplicate_documentation_entries'], {'META-INF/LICENSE.txt': 2})
+        self.assertFalse(result['scan_incomplete'])
 
     def test_invalid_nested_archive_is_not_silent(self):
         result = audit.inspect_parent(self.row(archive([('bad.jar',b'not a jar')])))

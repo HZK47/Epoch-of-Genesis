@@ -31,6 +31,7 @@ MAX_CLASSES = 500
 HARD_MAX_CLASSES = 20_000
 MAX_CLASS_BYTES = 256 * 1024 * 1024
 MAX_EVIDENCE_PER_CATEGORY = 20
+DUPLICATE_DOCUMENTATION = {'META-INF/LICENSE.txt', 'META-INF/NOTICE.txt'}
 METADATA = {'META-INF/neoforge.mods.toml', 'META-INF/mods.toml', 'fabric.mod.json',
             'quilt.mod.json', 'META-INF/MANIFEST.MF'}
 # Constant-pool references indicate possible interaction only; they are not
@@ -74,7 +75,7 @@ def validate_entries(infos):
     if len(infos) > MAX_ENTRIES:
         raise ValueError('Archive has too many entries')
     total = 0
-    names = set()
+    names = {}
     for info in infos:
         name = info.filename
         path = PurePosixPath(name)
@@ -83,9 +84,9 @@ def validate_entries(infos):
                 (path.parts and ':' in path.parts[0])):
             raise ValueError('Unsafe archive member path')
         key = name.casefold()
-        if key in names:
+        if key in names and not (name in DUPLICATE_DOCUMENTATION and names[key] == name):
             raise ValueError('Archive has duplicate or case-colliding paths')
-        names.add(key)
+        names[key] = name
         mode = (info.external_attr >> 16) & 0xffff
         if stat.S_ISLNK(mode):
             raise ValueError('Archive contains a symbolic link')
@@ -100,6 +101,12 @@ def validate_entries(infos):
         if info.file_size > 1024 * 1024 and info.file_size > max(1, info.compress_size) * MAX_RATIO:
             raise ValueError('Archive entry exceeds expansion-ratio limit')
     return total
+
+
+def duplicate_documentation(infos):
+    """Report only the two allowed exact documentation names; no extraction."""
+    counts = Counter(info.filename for info in infos if info.filename in DUPLICATE_DOCUMENTATION)
+    return {name: count for name, count in sorted(counts.items()) if count > 1}
 
 
 def read_limited(archive, info, limit):
@@ -227,7 +234,8 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
         'artifact': {'path': path.relative_to(ROOT).as_posix(), 'size_bytes': path.stat().st_size,
                      'sha256': digest.hexdigest(), 'source_url_supplied': source_url,
                      'record_id_supplied': record_id},
-        'archive': {'entries': len(infos), 'declared_uncompressed_bytes': unpacked},
+        'archive': {'entries': len(infos), 'declared_uncompressed_bytes': unpacked,
+                    'duplicate_documentation_entries': duplicate_documentation(infos)},
         'loader_metadata': findings, 'counts': dict(sorted(counters.items())),
         'indicators': dict(sorted(indicators.items())), 'errors': errors,
         'class_scan': {'attempted': attempted, 'scanned': scanned, 'skipped_due_to_limits': skipped,
@@ -240,6 +248,7 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
             'Bytecode categories are bounded lexical constant-pool clues; references need not be reachable or incompatible.',
             'Only bounded sets of class files and mixin configurations are inspected; nested archives are not traversed.',
             'Resource counts are archive entries, not a complete runtime registry.',
+            'Repeated exact META-INF/LICENSE.txt or META-INF/NOTICE.txt paths are reported but not read; ZIP readers may handle duplicates differently.',
         ],
     }
 
