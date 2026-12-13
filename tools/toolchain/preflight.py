@@ -22,8 +22,8 @@ def check(name, function):
     except Exception as exc:
         results.append({'check': name, 'status': 'FAIL', 'detail': str(exc)})
 
-def command(args, cwd=ROOT, timeout=25):
-    p = subprocess.run(args, cwd=cwd, text=True, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)
+def command(args, cwd=ROOT, timeout=25, env=None):
+    p = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)
     if p.returncode:
         raise RuntimeError('exit ' + str(p.returncode) + ': ' + (p.stdout + p.stderr)[-1500:])
     return (p.stdout + p.stderr).strip().splitlines()[0]
@@ -42,6 +42,19 @@ def file_hash(path, expected):
         raise RuntimeError('SHA-256 mismatch: ' + str(path))
     return got
 
+def go_environment():
+    env = os.environ.copy()
+    env['APPDATA'] = str(ROOT / '.tools/go-appdata')
+    Path(env['APPDATA']).mkdir(parents=True, exist_ok=True)
+    return env
+
+def go_telemetry_path():
+    value = command([str(ROOT/'.tools/go/bin/go.exe'), 'env', 'GOTELEMETRYDIR'], env=go_environment())
+    actual = Path(value).resolve()
+    if not actual.is_relative_to((ROOT/'.tools/go-appdata').resolve()):
+        raise RuntimeError('Go telemetry is outside the project-local Go configuration')
+    return str(actual.relative_to(ROOT))
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true', help='Resolve and run build checks; network may be required')
@@ -53,7 +66,8 @@ def main():
     check('Git', lambda: command(['git', '--version']))
     check('Claude Code CLI', lambda: command(['claude', '--version']))
     check('JDK 21', lambda: java_version())
-    check('Go', lambda: version_check([str(ROOT/'.tools/go/bin/go.exe'), 'version'], LOCK['go']['version']))
+    check('Go', lambda: version_check([str(ROOT/'.tools/go/bin/go.exe'), 'version'], LOCK['go']['version'], env=go_environment()))
+    check('Go telemetry containment', go_telemetry_path)
     check('Packwiz', lambda: command([str(ROOT/'.tools/bin/packwiz.exe'), '--help']))
     installer = LOCK['packwiz_installer_bootstrap']
     check('Packwiz installer bootstrap archive', lambda: file_hash(ROOT/'.tools/bin'/installer['filename'],installer['sha256']))
@@ -84,8 +98,8 @@ def main():
     print('Evidence:', output.relative_to(ROOT))
     return 0 if all(r['status']=='PASS' for r in results) else 1
 
-def version_check(args, expected):
-    result=command(args)
+def version_check(args, expected, env=None):
+    result=command(args, env=env)
     if expected not in result: raise RuntimeError('expected '+expected+'; got '+result)
     return result
 

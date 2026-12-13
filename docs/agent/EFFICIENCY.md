@@ -21,3 +21,7 @@ Use `docs/agent/TOOLCHAIN.md` and the generated root-local preflight. Consult th
 
 ## Pixel workflow
 Original native-grid source can be edited as palette-and-row JSON and rendered or previewed with `tools/agent/pixel_workflow.py`; see the texture skill. Fixture generation is not aesthetic approval. Animation metadata checks do not verify game rendering or model resolution.
+
+## Bootstrap observations — 2026-12-13
+
+The first index covered 69 files and 11,404 chunks in 6.357 s; the unchanged refresh took 0.658 s with no changed files. A filtered PKG-001 response contained 1,474 characters. Later integration indexing covered 88 files and 11,461 chunks, with a 0.11 s unchanged refresh. These are host-specific measurements, not tokens or speedup claims; no comparable token-usage telemetry was available. `ONBOARDING.md` records the bootstrap lead's source hashes, not a successor's reading. The tested bootstrap checkpoint and final gate evidence are in `NOTEBOOK.md` and `READINESS.md`.

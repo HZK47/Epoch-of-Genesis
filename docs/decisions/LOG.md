@@ -32,3 +32,7 @@ Provenance: explicit owner decision in this conversation; not agent defaults. No
 | OD-009 | English only for this scope; `en_us` only, externalized localization keys, `pt_br` deferred; OD-008 second-language portion superseded | Q-010 (answered), LOC-001 (decision recorded only), live governance and historical snapshot notices |
 
 The 14 remaining original questions retain delegated defaults. No new mod is approved or removed by this update; no benchmark is marked passed. Review each implementation decision with actual evidence and record deviations separately.
+
+## Owner visual direction — 2026-12-13
+
+The owner requested two selectable appearances: a distinct, original EOG resource-pack look with eventual coverage of all game items, and the original installed appearance as fallback. The later warm copper ingot image governs EOG direction where it conflicts with the earlier gray example; the supplied Minecraft texture repository is a visual reference, not a redistribution license. The complete item registry, actual assets, pack priority and client acceptance remain unverified. See `skills/eog-textures/STYLE_GUIDE.md`; no gameplay assets were implemented during bootstrap.

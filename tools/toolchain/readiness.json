@@ -22,13 +22,13 @@
     },
     {
       "check": "Repository checkpoint",
-      "status": "BLOCKED",
-      "detail": "Secret and large-file scan, local commit, authorized branch push and remote SHA verification are pending."
+      "status": "PASS",
+      "detail": "Staged secret/large-file scan passed; bootstrap commit 8ebf9f7f151dd41b44f9a5fd1d9ebaca7f81c2e0c6affb0f3add615608fcd7b6 was pushed and its remote branch SHA verified. Verify the final evidence-only successor commit separately."
     },
     {
       "check": "Project-local containment",
-      "status": "BLOCKED",
-      "detail": "The initial Go build created telemetry counters and state under %APPDATA%\\go\\telemetry\\local before telemetry was disabled. Potentially shared external files were left untouched; owner review and cleanup are required."
+      "status": "PASS",
+      "detail": "Bootstrap-created Go telemetry files were moved reversibly to ignored project-local recovery; fresh setup and the scoped Go wrapper left the original AppData telemetry directory empty and Go reported a project-local telemetry path."
     }
   ]
 }

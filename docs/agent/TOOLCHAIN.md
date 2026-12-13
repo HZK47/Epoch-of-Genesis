@@ -23,3 +23,5 @@ python -m unittest discover -s tests/validation -v
 ```
 
 The preflight returns nonzero while a required check in `tools/toolchain/readiness.json` is not PASS; update that ledger only with observed evidence recorded in `READINESS.md`. A zero result for the commands currently automated does not independently certify all other checks. When the gate passes, the owner may start Claude using `pwsh -NoProfile -File .\tools\toolchain\start-claude.ps1`. The launcher runs full preflight, which may access the network; it was not used to start an interactive session. No gameplay, Minecraft runtime, releases or unselected mod inventory are installed by this setup.
+
+Go is exposed by `tools/toolchain/go.cmd`, which overrides `APPDATA` only for the Go child and stores telemetry under `.tools/go-appdata`. Do not invoke `.tools/go/bin/go.exe` directly; activation leaves the calling shell's `APPDATA` and credentials unchanged.

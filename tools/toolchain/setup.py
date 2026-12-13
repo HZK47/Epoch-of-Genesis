@@ -74,21 +74,26 @@ def main():
         download(go['url'], archive, go['sha256'])
         extract_go(archive)
     env = os.environ.copy()
-    env.update({'GOPATH': str(TOOLS / 'gopath'), 'GOMODCACHE': str(TOOLS / 'gomodcache'), 'GOCACHE': str(TOOLS / 'gocache'), 'GOBIN': str(TOOLS / 'bin'), 'GOTOOLCHAIN':'local', 'GOTELEMETRY':'off', 'GOENV':'off', 'PIP_CONFIG_FILE':os.devnull, 'PIP_NO_INPUT':'1', 'PIP_DISABLE_PIP_VERSION_CHECK':'1', 'TEMP':str(ROOT / '.tmp'), 'TMP':str(ROOT / '.tmp')})
+    env.update({'GOPATH': str(TOOLS / 'gopath'), 'GOMODCACHE': str(TOOLS / 'gomodcache'), 'GOCACHE': str(TOOLS / 'gocache'), 'GOBIN': str(TOOLS / 'bin'), 'GOTOOLCHAIN':'local', 'GOENV':'off', 'PIP_CONFIG_FILE':os.devnull, 'PIP_NO_INPUT':'1', 'PIP_DISABLE_PIP_VERSION_CHECK':'1', 'TEMP':str(ROOT / '.tmp'), 'TMP':str(ROOT / '.tmp')})
     Path(env['TEMP']).mkdir(exist_ok=True)
     Path(env['GOBIN']).mkdir(parents=True,exist_ok=True)
-    version = subprocess.run([str(GO), 'version'], env=env, text=True, capture_output=True, timeout=20, check=True).stdout.strip()
+    # Go uses APPDATA for Windows telemetry, independently of GOTELEMETRY.
+    # Scope this override only to Go processes; preserve credentials for all others.
+    go_env = env.copy()
+    go_env['APPDATA'] = str(TOOLS / 'go-appdata')
+    Path(go_env['APPDATA']).mkdir(parents=True, exist_ok=True)
+    version = subprocess.run([str(GO), 'version'], env=go_env, text=True, capture_output=True, timeout=20, check=True).stdout.strip()
     if go['version'] not in version:
         raise RuntimeError('Unexpected Go version: ' + version)
     print(version, flush=True)
     expected = LOCK['packwiz']['commit']
     usable = False
     if PACKWIZ.exists():
-        probe = subprocess.run([str(GO), 'version', '-m', str(PACKWIZ)], env=env, text=True, capture_output=True, timeout=20)
+        probe = subprocess.run([str(GO), 'version', '-m', str(PACKWIZ)], env=go_env, text=True, capture_output=True, timeout=20)
         usable = expected[:12] in probe.stdout
     if not usable:
         print('Building pinned Packwiz; Go verifies module sums.', flush=True)
-        run_build([str(GO), 'install', 'github.com/packwiz/packwiz@' + expected], env)
+        run_build([str(GO), 'install', 'github.com/packwiz/packwiz@' + expected], go_env)
     subprocess.run([str(PACKWIZ), '--help'], env=env, cwd=ROOT, timeout=20, check=True, stdout=subprocess.DEVNULL)
     for item in ('packwiz_installer_bootstrap', 'packwiz_installer'):
         installer = LOCK[item]
