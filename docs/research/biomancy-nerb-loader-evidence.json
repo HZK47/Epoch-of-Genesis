@@ -1,0 +1,49 @@
+{
+  "biomancy_nerb_declaration": {
+    "modId": "nerb",
+    "ordering": "NONE",
+    "reason": "Biomancy is not compatible with Not Enough Recipe Book (NERB). Please replace NERB with ORB.",
+    "side": "BOTH",
+    "type": "incompatible",
+    "versionRange": "[0,)"
+  },
+  "bytecode_anchors": [
+    "sort checks incompatibilities before normal sort and calls buildErrorMessages",
+    "INCOMPATIBLE type check",
+    "candidate-present check and modVersionNotContained",
+    "VersionSupportMatrix and Maven containsVersion",
+    "incompatible issue error includes reason"
+  ],
+  "candidates": {
+    "biomancy": {
+      "declared_version": "2.9.11.2",
+      "record_id": "manifest:000574",
+      "sha256": "22b43944ded8bf13fed902e4a3cca6c2bd50bc3c175648ba2899444a4440e81a"
+    },
+    "nerb": {
+      "declared_version": "0.6.2.1+1.21.1",
+      "record_id": "manifest:001222",
+      "sha256": "a6678f2fb2edbc0bd7434d2dbe69710804ffbad5d6ad38edf1ec8845df0405f1"
+    }
+  },
+  "limitations": [
+    "Version and ID matching assumes these two candidates are discovered together on an applicable side, and no FML override removes the dependency.",
+    "The browsed source commit is not proven to be the exact build source for the pinned loader JAR; anchored bytecode is from the exact pinned JAR.",
+    "The bytecode anchors and Maven checks are not a launched-loader integration test, and do not establish mod selection, actual pack startup or gameplay compatibility."
+  ],
+  "loader": {
+    "fml_version": "4.0.45",
+    "maven_version": "3.8.5",
+    "neoforge_pom_version": "21.1.268",
+    "sha256": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4"
+  },
+  "maven_range_checks": [
+    "actual\ttrue",
+    "negative_control\tfalse",
+    "positive_control\ttrue"
+  ],
+  "probe_sha256_lf": "2d48048b7e0fb58fbb91f853439796e47fbb39c3b374c447a92043f1e7af17c9",
+  "schema": "eog-biomancy-nerb-loader/v1",
+  "scope": "Exact hashed candidate metadata, Maven checks and static bytecode anchors from the pinned FML loader only. No Minecraft or mod code loaded or executed.",
+  "source_revision": "44982c69cddbb01b27318dfcac0b3c707b3e94a9"
+}
