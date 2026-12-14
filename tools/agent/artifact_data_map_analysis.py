@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import zipfile
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -33,7 +34,9 @@ def unique_pairs(pairs):
     return result
 
 
-def read_map(row, name):
+def read_map(row, name, policy=None):
+    policy = policy if policy is not None else artifact_rights.load_policy()
+    artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     with path.open('rb') as handle:
         actual = hashlib.file_digest(handle, 'sha256').hexdigest()
@@ -65,6 +68,7 @@ def read_map(row, name):
 
 
 def build(overlaps, catalog):
+    policy = artifact_rights.load_policy(catalog)
     lookup = {(r['record_id'], r['sha256']): r for r in catalog}
     if len(lookup) != len(catalog):
         raise ValueError('Duplicate catalog identity')
@@ -80,7 +84,7 @@ def build(overlaps, catalog):
         for part in sorted(parts, key=lambda p: (p['record_id'], p['sha256'])):
             item = {k: part[k] for k in ('record_id', 'sha256', 'source_url')}
             try:
-                parsed = read_map(lookup[(item['record_id'], item['sha256'])], name)
+                parsed = read_map(lookup[(item['record_id'], item['sha256'])], name, policy)
                 values = parsed.pop('values')
                 if observations + len(values) > MAX_OBSERVATIONS:
                     raise ValueError('Aggregate data map value observation limit exceeded')
@@ -138,6 +142,8 @@ def main():
         catalog = [json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
         overlaps = [json.loads(x) for x in OVERLAPS.read_text(encoding='utf-8').splitlines() if x]
         rows = build(overlaps, catalog)
+        held = artifact_rights.held_refs(catalog, artifact_rights.load_policy(catalog))
+        rows.insert(0, {'type':'rights_hold_coverage', 'scan_incomplete':bool(held), 'rights_hold_skipped':held})
         content = ''.join(canonical(row) + '\n' for row in rows)
         if args.write:
             OUTPUT.write_text(content, encoding='utf-8', newline='\n')

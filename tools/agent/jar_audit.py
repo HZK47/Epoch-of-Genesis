@@ -52,6 +52,8 @@ SIGNALS = {
 
 
 def local_path(value):
+    import artifact_rights
+    artifact_rights.assert_named_path_allowed(value)
     path = (ROOT / value).resolve()
     if not path.is_relative_to(ROOT):
         raise ValueError('JAR must be inside the project folder')

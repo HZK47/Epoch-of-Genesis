@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 import zipfile
 import jar_audit
+import artifact_rights
 
 ROOT=Path(__file__).resolve().parents[2]
 CATALOG=ROOT/'docs/research/artifact-catalog.jsonl'
@@ -26,7 +27,9 @@ def reject_constant(value):
     raise ValueError('Nonstandard JSON constant: '+value)
 
 
-def checked_path(row, cache):
+def checked_path(row, cache, policy=None):
+    policy=policy if policy is not None else artifact_rights.load_policy()
+    artifact_rights.assert_allowed(row,policy)
     key=(row['record_id'],row['sha256']);path=jar_audit.local_path(row['path']);stat=path.stat()
     stamp=(stat.st_size,stat.st_mtime_ns)
     if key not in cache:
@@ -38,8 +41,8 @@ def checked_path(row, cache):
     return path,stamp
 
 
-def read_recipe(row,name,cache):
-    path,stamp=checked_path(row,cache)
+def read_recipe(row,name,cache,policy=None):
+    path,stamp=checked_path(row,cache,policy)
     with zipfile.ZipFile(path) as z:
         matches=[i for i in z.infolist() if i.filename==name]
         if len(matches)!=1:raise ValueError('Recipe path is missing or ambiguous')
@@ -62,6 +65,7 @@ def read_recipe(row,name,cache):
 
 
 def build(overlaps,catalog):
+    policy=artifact_rights.load_policy(catalog)
     lookup={(r['record_id'],r['sha256']):r for r in catalog}
     if len(lookup)!=len(catalog):raise ValueError('Duplicate catalog identity')
     selected=[]
@@ -74,7 +78,7 @@ def build(overlaps,catalog):
         participants=[]
         for item in row['participants'][:MAX_PARTICIPANTS]:
             r={k:item[k] for k in ('record_id','sha256','source_url')}
-            try:r['recipe']=read_recipe(lookup[(r['record_id'],r['sha256'])],row['path'],cache)
+            try:r['recipe']=read_recipe(lookup[(r['record_id'],r['sha256'])],row['path'],cache,policy)
             except (KeyError,ValueError,OSError,UnicodeError,zipfile.BadZipFile,RecursionError) as exc:r['error']=str(exc)
             participants.append(r)
         hashes={x['recipe']['canonical_sha256'] for x in participants if 'recipe' in x}
@@ -83,6 +87,8 @@ def build(overlaps,catalog):
         out.append({'type':'recipe_overlap','path':row['path'],'raw_relation':row['byte_relation'],'structural_relation':relation,
                     'participants':participants,'participants_skipped':max(0,len(row['participants'])-MAX_PARTICIPANTS),
                     'scope':'Static strict-JSON comparison of exact candidates; different content is not proof of conflict. Conditions, data-pack precedence, dynamic recipes and runtime are unverified.'})
+    out[0]['rights_hold_skipped']=artifact_rights.held_refs(catalog,policy)
+    out[0]['scan_incomplete']=bool(out[0]['rights_hold_skipped'] or out[0]['skipped_due_to_path_limit'])
     return out
 
 

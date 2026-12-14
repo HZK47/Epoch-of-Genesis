@@ -1,0 +1,26 @@
+{
+  "reason": "Creator AI-use terms and exact-release applicability require review; Incendium Legacy identity and rights are uncertain.",
+  "record_ids": [
+    "excluded:000161",
+    "manifest:000176",
+    "manifest:000180",
+    "manifest:001146",
+    "manifest:001154",
+    "manifest:001155"
+  ],
+  "schema": "eog-artifact-rights-hold/v1",
+  "sha256": [
+    "226d8cb187e0d4fb75571db017c0abb26176aec16586c337a1b5620f3805a372",
+    "285a4f69fe2391f2175f7fc9316d727a39c79bdd214923c59284d569bce656f4",
+    "8749c6fdda659335e50116c18e012cdf8699b3789859c82559af2c6f425c93ae",
+    "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546",
+    "e9079b2bb9bc2efb9b0f1244376488e41f8b50f25415094d8f03dc753cdfb131"
+  ],
+  "sources": [
+    "https://github.com/Stardust-Labs-MC/Continents",
+    "https://github.com/Stardust-Labs-MC/Terralith",
+    "https://github.com/Stardust-Labs-MC/Nullscape",
+    "https://github.com/Stardust-Labs-MC/Structory",
+    "https://github.com/Stardust-Labs-MC/Structory-Towers"
+  ]
+}

@@ -30,6 +30,9 @@ class AcquisitionBacklogTests(unittest.TestCase):
                 if row['outer_audit_errors']:
                     self.assertEqual('verified_candidate_needs_audit_review', row['status'])
                     self.assertTrue(row['outer_audit_limits'])
+                elif row['status'] == 'verified_candidate_packaging_review':
+                    self.assertTrue(row['packaging_review_reason'])
+                    self.assertTrue(any(f['field'] == 'loader_packaging_mismatch' for f in findings[row['record_id']]['findings']))
                 else:
                     self.assertEqual('verified_candidate_pending_catalog', row['status'])
 

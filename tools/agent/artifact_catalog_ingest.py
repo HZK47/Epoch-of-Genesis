@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import artifact_rights
 
 ROOT=Path(__file__).resolve().parents[2]
 CACHE=Path('.cache/mod-research/artifacts')
@@ -32,14 +33,17 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def candidate(root, receipt_file, index):
+def candidate(root, receipt_file, index, policy=None):
     root=root.resolve();receipt_file=under(root,receipt_file,CACHE)
     if receipt_file.suffix!='.json' or receipt_file.name.endswith('.audit.json'):
         raise ValueError('Expected a receipt JSON, not an audit')
     receipt=read_json(receipt_file)
     if not isinstance(receipt,dict): raise ValueError('Receipt must be an object')
+    record_id=receipt['record_id']; digest=receipt['sha256']; source=receipt['source_url']
+    if policy is None: policy=artifact_rights.load_policy([receipt])
+    artifact_rights.assert_allowed(receipt,policy)
     audit_file=under(root,receipt_file.with_name(receipt_file.stem+'.audit.json'),CACHE)
-    audit=read_json(audit_file); record_id=receipt['record_id']; digest=receipt['sha256']; source=receipt['source_url']
+    audit=read_json(audit_file)
     record=index.get(record_id)
     if not record or receipt.get('name',record['name'])!=record['name']:
         raise ValueError('Receipt identity does not match index')
@@ -100,7 +104,9 @@ def main():
         index={r['record_id']:r for r in rows}
         if len(index)!=len(rows):raise ValueError('Duplicate index identity')
         existing=[json.loads(x) for x in (ROOT/CATALOG).read_text(encoding='utf-8').splitlines() if x]
-        fresh=[candidate(ROOT,Path(x),index) for x in args.receipt];combined,added=merge(existing,fresh)
+        receipts=[read_json(under(ROOT,Path(x),CACHE)) for x in args.receipt]
+        policy=artifact_rights.load_policy(existing+receipts)
+        fresh=[candidate(ROOT,Path(x),index,policy) for x in args.receipt];combined,added=merge(existing,fresh)
         if added:
             output=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True)+'\n' for x in combined)
             tmp=None

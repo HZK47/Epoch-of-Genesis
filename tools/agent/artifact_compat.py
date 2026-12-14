@@ -6,6 +6,7 @@ from itertools import combinations
 from pathlib import Path
 import re
 import sys
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -61,6 +62,8 @@ def in_range(version, expression):
 
 
 def build(rows):
+    policy = artifact_rights.load_policy(rows)
+    rows = [row for row in rows if not artifact_rights.is_held(row, policy)]
     targets = {}
     for row in rows:
         for mod_id, version in row.get('declared_mod_versions', {}).items():
@@ -133,7 +136,10 @@ def main():
     args = parser.parse_args()
     with CATALOG.open(encoding='utf-8') as f:
         rows = [json.loads(line) for line in f if line.strip()]
-    contents = ''.join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n' for row in build(rows))
+    held = artifact_rights.held_refs(rows, artifact_rights.load_policy(rows))
+    coverage = {'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
+                'scope':'Held candidate declarations are excluded from new comparisons.'}
+    contents = ''.join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n' for row in [coverage]+build(rows))
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8').replace('\r\n','\n') != contents:
             print('Artifact comparison is missing or stale.', file=sys.stderr); return 1

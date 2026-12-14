@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 import lzma
+import re
 from pathlib import Path, PurePosixPath
 import struct
 import sys
@@ -18,6 +19,7 @@ import zipfile
 import zlib
 
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -224,6 +226,7 @@ def manifest_headers(data):
 
 
 def build(rows):
+    policy = artifact_rights.load_policy(rows)
     if len(rows) > MAX_CATALOG_ARTIFACTS:
         raise ValueError('catalog artifact count exceeds limit')
     result = []
@@ -279,6 +282,7 @@ def build(rows):
             declarations[config].append({'source': source, 'environment': environment})
 
         try:
+            artifact_rights.assert_allowed(row, policy)
             path = jar_audit.local_path(row['path'])
             jar_audit.validate_url(row.get('source_url'))
             before = path.stat()
@@ -369,9 +373,13 @@ def build(rows):
                                 config['class_counts'][field] = len(values)
                                 for class_part in values:
                                     artifact['classes_declared'] += 1
-                                    if not isinstance(class_part, str) or not class_part or class_part.startswith('.') or class_part.endswith('.') or '..' in class_part or '/' in class_part or '\\' in class_part:
-                                        issue('invalid_class_declaration', 'invalid mixin class name', config_name); continue
-                                    fqcn = (package + '.' if package else '') + class_part
+                                    if (not isinstance(class_part, str) or not class_part or '\\' in class_part
+                                            or any(not part for part in re.split(r'[./]', class_part))):
+                                        issue('invalid_class_declaration', 'unsafe or unsupported mixin class path', config_name); continue
+                                    slash_encoded = '/' in class_part
+                                    if slash_encoded:
+                                        issue('nonstandard_class_declaration', 'Slash-separated declaration resolved as an archive path only; loader interpretation is unverified', config_name)
+                                    fqcn = (package + '.' if package else '') + class_part.replace('/', '.')
                                     member = fqcn.replace('.', '/') + '.class'
                                     if not valid_zip_name(member):
                                         issue('invalid_class_declaration', 'unsafe mixin class path', config_name); continue
@@ -383,6 +391,7 @@ def build(rows):
                                            'class': fqcn, 'side': side, 'declaration_field': field,
                                            'config_declarations': sources, 'plugin': config['plugin'],
                                            'status': 'not_inspected', 'targets': []}
+                                    if slash_encoded: obs['raw_class_declaration'] = class_part
                                     observations.append(obs)
                                     budget['class_occurrences'] += 1
                                     if member not in names:
@@ -467,6 +476,7 @@ def build(rows):
                    'Nested archives, unsupported metadata, unlisted/generated mixins, missing inputs and classes, and limit-skipped data can hide targets.',
                    'Same symbol after slash-to-dot normalization is a possible overlap, not proof of a conflict or compatible mapping.',
                    'Candidate artifacts are not established as selected, installed, compatible or runtime tested.']}
+    summary['rights_hold_skipped'] = artifact_rights.held_refs(rows, policy)
     return [summary] + result + overlaps
 
 

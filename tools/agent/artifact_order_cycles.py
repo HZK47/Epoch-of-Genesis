@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import artifact_rights
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -72,6 +73,10 @@ def components(nodes, adj):
     return sorted(out)
 
 def analyze(rows, digest):
+    policy=artifact_rights.load_policy(rows)
+    held=artifact_rights.held_refs(rows,policy)
+    total_candidates=len(rows)
+    rows=[row for row in rows if not artifact_rights.is_held(row,policy)]
     counts, vertices, providers, identities = Counter(), {}, defaultdict(list), set()
     for row in rows:
         record, sha, url, mods = (row.get('record_id'), row.get('sha256'),
@@ -199,10 +204,11 @@ def analyze(rows, digest):
                       counts['unsupported_declarations'] or counts['unmatched_owner_groups'] or
                       counts['ordered_declarations_without_observed_provider'])
     summary = {'type': 'coverage', 'schema': 'eog-conditional-ordering-cycles/v1',
-               'catalog_sha256_lf_canonical': digest, 'catalog_candidates': len(rows),
+               'catalog_sha256_lf_canonical': digest, 'catalog_candidates': total_candidates,
+               'rights_hold_skipped': held,
                'candidate_mod_nodes': len(vertices), 'counts': dict(sorted(counts.items())),
                'side_specific_unique_edges': len(edges), 'cyclic_components': side_scc,
-               'cycle_witnesses': len(cycles), 'budget_used': budget, 'scan_incomplete': incomplete,
+               'cycle_witnesses': len(cycles), 'budget_used': budget, 'scan_incomplete': bool(incomplete or held),
                'limits': LIMITS, 'semantics_source': 'https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/',
                'limitations': ['Only explicit outer NeoForge metadata is considered; nested JARs and other loaders are omitted.',
                    'Candidates are unselected and include excluded and alternative entries; a cycle is not an established pack conflict.',

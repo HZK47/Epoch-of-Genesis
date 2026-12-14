@@ -10,6 +10,7 @@ import sys
 import zipfile
 import zlib
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -64,6 +65,7 @@ def _inspect_content(entry, name, data):
 
 
 def build(rows):
+    policy = artifact_rights.load_policy(rows)
     candidates = defaultdict(list)
     missing, inspected, skipped = [], [], []
     ordered = sorted(rows, key=lambda x:(x['record_id'], x['sha256']))
@@ -72,6 +74,7 @@ def build(rows):
     for r in ordered[:MAX_CATALOG_ARTIFACTS]:
         ref = {'record_id': r['record_id'], 'sha256': r['sha256'], 'source_url': r['source_url']}
         try:
+            artifact_rights.assert_allowed(r, policy)
             path = jar_audit.local_path(r['path'])
             with path.open('rb') as handle:
                 if _hash_open(handle) != r['sha256']:
@@ -162,6 +165,7 @@ def build(rows):
                         'max_catalog_artifacts':MAX_CATALOG_ARTIFACTS,'max_indexed_entries':MAX_INDEXED_ENTRIES,
                         'max_read_attempts':MAX_READ_ATTEMPTS},
               'interpretation':'Exact path overlap is not by itself a conflict. Candidate JARs are unselected and nested JARs are not inspected. An incomplete scan cannot rule out additional overlaps.'}
+    header['rights_hold_skipped'] = artifact_rights.held_refs(rows, policy)
     return [header] + result
 
 

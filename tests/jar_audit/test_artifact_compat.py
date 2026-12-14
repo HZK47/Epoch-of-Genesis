@@ -1,16 +1,19 @@
 """Conservative pairwise mod-declaration checks."""
 import importlib.util
+import hashlib
+import sys
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT / 'tools/agent'))
 spec = importlib.util.spec_from_file_location('artifact_compat', ROOT / 'tools/agent/artifact_compat.py')
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 
 def artifact(name, mod_id, version, deps=None):
-    return {'record_id': name, 'sha256': name, 'source_url': 'https://example.org/' + name,
+    return {'record_id': name, 'sha256': hashlib.sha256(name.encode()).hexdigest(), 'source_url': 'https://example.org/' + name,
             'dependency_metadata_source': 'META-INF/neoforge.mods.toml',
             'declared_mod_versions': {mod_id: version}, 'declared_dependencies': {mod_id: deps or []}}
 
@@ -79,7 +82,8 @@ class ArtifactCompatibilityTests(unittest.TestCase):
         import json
         catalog = [json.loads(x) for x in (ROOT / 'docs/research/artifact-catalog.jsonl').read_text(encoding='utf-8').splitlines()]
         report = [json.loads(x) for x in (ROOT / 'docs/research/artifact-compatibility.jsonl').read_text(encoding='utf-8').splitlines()]
-        self.assertEqual(mod.build(catalog), report)
+        self.assertEqual('rights_hold_coverage',report[0]['type'])
+        self.assertEqual(mod.build(catalog), report[1:])
 
     def test_real_ftb_alternatives_and_determinism(self):
         import json

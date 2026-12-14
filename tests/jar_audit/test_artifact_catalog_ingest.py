@@ -47,6 +47,20 @@ class IngestTests(unittest.TestCase):
     def test_external_receipt_rejected(self):
         outside=self.root/'outside.json';outside.write_text('{}',encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'under'):ingest.candidate(self.root,outside,self.index)
+    def test_rights_held_candidate_is_rejected_before_audit_or_jar_read(self):
+        policy={'record_ids':frozenset({'manifest:1'}),'sha256':frozenset(),'reason':'test hold'}
+        self.audit.unlink()
+        self.jar.unlink()
+        with self.assertRaisesRegex(ValueError,'rights review hold'):
+            ingest.candidate(self.root,self.receipt,self.index,policy)
+
+    def test_rights_held_hash_alias_is_rejected_before_audit_or_jar_read(self):
+        policy={'record_ids':frozenset(),'sha256':frozenset({self.hash}),'reason':'test hold'}
+        self.audit.unlink()
+        self.jar.unlink()
+        with self.assertRaisesRegex(ValueError,'rights review hold'):
+            ingest.candidate(self.root,self.receipt,self.index,policy)
+
     def test_missing_neoforge_metadata_requires_review(self):
         self.a['loader_metadata']={};self.write()
         with self.assertRaisesRegex(ValueError,'manual review'):ingest.candidate(self.root,self.receipt,self.index)

@@ -15,6 +15,7 @@ import zipfile
 import zlib
 import lzma
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -52,6 +53,7 @@ def scope_for(path):
 
 
 def build(rows, digest):
+    policy = artifact_rights.load_policy(rows)
     if len(rows) > LIMITS['candidates']: raise ValueError('catalog candidate limit exceeded')
     refs = set(); paths = defaultdict(list); unavailable = []; budget = Counter()
     counts = Counter(); nested_candidates = 0; nested_count = 0
@@ -62,6 +64,7 @@ def build(rows, digest):
         if identity in refs: raise ValueError('duplicate candidate identity')
         refs.add(identity)
         try:
+            artifact_rights.assert_allowed(row, policy)
             path = jar_audit.local_path(row['path']); jar_audit.validate_url(row.get('source_url'))
             before = path.stat()
             if budget['archive_bytes'] + before.st_size > LIMITS['archive_bytes_total']:
@@ -163,6 +166,7 @@ def build(rows, digest):
                     'A .class extension is not validated as a Java class. Hash matches are byte comparisons, not semantic or binary compatibility; different bytes are investigation leads, not proof of a conflict.',
                     'Loader visibility and order, relocation, shading intent, module descriptors, multi-release activation and actual runtime are unresolved.',
                     'Caps, unavailable archives, skipped reads and omitted nested JARs may hide overlaps.']}
+    coverage['rights_hold_skipped'] = artifact_rights.held_refs(rows, policy)
     return [coverage] + emitted
 
 

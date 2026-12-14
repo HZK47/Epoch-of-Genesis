@@ -15,6 +15,7 @@ import zipfile
 import zlib
 import lzma
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -46,6 +47,7 @@ def header_findings(data):
 
 
 def scan(rows, digest):
+    policy = artifact_rights.load_policy(rows)
     if len(rows) > LIMITS['catalog_candidates']:
         raise ValueError('catalog candidate limit exceeded')
     totals = Counter()
@@ -68,6 +70,7 @@ def scan(rows, digest):
                 'versioned_directory':directory_version,
                 'path_scope':'versioned_directory' if directory_version is not None and directory_version >= 9 else 'ordinary_or_unknown'})
         try:
+            artifact_rights.assert_allowed(row, policy)
             path=jar_audit.local_path(row['path'])
             jar_audit.validate_url(row.get('source_url'))
             before=path.stat()
@@ -141,6 +144,7 @@ def scan(rows, digest):
           'Versioned directories are labeled only by path: manifest activation, loader handling and which entry a JVM actually loads are unresolved.',
           'Nested JARs, native binaries, skipped files and failed archives are not inspected.',
           'A newer or preview class version is a conditional investigation lead, not proof of a startup failure.']}
+    coverage['rights_hold_skipped'] = artifact_rights.held_refs(rows, policy)
     return [coverage]+records
 
 

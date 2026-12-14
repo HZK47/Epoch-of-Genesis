@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 import artifact_java_headers as outer_headers
 import jar_audit
+import artifact_rights
 import nested_jar_audit as nested_limits
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -76,6 +77,7 @@ def validate_inner(infos,parent_sha,nested_path,digest):
 
 
 def scan(rows,digest):
+ policy=artifact_rights.load_policy(rows)
  if len(rows)>LIMITS['candidates']:raise ValueError('candidate count limit exceeded')
  budget=Counter();totals=Counter();records=[];identities=set()
  for row in sorted(rows,key=lambda x:(x['record_id'],x['sha256'],x['path'])):
@@ -87,6 +89,7 @@ def scan(rows,digest):
           'scan_incomplete':False,'uninspected_due_to_parent_error':False}
   parent_bytes=0
   try:
+   artifact_rights.assert_allowed(row,policy)
    path=jar_audit.local_path(row['path']);jar_audit.validate_url(row.get('source_url'));before=path.stat()
    if budget['archive_bytes']+before.st_size>LIMITS['archive_bytes_total']:raise ValueError('aggregate outer archive byte limit exceeded')
    budget['archive_bytes']+=before.st_size
@@ -170,6 +173,7 @@ def scan(rows,digest):
              'Candidates include unselected, excluded and alternative artifacts; actual embedded selection and classloading are unresolved.',
              'Versioned directories are identified by path only; multi-release activation and loader handling are unverified.',
              'Newer or preview class versions are conditional investigation leads, not proof of startup failure.']}
+ summary['rights_hold_skipped']=artifact_rights.held_refs(rows,policy)
  return [summary]+records
 
 

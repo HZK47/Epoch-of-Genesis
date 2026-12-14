@@ -16,6 +16,7 @@ import tomllib
 import zipfile
 
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -31,7 +32,9 @@ MAX_CLASS_BYTES = 64 * 1024 * 1024
 MAX_DECLARATIONS = 5000
 
 
-def inspect_parent(row):
+def inspect_parent(row, policy=None):
+    policy = policy if policy is not None else artifact_rights.load_policy()
+    artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     before = path.stat()
     with path.open('rb') as stream:
@@ -166,12 +169,26 @@ def main():
     if args.write == args.check: parser.error('Specify exactly one of --write or --check')
     try:
         rows = [json.loads(line) for line in CATALOG.read_text(encoding='utf-8').splitlines() if line]
-        data = [inspect_parent(row) for row in rows]
+        policy = artifact_rights.load_policy(rows)
+        data = []
+        for row in rows:
+            if artifact_rights.is_held(row, policy):
+                data.append({'record_id':row['record_id'], 'name':row.get('name', row['record_id']),
+                             'parent_sha256':row['sha256'], 'parent_source_url':row['source_url'],
+                             'nested':[], 'errors':['rights review hold; artifact content not inspected'],
+                             'declaration_errors':[], 'scan_incomplete':True,
+                             'inspection_status':'rights_review_hold',
+                             'limits':'Embedded JARs and dependencies are unknown because the parent was not inspected.'})
+            else:
+                data.append(inspect_parent(row, policy))
         def encode_extra(value):
             if hasattr(value, 'isoformat'): return value.isoformat()
             raise TypeError('Unsupported metadata value')
         output = ''.join(json.dumps(x, ensure_ascii=False, sort_keys=True, default=encode_extra) + '\n' for x in data)
-        overlap_output = ''.join(json.dumps(x, ensure_ascii=False, sort_keys=True) + '\n' for x in find_shared(data))
+        overlap_rows = [{'type':'rights_hold_coverage', 'scan_incomplete':bool(artifact_rights.held_refs(rows,policy)),
+                         'rights_hold_skipped':artifact_rights.held_refs(rows,policy),
+                         'scope':'Shared coordinate report omits held parent content; no missing overlap is ruled out.'}] + find_shared(data)
+        overlap_output = ''.join(json.dumps(x, ensure_ascii=False, sort_keys=True) + '\n' for x in overlap_rows)
         if args.write:
             OUTPUT.write_text(output, encoding='utf-8', newline='\n')
             OVERLAPS.write_text(overlap_output, encoding='utf-8', newline='\n')

@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import artifact_catalog_ingest as ingest
 import jar_audit
+import artifact_rights
 import nested_jar_audit as nested
 import research_fetch
 
@@ -46,8 +47,10 @@ def checksum_basis(record_id, receipt, findings, sha256):
     raise ValueError('authenticated checksum evidence unavailable')
 
 
-def inspect_one(root, record_id, sha256, index, catalog_ids):
+def inspect_one(root, record_id, sha256, index, catalog_ids, policy=None):
     """Verify a pinned receipt against cached bytes, audit and source-linked research."""
+    policy=policy if policy is not None else artifact_rights.load_policy()
+    artifact_rights.assert_allowed({'record_id':record_id,'sha256':sha256},policy)
     root = root.resolve()
     stem = record_id.replace(':','-') + '--' + sha256
     receipt_path = ingest.under(root, ingest.CACHE / (stem + '.json'), ingest.CACHE)
@@ -96,8 +99,20 @@ def build(root=ROOT,pinned=PINNED):
     catalog=[json.loads(x) for x in (root/ingest.CATALOG).read_text(encoding='utf-8-sig').splitlines() if x]
     catalog_ids={(r['record_id'],r['sha256']) for r in catalog}
     if len(catalog_ids)!=len(catalog):raise ValueError('duplicate catalog identity')
-    records=[inspect_one(root,rid,sha,index,catalog_ids) for rid,sha in pinned]
+    candidates=[{'record_id':rid,'sha256':sha} for rid,sha in pinned]
+    policy=artifact_rights.load_policy(catalog+candidates)
+    records=[]
+    for ref in candidates:
+        rid,sha=ref['record_id'],ref['sha256']
+        if artifact_rights.is_held(ref,policy):
+            records.append({'type':'candidate','record_id':rid,'parent_sha256':sha,'nested':[],
+                            'scan_incomplete':True,'inspection_status':'rights_review_hold',
+                            'errors':['rights review hold; candidate content not inspected']})
+        else:
+            records.append(inspect_one(root,rid,sha,index,catalog_ids,policy))
     summary={'type':'coverage','schema':'eog-uncatalogued-wrapper-inventory/v1',
+             'rights_hold_skipped':artifact_rights.held_refs(candidates,policy),
+             'scan_incomplete':any(r['scan_incomplete'] for r in records),
              'pinned_candidates':len(records),'embedded_jars':sum(len(r['nested']) for r in records),
              'incomplete_candidates':sum(bool(r['scan_incomplete']) for r in records),
              'limitations':['Pinned candidates only, not all uncatalogued artifacts.',

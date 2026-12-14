@@ -10,6 +10,7 @@ from collections import defaultdict
 from itertools import combinations
 import json
 from pathlib import Path
+import artifact_rights
 import sys
 from artifact_compat import compare, in_range, numeric, NEOFORGE_METADATA
 from artifact_baseline import PINNED_MATRIX
@@ -58,6 +59,9 @@ def pinned_match(expression,baseline):
 
 
 def build(rows,baseline):
+    policy=artifact_rights.load_policy(rows)
+    held=artifact_rights.held_refs(rows,policy)
+    rows=[row for row in rows if not artifact_rights.is_held(row,policy)]
     groups=defaultdict(list);coverage={'declarations':0,'eligible':0,'unsupported_range':0,'unsupported_side':0,'unsupported_loader':0}
     for row in rows:
         for modid,deps in row.get('declared_dependencies',{}).items():
@@ -71,6 +75,8 @@ def build(rows,baseline):
                 if interval is None:coverage['unsupported_range']+=1;continue
                 coverage['eligible']+=1;groups[(str(expression) if expression is not None else '*',side)].append({'record_id':row['record_id'],'sha256':row['sha256'],'source_url':row['source_url'],'declaring_mod_id':modid,'declared_version':row.get('declared_mod_versions',{}).get(modid),'candidate_scope':row.get('scope','')})
     out=[{'type':'coverage','counts':coverage,'baseline':{'minecraft':baseline['minecraft'],'neoforge':baseline['neoforge']},'scope':'Only required NeoForge dependencies with simple numeric intervals and recognized sides. Unmodeled declarations and unselected candidate artifacts are not resolved.'}]
+    out[0]['rights_hold_skipped']=held
+    out[0]['scan_incomplete']=bool(held or coverage['unsupported_range'] or coverage['unsupported_side'] or coverage['unsupported_loader'])
     for (ka,ga),(kb,gb) in combinations(sorted(groups.items()),2):
         if not (SIDES[ka[1]] & SIDES[kb[1]]) or not disjoint(bounds(ka[0]),bounds(kb[0])):continue
         if not any(a['record_id']!=b['record_id'] or (a['sha256']==b['sha256'] and a['declaring_mod_id']!=b['declaring_mod_id']) for a in ga for b in gb):continue

@@ -132,6 +132,22 @@ public @interface Mixin { Class<?>[] value() default {}; String[] targets() defa
         self.assertEqual({x['artifact']['record_id'] for x in overlap['participants']}, {'first', 'second'})
         self.assertIn('not proof of a conflict', overlap['interpretation'])
 
+    def test_slash_declaration_is_inspected_but_loader_interpretation_is_unknown(self):
+        path = self.base / 'slash.jar'
+        with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('META-INF/neoforge.mods.toml', '[[mixins]]\nconfig="slash.mixins.json"\n')
+            z.writestr('slash.mixins.json', json.dumps({'mixins':['fixture/A','fixture//A','../escape']}))
+            z.write(self.invisible / 'fixture/A.class', 'fixture/A.class')
+        report=inventory.build([self.record(path,'slash')])
+        artifact=next(x for x in report if x['type']=='artifact_scan')
+        parsed=next(x for x in report if x['type']=='mixin_class')
+        self.assertEqual(parsed['class'],'fixture.A')
+        self.assertEqual(parsed['raw_class_declaration'],'fixture/A')
+        self.assertEqual(parsed['status'],'parsed')
+        self.assertTrue(artifact['scan_incomplete'])
+        self.assertEqual(artifact['error_counts_by_kind']['nonstandard_class_declaration'],1)
+        self.assertEqual(artifact['error_counts_by_kind']['invalid_class_declaration'],2)
+
     def test_limits_and_untrusted_archives_are_visible(self):
         with patch.object(inventory, 'MAX_TOTAL_CLASS_OCCURRENCES', 1):
             report = inventory.build([self.record(self.first, 'first')])

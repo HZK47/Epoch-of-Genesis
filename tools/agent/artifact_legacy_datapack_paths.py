@@ -13,6 +13,7 @@ import zipfile
 import zlib
 import lzma
 import jar_audit
+import artifact_rights
 
 ROOT=Path(__file__).resolve().parents[2]
 CATALOG=ROOT/'docs/research/artifact-catalog.jsonl'
@@ -49,6 +50,7 @@ def mapped(path):
 
 
 def build(rows,digest):
+    policy=artifact_rights.load_policy(rows)
     if len(rows)>LIMITS['catalog_candidates']:raise ValueError('catalog candidate limit exceeded')
     records=[];totals=Counter();budget=Counter()
     for row in sorted(rows,key=lambda r:(r['record_id'],r['sha256'],r['path'])):
@@ -61,6 +63,7 @@ def build(rows,digest):
             'without_same_jar_counterpart':0,'paired_identical_bytes':0,'paired_different_bytes':0,
             'paired_uncompared':0,'examples':[],'examples_truncated':False})
         try:
+            artifact_rights.assert_allowed(row,policy)
             path=jar_audit.local_path(row['path']);jar_audit.validate_url(row.get('source_url'))
             before=path.stat()
             if budget['archive_bytes']+before.st_size>LIMITS['archive_bytes_total']:
@@ -136,6 +139,7 @@ def build(rows,digest):
           'Legacy files may be intentionally included for other loader or game versions; candidate selection, loader transformations, conditions, precedence and runtime are not established.',
           'An identical or different same-JAR counterpart is a raw-byte observation, not a claim about semantic equivalence or loading.',
           'Nested JARs, unrecognized paths, skipped comparisons, failed archives and example truncation limit coverage.']}
+    coverage['rights_hold_skipped']=artifact_rights.held_refs(rows,policy)
     return [coverage]+records
 
 

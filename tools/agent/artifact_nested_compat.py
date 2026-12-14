@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import artifact_rights
 import sys
 import artifact_compat
 
@@ -34,10 +35,12 @@ def classify(kind, version, expression):
 
 
 def build(catalog, inventory):
+    policy=artifact_rights.load_policy(catalog)
     parent={(r['record_id'],r['sha256']):r for r in catalog}
     if len(parent)!=len(catalog): raise ValueError('Duplicate parent catalog identity')
     nodes=[]
     for r in catalog:
+        if artifact_rights.is_held(r,policy): continue
         if r.get('dependency_metadata_source')!=META: continue
         nodes.append({'record_id':r['record_id'],'parent_sha256':r['sha256'],'parent_source_url':r['source_url'],
                       'nested_path':None,'nested_sha256':None,'mods':r.get('declared_mod_versions',{}),'dependencies':r.get('declared_dependencies',{})})
@@ -46,6 +49,7 @@ def build(catalog, inventory):
         key=(inv['record_id'],inv['parent_sha256'])
         if key not in parent or key in seen: raise ValueError('Nested inventory and catalog identities differ')
         seen.add(key);src=parent[key]
+        if artifact_rights.is_held(src,policy): continue
         for nested in inv['nested']:
             meta=nested.get('metadata',{}).get(META)
             if not isinstance(meta,dict) or not nested.get('sha256'): continue
@@ -81,7 +85,10 @@ def main():
     try:
         catalog=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
         inv=[json.loads(x) for x in INVENTORY.read_text(encoding='utf-8').splitlines() if x]
-        output=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for x in build(catalog,inv))
+        held=artifact_rights.held_refs(catalog,artifact_rights.load_policy(catalog))
+        rows=[{'type':'rights_hold_coverage','scan_incomplete':bool(held),'rights_hold_skipped':held,
+               'scope':'Held outer and nested candidate declarations are excluded from this comparison.'}]+build(catalog,inv)
+        output=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for x in rows)
         if args.write:OUTPUT.write_text(output,encoding='utf-8',newline='\n');print('Wrote nested compatibility comparisons')
         elif not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8').replace('\r\n','\n')!=output:print('Nested compatibility report is missing or stale.',file=sys.stderr);return 1
         else:print('Nested compatibility matches catalog and inventory.')

@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -12,7 +13,7 @@ import artifact_order_cycles as subject
 
 
 def row(record, sha, mod, dependencies=()):
-    return {'record_id': record, 'sha256': sha, 'source_url': 'https://example.com/' + record,
+    return {'record_id': record, 'sha256': hashlib.sha256(sha.encode()).hexdigest(), 'source_url': 'https://example.com/' + record,
             'name': record, 'mod_ids': [mod], 'dependency_metadata_source': 'META-INF/neoforge.mods.toml',
             'declared_dependencies': {mod: list(dependencies)}}
 

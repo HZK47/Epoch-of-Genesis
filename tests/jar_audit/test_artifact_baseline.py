@@ -65,8 +65,9 @@ class BaselineTests(unittest.TestCase):
         rows=[json.loads(x) for x in mod.CATALOG.read_text(encoding='utf-8').splitlines()]
         raw=mod.LOCK.read_bytes(); baseline=json.loads(raw)['neoforge_mdk']
         report=[json.loads(x) for x in mod.OUTPUT.read_text(encoding='utf-8').splitlines()]
-        self.assertEqual(mod.build(rows,baseline,hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()),report)
-        jei=[x for x in report if x['source_record_id']=='manifest:001303' and x['dependency_mod_id']=='minecraft']
+        self.assertEqual('rights_hold_coverage',report[0]['type'])
+        self.assertEqual(mod.build(rows,baseline,hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()),report[1:])
+        jei=[x for x in report[1:] if x['source_record_id']=='manifest:001303' and x['dependency_mod_id']=='minecraft']
         self.assertEqual(1,len(jei)); self.assertEqual('within_loader_fallback_range',jei[0]['status'])
 
 

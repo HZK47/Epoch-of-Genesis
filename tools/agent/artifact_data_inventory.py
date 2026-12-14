@@ -12,11 +12,12 @@ from pathlib import Path
 import sys
 import zipfile
 import jar_audit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
 OUTPUT = ROOT / 'docs/research/artifact-data-inventory.jsonl'
-MAX_JSON_FILE = 256 * 1024
+MAX_JSON_FILE = 512 * 1024
 MAX_JSON_TOTAL = 32 * 1024 * 1024
 MAX_JSON_FILES = 12_000
 MAX_ERROR_DETAILS = 20
@@ -44,7 +45,9 @@ def bounded_counter(counter):
     return [{'value': key, 'count': value} for key, value in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:MAX_VALUES]]
 
 
-def inspect(row):
+def inspect(row, policy=None):
+    policy = policy if policy is not None else artifact_rights.load_policy()
+    artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     before = path.stat()
     with path.open('rb') as stream:
@@ -110,7 +113,18 @@ def inspect(row):
 
 
 def build(rows):
-    return sorted((inspect(row) for row in rows), key=lambda x:(x['record_id'],x['sha256']))
+    policy = artifact_rights.load_policy(rows)
+    result = []
+    for row in rows:
+        if artifact_rights.is_held(row, policy):
+            result.append({'schema':'eog-static-data-inventory/v1', 'record_id':row['record_id'],
+                           'source_url':row['source_url'], 'sha256':row['sha256'],
+                           'inspection_status':'rights_review_hold', 'scan_incomplete':True,
+                           'data_categories':None, 'item_assets':None, 'json_scan':None,
+                           'scope':'Artifact content not inspected because of a rights-review hold; data inventory is unknown.'})
+        else:
+            result.append(inspect(row, policy))
+    return sorted(result, key=lambda x:(x['record_id'],x['sha256']))
 
 
 def main():
