@@ -1,0 +1,60 @@
+{
+  "actionbar": {
+    "tags": [
+      "1_splatus_actionbar_disabled",
+      "1_splatus_actionbar_disabled_2"
+    ],
+    "uses_actionbar": true
+  },
+  "legacy_metadata": {
+    "has_neoforge_metadata": false,
+    "modId": "mr_typewriter_daycounter",
+    "modLoader": "lowcodefml",
+    "version": "1.0"
+  },
+  "limits": [
+    "Exact unselected candidate only. No extraction or code execution.",
+    "Pack or loader activation and runtime execution not established.",
+    "Repeated day advancement is conditional on load function execution and an unset externally unmodified guard."
+  ],
+  "offline_timestopper": {
+    "condition": "offline_timestopper refresh_storage = 1",
+    "optional": true,
+    "with_players": "doDaylightCycle true",
+    "without_players": "doDaylightCycle false"
+  },
+  "offset": {
+    "changed_objective": "refresh_daycounter",
+    "changed_score_holder": "refresh_storage",
+    "functions_mentioning_guard": [
+      "1.21-above/data/vanilla_refresh/function/day_counter/load.mcfunction",
+      "data/vanilla_refresh/functions/day_counter/load.mcfunction"
+    ],
+    "guard_objective": "refresh_storage",
+    "guard_score_holder": "daycounter_offset",
+    "increment": "1d"
+  },
+  "overlay": {
+    "directory": "1.21-above",
+    "format_max": 9999,
+    "format_min": 48,
+    "load_tag": {
+      "replace": false,
+      "values": [
+        "vanilla_refresh:day_counter/load"
+      ]
+    },
+    "target_format": 48,
+    "tick_tag": {
+      "replace": false,
+      "values": [
+        "vanilla_refresh:day_counter/tick"
+      ]
+    }
+  },
+  "probe_sha256_lf": "9009c03b55c3993b0231d81e5191f71792f56839664209090a03f31dec841745",
+  "provider_version": "1.2",
+  "record_id": "manifest:000920",
+  "schema": "eog-daycounter-static/v1",
+  "sha256": "a66a3e25d4f9029eb4d9c044bba5718e0aa1b35269e7ece308f509143385150e"
+}
