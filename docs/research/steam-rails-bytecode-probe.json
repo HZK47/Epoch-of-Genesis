@@ -1,0 +1,1794 @@
+{
+  "attempted": 968,
+  "class_bytes": 4423741,
+  "class_count": 968,
+  "class_reference_counts": {
+    "client_references": 173,
+    "commands": 26,
+    "entities": 176,
+    "event_hooks": 8,
+    "filesystem_references": 13,
+    "mixin": 202,
+    "networking": 142,
+    "process_references": 3,
+    "reflection_references": 302,
+    "registry_references": 44,
+    "world_or_chunk": 427
+  },
+  "class_reference_examples": {
+    "client_references": [
+      {
+        "member_index": 24,
+        "path": "com/railwayteam/railways/base/data/BuilderTransformers.class",
+        "references": [
+          "()Lnet/minecraft/client/renderer/RenderType;",
+          "net/minecraft/client/renderer/RenderType"
+        ]
+      },
+      {
+        "member_index": 33,
+        "path": "com/railwayteam/railways/base/data/neoforge/BuilderTransformersImpl.class",
+        "references": [
+          "()Lnet/minecraft/client/color/block/BlockColor;",
+          "()Lnet/minecraft/client/color/item/ItemColor;",
+          "()Lnet/minecraft/client/renderer/RenderType;",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)Lnet/minecraft/client/resources/model/BakedModel;",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)V"
+        ]
+      },
+      {
+        "member_index": 80,
+        "path": "com/railwayteam/railways/compat/create/MountedFuelTankSyncDeferral.class",
+        "references": [
+          "(Lnet/minecraft/client/Minecraft;Lcom/railwayteam/railways/compat/create/MountedFuelTankSyncDeferral$FuelTankApplier;)V",
+          "Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/multiplayer/ClientLevel;",
+          "net/minecraft/client/Minecraft",
+          "net/minecraft/client/multiplayer/ClientLevel"
+        ]
+      },
+      {
+        "member_index": 82,
+        "path": "com/railwayteam/railways/compat/create/MountedStorageSyncDeferral.class",
+        "references": [
+          "(Lnet/minecraft/client/Minecraft;)V",
+          "Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/multiplayer/ClientLevel;",
+          "net/minecraft/client/Minecraft",
+          "net/minecraft/client/multiplayer/ClientLevel"
+        ]
+      },
+      {
+        "member_index": 84,
+        "path": "com/railwayteam/railways/compat/journeymap/UsernameUtils.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/User;",
+          "net/minecraft/client/Minecraft",
+          "net/minecraft/client/User"
+        ]
+      },
+      {
+        "member_index": 111,
+        "path": "com/railwayteam/railways/compat/tracks/TrackCompatUtils.class",
+        "references": [
+          "()Lnet/minecraft/client/renderer/RenderType;",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)Lnet/minecraft/client/resources/model/BakedModel;",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)V",
+          "net/minecraft/client/renderer/RenderType"
+        ]
+      },
+      {
+        "member_index": 137,
+        "path": "com/railwayteam/railways/content/bogey_menu/BogeyMenuScreen.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;",
+          "()Lnet/minecraft/client/renderer/RenderBuffers;",
+          "()Lnet/minecraft/client/renderer/block/BlockRenderDispatcher;",
+          "()Lnet/minecraft/client/sounds/SoundManager;"
+        ]
+      },
+      {
+        "member_index": 139,
+        "path": "com/railwayteam/railways/content/bogey_menu/components/BogeyMenuButton.class",
+        "references": [
+          "(IIIILnet/minecraft/client/gui/components/Button$OnPress;)V",
+          "(IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;Lnet/minecraft/client/gui/components/Button$CreateNarration;)V",
+          "(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
+          "Lnet/minecraft/client/gui/GuiGraphics;",
+          "Lnet/minecraft/client/gui/components/Button$CreateNarration;"
+        ]
+      },
+      {
+        "member_index": 141,
+        "path": "com/railwayteam/railways/content/bogey_menu/handler/BogeyMenuEventsHandler.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;",
+          "Lnet/minecraft/client/player/LocalPlayer;"
+        ]
+      },
+      {
+        "member_index": 142,
+        "path": "com/railwayteam/railways/content/bogey_menu/handler/BogeyMenuHandlerClient.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/Minecraft;",
+          "net/minecraft/client/Minecraft"
+        ]
+      },
+      {
+        "member_index": 150,
+        "path": "com/railwayteam/railways/content/buffer/BufferModelUtils.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/renderer/block/BlockRenderDispatcher;",
+          "()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;",
+          "(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;",
+          "(Lnet/minecraft/world/item/DyeColor;)Ljava/util/function/UnaryOperator<Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;>;"
+        ]
+      },
+      {
+        "member_index": 154,
+        "path": "com/railwayteam/railways/content/buffer/headstock/CopycatHeadstockBlock$WrappedItemColor.class",
+        "references": [
+          "net/minecraft/client/color/item/ItemColor"
+        ]
+      },
+      {
+        "member_index": 155,
+        "path": "com/railwayteam/railways/content/buffer/headstock/CopycatHeadstockBlock.class",
+        "references": [
+          "()Lnet/minecraft/client/color/item/ItemColor;"
+        ]
+      },
+      {
+        "member_index": 162,
+        "path": "com/railwayteam/railways/content/buffer/headstock/neoforge/CopycatHeadstockBarsModel.class",
+        "references": [
+          "()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;",
+          "(Lnet/minecraft/client/renderer/block/model/BakedQuad;)Lnet/minecraft/client/renderer/block/model/BakedQuad;",
+          "(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;F)F",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)V",
+          "(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/resources/model/BakedModel;"
+        ]
+      },
+      {
+        "member_index": 163,
+        "path": "com/railwayteam/railways/content/buffer/headstock/neoforge/CopycatHeadstockModel$1.class",
+        "references": [
+          "(Lcom/railwayteam/railways/content/buffer/headstock/neoforge/CopycatHeadstockModel;Lnet/minecraft/client/resources/model/BakedModel;Ljava/util/function/UnaryOperator;Lnet/minecraft/world/level/block/state/BlockState;)V",
+          "(Lnet/minecraft/client/renderer/block/model/BakedQuad;)Z",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)V",
+          "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List<Lnet/minecraft/client/renderer/block/model/BakedQuad;>;",
+          "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/state/BlockState;Lnet/neoforged/neoforge/client/model/data/ModelData;Lnet/minecraft/client/re"
+        ]
+      },
+      {
+        "member_index": 165,
+        "path": "com/railwayteam/railways/content/buffer/headstock/neoforge/CopycatHeadstockModel.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/renderer/block/BlockRenderDispatcher;",
+          "()Lnet/minecraft/client/renderer/block/model/ItemOverrides;",
+          "()Lnet/minecraft/client/renderer/block/model/ItemTransforms;",
+          "()Lnet/minecraft/client/renderer/texture/SpriteContents;"
+        ]
+      },
+      {
+        "member_index": 173,
+        "path": "com/railwayteam/railways/content/buffer/neoforge/BufferModel$1.class",
+        "references": [
+          "(Lcom/railwayteam/railways/content/buffer/neoforge/BufferModel;Lnet/minecraft/client/resources/model/BakedModel;Ljava/util/function/UnaryOperator;Ljava/util/function/UnaryOperator;)V",
+          "(Lnet/minecraft/client/resources/model/BakedModel;)V",
+          "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List<Lnet/minecraft/client/renderer/block/model/BakedQuad;>;",
+          "Lnet/minecraft/client/resources/model/BakedModel;",
+          "net/minecraft/client/resources/model/BakedModel"
+        ]
+      },
+      {
+        "member_index": 174,
+        "path": "com/railwayteam/railways/content/buffer/neoforge/BufferModel.class",
+        "references": [
+          "()Lnet/minecraft/client/renderer/block/model/ItemOverrides;",
+          "()Lnet/minecraft/client/renderer/block/model/ItemTransforms;",
+          "()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;",
+          "(Lcom/railwayteam/railways/content/buffer/neoforge/BufferModel;Lnet/minecraft/client/resources/model/BakedModel;Ljava/util/function/UnaryOperator;Ljava/util/function/UnaryOperator;)V",
+          "(Ljava/util/List<Lnet/minecraft/client/renderer/block/model/BakedQuad;>;Lnet/minecraft/world/level/block/state/BlockState;)Ljava/util/List<Lnet/minecraft/client/renderer/block/model/BakedQuad;>;"
+        ]
+      },
+      {
+        "member_index": 186,
+        "path": "com/railwayteam/railways/content/buffer/TrackBufferBlockItem.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/multiplayer/ClientLevel;",
+          "Lnet/minecraft/client/player/LocalPlayer;",
+          "net/minecraft/client/Minecraft"
+        ]
+      },
+      {
+        "member_index": 191,
+        "path": "com/railwayteam/railways/content/conductor/ClientHandler.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "net/minecraft/client/Minecraft"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "member_index": 553,
+        "path": "com/railwayteam/railways/content/shadow_realm/ShadowRealm.class",
+        "references": [
+          "(Ljava/lang/Object;)Lcom/mojang/brigadier/Message;",
+          "(Ljava/lang/Object;)Lcom/mojang/brigadier/exceptions/CommandSyntaxException;",
+          "Lcom/mojang/brigadier/exceptions/DynamicCommandExceptionType;",
+          "com/mojang/brigadier/exceptions/CommandSyntaxException",
+          "com/mojang/brigadier/exceptions/DynamicCommandExceptionType"
+        ]
+      },
+      {
+        "member_index": 877,
+        "path": "com/railwayteam/railways/multiloader/ClientCommands.class",
+        "references": [
+          "(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;",
+          "(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder<Lnet/minecraft/commands/SharedSuggestionProvider;>;",
+          "(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;",
+          "(Lnet/minecraft/commands/SharedSuggestionProvider;Lnet/minecraft/network/chat/Component;)V",
+          "<T:Ljava/lang/Object;>(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType<TT;>;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder<Lnet/minecraft/commands/SharedSuggestionProvider;TT;>;"
+        ]
+      },
+      {
+        "member_index": 884,
+        "path": "com/railwayteam/railways/multiloader/neoforge/ClientCommandsImpl.class",
+        "references": [
+          "(Lnet/minecraft/commands/SharedSuggestionProvider;Lnet/minecraft/network/chat/Component;)V",
+          "Lnet/minecraft/commands/SharedSuggestionProvider;"
+        ]
+      },
+      {
+        "member_index": 890,
+        "path": "com/railwayteam/railways/multiloader/neoforge/PlatformAbstractionHelperImpl.class",
+        "references": [
+          "(Ljava/lang/Class;)Lcom/mojang/brigadier/arguments/ArgumentType;",
+          "<T:Ljava/lang/Enum<TT;>;>(Ljava/lang/Class<TT;>;)Lcom/mojang/brigadier/arguments/ArgumentType<TT;>;"
+        ]
+      },
+      {
+        "member_index": 895,
+        "path": "com/railwayteam/railways/multiloader/PlatformAbstractionHelper.class",
+        "references": [
+          "(Ljava/lang/Class;)Lcom/mojang/brigadier/arguments/ArgumentType;",
+          "<T:Ljava/lang/Enum<TT;>;>(Ljava/lang/Class<TT;>;)Lcom/mojang/brigadier/arguments/ArgumentType<TT;>;"
+        ]
+      },
+      {
+        "member_index": 948,
+        "path": "com/railwayteam/railways/neoforge/RailwaysClientImpl.class",
+        "references": [
+          "()Lcom/mojang/brigadier/CommandDispatcher;",
+          "(Lcom/mojang/brigadier/CommandDispatcher;)Ljava/util/function/Consumer;",
+          "(Lcom/mojang/brigadier/CommandDispatcher;Ljava/util/function/Consumer;)V",
+          "(Ljava/util/function/Consumer<Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/commands/SharedSuggestionProvider;>;>;)V",
+          "Lcom/mojang/brigadier/CommandDispatcher;"
+        ]
+      },
+      {
+        "member_index": 950,
+        "path": "com/railwayteam/railways/neoforge/RailwaysImpl.class",
+        "references": [
+          "()Lcom/mojang/brigadier/CommandDispatcher;",
+          "()Lnet/minecraft/commands/CommandBuildContext;",
+          "(Ljava/util/function/BiConsumer<Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/commands/CommandSourceStack;>;Lnet/minecraft/commands/CommandBuildContext;>;)V",
+          "Ljava/util/Set<Ljava/util/function/BiConsumer<Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/commands/CommandSourceStack;>;Lnet/minecraft/commands/CommandBuildContext;>;>;",
+          "Ljava/util/function/BiConsumer<Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/commands/CommandSourceStack;>;Lnet/minecraft/commands/CommandBuildContext;>;"
+        ]
+      },
+      {
+        "member_index": 962,
+        "path": "com/railwayteam/railways/ponder/scenes/ConductorScenes.class",
+        "references": [
+          "(Lnet/minecraft/commands/arguments/EntityAnchorArgument$Anchor;Lnet/minecraft/world/phys/Vec3;)V",
+          "Lnet/minecraft/commands/arguments/EntityAnchorArgument$Anchor;",
+          "net/minecraft/commands/arguments/EntityAnchorArgument",
+          "net/minecraft/commands/arguments/EntityAnchorArgument$Anchor"
+        ]
+      },
+      {
+        "member_index": 963,
+        "path": "com/railwayteam/railways/Railways.class",
+        "references": [
+          "(Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/commands/CommandBuildContext;)V"
+        ]
+      },
+      {
+        "member_index": 965,
+        "path": "com/railwayteam/railways/RailwaysClient.class",
+        "references": [
+          "(Lcom/mojang/brigadier/CommandDispatcher;)V",
+          "(Ljava/util/function/Consumer<Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/commands/SharedSuggestionProvider;>;>;)V",
+          "Ljava/util/function/Consumer<Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/commands/SharedSuggestionProvider;>;>;"
+        ]
+      },
+      {
+        "member_index": 968,
+        "path": "com/railwayteam/railways/registry/commands/ClearCapCacheCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/SharedSuggestionProvider;*>;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/context/CommandContext;)I"
+        ]
+      },
+      {
+        "member_index": 969,
+        "path": "com/railwayteam/railways/registry/commands/ClearCasingCacheCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/SharedSuggestionProvider;*>;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/context/CommandContext;)I"
+        ]
+      },
+      {
+        "member_index": 970,
+        "path": "com/railwayteam/railways/registry/commands/ConductorDemoCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/CommandSourceStack;*>;",
+          "()Lnet/minecraft/commands/arguments/coordinates/BlockPosArgument;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
+        ]
+      },
+      {
+        "member_index": 971,
+        "path": "com/railwayteam/railways/registry/commands/CountPaintCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/exceptions/Dynamic2CommandExceptionType$Function;",
+          "()Lnet/minecraft/commands/arguments/coordinates/BlockPosArgument;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
+        ]
+      },
+      {
+        "member_index": 972,
+        "path": "com/railwayteam/railways/registry/commands/FillPaintCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/exceptions/CommandSyntaxException;",
+          "()Lcom/mojang/brigadier/exceptions/Dynamic2CommandExceptionType$Function;",
+          "()Lnet/minecraft/commands/arguments/coordinates/BlockPosArgument;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
+        ]
+      },
+      {
+        "member_index": 973,
+        "path": "com/railwayteam/railways/registry/commands/IdentifyTrainCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/SharedSuggestionProvider;*>;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/context/CommandContext;)I"
+        ]
+      },
+      {
+        "member_index": 977,
+        "path": "com/railwayteam/railways/registry/commands/PalettesDemoCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/CommandSourceStack;*>;",
+          "()Lnet/minecraft/commands/arguments/coordinates/BlockPosArgument;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
+        ]
+      },
+      {
+        "member_index": 978,
+        "path": "com/railwayteam/railways/registry/commands/ReloadCasingCollisionCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/CommandSourceStack;*>;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/context/CommandContext;)I"
+        ]
+      },
+      {
+        "member_index": 979,
+        "path": "com/railwayteam/railways/registry/commands/ReloadCreativeTabsCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/CommandSourceStack;*>;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/context/CommandContext;)I"
+        ]
+      },
+      {
+        "member_index": 980,
+        "path": "com/railwayteam/railways/registry/commands/ReloadDevCapesCommand.class",
+        "references": [
+          "()Lcom/mojang/brigadier/Command;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "()Lcom/mojang/brigadier/builder/ArgumentBuilder<Lnet/minecraft/commands/SharedSuggestionProvider;*>;",
+          "(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;",
+          "(Lcom/mojang/brigadier/context/CommandContext;)I"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "member_index": 57,
+        "path": "com/railwayteam/railways/base/data/RailwaysHatOffsetGenerator.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/phys/Vec3;)V",
+          "net/minecraft/world/entity/EntityType"
+        ]
+      },
+      {
+        "member_index": 80,
+        "path": "com/railwayteam/railways/compat/create/MountedFuelTankSyncDeferral.class",
+        "references": [
+          "(I)Lnet/minecraft/world/entity/Entity;",
+          "Lnet/minecraft/world/entity/Entity;",
+          "net/minecraft/world/entity/Entity"
+        ]
+      },
+      {
+        "member_index": 82,
+        "path": "com/railwayteam/railways/compat/create/MountedStorageSyncDeferral.class",
+        "references": [
+          "(I)Lnet/minecraft/world/entity/Entity;",
+          "Lnet/minecraft/world/entity/Entity;",
+          "net/minecraft/world/entity/Entity"
+        ]
+      },
+      {
+        "member_index": 141,
+        "path": "com/railwayteam/railways/content/bogey_menu/handler/BogeyMenuEventsHandler.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/player/Player;Ljava/util/function/Predicate;)Z"
+        ]
+      },
+      {
+        "member_index": 149,
+        "path": "com/railwayteam/railways/content/buffer/BufferBlockPlaceContext.class",
+        "references": [
+          "()Lnet/minecraft/world/entity/player/Player;",
+          "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V",
+          "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/core/Direction;Lcom/railwayteam/rai",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      },
+      {
+        "member_index": 155,
+        "path": "com/railwayteam/railways/content/buffer/headstock/CopycatHeadstockBlock.class",
+        "references": [
+          "()Lnet/minecraft/world/entity/player/Inventory;",
+          "()Lnet/minecraft/world/entity/player/Player;",
+          "(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Consumer;",
+          "(Lnet/minecraft/world/entity/player/Player;)Z",
+          "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Ljava/util/function/Function;"
+        ]
+      },
+      {
+        "member_index": 158,
+        "path": "com/railwayteam/railways/content/buffer/headstock/HeadstockBlock.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/player/Player;)Z",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecra",
+          "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/HitResult;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/item/ItemStack;",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      },
+      {
+        "member_index": 176,
+        "path": "com/railwayteam/railways/content/buffer/single_deco/AbstractDyeableSingleBufferBlock.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/player/Player;)Z",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecra",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      },
+      {
+        "member_index": 183,
+        "path": "com/railwayteam/railways/content/buffer/TrackBufferBlock.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/player/Player;)Z",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecra",
+          "(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/HitResult;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/item/ItemStack;",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      },
+      {
+        "member_index": 186,
+        "path": "com/railwayteam/railways/content/buffer/TrackBufferBlockItem.class",
+        "references": [
+          "()Lnet/minecraft/world/entity/player/Player;",
+          "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/Vec3i;FF)V",
+          "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/Vec3;FF)V",
+          "Lnet/minecraft/world/entity/player/Player;",
+          "net/minecraft/world/entity/player/Player"
+        ]
+      },
+      {
+        "member_index": 188,
+        "path": "com/railwayteam/railways/content/buffer/WoodVariantTrackBufferBlock.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/player/Player;)Z",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecra",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      },
+      {
+        "member_index": 191,
+        "path": "com/railwayteam/railways/content/conductor/ClientHandler.class",
+        "references": [
+          "Lnet/minecraft/world/entity/Entity;"
+        ]
+      },
+      {
+        "member_index": 192,
+        "path": "com/railwayteam/railways/content/conductor/ConductorCapHumanoidLayer.class",
+        "references": [
+          "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V",
+          "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
+          "(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/world/entity/LivingEntity;)Lcom/railwayteam/railways/content/conductor/ConductorCapModel;",
+          "<T:Lnet/minecraft/world/entity/LivingEntity;M:Lnet/minecraft/client/model/HumanoidModel<TT;>;>Lnet/minecraft/client/renderer/entity/layers/RenderLayer<TT;TM;>;"
+        ]
+      },
+      {
+        "member_index": 193,
+        "path": "com/railwayteam/railways/content/conductor/ConductorCapItem.class",
+        "references": [
+          "()Lnet/minecraft/world/entity/player/Player;",
+          "net/minecraft/world/entity/player/Player"
+        ]
+      },
+      {
+        "member_index": 194,
+        "path": "com/railwayteam/railways/content/conductor/ConductorCapLayer.class",
+        "references": [
+          "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V",
+          "(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/world/entity/LivingEntity;)Lcom/railwayteam/railways/content/conductor/ConductorCapModel;",
+          "Lnet/minecraft/world/entity/EquipmentSlot;",
+          "net/minecraft/world/entity/EquipmentSlot"
+        ]
+      },
+      {
+        "member_index": 195,
+        "path": "com/railwayteam/railways/content/conductor/ConductorCapModel.class",
+        "references": [
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/world/entity/LivingEntity;)Lcom/railwayteam/railways/content/conductor/ConductorCapModel;",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/model/HumanoidModel<*>;Lnet/minecraft/world/entity/LivingEntity;)Lcom/railwayteam/railways/content/conductor/ConductorCapModel<*>;",
+          "<T:Lnet/minecraft/world/entity/LivingEntity;>Lnet/minecraft/client/model/Model;Lnet/minecraft/client/model/HeadedModel;",
+          "Lnet/minecraft/world/entity/LivingEntity;"
+        ]
+      },
+      {
+        "member_index": 196,
+        "path": "com/railwayteam/railways/content/conductor/ConductorElytraLayer.class",
+        "references": [
+          "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V",
+          "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V"
+        ]
+      },
+      {
+        "member_index": 197,
+        "path": "com/railwayteam/railways/content/conductor/ConductorEntityModel.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/Entity;FFFFF)V",
+          "(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+          "(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",
+          "Lnet/minecraft/world/entity/HumanoidArm;",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      },
+      {
+        "member_index": 198,
+        "path": "com/railwayteam/railways/content/conductor/ConductorFlagLayer.class",
+        "references": [
+          "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V"
+        ]
+      },
+      {
+        "member_index": 199,
+        "path": "com/railwayteam/railways/content/conductor/ConductorPossessionController.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/Entity;)Lcom/railwayteam/railways/content/conductor/ConductorEntity;",
+          "(Lnet/minecraft/world/entity/Entity;)V",
+          "(Lnet/minecraft/world/entity/Entity;)Z",
+          "Lnet/minecraft/world/entity/Entity;",
+          "Lnet/minecraft/world/entity/player/Player;"
+        ]
+      }
+    ],
+    "event_hooks": [
+      {
+        "member_index": 922,
+        "path": "com/railwayteam/railways/neoforge/events/ClientEventsForge.class",
+        "references": [
+          "()Lnet/neoforged/neoforge/event/TagsUpdatedEvent$UpdateCause;",
+          "(Lnet/neoforged/neoforge/event/TagsUpdatedEvent;)V",
+          "(Lnet/neoforged/neoforge/event/level/LevelEvent$Load;)V",
+          "Lnet/neoforged/neoforge/event/TagsUpdatedEvent$UpdateCause;",
+          "Lnet/neoforged/neoforge/event/TagsUpdatedEvent;"
+        ]
+      },
+      {
+        "member_index": 923,
+        "path": "com/railwayteam/railways/neoforge/events/CommonEventsForge.class",
+        "references": [
+          "()Lnet/neoforged/neoforge/event/TagsUpdatedEvent$UpdateCause;",
+          "(Lnet/neoforged/neoforge/event/AddReloadListenerEvent;)V",
+          "(Lnet/neoforged/neoforge/event/TagsUpdatedEvent;)V",
+          "(Lnet/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerChangeGameModeEvent;)V",
+          "(Lnet/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerLoggedInEvent;)V"
+        ]
+      },
+      {
+        "member_index": 944,
+        "path": "com/railwayteam/railways/neoforge/RailwaysDataPackImpl$1.class",
+        "references": [
+          "(Lnet/neoforged/neoforge/event/AddPackFindersEvent;)V"
+        ]
+      },
+      {
+        "member_index": 945,
+        "path": "com/railwayteam/railways/neoforge/RailwaysDataPackImpl.class",
+        "references": [
+          "(Lnet/neoforged/neoforge/event/AddPackFindersEvent;)V",
+          "Lnet/neoforged/neoforge/event/AddPackFindersEvent;",
+          "net/neoforged/neoforge/event/AddPackFindersEvent"
+        ]
+      },
+      {
+        "member_index": 948,
+        "path": "com/railwayteam/railways/neoforge/RailwaysClientImpl.class",
+        "references": [
+          "(Lnet/neoforged/neoforge/event/AddPackFindersEvent;)V",
+          "Lnet/neoforged/neoforge/event/AddPackFindersEvent;"
+        ]
+      },
+      {
+        "member_index": 950,
+        "path": "com/railwayteam/railways/neoforge/RailwaysImpl.class",
+        "references": [
+          "(Lnet/neoforged/neoforge/event/AddPackFindersEvent;)V",
+          "(Lnet/neoforged/neoforge/event/RegisterCommandsEvent;)Ljava/util/function/Consumer;",
+          "(Lnet/neoforged/neoforge/event/RegisterCommandsEvent;)V",
+          "(Lnet/neoforged/neoforge/event/RegisterCommandsEvent;Ljava/util/function/BiConsumer;)V",
+          "(Lnet/neoforged/neoforge/event/entity/EntityAttributeCreationEvent;)V"
+        ]
+      },
+      {
+        "member_index": 1057,
+        "path": "com/railwayteam/railways/registry/neoforge/CREntityAttributesImpl.class",
+        "references": [
+          "(Lnet/neoforged/neoforge/event/entity/EntityAttributeCreationEvent;)V",
+          "Lnet/neoforged/neoforge/event/entity/EntityAttributeCreationEvent;",
+          "net/neoforged/neoforge/event/entity/EntityAttributeCreationEvent"
+        ]
+      },
+      {
+        "member_index": 1095,
+        "path": "com/railwayteam/railways/util/neoforge/EntityUtilsImpl.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock;",
+          "Lnet/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock;",
+          "net/neoforged/neoforge/event/entity/player/PlayerInteractEvent",
+          "net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock"
+        ]
+      }
+    ],
+    "filesystem_references": [
+      {
+        "member_index": 27,
+        "path": "com/railwayteam/railways/base/data/compat/emi/EmiRecipeDefaultsGen.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Lnet/minecraft/data/CachedOutput;Lcom/google/gson/JsonElement;Ljava/nio/file/Path;)Ljava/util/concurrent/CompletableFuture;",
+          "Ljava/nio/file/Path;",
+          "java/nio/file/Path"
+        ]
+      },
+      {
+        "member_index": 28,
+        "path": "com/railwayteam/railways/base/data/compat/emi/EmiExcludedTagGen.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Lnet/minecraft/data/CachedOutput;Lcom/google/gson/JsonElement;Ljava/nio/file/Path;)Ljava/util/concurrent/CompletableFuture;",
+          "Ljava/nio/file/Path;",
+          "java/nio/file/Path"
+        ]
+      },
+      {
+        "member_index": 122,
+        "path": "com/railwayteam/railways/config/CRConfigs.class",
+        "references": [
+          "()Ljava/io/File;",
+          "()Ljava/nio/file/Path;",
+          "(Ljava/io/File;)V",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "Ljava/nio/file/Path;"
+        ]
+      },
+      {
+        "member_index": 142,
+        "path": "com/railwayteam/railways/content/bogey_menu/handler/BogeyMenuHandlerClient.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ljava/io/File;Ljava/lang/String;)V",
+          "(Ljava/nio/file/Path;)Lnet/minecraft/nbt/CompoundTag;",
+          "(Lnet/minecraft/nbt/CompoundTag;Ljava/nio/file/Path;)V",
+          "Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 682,
+        "path": "com/railwayteam/railways/mixin/client/HotbarStorageMixin.class",
+        "references": [
+          "Lnet/minecraft/nbt/NbtIo;write(Lnet/minecraft/nbt/CompoundTag;Ljava/nio/file/Path;)V"
+        ]
+      },
+      {
+        "member_index": 913,
+        "path": "com/railwayteam/railways/neoforge/datagen/CompatTrackLootTableProvider.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+          "(Ljava/nio/file/Path;)V",
+          "(Ljava/nio/file/Path;)Z"
+        ]
+      },
+      {
+        "member_index": 914,
+        "path": "com/railwayteam/railways/neoforge/datagen/CompatTrackRecipeProvider.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;)Ljava/lang/String;",
+          "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+          "(Ljava/nio/file/Path;)V"
+        ]
+      },
+      {
+        "member_index": 944,
+        "path": "com/railwayteam/railways/neoforge/RailwaysDataPackImpl$1.class",
+        "references": [
+          "(Ljava/nio/file/Path;)V",
+          "(Lnet/minecraft/server/packs/PackLocationInfo;Ljava/nio/file/Path;)V",
+          "Ljava/nio/file/Path;"
+        ]
+      },
+      {
+        "member_index": 945,
+        "path": "com/railwayteam/railways/neoforge/RailwaysDataPackImpl.class",
+        "references": [
+          "(Ljava/nio/file/Path;)Lnet/minecraft/server/packs/repository/RepositorySource;",
+          "(Ljava/nio/file/Path;)V",
+          "(Ljava/nio/file/Path;Ljava/util/function/Consumer;)V",
+          "([Ljava/lang/String;)Ljava/nio/file/Path;",
+          "Ljava/nio/file/Path;"
+        ]
+      },
+      {
+        "member_index": 963,
+        "path": "com/railwayteam/railways/Railways.class",
+        "references": [
+          "()Ljava/io/File;",
+          "()Ljava/nio/file/Path;",
+          "(Ljava/io/File;)V",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;)[B"
+        ]
+      },
+      {
+        "member_index": 1077,
+        "path": "com/railwayteam/railways/util/client/ShutdownWatchdog.class",
+        "references": [
+          "(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z",
+          "java/nio/file/Files",
+          "java/nio/file/LinkOption",
+          "java/nio/file/Path"
+        ]
+      },
+      {
+        "member_index": 1099,
+        "path": "com/railwayteam/railways/util/neoforge/UtilsImpl.class",
+        "references": [
+          "()Ljava/nio/file/Path;"
+        ]
+      },
+      {
+        "member_index": 1133,
+        "path": "com/railwayteam/railways/util/Utils.class",
+        "references": [
+          "()Ljava/nio/file/Path;"
+        ]
+      }
+    ],
+    "mixin": [
+      {
+        "member_index": 489,
+        "path": "com/railwayteam/railways/content/moving_bes/GuiBlockUtils.class",
+        "references": [
+          "(Lnet/minecraft/world/inventory/ContainerLevelAccess;Lnet/minecraft/world/entity/player/Player;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+          "(Lnet/minecraft/world/inventory/ContainerLevelAccess;Lnet/minecraft/world/entity/player/Player;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;)V",
+          "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;",
+          "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;",
+          "org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable"
+        ]
+      },
+      {
+        "member_index": 553,
+        "path": "com/railwayteam/railways/content/shadow_realm/ShadowRealm.class",
+        "references": [
+          "(Lnet/minecraft/server/level/ServerPlayer;Ljava/util/UUID;Lcom/railwayteam/railways/content/shadow_realm/ShadowRealm$RestorationTarget;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;",
+          "org/spongepowered/asm/mixin/injection/callback/CallbackInfo"
+        ]
+      },
+      {
+        "member_index": 644,
+        "path": "com/railwayteam/railways/mixin/AccessorAbstractContraptionEntity.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+          "Lorg/spongepowered/asm/mixin/gen/Invoker;"
+        ]
+      },
+      {
+        "member_index": 645,
+        "path": "com/railwayteam/railways/mixin/AccessorBlockEntity.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Final;",
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/Mutable;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 646,
+        "path": "com/railwayteam/railways/mixin/AccessorBlockEntityType.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Final;",
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/Mutable;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 647,
+        "path": "com/railwayteam/railways/mixin/AccessorBlockSetType.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Invoker;"
+        ]
+      },
+      {
+        "member_index": 648,
+        "path": "com/railwayteam/railways/mixin/AccessorCarriage.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 649,
+        "path": "com/railwayteam/railways/mixin/AccessorCarriageBogey.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 650,
+        "path": "com/railwayteam/railways/mixin/AccessorCarriageContraptionEntity.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+          "Lorg/spongepowered/asm/mixin/gen/Invoker;"
+        ]
+      },
+      {
+        "member_index": 651,
+        "path": "com/railwayteam/railways/mixin/AccessorContraption.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 652,
+        "path": "com/railwayteam/railways/mixin/AccessorCreativeModeTabs.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 653,
+        "path": "com/railwayteam/railways/mixin/AccessorGlobalRailwayManager.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 654,
+        "path": "com/railwayteam/railways/mixin/AccessorIngredient$TagValue.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+          "Lorg/spongepowered/asm/mixin/gen/Invoker;"
+        ]
+      },
+      {
+        "member_index": 655,
+        "path": "com/railwayteam/railways/mixin/AccessorIngredient.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 656,
+        "path": "com/railwayteam/railways/mixin/AccessorNavigation.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 657,
+        "path": "com/railwayteam/railways/mixin/AccessorOrientedContraptionEntity.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Invoker;"
+        ]
+      },
+      {
+        "member_index": 658,
+        "path": "com/railwayteam/railways/mixin/AccessorPortableStorageInterfaceBlockEntity.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Invoker;"
+        ]
+      },
+      {
+        "member_index": 659,
+        "path": "com/railwayteam/railways/mixin/AccessorScheduleRuntime.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 660,
+        "path": "com/railwayteam/railways/mixin/AccessorToolboxBlockEntity.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 661,
+        "path": "com/railwayteam/railways/mixin/AccessorToolboxInventory.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      }
+    ],
+    "networking": [
+      {
+        "member_index": 14,
+        "path": "com/railwayteam/railways/api/bogeymenu/v0/BogeyMenuManager.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/resources/ResourceLocation;)Lcom/railwayteam/railways/api/bogeymenu/v0/entry/CategoryEntry;"
+        ]
+      },
+      {
+        "member_index": 17,
+        "path": "com/railwayteam/railways/api/bogeymenu/v0/entry/CategoryEntry$FavoritesCategory.class",
+        "references": [
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/resources/ResourceLocation;)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 18,
+        "path": "com/railwayteam/railways/api/bogeymenu/v0/entry/CategoryEntry.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/resources/ResourceLocation;)V",
+          "Lnet/minecraft/network/chat/Component;"
+        ]
+      },
+      {
+        "member_index": 137,
+        "path": "com/railwayteam/railways/content/bogey_menu/BogeyMenuScreen.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "(I)Lnet/minecraft/network/chat/Style;",
+          "(IILnet/minecraft/network/chat/Component;)V",
+          "(Lcom/railwayteam/railways/api/bogeymenu/v0/entry/CategoryEntry;)Lnet/minecraft/network/chat/Component;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"
+        ]
+      },
+      {
+        "member_index": 139,
+        "path": "com/railwayteam/railways/content/bogey_menu/components/BogeyMenuButton.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/MutableComponent;",
+          "(IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;Lnet/minecraft/client/gui/components/Button$CreateNarration;)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 142,
+        "path": "com/railwayteam/railways/content/bogey_menu/handler/BogeyMenuHandlerClient.class",
+        "references": [
+          "Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 186,
+        "path": "com/railwayteam/railways/content/buffer/TrackBufferBlockItem.class",
+        "references": [
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/Component;Z)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 195,
+        "path": "com/railwayteam/railways/content/conductor/ConductorCapModel.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 199,
+        "path": "com/railwayteam/railways/content/conductor/ConductorPossessionController.class",
+        "references": [
+          "(Lcom/railwayteam/railways/content/conductor/ConductorEntity;Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot;)V",
+          "(Lnet/minecraft/network/protocol/Packet;)V",
+          "net/minecraft/network/protocol/game/ServerboundMovePlayerPacket",
+          "net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot",
+          "net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot"
+        ]
+      },
+      {
+        "member_index": 201,
+        "path": "com/railwayteam/railways/content/conductor/ConductorRenderer.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 209,
+        "path": "com/railwayteam/railways/content/conductor/remote_lens/RemoteLensItem.class",
+        "references": [
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/Component;",
+          "(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/Component;Z)V",
+          "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List<Lnet/minecraft/network/chat/Component;>;Lnet/minecraft/world/item/TooltipFlag;)V"
+        ]
+      },
+      {
+        "member_index": 212,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/MountedToolboxContainer.class",
+        "references": [
+          "(Lnet/minecraft/network/RegistryFriendlyByteBuf;)Lcom/simibubi/create/content/equipment/toolbox/ToolboxBlockEntity;",
+          "(Lnet/minecraft/network/RegistryFriendlyByteBuf;)Ljava/lang/Object;",
+          "(Lnet/minecraft/world/inventory/MenuType;ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/RegistryFriendlyByteBuf;)V",
+          "(Lnet/minecraft/world/inventory/MenuType<*>;ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/RegistryFriendlyByteBuf;)V",
+          "Lnet/minecraft/network/RegistryFriendlyByteBuf;"
+        ]
+      },
+      {
+        "member_index": 213,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/MountedToolboxDisposeAllPacket.class",
+        "references": [
+          "(I)Lnet/minecraft/network/FriendlyByteBuf;",
+          "(Lnet/minecraft/network/FriendlyByteBuf;)V",
+          "Lnet/minecraft/network/FriendlyByteBuf;",
+          "net/minecraft/network/FriendlyByteBuf"
+        ]
+      },
+      {
+        "member_index": 214,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/MountedToolboxEquipPacket.class",
+        "references": [
+          "(I)Lnet/minecraft/network/FriendlyByteBuf;",
+          "(Lnet/minecraft/network/FriendlyByteBuf;)V",
+          "(Z)Lnet/minecraft/network/FriendlyByteBuf;",
+          "Lnet/minecraft/network/FriendlyByteBuf;",
+          "net/minecraft/network/FriendlyByteBuf"
+        ]
+      },
+      {
+        "member_index": 215,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/MountedToolboxScreen.class",
+        "references": [
+          "(Lcom/railwayteam/railways/content/conductor/toolbox/MountedToolboxContainer;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)Lcom/simibubi/create/foundation/gui/menu/AbstractSimiContainerScreen;",
+          "(Lcom/railwayteam/railways/content/conductor/toolbox/MountedToolboxContainer;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)Lcom/simibubi/create/foundation/gui/menu/AbstractSimiContainerScreen<Lcom/railw",
+          "(Lcom/railwayteam/railways/content/conductor/toolbox/MountedToolboxContainer;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V",
+          "(Lcom/simibubi/create/content/equipment/toolbox/ToolboxMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V",
+          "Lnet/minecraft/network/chat/Component;"
+        ]
+      },
+      {
+        "member_index": 219,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/neoforge/MountedToolboxImpl.class",
+        "references": [
+          "(Lnet/minecraft/network/RegistryFriendlyByteBuf;)V"
+        ]
+      },
+      {
+        "member_index": 220,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/MountedToolbox$1.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;"
+        ]
+      },
+      {
+        "member_index": 221,
+        "path": "com/railwayteam/railways/content/conductor/toolbox/MountedToolbox.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "(I)Lnet/minecraft/network/FriendlyByteBuf;",
+          "(Lcom/railwayteam/railways/content/conductor/toolbox/MountedToolbox;Lnet/minecraft/network/RegistryFriendlyByteBuf;)V",
+          "(Lnet/minecraft/nbt/Tag;)Lnet/minecraft/network/FriendlyByteBuf;",
+          "(Lnet/minecraft/network/RegistryFriendlyByteBuf;)V"
+        ]
+      },
+      {
+        "member_index": 232,
+        "path": "com/railwayteam/railways/content/conductor/whistle/ConductorWhistleItem.class",
+        "references": [
+          "()Lnet/minecraft/network/syncher/SynchedEntityData;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/Component;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;"
+        ]
+      },
+      {
+        "member_index": 234,
+        "path": "com/railwayteam/railways/content/conductor/ConductorEntity$FrequencyHolder.class",
+        "references": [
+          "(Lcom/railwayteam/railways/content/conductor/ConductorEntity;)Lnet/minecraft/network/syncher/SynchedEntityData;",
+          "(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;",
+          "(Lnet/minecraft/network/syncher/EntityDataAccessor;)Lnet/minecraft/world/item/ItemStack;",
+          "(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)V",
+          "(Lnet/minecraft/network/syncher/SynchedEntityData;)Ljava/util/function/Function;"
+        ]
+      }
+    ],
+    "process_references": [
+      {
+        "member_index": 950,
+        "path": "com/railwayteam/railways/neoforge/RailwaysImpl.class",
+        "references": [
+          "Ljava/lang/RuntimeException;",
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 1077,
+        "path": "com/railwayteam/railways/util/client/ShutdownWatchdog.class",
+        "references": [
+          "()Ljava/lang/Runtime;",
+          "java/lang/ProcessBuilder",
+          "java/lang/Runtime"
+        ]
+      },
+      {
+        "member_index": 1080,
+        "path": "com/railwayteam/railways/util/ConditionalMixinManager.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      }
+    ],
+    "reflection_references": [
+      {
+        "member_index": 16,
+        "path": "com/railwayteam/railways/api/bogeymenu/v0/entry/BogeyEntry.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 24,
+        "path": "com/railwayteam/railways/base/data/BuilderTransformers.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 27,
+        "path": "com/railwayteam/railways/base/data/compat/emi/EmiRecipeDefaultsGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 30,
+        "path": "com/railwayteam/railways/base/data/lang/CRLangGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 33,
+        "path": "com/railwayteam/railways/base/data/neoforge/BuilderTransformersImpl.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 40,
+        "path": "com/railwayteam/railways/base/data/recipe/processing/RailwaysItemApplicationRecipeGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 41,
+        "path": "com/railwayteam/railways/base/data/recipe/processing/RailwaysMixingRecipeGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 45,
+        "path": "com/railwayteam/railways/base/data/recipe/EnumRecipeList$VanillaDyedOnlyPalettesRecipeList.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 47,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysMechanicalCraftingRecipeGen$GeneratedRecipeBuilder.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 48,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysMechanicalCraftingRecipeGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 49,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedStonecuttingRecipeBuilder.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 50,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedCookingRecipeBuilder.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 51,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 52,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 53,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysSequencedAssemblyRecipeGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 56,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysRecipeProvider.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 59,
+        "path": "com/railwayteam/railways/base/data/CRTagGen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 61,
+        "path": "com/railwayteam/railways/base/datafixerapi/DataFixesInternals$DataFixerEntry.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 62,
+        "path": "com/railwayteam/railways/base/datafixerapi/DataFixesInternals.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      },
+      {
+        "member_index": 68,
+        "path": "com/railwayteam/railways/base/datafixers/CompatCherryTrackFix.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/invoke/MethodHandles",
+          "java/lang/invoke/MethodHandles$Lookup"
+        ]
+      }
+    ],
+    "registry_references": [
+      {
+        "member_index": 24,
+        "path": "com/railwayteam/railways/base/data/BuilderTransformers.class",
+        "references": [
+          "net/minecraft/core/registries/Registries"
+        ]
+      },
+      {
+        "member_index": 41,
+        "path": "com/railwayteam/railways/base/data/recipe/processing/RailwaysMixingRecipeGen.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 47,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysMechanicalCraftingRecipeGen$GeneratedRecipeBuilder.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 50,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedCookingRecipeBuilder.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 51,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 52,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen.class",
+        "references": [
+          "net/neoforged/neoforge/registries/DeferredHolder"
+        ]
+      },
+      {
+        "member_index": 53,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysSequencedAssemblyRecipeGen.class",
+        "references": [
+          "net/minecraft/core/registries/Registries"
+        ]
+      },
+      {
+        "member_index": 55,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysRecipeProvider$Ingredients.class",
+        "references": [
+          "net/minecraft/core/registries/Registries"
+        ]
+      },
+      {
+        "member_index": 98,
+        "path": "com/railwayteam/railways/compat/tracks/mods/TFCTrackCompat.class",
+        "references": [
+          "net/minecraft/core/registries/Registries"
+        ]
+      },
+      {
+        "member_index": 110,
+        "path": "com/railwayteam/railways/compat/tracks/GenericTrackCompat.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 148,
+        "path": "com/railwayteam/railways/content/buffer/BlockStateBlockItemGroup.class",
+        "references": [
+          "net/minecraft/core/registries/Registries",
+          "net/neoforged/neoforge/registries/DeferredHolder"
+        ]
+      },
+      {
+        "member_index": 150,
+        "path": "com/railwayteam/railways/content/buffer/BufferModelUtils.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 165,
+        "path": "com/railwayteam/railways/content/buffer/headstock/neoforge/CopycatHeadstockModel.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 174,
+        "path": "com/railwayteam/railways/content/buffer/neoforge/BufferModel.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 186,
+        "path": "com/railwayteam/railways/content/buffer/TrackBufferBlockItem.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 436,
+        "path": "com/railwayteam/railways/content/cycle_menu/TagCycleTracker.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 452,
+        "path": "com/railwayteam/railways/content/fuel/LiquidFuelType.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries",
+          "net/minecraft/core/registries/Registries"
+        ]
+      },
+      {
+        "member_index": 484,
+        "path": "com/railwayteam/railways/content/minecarts/MinecartJukebox.class",
+        "references": [
+          "net/minecraft/core/registries/Registries"
+        ]
+      },
+      {
+        "member_index": 698,
+        "path": "com/railwayteam/railways/mixin/client/MixinFlywheelVisual.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 763,
+        "path": "com/railwayteam/railways/mixin/MixinBezierConnection.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      }
+    ],
+    "world_or_chunk": [
+      {
+        "member_index": 24,
+        "path": "com/railwayteam/railways/base/data/BuilderTransformers.class",
+        "references": [
+          "()Lnet/minecraft/world/level/block/Block;",
+          "()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;",
+          "()Lnet/minecraft/world/level/material/MapColor;",
+          "(Lcom/railwayteam/railways/content/palettes/PalettesColor;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;",
+          "(Lcom/tterrag/registrate/providers/loot/RegistrateBlockLootTables;Lnet/minecraft/world/level/block/DoorBlock;)V"
+        ]
+      },
+      {
+        "member_index": 28,
+        "path": "com/railwayteam/railways/base/data/compat/emi/EmiExcludedTagGen.class",
+        "references": [
+          "Lcom/railwayteam/railways/multiloader/CommonTag<Lnet/minecraft/world/level/block/Block;>;"
+        ]
+      },
+      {
+        "member_index": 33,
+        "path": "com/railwayteam/railways/base/data/neoforge/BuilderTransformersImpl.class",
+        "references": [
+          "()Lnet/minecraft/world/level/ItemLike;",
+          "()Lnet/minecraft/world/level/block/Block;",
+          "()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;",
+          "()Lnet/minecraft/world/level/block/state/properties/EnumProperty;",
+          "()Lnet/minecraft/world/level/material/MapColor;"
+        ]
+      },
+      {
+        "member_index": 40,
+        "path": "com/railwayteam/railways/base/data/recipe/processing/RailwaysItemApplicationRecipeGen.class",
+        "references": [
+          "()Lnet/minecraft/world/level/ItemLike;",
+          "(Lnet/minecraft/world/level/ItemLike;)Lcom/simibubi/create/content/processing/recipe/ProcessingRecipeBuilder;"
+        ]
+      },
+      {
+        "member_index": 41,
+        "path": "com/railwayteam/railways/base/data/recipe/processing/RailwaysMixingRecipeGen.class",
+        "references": [
+          "()Lnet/minecraft/world/level/material/Fluid;",
+          "(Lcom/simibubi/create/content/processing/recipe/ProcessingRecipeBuilder;Lnet/minecraft/world/level/material/Fluid;JLnet/minecraft/nbt/CompoundTag;)V",
+          "(Lnet/minecraft/world/level/ItemLike;)Lcom/simibubi/create/content/processing/recipe/ProcessingRecipeBuilder;",
+          "(Lnet/minecraft/world/level/material/FlowingFluid;I)Lcom/simibubi/create/content/processing/recipe/ProcessingRecipeBuilder;",
+          "Lnet/minecraft/world/level/material/FlowingFluid;"
+        ]
+      },
+      {
+        "member_index": 47,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysMechanicalCraftingRecipeGen$GeneratedRecipeBuilder.class",
+        "references": [
+          "(Ljava/util/function/Supplier<Lnet/minecraft/world/level/ItemLike;>;)V",
+          "(Lnet/minecraft/world/level/ItemLike;I)Lcom/simibubi/create/api/data/recipe/MechanicalCraftingRecipeBuilder;",
+          "Ljava/util/function/Supplier<Lnet/minecraft/world/level/ItemLike;>;",
+          "net/minecraft/world/level/ItemLike"
+        ]
+      },
+      {
+        "member_index": 48,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysMechanicalCraftingRecipeGen.class",
+        "references": [
+          "()Lnet/minecraft/world/level/ItemLike;",
+          "(Lcom/railwayteam/railways/content/palettes/PalettesColor;)Lnet/minecraft/world/level/ItemLike;",
+          "(Ljava/lang/Character;Lnet/minecraft/world/level/ItemLike;)Lcom/simibubi/create/api/data/recipe/MechanicalCraftingRecipeBuilder;",
+          "(Ljava/util/function/Supplier<Lnet/minecraft/world/level/ItemLike;>;)Lcom/railwayteam/railways/base/data/recipe/RailwaysMechanicalCraftingRecipeGen$GeneratedRecipeBuilder;",
+          "Ljava/util/function/Supplier<Lnet/minecraft/world/level/ItemLike;>;"
+        ]
+      },
+      {
+        "member_index": 49,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedStonecuttingRecipeBuilder.class",
+        "references": [
+          "(Lnet/minecraft/world/item/crafting/Ingredient;Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;I)Lnet/minecraft/data/recipes/SingleItemRecipeBuilder;",
+          "net/minecraft/world/level/ItemLike"
+        ]
+      },
+      {
+        "member_index": 50,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedCookingRecipeBuilder.class",
+        "references": [
+          "(Lnet/minecraft/world/item/crafting/Ingredient;Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;FI)Lnet/minecraft/data/recipes/SimpleCookingRecipeBuilder;",
+          "net/minecraft/world/level/ItemLike"
+        ]
+      },
+      {
+        "member_index": 51,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder.class",
+        "references": [
+          "(Ljava/lang/String;Ljava/util/function/Supplier<+Lnet/minecraft/world/level/ItemLike;>;)V",
+          "(Ljava/util/function/Supplier<+Lnet/minecraft/world/level/ItemLike;>;)Lcom/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedCookingRecipeBuilder;",
+          "(Ljava/util/function/Supplier<+Lnet/minecraft/world/level/ItemLike;>;)Lcom/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder$GeneratedStonecuttingRecipeBuilder;",
+          "(Ljava/util/function/Supplier<+Lnet/minecraft/world/level/ItemLike;>;)Lcom/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder;",
+          "(Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;I)Lnet/minecraft/data/recipes/ShapedRecipeBuilder;"
+        ]
+      },
+      {
+        "member_index": 52,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen.class",
+        "references": [
+          "()Lnet/minecraft/world/level/ItemLike;",
+          "(Lcom/railwayteam/railways/content/palettes/PalettesColor;)Lnet/minecraft/world/level/ItemLike;",
+          "(Lcom/tterrag/registrate/util/entry/ItemProviderEntry<*+Lnet/minecraft/world/level/ItemLike;>;)Lcom/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder;",
+          "(Ljava/lang/Character;Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/data/recipes/ShapedRecipeBuilder;",
+          "(Ljava/util/function/Supplier<Lnet/minecraft/world/level/ItemLike;>;)Lcom/railwayteam/railways/base/data/recipe/RailwaysStandardRecipeGen$GeneratedRecipeBuilder;"
+        ]
+      },
+      {
+        "member_index": 53,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysSequencedAssemblyRecipeGen.class",
+        "references": [
+          "(Lnet/minecraft/world/level/ItemLike;)Lcom/simibubi/create/content/processing/sequenced/SequencedAssemblyRecipeBuilder;",
+          "(Lnet/minecraft/world/level/ItemLike;F)Lcom/simibubi/create/content/processing/sequenced/SequencedAssemblyRecipeBuilder;",
+          "(Lnet/minecraft/world/level/ItemLike;I)V",
+          "([Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/item/crafting/Ingredient;",
+          "net/minecraft/world/level/ItemLike"
+        ]
+      },
+      {
+        "member_index": 55,
+        "path": "com/railwayteam/railways/base/data/recipe/RailwaysRecipeProvider$Ingredients.class",
+        "references": [
+          "()Lnet/minecraft/world/level/ItemLike;",
+          "()Lnet/minecraft/world/level/material/Fluid;",
+          "(Lnet/minecraft/world/level/material/Fluid;I)V",
+          "Lnet/minecraft/world/level/block/Block;",
+          "net/minecraft/world/level/ItemLike"
+        ]
+      },
+      {
+        "member_index": 59,
+        "path": "com/railwayteam/railways/base/data/CRTagGen.class",
+        "references": [
+          "(Lcom/tterrag/registrate/providers/RegistrateTagsProvider<Lnet/minecraft/world/level/block/Block;>;)V",
+          "(Lcom/tterrag/registrate/providers/RegistrateTagsProvider<Lnet/minecraft/world/level/block/Block;>;Lcom/railwayteam/railways/registry/CRTags$AllBlockTags;)Lnet/minecraft/data/tags/TagsProvider$TagAppender<Lnet/minecraft/world/level/block/Bl",
+          "(Lnet/minecraft/resources/ResourceLocation;[Lnet/minecraft/tags/TagKey<Lnet/minecraft/world/level/block/Block;>;)V",
+          "Lcom/tterrag/registrate/providers/RegistrateTagsProvider<Lnet/minecraft/world/level/block/Block;>;",
+          "Ljava/util/Map<Lnet/minecraft/tags/TagKey<Lnet/minecraft/world/level/block/Block;>;Ljava/util/List<Lnet/minecraft/resources/ResourceLocation;>;>;"
+        ]
+      },
+      {
+        "member_index": 62,
+        "path": "com/railwayteam/railways/base/datafixerapi/DataFixesInternals.class",
+        "references": [
+          "()Lnet/minecraft/world/level/storage/DataVersion;",
+          "net/minecraft/world/level/storage/DataVersion"
+        ]
+      },
+      {
+        "member_index": 77,
+        "path": "com/railwayteam/railways/compat/create/MountedFuelTankSyncDeferral$FuelTankApplier.class",
+        "references": [
+          "(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/neoforged/neoforge/fluids/FluidStack;)Z"
+        ]
+      },
+      {
+        "member_index": 80,
+        "path": "com/railwayteam/railways/compat/create/MountedFuelTankSyncDeferral.class",
+        "references": [
+          "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;",
+          "(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/neoforged/neoforge/fluids/FluidStack;)Z",
+          "Lnet/minecraft/world/level/block/entity/BlockEntity;"
+        ]
+      },
+      {
+        "member_index": 89,
+        "path": "com/railwayteam/railways/compat/tracks/CompatTrackBlockStateGenerator.class",
+        "references": [
+          "(Lnet/minecraft/world/level/block/state/BlockState;)I",
+          "(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;",
+          "Lnet/minecraft/world/level/block/state/BlockState;",
+          "Lnet/minecraft/world/level/block/state/properties/EnumProperty;",
+          "net/minecraft/world/level/block/state/BlockState"
+        ]
+      },
+      {
+        "member_index": 103,
+        "path": "com/railwayteam/railways/compat/tracks/neoforge/CompatTrackBlockStateGeneratorImpl.class",
+        "references": [
+          "(Lcom/tterrag/registrate/providers/DataGenContext;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/neoforged/neoforge/client/model/generators/ModelFile;",
+          "(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;",
+          "<T:Lnet/minecraft/world/level/block/Block;>(Lcom/tterrag/registrate/providers/DataGenContext<Lnet/minecraft/world/level/block/Block;TT;>;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;Lnet/minecraft/world/level/block/state/B",
+          "Lcom/tterrag/registrate/providers/DataGenContext<Lnet/minecraft/world/level/block/Block;TT;>;",
+          "Lnet/minecraft/world/level/block/state/BlockState;"
+        ]
+      },
+      {
+        "member_index": 105,
+        "path": "com/railwayteam/railways/compat/tracks/neoforge/NarrowGaugeCompatTrackBlockStateGeneratorImpl.class",
+        "references": [
+          "(Lcom/tterrag/registrate/providers/DataGenContext;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/neoforged/neoforge/client/model/generators/ModelFile;",
+          "(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;",
+          "<T:Lnet/minecraft/world/level/block/Block;>(Lcom/tterrag/registrate/providers/DataGenContext<Lnet/minecraft/world/level/block/Block;TT;>;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;Lnet/minecraft/world/level/block/state/B",
+          "Lcom/tterrag/registrate/providers/DataGenContext<Lnet/minecraft/world/level/block/Block;TT;>;",
+          "Lnet/minecraft/world/level/block/state/BlockState;"
+        ]
+      }
+    ]
+  },
+  "collision_groups": [
+    [
+      {
+        "member_index": 8774,
+        "path": "assets/railways/models/block/bogey/wide/scotch_yoke/Broad_Gauge_L_0-2-0.bbmodel",
+        "sha256": "fdaaf43a7c74da3b87e9a8478493af5b69f2a05a864a52fd7d20c8dccfebd0f3"
+      },
+      {
+        "member_index": 8788,
+        "path": "assets/railways/models/block/bogey/wide/scotch_yoke/broad_gauge_l_0-2-0.bbmodel",
+        "sha256": "fdaaf43a7c74da3b87e9a8478493af5b69f2a05a864a52fd7d20c8dccfebd0f3"
+      }
+    ]
+  ],
+  "entries": 26251,
+  "errors": [],
+  "expanded_bytes": 42363992,
+  "limitations": [
+    "Class constant-pool UTF-8 references and two bounded model asset byte hashes were inspected; code was not loaded, decompiled or executed.",
+    "Archive members are read by ZipInfo object, never extracted; case collisions remain unsafe for ambiguous extraction.",
+    "Signals do not prove reachability or compatibility; loader behavior and runtime are unverified.",
+    "Nested archives and other non-class resources are not inspected."
+  ],
+  "limits": {
+    "class_bytes": 268435456,
+    "classes": 20000,
+    "examples_per_category": 20,
+    "per_class_bytes": 2097152
+  },
+  "nested_jars_uninspected": [],
+  "record_id": "manifest:001091",
+  "scanned": 968,
+  "schema": "eog-case-collision-class-probe/v1",
+  "sha256": "64b74ddad661deae1cfe7e8334cfa3d39bb8ef7b761f83595ba0476c4a9bb1d5",
+  "skipped": 0
+}

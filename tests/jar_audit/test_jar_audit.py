@@ -192,6 +192,17 @@ versionRange="[21.1,)"
             result = m.inspect(self.jar)
         self.assertEqual(result['indicators']['uninspected_bulk_data'], [known])
 
+    def test_known_tsrg_mapping_is_listed_without_reading(self):
+        info = zipfile.ZipInfo('mappings.tsrg')
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'other.tsrg'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([('mappings.tsrg', b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Mapping data was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_bulk_data'], ['mappings.tsrg'])
+
     def test_known_mapping_table_is_listed_without_reading(self):
         info = zipfile.ZipInfo('mappings/mappings.tiny')
         info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size

@@ -115,7 +115,7 @@ def is_native_bundle(name):
 
 def is_uninspected_bulk_data(name):
     """List known bulk assets without reading or extracting them."""
-    return name in {'mappings/mappings.tiny', 'wan_ancient_beasts_logo.png', 'cards.xcf', 'entityjs/parchment/parchment.json'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
+    return name in {'mappings/mappings.tiny', 'mappings.tsrg', 'wan_ancient_beasts_logo.png', 'cards.xcf', 'entityjs/parchment/parchment.json'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
 
 
 def validate_entries(infos):
