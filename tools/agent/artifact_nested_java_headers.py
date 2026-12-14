@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[2]
 CATALOG=ROOT/'docs/research/artifact-catalog.jsonl'
 OUTPUT=ROOT/'docs/research/artifact-nested-java-headers.jsonl'
 LIMITS={'catalog_bytes':32*1024*1024,'candidates':10000,'archive_bytes_total':8*1024*1024*1024,
-        'outer_entries_total':2100000,'nested_archives_total':10000,
+        'outer_entries_total':2200000,'nested_archives_total':10000,
         'nested_archives_per_parent':nested_limits.MAX_MEMBERS,
         'nested_bytes_per_file':nested_limits.MAX_NESTED,'nested_bytes_per_parent':nested_limits.MAX_PARENT_NESTED,
         'nested_bytes_total':1024*1024*1024,'inner_entries_per_archive':nested_limits.MAX_INNER_ENTRIES,
