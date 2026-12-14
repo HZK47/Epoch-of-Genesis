@@ -63,6 +63,7 @@ class Reader:
 def decode_modified_utf8(value):
     # Java constant-pool strings use modified UTF-8, including the overlong NUL
     # and UTF-16 surrogate pairs for supplementary characters.
+    if any(byte >= 0xF0 for byte in value): raise ValueError('invalid modified UTF-8 sequence')
     text = value.replace(b'\xc0\x80', b'\x00').decode('utf-8', 'surrogatepass')
     if any(0xD800 <= ord(char) <= 0xDFFF for char in text):
         text = text.encode('utf-16-le', 'surrogatepass').decode('utf-16-le')
@@ -191,6 +192,10 @@ def reject_duplicate_pairs(pairs):
     return result
 
 
+def reject_nonfinite_constant(value):
+    raise ValueError('non-finite JSON number: ' + value)
+
+
 def valid_zip_name(value):
     if not isinstance(value, str) or not value or '\\' in value or '\x00' in value:
         return False
@@ -317,7 +322,7 @@ def build(rows):
                     if fabric in names:
                         try:
                             obj = json.loads(read_budgeted(archive, names[fabric], MAX_CONFIG_BYTES).decode('utf-8-sig'),
-                                             object_pairs_hook=reject_duplicate_pairs)
+                                             object_pairs_hook=reject_duplicate_pairs, parse_constant=reject_nonfinite_constant)
                             if not isinstance(obj, dict): raise ValueError('Fabric metadata root is not an object')
                             items = obj.get('mixins', [])
                             if not isinstance(items, list): raise ValueError('Fabric mixins declaration is not an array')
@@ -346,7 +351,7 @@ def build(rows):
                             config['status'] = 'missing_config'; issue('missing_config', 'declared configuration absent', config_name); continue
                         try:
                             obj = json.loads(read_budgeted(archive, names[config_name], MAX_CONFIG_BYTES).decode('utf-8-sig'),
-                                             object_pairs_hook=reject_duplicate_pairs)
+                                             object_pairs_hook=reject_duplicate_pairs, parse_constant=reject_nonfinite_constant)
                             if not isinstance(obj, dict): raise ValueError('configuration root is not an object')
                             package = obj.get('package', '')
                             if not isinstance(package, str) or (package and (package.startswith('.') or package.endswith('.') or '..' in package or '/' in package or '\\' in package)):
@@ -479,10 +484,14 @@ def main(argv=None):
         rows = []
         for line in canonical.decode('utf-8-sig').splitlines():
             if line.strip():
-                row = json.loads(line)
+                row = json.loads(line, object_pairs_hook=reject_duplicate_pairs, parse_constant=reject_nonfinite_constant)
                 if not isinstance(row, dict): raise ValueError('catalog entry must be an object')
                 if not all(isinstance(row.get(key), str) and row[key] for key in ('record_id', 'path', 'sha256')):
                     raise ValueError('catalog entry is missing a string record_id, path, or sha256')
+                if row.get('source_url') is not None and not isinstance(row['source_url'], str):
+                    raise ValueError('catalog source_url must be a string or null')
+                if row.get('name') is not None and not isinstance(row['name'], str):
+                    raise ValueError('catalog name must be a string or null')
                 rows.append(row)
                 if len(rows) > MAX_CATALOG_ARTIFACTS: raise ValueError('catalog artifact count exceeds limit')
         records = build(rows)

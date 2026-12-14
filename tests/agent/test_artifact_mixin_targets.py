@@ -153,6 +153,23 @@ public @interface Mixin { Class<?>[] value() default {}; String[] targets() defa
         self.assertFalse((self.base.parent / 'escape.class').exists())
 
 
+    def test_malformed_config_json_and_invalid_modified_utf8_are_reported(self):
+        with self.assertRaises(ValueError):
+            inventory.decode_modified_utf8(b'\xf0\x9f\x94\x8d')
+        for number, content in enumerate((b'{"package":"fixture","value":NaN}',
+                                           b'{"package":"fixture","package":"other"}')):
+            path = self.base / ('bad-config-' + str(number) + '.jar')
+            with zipfile.ZipFile(path, 'w') as z:
+                z.writestr('META-INF/neoforge.mods.toml', '[[mixins]]\nconfig="config.json"\n')
+                z.writestr('config.json', content)
+            report = inventory.build([self.record(path, 'bad' + str(number))])
+            artifact = next(x for x in report if x['type'] == 'artifact_scan')
+            config = next(x for x in report if x['type'] == 'mixin_config')
+            self.assertTrue(artifact['scan_incomplete'])
+            self.assertEqual(config['status'], 'parse_error')
+            self.assertEqual(artifact['error_counts_by_kind']['config_parse_error'], 1)
+
+
     def test_deterministic_report_write_check_and_stdout(self):
         catalog = self.base / 'fixture-catalog.jsonl'
         output = self.base / 'fixture-report.jsonl'
