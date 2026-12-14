@@ -1,0 +1,122 @@
+{
+  "artifact_sha256": {
+    "0.8.12": "2f9e69ec9521e657100ef83b3bdf3f18dba6078d57f9853722d7643a577b2266",
+    "0.8.13": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
+    "0.8.15": "2cb5842101f43d21ebeaa03dc0cf3cd5c88e3893306d00431f276ddfa599bb9a",
+    "bbe": "24b12daf8cb88b403670976542a029414f68cc4039be0d60f77430c9a8c471d2"
+  },
+  "bbe_targets": {
+    "net.caffeinemc.mods.sodium.client.config.structure.Config": [
+      "betterblockentities.mixin.sodium.config.ConfigMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer": [
+      "betterblockentities.mixin.sodium.render.SodiumBlockEntityRenderContextMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.RenderSection": [
+      "betterblockentities.mixin.sodium.render.RenderSectionAccessor"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager": [
+      "betterblockentities.mixin.sodium.render.RenderSectionManagerMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer": [
+      "betterblockentities.mixin.sodium.pipeline.BlockRendererMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask": [
+      "betterblockentities.mixin.sodium.pipeline.ChunkBuilderMeshingTaskMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.TranslucentGeometryCollector": [
+      "betterblockentities.mixin.sodium.translucent_sorting.TranslucentGeometryCollectorMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.bsp_tree.InnerPartitionBSPNode": [
+      "betterblockentities.mixin.sodium.translucent_sorting.InnerPartitionBSPNodeMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.quad.TQuad": [
+      "betterblockentities.mixin.sodium.translucent_sorting.TQuadMixin"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.frapi.mesh.MutableQuadViewImpl": [
+      "betterblockentities.mixin.sodium.pipeline.MutableQuadViewImplAccessor"
+    ],
+    "net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext": [
+      "betterblockentities.mixin.sodium.pipeline.AbstractBlockRenderContextAccessor"
+    ]
+  },
+  "comparison_0.8.13_to_0.8.15": {
+    "net.caffeinemc.mods.sodium.client.config.structure.Config": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.RenderSection": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer": "different_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.TranslucentGeometryCollector": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.bsp_tree.InnerPartitionBSPNode": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.quad.TQuad": "identical_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.frapi.mesh.MutableQuadViewImpl": "different_class_bytes",
+    "net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext": "identical_class_bytes"
+  },
+  "interpretation": [
+    "Unselected candidate JARs only; Sodium is inspected within its exact embedded mod JAR.",
+    "Different class-file bytes can result from nonfunctional changes and do not prove changed injection behavior.",
+    "Identical target bytes do not resolve target method signatures, transitive APIs, Mixin ordering or behavior.",
+    "This is not a loader or game test and does not establish compatibility or incompatibility."
+  ],
+  "limits": {
+    "max_classes_per_config_side": 256,
+    "max_declared_configs": 64,
+    "max_member_bytes": 2097152,
+    "max_outer_and_embedded_jar_bytes": 67108864
+  },
+  "schema": "eog-bbe-sodium-mixin-target-classes/v1",
+  "sodium_embedded_candidates": {
+    "0.8.12": {
+      "embedded_path": "META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.12+mc1.21.1-mod.jar",
+      "embedded_sha256": "4b05258319eef69f5c5f9b0b7011577cbca543a8b003a348f46638d3c7f9f648",
+      "targets": {
+        "net.caffeinemc.mods.sodium.client.config.structure.Config": "193149e8c171cda2a240fdbbb3408d049721594320788a5082bacf7d1f1d51d2",
+        "net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer": "17306088639a4206d1cd25eb31b1796bb671c60bb25a8522984c969b641ef929",
+        "net.caffeinemc.mods.sodium.client.render.chunk.RenderSection": "499a7462195bc8fd5a588e3dfecf1312d9f0ec1a64c866e8c6b444ee7a0be4ed",
+        "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager": "c5c55b1820173042cbd3bada0ccff6c72e94e39fa0b828dd2df506e708af6693",
+        "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer": "3d5b8496e694e23b0a1ec47f96b1e9b8b6919da936c9599bfe5cc2ecc85ec868",
+        "net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask": "c8dae2f4fc64eaeae228af35f12f1ec7cc66a309ea6e9cf0417edc4e39324e53",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.TranslucentGeometryCollector": "bae3a75e41e248a7e755959bb611db615b97e9227bcd8218a581c4d0c94b302c",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.bsp_tree.InnerPartitionBSPNode": "87213e7fd2ae756ed6aeb1053c5b533833154d548589249c817283f07d44e351",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.quad.TQuad": "240dba18731faacf404ad57b526d1692bf7e485edc956dead21548d7ff40a227",
+        "net.caffeinemc.mods.sodium.client.render.frapi.mesh.MutableQuadViewImpl": "e589fc10c75ca477669e5ea637077a95cce7c1fc4aea7bf8192c5177fbb9f9e0",
+        "net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext": "c754c3c3c42024cad7d40212f10e59f1679162e3e9f19837db3b8c5f5996a10b"
+      }
+    },
+    "0.8.13": {
+      "embedded_path": "META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar",
+      "embedded_sha256": "d71acbffafd3d177add7624710114d8570cdd70d5553a2b5c8ab371852c59ce3",
+      "targets": {
+        "net.caffeinemc.mods.sodium.client.config.structure.Config": "407f5ac5f5f73ccaf77c636e227cd468e88a03fc13b07185add066290ffa3b19",
+        "net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer": "17306088639a4206d1cd25eb31b1796bb671c60bb25a8522984c969b641ef929",
+        "net.caffeinemc.mods.sodium.client.render.chunk.RenderSection": "499a7462195bc8fd5a588e3dfecf1312d9f0ec1a64c866e8c6b444ee7a0be4ed",
+        "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager": "c5c55b1820173042cbd3bada0ccff6c72e94e39fa0b828dd2df506e708af6693",
+        "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer": "3d5b8496e694e23b0a1ec47f96b1e9b8b6919da936c9599bfe5cc2ecc85ec868",
+        "net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask": "c8dae2f4fc64eaeae228af35f12f1ec7cc66a309ea6e9cf0417edc4e39324e53",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.TranslucentGeometryCollector": "bae3a75e41e248a7e755959bb611db615b97e9227bcd8218a581c4d0c94b302c",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.bsp_tree.InnerPartitionBSPNode": "87213e7fd2ae756ed6aeb1053c5b533833154d548589249c817283f07d44e351",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.quad.TQuad": "240dba18731faacf404ad57b526d1692bf7e485edc956dead21548d7ff40a227",
+        "net.caffeinemc.mods.sodium.client.render.frapi.mesh.MutableQuadViewImpl": "e589fc10c75ca477669e5ea637077a95cce7c1fc4aea7bf8192c5177fbb9f9e0",
+        "net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext": "c754c3c3c42024cad7d40212f10e59f1679162e3e9f19837db3b8c5f5996a10b"
+      }
+    },
+    "0.8.15": {
+      "embedded_path": "META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.15+mc1.21.1-mod.jar",
+      "embedded_sha256": "a65961b7aba6bb67af3fb3c0c9055f5bbcd77f84a9a6105ece7b6f34be557db1",
+      "targets": {
+        "net.caffeinemc.mods.sodium.client.config.structure.Config": "407f5ac5f5f73ccaf77c636e227cd468e88a03fc13b07185add066290ffa3b19",
+        "net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer": "17306088639a4206d1cd25eb31b1796bb671c60bb25a8522984c969b641ef929",
+        "net.caffeinemc.mods.sodium.client.render.chunk.RenderSection": "499a7462195bc8fd5a588e3dfecf1312d9f0ec1a64c866e8c6b444ee7a0be4ed",
+        "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager": "c5c55b1820173042cbd3bada0ccff6c72e94e39fa0b828dd2df506e708af6693",
+        "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer": "b4b9ffb3228a6e2272d1c1bff8d0c50d5e4d6c4e5194c13d8bf1f7a942ff7847",
+        "net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask": "c8dae2f4fc64eaeae228af35f12f1ec7cc66a309ea6e9cf0417edc4e39324e53",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.TranslucentGeometryCollector": "bae3a75e41e248a7e755959bb611db615b97e9227bcd8218a581c4d0c94b302c",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.bsp_tree.InnerPartitionBSPNode": "87213e7fd2ae756ed6aeb1053c5b533833154d548589249c817283f07d44e351",
+        "net.caffeinemc.mods.sodium.client.render.chunk.translucent_sorting.quad.TQuad": "240dba18731faacf404ad57b526d1692bf7e485edc956dead21548d7ff40a227",
+        "net.caffeinemc.mods.sodium.client.render.frapi.mesh.MutableQuadViewImpl": "33c6d8eab3763190264e398dac8b17b4640b16a9fb322b9e7d77a45786a08ef7",
+        "net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext": "c754c3c3c42024cad7d40212f10e59f1679162e3e9f19837db3b8c5f5996a10b"
+      }
+    }
+  }
+}
