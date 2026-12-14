@@ -1,0 +1,37 @@
+{
+  "artifact_sha256": "5450a64a7036237f449496837e08f3e5b3aa1d7974a10df43944172def75d8ff",
+  "historically_reported_jungle_path_present": false,
+  "limitations": [
+    "One exact unselected candidate, one template and one pool only; no code, game, loader or world generation executed.",
+    "Successful gzip and bounded NBT syntax parsing does not establish Minecraft loader acceptance, effective datapack precedence, template placement or compatibility.",
+    "The upstream report references a distinct jungle resource path and does not identify an exact Better Fortresses version; no source-to-binary equivalence or fix is implied."
+  ],
+  "pool_reference": {
+    "condition": {
+      "modid": "create",
+      "type": "yungsapi:mod_loaded"
+    },
+    "element_type": "yungsapi:yung_single_element",
+    "is_priority": true,
+    "location": "betterfortresses:mod_integration/keep_create",
+    "weight": 1
+  },
+  "record_id": "manifest:000187",
+  "resource_sha256": {
+    "data/betterfortresses/structure/mod_integration/keep_create.nbt": "b98c3044bfb7e49d3739e098efbeb23a12790475c3922846682dad90d613cf52",
+    "data/betterfortresses/worldgen/template_pool/starts.json": "fee97165f622f114ddf8d53e3676d780bea716c0ddca6a5bc656fb3c68c44535"
+  },
+  "schema": "eog-better-fortresses-create-template/v1",
+  "template": {
+    "blocks": 29600,
+    "compressed_bytes": 86640,
+    "expanded_bytes": 1090903,
+    "palette": 142,
+    "size": [
+      37,
+      32,
+      25
+    ]
+  },
+  "version": "1.21.1-NeoForge-3.1.5"
+}

@@ -62,7 +62,7 @@ def inspect(root):
  for group,p in paths.items():
   with p.open('rb') as f:
    if hashlib.file_digest(f,'sha256').hexdigest()!=JARS[group][1]:raise ValueError('Candidate changed')
- return {'schema':'eog-jei-integration-api/v1','artifact_sha256':{k:v[1] for k,v in JARS.items()},'class_sha256':hashes,'checks':verify(texts),'limits':['Four checked caller/descriptor observations only; inherited methods, other calls, fields, semantic behavior, loader discovery and runtime remain unverified.','All four candidate JARs are unselected; this is not proof of simultaneous presence or compatibility.','The JEI 19.76.1.484 Maven candidate declares Minecraft [1.21,1.21.1), excluding baseline 1.21.1; do not treat positive API matches as baseline acceptance.','No mod, Minecraft or loader code was executed.']}
+ return {'schema':'eog-jei-integration-api/v1','artifact_sha256':{k:v[1] for k,v in JARS.items()},'class_sha256':hashes,'checks':verify(texts),'limits':['Four checked caller/descriptor observations only; inherited methods, other calls, fields, semantic behavior, loader discovery and runtime remain unverified.','All four candidate JARs are unselected; this is not proof of simultaneous presence or compatibility.','The JEI candidate range excludes literal 1.21.1, but the pinned FML 4.0.45 model can retry Minecraft 1.21. The model, four API matches and metadata do not establish startup or runtime compatibility.','No mod, Minecraft or loader code was executed.']}
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--input-root',required=True,type=Path)
  g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true')

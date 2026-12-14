@@ -21,7 +21,7 @@
   "limits": [
     "Four checked caller/descriptor observations only; inherited methods, other calls, fields, semantic behavior, loader discovery and runtime remain unverified.",
     "All four candidate JARs are unselected; this is not proof of simultaneous presence or compatibility.",
-    "The JEI 19.76.1.484 Maven candidate declares Minecraft [1.21,1.21.1), excluding baseline 1.21.1; do not treat positive API matches as baseline acceptance.",
+    "The JEI candidate range excludes literal 1.21.1, but the pinned FML 4.0.45 model can retry Minecraft 1.21. The model, four API matches and metadata do not establish startup or runtime compatibility.",
     "No mod, Minecraft or loader code was executed."
   ],
   "schema": "eog-jei-integration-api/v1"

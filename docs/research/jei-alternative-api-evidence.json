@@ -1,0 +1,66 @@
+{
+  "alternatives": {
+    "19.27.0.340": {
+      "artifact_sha256": {
+        "ae2": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077",
+        "ftb": "141b02587d71a6591e71c1ed50de5ddd5b297bb580e26aabf1273bb6fbdbe6dd",
+        "integration": "2989c5d762d3f14a58b4db6519daaff81e719dff3445a2b39328948ac23e548b",
+        "jei": "8aaf547432f1b4958239b036356b910692fe40f858c3073d996f56bbf7c99826"
+      },
+      "checks": {
+        "ae2_facade_config_method": true,
+        "ae2_integration_transfer_overload": true,
+        "ftb_and_ae2_integration_category_method": true,
+        "matched_checked_invocations": 4
+      },
+      "class_sha256": {
+        "appeng.core.AEConfig": "575936b9b903aa3940bd331d1e04df6e5764768cb77dbbac13f9d4f2f504265d",
+        "dev.ftb.mods.ftbjeiextras.extendedae.ExtendedAePlugin": "49fc1a00b629ac8655e2e261bc134acd4f2874f628d1b515d90739840445a8e0",
+        "mezz.jei.api.registration.IRecipeCategoryRegistration": "b9d5abe469d0e96b3ab9a5df40d8ff5147bc10b49857f4dd05f6ec2c0107c67e",
+        "mezz.jei.api.registration.IRecipeTransferRegistration": "120a5be0ebcb3ee291c4a657bcdee7c8dffe1681996d2701a91de161bc618f2b",
+        "tamaized.ae2jeiintegration.integration.modules.jei.JEIPlugin": "b266a15cad97652794f0f85724c0826f15904f60077e4b2af38d858494f846d3"
+      },
+      "limits": [
+        "Four checked caller/descriptor observations only; inherited methods, other calls, fields, semantic behavior, loader discovery and runtime remain unverified.",
+        "All four candidate JARs are unselected; this is not proof of simultaneous presence or compatibility.",
+        "The JEI candidate range excludes literal 1.21.1, but the pinned FML 4.0.45 model can retry Minecraft 1.21. The model, four API matches and metadata do not establish startup or runtime compatibility.",
+        "No mod, Minecraft or loader code was executed."
+      ],
+      "schema": "eog-jei-integration-api/v1"
+    },
+    "19.64.0.455": {
+      "artifact_sha256": {
+        "ae2": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077",
+        "ftb": "141b02587d71a6591e71c1ed50de5ddd5b297bb580e26aabf1273bb6fbdbe6dd",
+        "integration": "2989c5d762d3f14a58b4db6519daaff81e719dff3445a2b39328948ac23e548b",
+        "jei": "f7a9de3d7ee07eed8d293a1a1a0f6afaac556eb43c103523457bd07ebb551e7b"
+      },
+      "checks": {
+        "ae2_facade_config_method": true,
+        "ae2_integration_transfer_overload": true,
+        "ftb_and_ae2_integration_category_method": true,
+        "matched_checked_invocations": 4
+      },
+      "class_sha256": {
+        "appeng.core.AEConfig": "575936b9b903aa3940bd331d1e04df6e5764768cb77dbbac13f9d4f2f504265d",
+        "dev.ftb.mods.ftbjeiextras.extendedae.ExtendedAePlugin": "49fc1a00b629ac8655e2e261bc134acd4f2874f628d1b515d90739840445a8e0",
+        "mezz.jei.api.registration.IRecipeCategoryRegistration": "e8aa09f27bd4ad7e680dff190ebd0fad4f8406c8a3a8fd7b8791f09bb8c49991",
+        "mezz.jei.api.registration.IRecipeTransferRegistration": "b4ed97a88ce7ed2fd965c6530c2dd5ec468ce07e4508084cf8046d1d8e04261a",
+        "tamaized.ae2jeiintegration.integration.modules.jei.JEIPlugin": "b266a15cad97652794f0f85724c0826f15904f60077e4b2af38d858494f846d3"
+      },
+      "limits": [
+        "Four checked caller/descriptor observations only; inherited methods, other calls, fields, semantic behavior, loader discovery and runtime remain unverified.",
+        "All four candidate JARs are unselected; this is not proof of simultaneous presence or compatibility.",
+        "The JEI candidate range excludes literal 1.21.1, but the pinned FML 4.0.45 model can retry Minecraft 1.21. The model, four API matches and metadata do not establish startup or runtime compatibility.",
+        "No mod, Minecraft or loader code was executed."
+      ],
+      "schema": "eog-jei-integration-api/v1"
+    }
+  },
+  "limits": [
+    "Four descriptor observations per exact unselected alternative only; no full API linkage or runtime proof.",
+    "All alternatives declare a range excluding literal Minecraft 1.21.1; the pinned FML model can use 1.21 fallback.",
+    "Other dependencies, actual selection, loading and feature behavior remain unverified."
+  ],
+  "schema": "eog-jei-alternative-api/v1"
+}

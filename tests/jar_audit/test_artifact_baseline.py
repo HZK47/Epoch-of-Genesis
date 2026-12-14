@@ -68,7 +68,15 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual('rights_hold_coverage',report[0]['type'])
         self.assertEqual(mod.build(rows,baseline,hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()),report[1:])
         jei=[x for x in report[1:] if x['source_record_id']=='manifest:001303' and x['dependency_mod_id']=='minecraft']
-        self.assertEqual(1,len(jei)); self.assertEqual('within_loader_fallback_range',jei[0]['status'])
+        by_sha={x['source_sha256']:x for x in jei}
+        expected=('792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554',
+                  '8aaf547432f1b4958239b036356b910692fe40f858c3073d996f56bbf7c99826',
+                  'f7a9de3d7ee07eed8d293a1a1a0f6afaac556eb43c103523457bd07ebb551e7b')
+        for sha in expected:
+            self.assertIn(sha,by_sha)
+            self.assertEqual('within_loader_fallback_range',by_sha[sha]['status'])
+            self.assertFalse(by_sha[sha]['direct_baseline_match'])
+            self.assertTrue(by_sha[sha]['loader_fallback_match'])
 
 
 if __name__=='__main__': unittest.main()
