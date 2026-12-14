@@ -33,9 +33,13 @@ The 12 canonical project skills live in `skills/` and are mirrored under `.claud
 | Debugging, review and verification | `/eog-test-debug` |
 | Incremental retrieval | `/eog-context` |
 
+The pasted setup document requested eleven named workflows. Their existing entry points are deliberately consolidated: persistent planning, task decomposition, parallel agents, worktrees and routing use `/eog-orchestrate`; handoff uses `/eog-memory`; architecture and test-first implementation use `/eog-implement`; debugging, targeted review and completion verification use `/eog-test-debug`. These are equivalents, not additional aliases.
+
+Skill overrides do not disable plugin-provided skills. Claude account-synced plugins have a separate `syncClaudeAiPlugins` control; that setting is not disabled by this setup. Context Mode remains enabled because it also supplies hooks and an MCP server. Confirm actual discovery before disabling a plugin, and prefer a specific plugin override over a blanket change. See the [Claude settings reference](https://code.claude.com/docs/en/settings-reference).
+
 The remaining skills cover distinct project workflows such as mod audits, textures, pack data and toolchain checks. `.engineering/skills-lock.json` records their normalized hashes and the exact revisions, URLs, licenses and hashes of reviewed external references. The external skills were reviewed as references only; their hooks, scripts and skills were not installed or executed. Some referenced packages have automatic hooks, external tracker requirements or scripts with non-project fallbacks.
 
-The previous 35,435-byte successor notebook was archived and replaced with a shorter current notebook; this is a byte comparison, not a measured token or billing saving. Retrieve specific context with `python tools/agent/context.py search <query> --limit 3`; use `python tools/agent/tasks.py --limit 5` and `python tools/agent/log_digest.py <log>` rather than loading large logs. Use scoped tasks, compact evidence, meaningful checks and the least capable suitable agent. No token usage or monetary savings have been measured.
+The previous 35,435-byte successor notebook was archived and replaced with a shorter current notebook; this is a byte comparison, not a measured token or billing saving. Retrieve specific context with `python tools/agent/context.py search <query> --limit 3`; use `python tools/agent/tasks.py --limit 5` and `python tools/agent/log_digest.py <log>` rather than loading large logs. Use scoped tasks, compact evidence, meaningful checks and the least capable suitable agent. No token usage or monetary savings have been measured. Compare representative tasks with the same acceptance checks and record context, tokens, elapsed time and any regressions before claiming savings.
 
 ## Agents and plugins
 
