@@ -75,6 +75,8 @@ def main():
     check('Packwiz installer archive', lambda: file_hash(ROOT/'.tools/bin'/installer_core['filename'],installer_core['sha256']))
     check('Official wrapper jar', lambda: file_hash(ROOT/'companion/gradle/wrapper/gradle-wrapper.jar', '7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172'))
     check('Skill copies', lambda: command([sys.executable, str(ROOT/'tools/agent/sync_skills.py'), '--check']))
+    check('Claude engineering settings', lambda: command([sys.executable, str(ROOT/'tools/agent/engineering_setup.py'), '--check'], timeout=60))
+    check('Java language server distribution', lambda: command([sys.executable, str(ROOT/'tools/claude-jdtls-plugin/install_jdtls.py'), '--verify'], timeout=90))
     check('Agent tests', lambda: command([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests/agent', '-v'], timeout=120))
     check('Data format validator tests', lambda: command([str(ROOT/'.tools/venv/Scripts/python.exe'), '-m', 'unittest', 'discover', '-s', 'tests/validation', '-v'], timeout=120))
     # Do not claim the entire contract passes merely because local commands exist.

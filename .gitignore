@@ -32,3 +32,5 @@
 # Project-local tool distributions and NeoForge runtime staging.
 /.tools/
 /companion/run*/
+# Machine-local Claude settings can contain private data.
+/.claude/settings.local.json

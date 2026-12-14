@@ -1,0 +1,231 @@
+{
+  "schema": "eog-skills-lock/v1",
+  "local_skills": [
+    {
+      "name": "eog-context",
+      "path": "skills/eog-context/SKILL.md",
+      "sha256_lf": "6c409a49792efc0a23a0cbfa2db802536ea536224b2267d4ba4775bfe896d393"
+    },
+    {
+      "name": "eog-headless",
+      "path": "skills/eog-headless/SKILL.md",
+      "sha256_lf": "5712b3cb64d6b2a290f24c593c5efb905628902eb1fedd687c6e1d7ce7ab1510"
+    },
+    {
+      "name": "eog-implement",
+      "path": "skills/eog-implement/SKILL.md",
+      "sha256_lf": "8667c99f49f082fec542c70eda04bf1de178a664b8f44ecd8f33bc42253cbe4a"
+    },
+    {
+      "name": "eog-memory",
+      "path": "skills/eog-memory/SKILL.md",
+      "sha256_lf": "23d4f81610f463ec85bef8db1b2e0916f1ffb23b2888b9e1aa2bdd6f9d3c6237"
+    },
+    {
+      "name": "eog-mod-audit",
+      "path": "skills/eog-mod-audit/SKILL.md",
+      "sha256_lf": "b357bf9cd0be3be43096b4a4183fa7f485edb2bd5d1130d37c75137306aa7066"
+    },
+    {
+      "name": "eog-neoforge-build",
+      "path": "skills/eog-neoforge-build/SKILL.md",
+      "sha256_lf": "40273599b6e1df6b24174fd5ebd14f3e2c2bd42e1fb1874e173eab13d538f2cc"
+    },
+    {
+      "name": "eog-orchestrate",
+      "path": "skills/eog-orchestrate/SKILL.md",
+      "sha256_lf": "28f2beaf127fc37463e111fb5283495e14b41fa12928c3662bcc0f20021a7e76"
+    },
+    {
+      "name": "eog-pack-data",
+      "path": "skills/eog-pack-data/SKILL.md",
+      "sha256_lf": "0d02e4c00b7354aa4cf28447f3ff3ad6f6deedd1afe8de77a3d0869349ecffa9"
+    },
+    {
+      "name": "eog-release",
+      "path": "skills/eog-release/SKILL.md",
+      "sha256_lf": "38830070e59bca0aebde0fcf0e8b418379b62e3fb16db6a2afc279eac9905313"
+    },
+    {
+      "name": "eog-test-debug",
+      "path": "skills/eog-test-debug/SKILL.md",
+      "sha256_lf": "c5c07782a53a08fef8b76f3b81b8d425a3b37e39abe9a55a66fc4d825e73c209"
+    },
+    {
+      "name": "eog-textures",
+      "path": "skills/eog-textures/SKILL.md",
+      "sha256_lf": "bb92eec2dcb6d0b3bf67dfee507c453911221a1bf433fe1bd129f9f1472efeef"
+    },
+    {
+      "name": "eog-toolchain",
+      "path": "skills/eog-toolchain/SKILL.md",
+      "sha256_lf": "25b34c712917c58ec9ad45d3ba4e3f8b8ba886699e41950d9e8e14c7141a2820"
+    }
+  ],
+  "upstream_status": "Reviewed as references only; upstream skills, hooks and scripts are not installed or executed.",
+  "upstream_reviewed": [
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/LICENSE",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "size": 1068
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/code-review/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d",
+      "size": 6706
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/codebase-design/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "size": 6446
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/diagnosing-bugs/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "size": 8664
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "bdfbc45bd2fc944ffd0ea11eec9d2fcbe95e0c5448b514a4720ccb357482f91f",
+      "size": 7597
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "size": 3926
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-tickets/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "size": 5775
+    },
+    {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "license": "MIT",
+      "path": "skills/productivity/handoff/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/handoff/SKILL.md",
+      "repository": "https://github.com/mattpocock/skills",
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+      "size": 1136
+    },
+    {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "path": "LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+      "repository": "https://github.com/obra/superpowers",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "size": 1070
+    },
+    {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "path": "skills/dispatching-parallel-agents/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md",
+      "repository": "https://github.com/obra/superpowers",
+      "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+      "size": 6078
+    },
+    {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md",
+      "repository": "https://github.com/obra/superpowers",
+      "sha256": "6bbbcfc3efe0babb016239d0a9faa487a5dc4714e4a20f45994c19950a3ecdd0",
+      "size": 8671
+    },
+    {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+      "repository": "https://github.com/obra/superpowers",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "size": 3646
+    },
+    {
+      "commit": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5",
+      "license": "MIT",
+      "path": "LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/e19a7a10a201e7affea7ff00c1a6bfb21a2444e5/LICENSE",
+      "repository": "https://github.com/OthmanAdi/planning-with-files",
+      "sha256": "4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84",
+      "size": 1066
+    },
+    {
+      "commit": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5",
+      "license": "MIT",
+      "path": "skills/planning-with-files/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/e19a7a10a201e7affea7ff00c1a6bfb21a2444e5/skills/planning-with-files/SKILL.md",
+      "repository": "https://github.com/OthmanAdi/planning-with-files",
+      "sha256": "2ff42d24b0855b61059590527aee610c15c37e86aca6a01b3c0c3bf98b2b53af",
+      "size": 11883
+    }
+  ],
+  "equivalences": {
+    "planning-with-files": [
+      "eog-orchestrate",
+      "eog-memory"
+    ],
+    "handoff": [
+      "eog-memory"
+    ],
+    "to-tickets": [
+      "eog-orchestrate"
+    ],
+    "codebase-design": [
+      "eog-implement"
+    ],
+    "diagnosing-bugs": [
+      "eog-test-debug"
+    ],
+    "tdd": [
+      "eog-implement",
+      "eog-test-debug"
+    ],
+    "code-review": [
+      "eog-test-debug"
+    ],
+    "dispatching-parallel-agents": [
+      "eog-orchestrate"
+    ],
+    "verification-before-completion": [
+      "eog-test-debug"
+    ],
+    "using-git-worktrees": [
+      "eog-orchestrate"
+    ],
+    "route": [
+      "eog-orchestrate"
+    ]
+  }
+}

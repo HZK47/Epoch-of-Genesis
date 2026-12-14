@@ -1,0 +1,17 @@
+{
+  "eog-java": {
+    "command": "python",
+    "args": [
+      "-u",
+      "${CLAUDE_PLUGIN_ROOT}/jdtls-launch.py"
+    ],
+    "extensionToLanguage": {
+      ".java": "java"
+    },
+    "transport": "stdio",
+    "startupTimeout": 90000,
+    "shutdownTimeout": 20000,
+    "requestTimeout": 60000,
+    "maxRestarts": 1
+  }
+}

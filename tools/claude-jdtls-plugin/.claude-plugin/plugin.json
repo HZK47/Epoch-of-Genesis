@@ -1,0 +1,5 @@
+{
+  "name": "eog-java-lsp",
+  "version": "1.0.0",
+  "description": "Project-local Java language server for Epochs of Genesis"
+}
