@@ -22,9 +22,9 @@ def zip_bytes(entries):
     return out.getvalue()
 
 
-def tiny_class(value):
+def tiny_class(value, major=61):
     encoded = value.encode('utf-8')
-    return b'\xca\xfe\xba\xbe\x00\x00\x00\x3d\x00\x02\x01' + struct.pack('>H', len(encoded)) + encoded
+    return b'\xca\xfe\xba\xbe\x00\x00' + struct.pack('>H', major) + b'\x00\x02\x01' + struct.pack('>H', len(encoded)) + encoded
 
 
 class KffCombinedProbeTests(unittest.TestCase):
@@ -61,6 +61,32 @@ class KffCombinedProbeTests(unittest.TestCase):
         with patch.object(probe, 'OUTER_SHA', '0' * 64), self.assertRaisesRegex(ValueError, 'outer SHA-256 mismatch'):
             probe.inspect(self.jar, self.policy)
         with patch.object(probe, 'MAX_CLASSES', 0), self.assertRaisesRegex(ValueError, 'class count exceeds limit'):
+            probe.inspect(self.jar, self.policy)
+
+
+    def test_multi_release_class_versions_are_kept_separate(self):
+        name = 'META-INF/jarjar/multi.jar'
+        nested = zip_bytes([('META-INF/MANIFEST.MF', b'Manifest-Version: 1.0\nMulti-Release: true\n'),
+                            ('Base.class', tiny_class('base', 52)),
+                            ('META-INF/versions/17/Versioned.class', tiny_class('versioned', 61))])
+        digest = hashlib.sha256(nested).hexdigest()
+        meta = json.dumps({'jars': [{'path': name}]}).encode('utf-8')
+        outer = zip_bytes([('META-INF/MANIFEST.MF', b'Manifest-Version: 1.0\n'),
+                           ('META-INF/jarjar/metadata.json', meta), (name, nested)])
+        self.jar.write_bytes(outer)
+        with patch.object(probe, 'OUTER_SHA', hashlib.sha256(outer).hexdigest()), patch.object(probe, 'COMPONENTS', {name: digest}):
+            component = probe.inspect(self.jar, self.policy)['components'][0]
+        self.assertTrue(component['multi_release_declared'])
+        self.assertEqual(component['class_major_versions'], [{'version_directory': '17', 'major': 61, 'classes': 1},
+                                                              {'version_directory': 'base', 'major': 52, 'classes': 1}])
+
+    def test_aggregate_limits_and_missing_component_are_explicit(self):
+        for attr, limit, message in [('MAX_TOTAL_NESTED', 1, 'aggregate nested byte limit'),
+                                     ('MAX_TOTAL_CLASSES', 0, 'aggregate class count'),
+                                     ('MAX_TOTAL_CLASS_BYTES', 1, 'aggregate class byte limit')]:
+            with self.subTest(attr=attr), patch.object(probe, attr, limit), self.assertRaisesRegex(ValueError, message):
+                probe.inspect(self.jar, self.policy)
+        with patch.object(probe, 'COMPONENTS', {'META-INF/jarjar/missing.jar': self.nested_sha}), self.assertRaisesRegex(ValueError, 'unexpected nested declarations'):
             probe.inspect(self.jar, self.policy)
 
 

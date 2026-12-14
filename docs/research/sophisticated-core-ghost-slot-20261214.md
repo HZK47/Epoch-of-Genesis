@@ -1,0 +1,11 @@
+# Sophisticated Core ghost-slot integrity evidence
+
+Creator issue https://github.com/P3pp3rF1y/SophisticatedCore/issues/517 describes a server-side whole-slot transfer of a ghost sample as a real item under a crafted request. The reporter explicitly says this is not reproducible through the unmodified client GUI. The reported diagnostic used Core 1.5.18.2431, Backpacks 3.26.15.2227, Minecraft 1.21.1 and NeoForge 21.1.265; it was an in-process handler diagnostic, not a full network or save/reload test. The maintainer later said a different validation fix was applied.
+
+Creator commit https://github.com/P3pp3rF1y/SophisticatedCore/commit/cf8aa31f6e71d514187491a5b6ae98f1aa69cd6b adds slot bounds, filter-slot, active and pickup checks in the shared move path, and source-slot, active and pickup checks in the transfer handler. Its properties change version from 1.5.20 to 1.5.21. Official version https://modrinth.com/mod/sophisticated-core/version/1UA34a8p lists 1.5.21.2439 for NeoForge 1.21.1 and generically claims a fix for forged requests bypassing inventory access restrictions. The changelog does not name issue 517 or establish binary provenance.
+
+The separately cached unselected Core 1.5.49.2524 candidate SHA-256 `cdaa3d6e62ed490c3ae8ec517cb4f1cd194d2d5b2bdb0e1cfc9c7ae69a027688` was rehashed and examined statically. After confirming the current rights policy and hash, reproduce from an activated root shell:
+
+    python tools/agent/run_bounded.py --seconds 30 -- javap -c -p -classpath .cache/mod-research/artifacts/manifest-000142--cdaa3d6e62ed490c3ae8ec517cb4f1cd194d2d5b2bdb0e1cfc9c7ae69a027688.jar net.p3pp3rf1y.sophisticatedcore.common.gui.StorageContainerMenuBase net.p3pp3rf1y.sophisticatedcore.network.TransferFullSlotPayload
+
+Inspect `quickMoveStack` and `handlePayload`. The candidate contains corresponding checks, but bytecode anchors do not prove runtime correctness, source-to-binary equivalence, full request validation or pack selection. No game was launched. Future authorized tests with exact selected versions on disposable data should verify ordinary storage transfers, upgrade crafting/result slots and guarded filter samples, count real items separately from ghost samples, and distinguish a forged server request from an ordinary stock-client action.
