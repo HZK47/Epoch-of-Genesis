@@ -1,0 +1,36 @@
+{
+  "candidate_sha256": "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de",
+  "checked_paths": [
+    "manifest reader",
+    "unique file list",
+    "dependency locator forwarding",
+    "jar-in-jar selector"
+  ],
+  "declared_direct_nested": 11,
+  "loader_binary_sha256": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4",
+  "nested": {
+    "language_provider": {
+      "fml_type": "LIBRARY",
+      "service": "thedarkcolour.kotlinforforge.neoforge.KotlinLanguageLoader",
+      "sha256": "50437e4a4f83b2723e46adcfa1beb99a67207bf053099a728376886b40365d80"
+    },
+    "mod": {
+      "loader_range": "[5,)",
+      "mod_id": "kotlinforforge",
+      "mod_loader": "kotlinforforge",
+      "sha256": "8b92f4926d7015d47ed7a0ac15551ee18b82e7866b8f5998d7bb2bafe97809c2",
+      "version": "5.13.0"
+    }
+  },
+  "official_loader_source_sha256": "232db58b2b6ac1bf3834e659fb156e8943b42cc2bc18ff8201ffb404d559c952",
+  "official_loader_source_url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45-sources.jar",
+  "outer_neoforge_metadata": false,
+  "outer_type": "LIBRARY",
+  "schema": "eog-kff-loader-discovery/v1",
+  "scope": [
+    "Exact unselected KFF 5.13.0 candidate and FML 4.0.45 only.",
+    "Static source and pinned binary review; no loader or mod code was executed.",
+    "Conditional on candidate discovery, uniqueness, dependencies, services and actual jar selection; not proof of loader acceptance or runtime compatibility."
+  ],
+  "source_checksum_url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45-sources.jar.sha256"
+}
