@@ -1,7 +1,9 @@
 {
-  "reason": "Creator AI-use terms and exact-release applicability require review; Incendium Legacy identity and rights are uncertain.",
+  "reason": "Precautionary pending review of creator AI-use terms and exact-release applicability; Incendium Legacy identity and rights are uncertain. The Underground Worlds notice specifically concerns training and its applicability to this research is undetermined.",
   "record_ids": [
     "excluded:000161",
+    "excluded:000268",
+    "excluded:000504",
     "manifest:000176",
     "manifest:000180",
     "manifest:001146",
@@ -21,6 +23,8 @@
     "https://github.com/Stardust-Labs-MC/Terralith",
     "https://github.com/Stardust-Labs-MC/Nullscape",
     "https://github.com/Stardust-Labs-MC/Structory",
-    "https://github.com/Stardust-Labs-MC/Structory-Towers"
+    "https://github.com/Stardust-Labs-MC/Structory-Towers",
+    "https://modrinth.com/mod/cobblemon-alatias-fakemon-pack",
+    "https://modrinth.com/mod/underground-worlds"
   ]
 }
