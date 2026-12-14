@@ -158,6 +158,10 @@ public @interface Mixin { Class<?>[] value() default {}; String[] targets() defa
             report = inventory.build([self.record(self.first, 'first')])
         self.assertEqual(report[1]['unavailable_or_errors'][0]['kind'], 'archive_unavailable')
         self.assertIn('limit', report[1]['unavailable_or_errors'][0]['detail'])
+        with patch.object(inventory, 'MAX_INDEXED_ENTRIES', 1):
+            report = inventory.build([self.record(self.first, 'first')])
+        self.assertTrue(report[1]['scan_incomplete'])
+        self.assertIn('aggregate ZIP entry limit', report[1]['unavailable_or_errors'][0]['detail'])
         tampered = self.record(self.first, 'first'); tampered['sha256'] = '0' * 64
         report = inventory.build([tampered])
         self.assertIn('digest differs', report[1]['unavailable_or_errors'][0]['detail'])

@@ -3,9 +3,12 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import hashlib
+from itertools import groupby
 import json
 import lzma
 from pathlib import Path
+import sqlite3
+import tempfile
 import sys
 import zipfile
 import zlib
@@ -18,9 +21,9 @@ OUTPUT = ROOT / 'docs/research/artifact-resource-overlaps.jsonl'
 MAX_RESOURCE_BYTES = 8 * 1024 * 1024
 MAX_TOTAL_BYTES = 704 * 1024 * 1024
 MAX_CATALOG_ARTIFACTS = 10_000
-# Bounded increase for the measured 2,006,310-entry candidate inventory;
-# coverage still reports any entries that exceed this cap.
-MAX_INDEXED_ENTRIES = 2_050_000
+# Bounded archive work and a project-local temporary candidate index.
+MAX_INDEXED_ENTRIES = 4_000_000
+MAX_INDEX_DB_BYTES = 2 * 1024 * 1024 * 1024
 MAX_READ_ATTEMPTS = 100_000
 ARCHIVE_ERRORS = (ValueError, OSError, zipfile.BadZipFile, NotImplementedError, RuntimeError,
                   EOFError, zlib.error, lzma.LZMAError, KeyError)
@@ -67,8 +70,28 @@ def _inspect_content(entry, name, data):
 
 
 def build(rows):
+    # No third-party contents are extracted. The disposable index stores only
+    # resource paths and references, stays inside the project, and is bounded.
+    temp_root = ROOT / '.tmp'
+    temp_root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='resource-index-', dir=temp_root) as directory:
+        conn = sqlite3.connect(str(Path(directory) / 'candidates.sqlite3'))
+        try:
+            conn.execute('PRAGMA page_size = 4096')
+            conn.execute('PRAGMA journal_mode = OFF')
+            conn.execute('PRAGMA temp_store = MEMORY')
+            conn.execute('PRAGMA cache_size = -32768')
+            conn.execute('PRAGMA max_page_count = %d' % (MAX_INDEX_DB_BYTES // 4096))
+            conn.execute('CREATE TABLE candidates (name TEXT, ordinal INTEGER, size INTEGER, '
+                         'PRIMARY KEY (name, ordinal)) WITHOUT ROWID')
+            return _build(rows, conn)
+        finally:
+            conn.close()
+
+
+def _build(rows, conn):
     policy = artifact_rights.load_policy(rows)
-    candidates = defaultdict(list)
+    references = []
     missing, inspected, skipped = [], [], []
     ordered = sorted(rows, key=lambda x:(x['record_id'], x['sha256']))
     catalog_skipped = max(0, len(ordered) - MAX_CATALOG_ARTIFACTS)
@@ -87,9 +110,11 @@ def build(rows):
                     if indexed_entries + len(infos) > MAX_INDEXED_ENTRIES:
                         raise ValueError('aggregate ZIP entry index limit exceeded')
                     indexed_entries += len(infos)
-                    for info in infos:
-                        if not info.is_dir() and info.filename.startswith(('assets/', 'data/')):
-                            candidates[info.filename].append((ref, path, info.file_size))
+                    ordinal = len(references)
+                    conn.executemany('INSERT INTO candidates VALUES (?, ?, ?)',
+                        ((info.filename, ordinal, info.file_size) for info in infos
+                         if not info.is_dir() and info.filename.startswith(('assets/', 'data/'))))
+                    references.append((ref, path))
             inspected.append(ref)
         except ARCHIVE_ERRORS as e:
             missing.append(dict(ref, reason=str(e)))
@@ -98,7 +123,18 @@ def build(rows):
     # reads consume their allocation too, so malformed data cannot evade budgets.
     remaining, attempts = MAX_TOTAL_BYTES, 0
     overlap_entries, tasks = [], defaultdict(list)
-    for name, items in sorted(candidates.items(), key=lambda item: (not item[0].startswith('data/'), item[0])):
+    # Prefix ranges stream directly in primary-key order, avoiding a whole
+    # index sort; ordinal follows the deterministic (record_id, sha256) order.
+    def groups():
+        for prefix in ('data/', 'assets/'):
+            cursor = conn.execute('SELECT name, ordinal, size FROM candidates '
+                                  'WHERE name >= ? AND name < ? ORDER BY name, ordinal',
+                                  (prefix, prefix[:-1] + '0'))
+            for name, group in groupby(cursor, key=lambda row: row[0]):
+                yield name, [(references[ordinal][0], references[ordinal][1], size)
+                             for _, ordinal, size in group]
+
+    for name, items in groups():
         if len({item[0]['record_id'] for item in items}) < 2:
             continue
         entries = []
@@ -165,7 +201,7 @@ def build(rows):
               'allocation_priority':'data paths first, then asset paths; lexicographic within each group',
               'limits':{'max_resource_bytes':MAX_RESOURCE_BYTES,'max_total_bytes':MAX_TOTAL_BYTES,
                         'max_catalog_artifacts':MAX_CATALOG_ARTIFACTS,'max_indexed_entries':MAX_INDEXED_ENTRIES,
-                        'max_read_attempts':MAX_READ_ATTEMPTS},
+                        'max_index_db_bytes':MAX_INDEX_DB_BYTES,'max_read_attempts':MAX_READ_ATTEMPTS},
               'interpretation':'Exact path overlap is not by itself a conflict. Candidate JARs are unselected and nested JARs are not inspected. An incomplete scan cannot rule out additional overlaps.'}
     header['rights_hold_skipped'] = artifact_rights.held_refs(rows, policy)
     return [header] + result
@@ -178,7 +214,11 @@ def main():
     action.add_argument('--check',action='store_true')
     args=parser.parse_args()
     rows=[json.loads(s) for s in CATALOG.read_text(encoding='utf-8').splitlines() if s]
-    report=build(rows)
+    try:
+        report=build(rows)
+    except (sqlite3.Error, OSError) as e:
+        print('Resource scan INCOMPLETE: temporary candidate index failed; no report written: '+str(e),file=sys.stderr)
+        return 1
     text=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for x in report)
     if args.write:
         OUTPUT.write_text(text,encoding='utf-8',newline='\n'); print('Wrote',len(report)-1,'overlapping paths; unavailable',len(report[0]['unavailable']),'skipped',len(report[0]['skipped'])); return 0

@@ -1,8 +1,11 @@
 """Exercise candidate resource-overlap evidence without executing JAR contents."""
+import contextlib
 import hashlib
+import io
 import importlib.util
 import json
 import struct
+import sqlite3
 from pathlib import Path
 import sys
 import tempfile
@@ -155,6 +158,79 @@ class ResourceOverlapTests(unittest.TestCase):
         self.assertEqual(['hashed_json_parse_unknown','hashed_json_shape_unknown'],
                          [e['evidence_status'] for e in report[1]['participants']])
         self.assertTrue(all(e['tag_replace'] is None for e in report[1]['participants']))
+
+    def test_project_local_database_cleanup_after_success_and_exhaustion(self):
+        a=self.artifact('a','manifest:000001',{'assets/example/a.png':'a'})
+        before=set((ROOT/'.tmp').glob('resource-index-*'))
+        mod.build([a])
+        self.assertEqual(before,set((ROOT/'.tmp').glob('resource-index-*')))
+        with patch.object(mod,'MAX_INDEX_DB_BYTES',4096):
+            with self.assertRaises(sqlite3.DatabaseError):
+                mod.build([a])
+        self.assertEqual(before,set((ROOT/'.tmp').glob('resource-index-*')))
+
+    def test_index_uses_only_project_local_bounded_database(self):
+        a=self.artifact('a','manifest:000001',{'assets/example/a.png':'a'})
+        observed={}
+        real=sqlite3.connect
+        class Audit(sqlite3.Connection):
+            def close(self):
+                db=Path(self.execute('PRAGMA database_list').fetchone()[2])
+                observed['db']=db
+                observed['files']=[x.name for x in db.parent.iterdir()]
+                observed['bytes']=self.execute('PRAGMA page_count').fetchone()[0]*self.execute('PRAGMA page_size').fetchone()[0]
+                observed['max_bytes']=self.execute('PRAGMA max_page_count').fetchone()[0]*self.execute('PRAGMA page_size').fetchone()[0]
+                observed['journal']=self.execute('PRAGMA journal_mode').fetchone()[0]
+                observed['temp_store']=self.execute('PRAGMA temp_store').fetchone()[0]
+                observed['plan']=self.execute('EXPLAIN QUERY PLAN SELECT name, ordinal, size FROM candidates '
+                    'WHERE name >= ? AND name < ? ORDER BY name, ordinal',('data/','data0')).fetchall()
+                super().close()
+        def connect(*args,**kwargs):
+            kwargs['factory']=Audit
+            return real(*args,**kwargs)
+        with patch.object(mod.sqlite3,'connect',side_effect=connect):
+            mod.build([a])
+        self.assertTrue(observed['db'].is_relative_to(ROOT/'.tmp'))
+        self.assertEqual(['candidates.sqlite3'],observed['files'])
+        self.assertEqual(mod.MAX_INDEX_DB_BYTES,observed['max_bytes'])
+        self.assertLessEqual(observed['bytes'],observed['max_bytes'])
+        self.assertEqual('off',observed['journal'])
+        self.assertEqual(2,observed['temp_store'])  # SQLite's MEMORY mode.
+        self.assertTrue(all('TEMP B-TREE' not in str(row).upper() for row in observed['plan']))
+        self.assertFalse(observed['db'].exists())
+
+    def test_cli_index_failure_is_explicit_and_preserves_existing_report(self):
+        a=self.artifact('a','manifest:000001',{'assets/example/a.png':'a'})
+        catalog=self.root/'catalog.jsonl'; output=self.root/'old.jsonl'
+        catalog.write_text(json.dumps(a),encoding='utf-8')
+        output.write_text('previous report',encoding='utf-8')
+        error=io.StringIO()
+        with patch.object(mod,'CATALOG',catalog),patch.object(mod,'OUTPUT',output), \
+             patch.object(mod,'MAX_INDEX_DB_BYTES',4096),patch.object(sys,'argv',['scan','--write']), \
+             contextlib.redirect_stderr(error):
+            self.assertEqual(1,mod.main())
+        self.assertIn('INCOMPLETE',error.getvalue())
+        self.assertIn('no report written',error.getvalue())
+        self.assertEqual('previous report',output.read_text(encoding='utf-8'))
+
+    def test_check_command_round_trip_is_deterministic(self):
+        files={'assets/example/z.png':'z','data/example/tags/item/a.json':'{}',
+               'assets/example/é.png':'e'}
+        a=self.artifact('a','manifest:000001',files)
+        b=self.artifact('b','manifest:000002',files)
+        catalog=self.root/'catalog.jsonl'
+        output=self.root/'overlaps.jsonl'
+        catalog.write_text(''.join(json.dumps(r)+'\n' for r in [b,a]),encoding='utf-8')
+        with patch.object(mod,'CATALOG',catalog),patch.object(mod,'OUTPUT',output),contextlib.redirect_stdout(io.StringIO()):
+            with patch.object(sys,'argv',['scan','--write']):
+                self.assertEqual(0,mod.main())
+            original=output.read_bytes()
+            with patch.object(sys,'argv',['scan','--check']):
+                self.assertEqual(0,mod.main())
+            catalog.write_text(''.join(json.dumps(r)+'\n' for r in [a,b]),encoding='utf-8')
+            with patch.object(sys,'argv',['scan','--write']):
+                self.assertEqual(0,mod.main())
+            self.assertEqual(original,output.read_bytes())
 
     def test_corrupted_archive_digest_is_not_trusted(self):
         a=self.artifact('a','manifest:000001',{'assets/example/test.png':'x'})

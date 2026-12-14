@@ -1,0 +1,27 @@
+# Research checkpoint: item integrity and scalable scans
+
+Parent checkpoint: `33edb2f717001a6bdc373cc643e4c78431e95cad374f2f469fe24c6d16151c68` on `task/mod-research-index`. Check `git rev-parse HEAD` and `git status --short` for the successor commit. No candidates were selected or executed; no Minecraft game was launched.
+
+## Source and artifact evidence
+
+- Mining Gadgets creator release `1.18.8` has SHA-256 `01e1b6064959074388485e03828cffaec3f9a702436efe66c0faa296dde54f91`, independently matched against the creator GitHub release API; static audit scanned 126 outer classes without errors. The independent CurseForge listing gives matching filename and NeoForge 1.21.1 but does not prove cross-provider bytes identical. See `docs/research/inspections/mininggadgets-github-1188-20261214.jsonl`.
+- Ranged Pumps Modrinth candidate `1.3.0` has local SHA-256 `09d26d8e3d2fe3484d599131b3d33961dc537d36aae120135e91c7f145485c1c`; its provider SHA-512 was independently matched. Six outer classes scanned without errors. Modrinth labels it for 1.21, while an independent CurseForge listing also lists 1.21.1; same names are not proof of same bytes. Creator docs state that liquids become stone by default, configurable, and the pump does not chunkload. See CW-197 and `docs/research/inspections/rangedpumps-modrinth-130-20261214.jsonl`.
+- The Pocket Storage maintainer says disposal beyond capacity in the reported 1.2.4 version is intended. Commit-pinned source and static `javap` inspection of the unselected SHA-256 `4c6e052210d74cf6a7b50ad556233d86e4af5e52f0c5f50b19d96d82c70c8303` release candidate show a related pickup/capacity path, but do not establish runtime ordering or chosen-version behavior. See CW-192 and `docs/research/pocket-integrity-reproduction-20261214.md`.
+- For nested Sophisticated Backpacks contents lost on reload, provider release `1.21.1-3.25.76.2067` claims a fix and creator commit `2822eecd7b2dc177c58b2bd5a46c33d4cc9f0dfa` adds a persistence path and test. A later cached candidate has related bytecode anchors; source-to-release equivalence, save completion, loot behavior and runtime remain unverified. See CW-100 and `docs/research/backpack-persistence-reproduction-20261214.md`.
+- An upstream user reports Building Gadgets 2 `1.3.9` missing Mekanism pipes or cables on copy/paste under Minecraft/NeoForge 1.21.1. The Mekanism version, selected artifacts and independent reproduction are unknown. See CW-196.
+
+## Current coverage and limits
+
+- Index: 2,216 records all in progress; 6,794 attempts, 10,685 findings, 373 unresolved references; 1,731 candidate records cover 1,712 distinct original entries. Do not mark a failure before ten distinct genuine negative leads.
+- The resource scan indexed 2,011,917 ZIP entries of a 4,000,000 limit, with 0 read-budget skips; five rights-held artifacts are unavailable and two JSON shapes remain unknown. The project-local SQLite index is limited to 2 GiB; reserved bytes were 698,210,096 of 738,197,504 and reads were 80,576 of 100,000. Future catalog changes may displace prior reads. See `docs/agent/journal/resource-index-scaling-20261214.md` for single-run baseline comparison and temporary-directory caveats.
+- The mixin scan indexed 2,011,917 entries against its independent 2,100,000 cap and now includes one previously skipped reserve candidate. It remains incomplete (642 artifact scans incomplete, 741 nested JAR occurrences not inspected, 511 dynamic plugins, 214 errors, five rights-held artifacts). These figures are static leads, not proof of conflict or compatibility.
+- Recipe namespace screen attempted 159,939 files; it reports 90 candidate leads and five rights holds. No changed meaningful namespace leads arose from the two new candidates. Namespace mismatch is not proof of missing registrations.
+- Five held artifacts and known same-hash aliases remain excluded from content inspection under `docs/research/artifact-rights-hold.json`; six additional backlog entries require audit or packaging review. Preserve owner exclusions and decisions.
+
+## Verification and continuation
+
+All substantive commands use finite process-tree limits through `tools/agent/run_bounded.py`; tool and cache outputs stay inside `C:\EoG`.
+
+- From a fresh activated shell, `mod_index.py build --check` passed (2,216 records, 373 unresolved), the index suite passed 16 tests, JAR-audit suite passed 100, agent suite ran 201 with one Windows symlink skip, and `promote_artifact_backlog.py --check` passed with no automatic promotions and six remaining reviews.
+- Nineteen catalog-derived reports and the separate qualified baseline report were regenerated. Eleven independent checks reproduced catalog compatibility, qualified ranges, baseline, qualified baseline, resources, mixins, data inventory, nested audit, nested compatibility, recipe overlap and recipe namespace reports from the cache. A fresh staged snapshot at `.tmp/research-namespace-staged-b839578b04f14b7aa1695c14675cda66` passed the index check and 16 index, 100 JAR-audit and 201 agent tests (one symlink skip); it has no cached third-party JARs and does not replace cache-dependent checks.
+- Continue creator-sourced research and exact JAR acquisition without bypassing download restrictions; resolve the held and backlog candidates only under existing authorization. Prioritize storage/item conservation, save/reload, world changes, worldgen, loader declarations and mixin interactions; confirm actual owner-selected artifacts and test each relevant integration before compatibility claims.
