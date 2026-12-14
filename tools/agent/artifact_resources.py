@@ -17,7 +17,7 @@ OUTPUT = ROOT / 'docs/research/artifact-resource-overlaps.jsonl'
 MAX_RESOURCE_BYTES = 8 * 1024 * 1024
 MAX_TOTAL_BYTES = 256 * 1024 * 1024
 MAX_CATALOG_ARTIFACTS = 10_000
-MAX_INDEXED_ENTRIES = 1_000_000
+MAX_INDEXED_ENTRIES = 2_000_000
 MAX_READ_ATTEMPTS = 100_000
 ARCHIVE_ERRORS = (ValueError, OSError, zipfile.BadZipFile, NotImplementedError, RuntimeError,
                   EOFError, zlib.error, lzma.LZMAError, KeyError)

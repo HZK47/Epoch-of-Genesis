@@ -79,13 +79,34 @@ def is_native_bundle(name):
         'libs/ffmpeg-windows.zip',
         'META-INF/native/libysm-core.so', 'META-INF/native/libysm-core-android.so',
         'META-INF/native/ysm-core.dll',
+        'discord_game_sdk/lib/x86/discord_game_sdk.dll',
+        'discord_game_sdk/lib/x86_64/discord_game_sdk.bundle',
+        'discord_game_sdk/lib/x86_64/discord_game_sdk.dll',
+        'discord_game_sdk/lib/x86_64/discord_game_sdk.dylib',
+        'discord_game_sdk/lib/x86_64/discord_game_sdk.so',
+        'linux/arm32/org/lwjgl/assimp/libassimp.so',
+        'linux/arm32/org/lwjgl/assimp/libdraco.so',
+        'linux/arm64/org/lwjgl/assimp/libassimp.so',
+        'linux/arm64/org/lwjgl/assimp/libdraco.so',
+        'linux/x64/org/lwjgl/assimp/libassimp.so',
+        'linux/x64/org/lwjgl/assimp/libdraco.so',
+        'macos/arm64/org/lwjgl/assimp/libassimp.dylib',
+        'macos/arm64/org/lwjgl/assimp/libdraco.dylib',
+        'macos/x64/org/lwjgl/assimp/libassimp.dylib',
+        'macos/x64/org/lwjgl/assimp/libdraco.dylib',
+        'windows/arm64/org/lwjgl/assimp/assimp.dll',
+        'windows/arm64/org/lwjgl/assimp/draco.dll',
+        'windows/x64/org/lwjgl/assimp/assimp.dll',
+        'windows/x64/org/lwjgl/assimp/draco.dll',
+        'windows/x86/org/lwjgl/assimp/assimp.dll',
+        'windows/x86/org/lwjgl/assimp/draco.dll',
     }
     return (name.startswith('natives/') and name.endswith('.zip.l4z')) or name in known_native_paths
 
 
 def is_uninspected_bulk_data(name):
-    """List known bulk mapping and music data without reading or extracting it."""
-    return name == 'mappings/mappings.tiny' or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
+    """List known bulk assets without reading or extracting them."""
+    return name in {'mappings/mappings.tiny', 'wan_ancient_beasts_logo.png'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
 
 
 def validate_entries(infos):

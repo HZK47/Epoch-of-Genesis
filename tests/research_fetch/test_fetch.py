@@ -37,10 +37,10 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(list((self.root/'.cache/mod-research/artifacts').iterdir()),[])
     def test_explicit_large_limit_is_bounded_and_default_is_unchanged(self):
         self.assertEqual(fetch.DEFAULT_LIMIT, 128 * 1024 * 1024)
-        result=fetch.fetch(self.row,root=self.root,opener=Opener(self.data),max_bytes=320 * 1024 * 1024)
+        result=fetch.fetch(self.row,root=self.root,opener=Opener(self.data),max_bytes=512 * 1024 * 1024)
         self.assertEqual(result['sha256'], self.digest)
         with self.assertRaisesRegex(ValueError, 'Invalid size or time limit'):
-            fetch.fetch(self.row,root=self.root,opener=Opener(self.data),max_bytes=320 * 1024 * 1024 + 1)
+            fetch.fetch(self.row,root=self.root,opener=Opener(self.data),max_bytes=512 * 1024 * 1024 + 1)
     def test_invalid_identity_and_insecure_urls_rejected(self):
         for row in (dict(self.row,name='Other'),dict(self.row,url='http://example.org/mod.jar'),dict(self.row,url='https://u:p@example.org/mod.jar'),dict(self.row,checksum_source='https://example.org/a?token=secret')):
             with self.subTest(row=row), self.assertRaises(ValueError): fetch.fetch(row,root=self.root,opener=Opener(self.data))

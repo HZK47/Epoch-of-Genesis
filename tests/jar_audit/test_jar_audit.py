@@ -134,6 +134,29 @@ versionRange="[21.1,)"
             result = m.inspect(self.jar)
         self.assertEqual(result['indicators']['uninspected_native_bundles'], ['META-INF/native/ysm-core.dll'])
 
+    def test_known_wan_logo_is_listed_without_reading(self):
+        info = zipfile.ZipInfo('wan_ancient_beasts_logo.png')
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'unknown_logo.png'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([('wan_ancient_beasts_logo.png', b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Bulk asset was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_bulk_data'], ['wan_ancient_beasts_logo.png'])
+
+    def test_known_pixelmon_natives_are_listed_without_reading(self):
+        known = 'linux/x64/org/lwjgl/assimp/libassimp.so'
+        info = zipfile.ZipInfo(known)
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'linux/x64/org/lwjgl/assimp/unlisted.so'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([(known, b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Native code was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_native_bundles'], [known])
+
     def test_known_mapping_table_is_listed_without_reading(self):
         info = zipfile.ZipInfo('mappings/mappings.tiny')
         info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size

@@ -1,0 +1,1434 @@
+{
+  "attempted": 256,
+  "class_bytes": 608775,
+  "class_count": 256,
+  "class_reference_counts": {
+    "client_references": 48,
+    "entities": 7,
+    "event_hooks": 1,
+    "filesystem_references": 9,
+    "mixin": 124,
+    "networking": 14,
+    "process_references": 27,
+    "reflection_references": 65,
+    "registry_references": 4,
+    "world_or_chunk": 9
+  },
+  "class_reference_examples": {
+    "client_references": [
+      {
+        "member_index": 161,
+        "path": "nolijium/mixin/neoforge/ChatComponentMixin.class",
+        "references": [
+          "Lnet/minecraft/client/gui/components/ChatComponent;"
+        ]
+      },
+      {
+        "member_index": 162,
+        "path": "nolijium/mixin/neoforge/ChatScreenMixin.class",
+        "references": [
+          "Lnet/minecraft/client/gui/components/EditBox;setValue(Ljava/lang/String;)V",
+          "Lnet/minecraft/client/gui/screens/ChatScreen;"
+        ]
+      },
+      {
+        "member_index": 163,
+        "path": "nolijium/mixin/neoforge/LevelRendererMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/renderer/LevelRenderer;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;FLnet/minecraft/client/Camera;ZLjava/lang/Runnable;)Z",
+          "(Lnet/minecraft/client/renderer/MultiBufferSource;)Lnet/minecraft/client/renderer/MultiBufferSource;",
+          "(Lnet/minecraft/client/renderer/MultiBufferSource;)V",
+          "Lnet/minecraft/client/renderer/LevelRenderer;",
+          "Lnet/minecraft/client/renderer/LevelRenderer;renderSky(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;FLnet/minecraft/client/Camera;ZLjava/lang/Runnable;)V"
+        ]
+      },
+      {
+        "member_index": 165,
+        "path": "nolijium/mixin/neoforge/common/ClientLevelMixin.class",
+        "references": [
+          "Lnet/minecraft/client/multiplayer/ClientLevel;"
+        ]
+      },
+      {
+        "member_index": 166,
+        "path": "nolijium/mixin/neoforge/common/ClientPacketListenerMixin.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "Lnet/minecraft/client/multiplayer/ClientPacketListener;",
+          "net/minecraft/client/Minecraft",
+          "net/minecraft/client/gui/screens/ChatScreen"
+        ]
+      },
+      {
+        "member_index": 167,
+        "path": "nolijium/mixin/neoforge/common/FontMixin.class",
+        "references": [
+          "(Ljava/lang/String;FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;IIZLnolijium/mixinextras/injector/wrapoperation/Operation;)I",
+          "Lnet/minecraft/client/gui/Font;",
+          "drawInternal(Ljava/lang/String;FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;IIZ)I",
+          "net/minecraft/client/gui/Font$DisplayMode",
+          "net/minecraft/client/renderer/MultiBufferSource"
+        ]
+      },
+      {
+        "member_index": 168,
+        "path": "nolijium/mixin/neoforge/common/GameRendererMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/renderer/LevelRenderer;Lnet/minecraft/client/Camera;)Z",
+          "Lnet/minecraft/client/renderer/GameRenderer;",
+          "Lnet/minecraft/client/renderer/LevelRenderer;tickRain(Lnet/minecraft/client/Camera;)V"
+        ]
+      },
+      {
+        "member_index": 169,
+        "path": "nolijium/mixin/neoforge/common/GuiGraphicsMixin.class",
+        "references": [
+          "Lnet/minecraft/client/gui/GuiGraphics;"
+        ]
+      },
+      {
+        "member_index": 170,
+        "path": "nolijium/mixin/neoforge/common/GuiMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/components/ChatComponent;Z)Z",
+          "Lnet/minecraft/client/gui/Gui;",
+          "Lnet/minecraft/client/gui/components/ChatComponent;clearMessages(Z)V"
+        ]
+      },
+      {
+        "member_index": 172,
+        "path": "nolijium/mixin/neoforge/common/LevelLightEngineMixin.class",
+        "references": [
+          "net/minecraft/client/multiplayer/ClientLevel"
+        ]
+      },
+      {
+        "member_index": 173,
+        "path": "nolijium/mixin/neoforge/common/LevelRendererAccessor.class",
+        "references": [
+          "Lnet/minecraft/client/renderer/LevelRenderer;"
+        ]
+      },
+      {
+        "member_index": 174,
+        "path": "nolijium/mixin/neoforge/common/LevelRendererMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/renderer/LevelRenderer;Lnet/minecraft/client/renderer/LightTexture;FDDD)Z",
+          "Lnet/minecraft/client/renderer/LevelRenderer;",
+          "Lnet/minecraft/client/renderer/LevelRenderer;renderShape(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/phys/shapes/VoxelShape;DDDFFFF)V",
+          "Lnet/minecraft/client/renderer/LevelRenderer;renderSnowAndRain(Lnet/minecraft/client/renderer/LightTexture;FDDD)V"
+        ]
+      },
+      {
+        "member_index": 175,
+        "path": "nolijium/mixin/neoforge/common/LightTextureAccessor.class",
+        "references": [
+          "Lnet/minecraft/client/renderer/LightTexture;"
+        ]
+      },
+      {
+        "member_index": 176,
+        "path": "nolijium/mixin/neoforge/common/LightTextureMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/renderer/LightTexture;F)Z",
+          "(Lnet/minecraft/client/renderer/LightTexture;Z)Z",
+          "Lnet/minecraft/client/renderer/LightTexture;",
+          "Lnet/minecraft/client/renderer/LightTexture;blockLightRedFlicker:F",
+          "Lnet/minecraft/client/renderer/LightTexture;updateLightTexture:Z"
+        ]
+      },
+      {
+        "member_index": 178,
+        "path": "nolijium/mixin/neoforge/common/ParticleEngineMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/particle/Particle;Lnolijium/mixinextras/injector/wrapoperation/Operation;)V",
+          "(Lnet/minecraft/core/particles/ParticleOptions;DDDDDDLnolijium/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/client/particle/Particle;",
+          "Lnet/minecraft/client/particle/ParticleEngine;",
+          "net/minecraft/client/particle/Particle"
+        ]
+      },
+      {
+        "member_index": 179,
+        "path": "nolijium/mixin/neoforge/common/TextureAtlasMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/renderer/texture/TextureAtlas;Lnolijium/mixinextras/injector/wrapoperation/Operation;)Ljava/util/List;",
+          "Lnet/minecraft/client/renderer/texture/TextureAtlas;",
+          "Lnet/minecraft/client/renderer/texture/TextureAtlas;animatedTextures:Ljava/util/List;",
+          "net/minecraft/client/renderer/texture/TextureAtlas"
+        ]
+      },
+      {
+        "member_index": 181,
+        "path": "nolijium/W.class",
+        "references": [
+          "(Lnet/minecraft/client/renderer/MultiBufferSource;)V",
+          "(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;",
+          "Lnet/minecraft/client/renderer/MultiBufferSource;",
+          "net/minecraft/client/renderer/MultiBufferSource"
+        ]
+      },
+      {
+        "member_index": 182,
+        "path": "nolijium/Y.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/gui/components/DebugScreenOverlay;",
+          "(Lnet/minecraft/client/gui/GuiGraphics;)V",
+          "(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
+          "net/minecraft/client/Minecraft"
+        ]
+      },
+      {
+        "member_index": 183,
+        "path": "nolijium/aa.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "(Lnolijium/Z;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "net/minecraft/client/Minecraft"
+        ]
+      },
+      {
+        "member_index": 184,
+        "path": "nolijium/Z.class",
+        "references": [
+          "()Lnet/minecraft/client/Camera;",
+          "()Lnet/minecraft/client/gui/components/toasts/Toast;",
+          "()Lnet/minecraft/client/renderer/FogRenderer$FogMode;",
+          "()Lnet/minecraft/client/renderer/RenderType;",
+          "(Lnet/minecraft/client/Camera;Lorg/joml/Matrix4f;Lnet/minecraft/client/renderer/RenderType;)V"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "member_index": 164,
+        "path": "nolijium/mixin/neoforge/LivingEntityMixin.class",
+        "references": [
+          "Lnet/minecraft/world/entity/LivingEntity;"
+        ]
+      },
+      {
+        "member_index": 168,
+        "path": "nolijium/mixin/neoforge/common/GameRendererMixin.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/LivingEntity;Lnolijium/mixinextras/injector/wrapoperation/Operation;)F",
+          "Lnet/minecraft/world/entity/LivingEntity;getHurtDir()F",
+          "net/minecraft/world/entity/LivingEntity"
+        ]
+      },
+      {
+        "member_index": 210,
+        "path": "nolijium/L.class",
+        "references": [
+          "net/minecraft/world/entity/Entity"
+        ]
+      },
+      {
+        "member_index": 217,
+        "path": "nolijium/mixin/lexforge20/LivingEntityMixin.class",
+        "references": [
+          "Lnet/minecraft/world/entity/LivingEntity;",
+          "Lnet/minecraft/world/entity/LivingEntity;m_21217_()V"
+        ]
+      },
+      {
+        "member_index": 221,
+        "path": "nolijium/mixin/lexforge20/common/GameRendererMixin.class",
+        "references": [
+          "(Lnet/minecraft/world/entity/LivingEntity;Lnolijium/mixinextras/injector/wrapoperation/Operation;)F",
+          "Lnet/minecraft/world/entity/LivingEntity;m_264297_()F",
+          "net/minecraft/world/entity/LivingEntity"
+        ]
+      },
+      {
+        "member_index": 227,
+        "path": "nolijium/mixin/lexforge20/common/LevelRendererMixin.class",
+        "references": [
+          "Lnet/minecraft/client/renderer/LevelRenderer;m_109637_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/"
+        ]
+      },
+      {
+        "member_index": 229,
+        "path": "nolijium/mixin/lexforge20/common/LightTextureMixin.class",
+        "references": [
+          "Lnet/minecraft/client/renderer/LightTexture;m_234312_(Lnet/minecraft/world/entity/LivingEntity;FF)F"
+        ]
+      }
+    ],
+    "event_hooks": [
+      {
+        "member_index": 184,
+        "path": "nolijium/Z.class",
+        "references": [
+          "(Lnet/neoforged/neoforge/event/level/ChunkEvent$Unload;)V",
+          "net/neoforged/neoforge/event/level/ChunkEvent",
+          "net/neoforged/neoforge/event/level/LevelEvent"
+        ]
+      }
+    ],
+    "filesystem_references": [
+      {
+        "member_index": 148,
+        "path": "nolijium/r.class",
+        "references": [
+          "(Ljava/nio/file/Path;Ljava/lang/String;Ljava/util/function/Consumer;)V",
+          "(Lnolijium/q;Ljava/nio/file/Path;)V"
+        ]
+      },
+      {
+        "member_index": 149,
+        "path": "nolijium/s.class",
+        "references": [
+          "()Ljava/nio/file/FileSystem;",
+          "()Ljava/nio/file/Path;",
+          "()Ljava/nio/file/WatchKey;",
+          "()Ljava/nio/file/WatchService;",
+          "(Ljava/nio/file/Path;)Ljava/nio/file/Path;"
+        ]
+      },
+      {
+        "member_index": 154,
+        "path": "nolijium/v.class",
+        "references": [
+          "()Ljava/io/File;",
+          "()Ljava/nio/file/Path;",
+          "(Ljava/io/File;)Lnolijium/v;",
+          "(Ljava/io/File;)V",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;"
+        ]
+      },
+      {
+        "member_index": 184,
+        "path": "nolijium/Z.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Lnolijium/ad;Ljava/nio/file/Path;)V"
+        ]
+      },
+      {
+        "member_index": 188,
+        "path": "nolijium/ae.class",
+        "references": [
+          "(Lnolijium/ad;Ljava/nio/file/Path;)V",
+          "(Lnolijium/q;Ljava/nio/file/Path;)V",
+          "java/nio/file/Path"
+        ]
+      },
+      {
+        "member_index": 203,
+        "path": "nolijium/G.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Lnolijium/J;Ljava/nio/file/Path;)V"
+        ]
+      },
+      {
+        "member_index": 206,
+        "path": "nolijium/K.class",
+        "references": [
+          "(Lnolijium/J;Ljava/nio/file/Path;)V",
+          "(Lnolijium/q;Ljava/nio/file/Path;)V",
+          "java/nio/file/Path"
+        ]
+      },
+      {
+        "member_index": 233,
+        "path": "nolijium/b.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Lnolijium/f;Ljava/nio/file/Path;)V"
+        ]
+      },
+      {
+        "member_index": 238,
+        "path": "nolijium/g.class",
+        "references": [
+          "(Lnolijium/f;Ljava/nio/file/Path;)V",
+          "(Lnolijium/q;Ljava/nio/file/Path;)V",
+          "java/nio/file/Path"
+        ]
+      }
+    ],
+    "mixin": [
+      {
+        "member_index": 1,
+        "path": "nolijium/a.class",
+        "references": [
+          "(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinInfo;)V",
+          "org/spongepowered/asm/mixin/extensibility/IMixinConfigPlugin"
+        ]
+      },
+      {
+        "member_index": 16,
+        "path": "nolijium/mixinextras/ap/MixinExtrasAP.class",
+        "references": [
+          "org/spongepowered/asm/mixin/injection/struct/InjectionInfo"
+        ]
+      },
+      {
+        "member_index": 19,
+        "path": "nolijium/mixinextras/injector/LateInjectionApplicatorExtension.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/MixinEnvironment;)Z",
+          "(Lorg/spongepowered/asm/mixin/MixinEnvironment;Ljava/lang/String;ZLorg/objectweb/asm/tree/ClassNode;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/ext/ITargetClassContext;)Ljava/util/Map;",
+          "(Lorg/spongepowered/asm/mixin/transformer/ext/ITargetClassContext;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/ext/ITargetClassContext;Lnolijium/mixinextras/injector/LateApplyingInjectorInfo;)V"
+        ]
+      },
+      {
+        "member_index": 20,
+        "path": "nolijium/mixinextras/injector/MixinExtrasInjectionInfo.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;Ljava/lang/String;)V",
+          "org/spongepowered/asm/mixin/injection/struct/InjectionInfo"
+        ]
+      },
+      {
+        "member_index": 21,
+        "path": "nolijium/mixinextras/injector/MixinExtrasLateInjectionInfo.class",
+        "references": [
+          "()Lorg/spongepowered/asm/mixin/transformer/TargetClassContext;",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;Ljava/lang/String;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/ext/ITargetClassContext;Lnolijium/mixinextras/injector/LateApplyingInjectorInfo;)V",
+          "Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;"
+        ]
+      },
+      {
+        "member_index": 22,
+        "path": "nolijium/mixinextras/injector/ModifyExpressionValue.class",
+        "references": [
+          "()[Lorg/spongepowered/asm/mixin/injection/At;",
+          "()[Lorg/spongepowered/asm/mixin/injection/Slice;"
+        ]
+      },
+      {
+        "member_index": 23,
+        "path": "nolijium/mixinextras/injector/ModifyExpressionValueInjectionInfo.class",
+        "references": [
+          "(Lorg/objectweb/asm/tree/AnnotationNode;)Lorg/spongepowered/asm/mixin/injection/code/Injector;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$AnnotationType;",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$HandlerPrefix;"
+        ]
+      },
+      {
+        "member_index": 24,
+        "path": "nolijium/mixinextras/injector/ModifyExpressionValueInjector.class",
+        "references": [
+          "(Ljava/lang/String;Ljava/lang/Object;)Lorg/spongepowered/asm/mixin/injection/struct/InjectionNodes$InjectionNode;",
+          "(Lorg/objectweb/asm/Type;Lorg/spongepowered/asm/mixin/injection/struct/Target;Lorg/objectweb/asm/tree/InsnList;Lnolijium/mixinextras/injector/StackExtension;)V",
+          "(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/spongepowered/asm/mixin/injection/struct/Target;Z)Lorg/objectweb/asm/tree/AbstractInsnNode;",
+          "(Lorg/spongepowered/asm/mixin/injection/code/Injector$InjectorData;Lorg/objectweb/asm/Type;[Lorg/objectweb/asm/Type;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V"
+        ]
+      },
+      {
+        "member_index": 25,
+        "path": "nolijium/mixinextras/injector/ModifyReceiver.class",
+        "references": [
+          "()[Lorg/spongepowered/asm/mixin/injection/At;",
+          "()[Lorg/spongepowered/asm/mixin/injection/Slice;"
+        ]
+      },
+      {
+        "member_index": 26,
+        "path": "nolijium/mixinextras/injector/ModifyReceiverInjectionInfo.class",
+        "references": [
+          "(Lorg/objectweb/asm/tree/AnnotationNode;)Lorg/spongepowered/asm/mixin/injection/code/Injector;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$AnnotationType;",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$HandlerPrefix;"
+        ]
+      },
+      {
+        "member_index": 27,
+        "path": "nolijium/mixinextras/injector/ModifyReceiverInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/code/Injector$InjectorData;Lorg/objectweb/asm/Type;[Lorg/objectweb/asm/Type;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionNodes$InjectionNode;)Z"
+        ]
+      },
+      {
+        "member_index": 28,
+        "path": "nolijium/mixinextras/injector/ModifyReturnValue.class",
+        "references": [
+          "()[Lorg/spongepowered/asm/mixin/injection/At;",
+          "()[Lorg/spongepowered/asm/mixin/injection/Slice;"
+        ]
+      },
+      {
+        "member_index": 29,
+        "path": "nolijium/mixinextras/injector/ModifyReturnValueInjectionInfo.class",
+        "references": [
+          "(Lorg/objectweb/asm/tree/AnnotationNode;)Lorg/spongepowered/asm/mixin/injection/code/Injector;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$AnnotationType;",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$HandlerPrefix;"
+        ]
+      },
+      {
+        "member_index": 30,
+        "path": "nolijium/mixinextras/injector/ModifyReturnValueInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/code/Injector$InjectorData;Lorg/objectweb/asm/Type;[Lorg/objectweb/asm/Type;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionNodes$InjectionNode;Lorg/objectweb/asm/tree/InsnList;)V"
+        ]
+      },
+      {
+        "member_index": 31,
+        "path": "nolijium/mixinextras/injector/StackExtension.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/Target;)V",
+          "org/spongepowered/asm/mixin/injection/struct/Target"
+        ]
+      },
+      {
+        "member_index": 32,
+        "path": "nolijium/mixinextras/injector/WrapWithCondition.class",
+        "references": [
+          "()[Lorg/spongepowered/asm/mixin/injection/At;",
+          "()[Lorg/spongepowered/asm/mixin/injection/Slice;"
+        ]
+      },
+      {
+        "member_index": 33,
+        "path": "nolijium/mixinextras/injector/WrapWithConditionInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/code/Injector$InjectorData;Lorg/objectweb/asm/Type;[Lorg/objectweb/asm/Type;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionNodes$InjectionNode;)Z"
+        ]
+      },
+      {
+        "member_index": 34,
+        "path": "nolijium/mixinextras/injector/WrapWithConditionV1InjectionInfo.class",
+        "references": [
+          "(Lorg/objectweb/asm/tree/AnnotationNode;)Lorg/spongepowered/asm/mixin/injection/code/Injector;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$AnnotationType;",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$HandlerPrefix;"
+        ]
+      },
+      {
+        "member_index": 35,
+        "path": "nolijium/mixinextras/injector/v2/WrapWithCondition.class",
+        "references": [
+          "()[Lorg/spongepowered/asm/mixin/injection/At;",
+          "()[Lorg/spongepowered/asm/mixin/injection/Slice;"
+        ]
+      },
+      {
+        "member_index": 36,
+        "path": "nolijium/mixinextras/injector/v2/WrapWithConditionInjectionInfo.class",
+        "references": [
+          "(Lorg/objectweb/asm/tree/AnnotationNode;)Lorg/spongepowered/asm/mixin/injection/code/Injector;",
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/transformer/MixinTargetContext;Lorg/objectweb/asm/tree/MethodNode;Lorg/objectweb/asm/tree/AnnotationNode;)V",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$AnnotationType;",
+          "Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo$HandlerPrefix;"
+        ]
+      }
+    ],
+    "networking": [
+      {
+        "member_index": 169,
+        "path": "nolijium/mixin/neoforge/common/GuiGraphicsMixin.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/HoverEvent;",
+          "(Lnet/minecraft/network/chat/Style;Lnolijium/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/network/chat/HoverEvent;",
+          "Lnet/minecraft/network/chat/Style;getHoverEvent()Lnet/minecraft/network/chat/HoverEvent;",
+          "net/minecraft/network/chat/HoverEvent",
+          "net/minecraft/network/chat/Style"
+        ]
+      },
+      {
+        "member_index": 183,
+        "path": "nolijium/aa.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "(Lnolijium/Z;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;)V"
+        ]
+      },
+      {
+        "member_index": 184,
+        "path": "nolijium/Z.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "()Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/ClickEvent$Action;)Ljava/lang/String;",
+          "(Lnolijium/Z;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/network/chat/contents/PlainTextContents;"
+        ]
+      },
+      {
+        "member_index": 187,
+        "path": "nolijium/ad.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "(Lnet/minecraft/network/chat/ClickEvent$Action;)Ljava/lang/String;"
+        ]
+      },
+      {
+        "member_index": 188,
+        "path": "nolijium/ae.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/ClickEvent$Action;",
+          "()Lnet/minecraft/network/chat/ClickEvent;",
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "()Lnet/minecraft/network/chat/HoverEvent;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"
+        ]
+      },
+      {
+        "member_index": 197,
+        "path": "nolijium/an.class",
+        "references": [
+          "(I)Lnet/minecraft/network/chat/Component;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/Component;)Lorg/embeddedt/embeddium/api/options/structure/OptionImpl$Builder;",
+          "(Lorg/embeddedt/embeddium/api/options/OptionIdentifier;Lnet/minecraft/network/chat/Component;Lcom/google/common/collect/ImmutableList;)V"
+        ]
+      },
+      {
+        "member_index": 202,
+        "path": "nolijium/H.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "(Lnolijium/G;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;)V"
+        ]
+      },
+      {
+        "member_index": 203,
+        "path": "nolijium/G.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/Component;",
+          "(Lnet/minecraft/network/chat/ClickEvent$Action;)Ljava/lang/String;",
+          "(Lnolijium/G;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/network/chat/ComponentContents;"
+        ]
+      },
+      {
+        "member_index": 205,
+        "path": "nolijium/J.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "(Lnet/minecraft/network/chat/ClickEvent$Action;)Ljava/lang/String;"
+        ]
+      },
+      {
+        "member_index": 206,
+        "path": "nolijium/K.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/ClickEvent$Action;",
+          "()Lnet/minecraft/network/chat/ClickEvent;",
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "()Lnet/minecraft/network/chat/HoverEvent;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"
+        ]
+      },
+      {
+        "member_index": 212,
+        "path": "nolijium/Q.class",
+        "references": [
+          "(I)Lnet/minecraft/network/chat/Component;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lme/jellysquid/mods/sodium/client/gui/options/Option;Ljava/lang/Class;[Lnet/minecraft/network/chat/Component;)V",
+          "(Lnet/minecraft/network/chat/Component;)Lme/jellysquid/mods/sodium/client/gui/options/OptionImpl$Builder;"
+        ]
+      },
+      {
+        "member_index": 214,
+        "path": "nolijium/mixin/lexforge20/ChatComponentMixin.class",
+        "references": [
+          "Lnet/minecraft/client/gui/components/ChatComponent;m_240465_(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;ILnet/minecraft/client/GuiMessageTag;Z)V"
+        ]
+      },
+      {
+        "member_index": 219,
+        "path": "nolijium/mixin/lexforge20/common/ClientPacketListenerMixin.class",
+        "references": [
+          "Lnet/minecraft/client/multiplayer/ClientPacketListener;m_7776_(Lnet/minecraft/network/protocol/game/ClientboundContainerClosePacket;)V"
+        ]
+      },
+      {
+        "member_index": 222,
+        "path": "nolijium/mixin/lexforge20/common/GuiGraphicsMixin.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/HoverEvent;",
+          "(Lnet/minecraft/network/chat/Style;Lnolijium/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/network/chat/HoverEvent;",
+          "Lnet/minecraft/client/gui/GuiGraphics;m_280304_(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Style;II)V",
+          "Lnet/minecraft/network/chat/Style;m_131186_()Lnet/minecraft/network/chat/HoverEvent;",
+          "net/minecraft/network/chat/HoverEvent"
+        ]
+      }
+    ],
+    "process_references": [
+      {
+        "member_index": 7,
+        "path": "nolijium/ap.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 18,
+        "path": "nolijium/mixinextras/injector/LateApplyingInjectorInfo.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 24,
+        "path": "nolijium/mixinextras/injector/ModifyExpressionValueInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 27,
+        "path": "nolijium/mixinextras/injector/ModifyReceiverInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 30,
+        "path": "nolijium/mixinextras/injector/ModifyReturnValueInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 33,
+        "path": "nolijium/mixinextras/injector/WrapWithConditionInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 41,
+        "path": "nolijium/mixinextras/injector/wrapmethod/WrapMethodInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 45,
+        "path": "nolijium/mixinextras/injector/wrapoperation/IncorrectArgumentCountException.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 49,
+        "path": "nolijium/mixinextras/injector/wrapoperation/WrapOperationInjector.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 77,
+        "path": "nolijium/mixinextras/sugar/impl/SugarApplicator.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 89,
+        "path": "nolijium/mixinextras/sugar/impl/handlers/HandlerTransformer.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 109,
+        "path": "nolijium/mixinextras/utils/ClassGenUtils.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 110,
+        "path": "nolijium/mixinextras/utils/CompatibilityHelper.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      },
+      {
+        "member_index": 116,
+        "path": "nolijium/mixinextras/utils/InternalConstructor.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 117,
+        "path": "nolijium/mixinextras/utils/InternalField$1.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 118,
+        "path": "nolijium/mixinextras/utils/InternalField.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 119,
+        "path": "nolijium/mixinextras/utils/InternalMethod.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 121,
+        "path": "nolijium/mixinextras/utils/MixinInternals.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 128,
+        "path": "nolijium/mixinextras/versions/MixinVersion.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;",
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 129,
+        "path": "nolijium/mixinextras/versions/MixinVersionImpl_v0_8.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/struct/InjectionInfo;Ljava/lang/String;)Ljava/lang/RuntimeException;"
+        ]
+      }
+    ],
+    "reflection_references": [
+      {
+        "member_index": 1,
+        "path": "nolijium/a.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 7,
+        "path": "nolijium/ap.class",
+        "references": [
+          "()[Ljava/lang/reflect/Field;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/reflect/Field;Z)Z",
+          "([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;",
+          "[Ljava/lang/reflect/Field;"
+        ]
+      },
+      {
+        "member_index": 11,
+        "path": "nolijium/T.class",
+        "references": [
+          "()Ljava/lang/invoke/MethodHandles$Lookup;",
+          "(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;)V",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/ClassLoader;)V",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 18,
+        "path": "nolijium/mixinextras/injector/LateApplyingInjectorInfo.class",
+        "references": [
+          "(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/reflect/InvocationTargetException",
+          "java/lang/reflect/Method"
+        ]
+      },
+      {
+        "member_index": 19,
+        "path": "nolijium/mixinextras/injector/LateInjectionApplicatorExtension.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 24,
+        "path": "nolijium/mixinextras/injector/ModifyExpressionValueInjector.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 38,
+        "path": "nolijium/mixinextras/injector/wrapmethod/WrapMethodApplicatorExtension.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 42,
+        "path": "nolijium/mixinextras/injector/wrapmethod/WrapMethodStage$Vanilla.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 43,
+        "path": "nolijium/mixinextras/injector/wrapmethod/WrapMethodStage$Wrapper.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 44,
+        "path": "nolijium/mixinextras/injector/wrapmethod/WrapMethodStage.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 49,
+        "path": "nolijium/mixinextras/injector/wrapoperation/WrapOperationInjector.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 50,
+        "path": "nolijium/mixinextras/injector/wrapoperation/WrapOperationRuntime.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 51,
+        "path": "nolijium/mixinextras/lib/apache/commons/ArrayUtils.class",
+        "references": [
+          "java/lang/reflect/Array"
+        ]
+      },
+      {
+        "member_index": 60,
+        "path": "nolijium/mixinextras/service/MixinExtrasServiceImpl.class",
+        "references": [
+          "(Ljava/lang/String;)Ljava/lang/reflect/Field;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+          "java/lang/reflect/AccessibleObject",
+          "java/lang/reflect/Field"
+        ]
+      },
+      {
+        "member_index": 68,
+        "path": "nolijium/mixinextras/sugar/impl/CancellableSugarApplicator.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 69,
+        "path": "nolijium/mixinextras/sugar/impl/LocalSugarApplicator.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 72,
+        "path": "nolijium/mixinextras/sugar/impl/ShareInfo.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 77,
+        "path": "nolijium/mixinextras/sugar/impl/SugarApplicator.class",
+        "references": [
+          "([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;",
+          "java/lang/reflect/Constructor",
+          "java/lang/reflect/InvocationTargetException"
+        ]
+      },
+      {
+        "member_index": 78,
+        "path": "nolijium/mixinextras/sugar/impl/SugarInjector.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 82,
+        "path": "nolijium/mixinextras/sugar/impl/SugarPostProcessingExtension.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      }
+    ],
+    "registry_references": [
+      {
+        "member_index": 178,
+        "path": "nolijium/mixin/neoforge/common/ParticleEngineMixin.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 197,
+        "path": "nolijium/an.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 212,
+        "path": "nolijium/Q.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      },
+      {
+        "member_index": 231,
+        "path": "nolijium/mixin/lexforge20/common/ParticleEngineMixin.class",
+        "references": [
+          "net/minecraft/core/registries/BuiltInRegistries"
+        ]
+      }
+    ],
+    "world_or_chunk": [
+      {
+        "member_index": 164,
+        "path": "nolijium/mixin/neoforge/LivingEntityMixin.class",
+        "references": [
+          "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
+        ]
+      },
+      {
+        "member_index": 172,
+        "path": "nolijium/mixin/neoforge/common/LevelLightEngineMixin.class",
+        "references": [
+          "Lnet/minecraft/world/level/LevelHeightAccessor;",
+          "Lnet/minecraft/world/level/lighting/LevelLightEngine;"
+        ]
+      },
+      {
+        "member_index": 184,
+        "path": "nolijium/Z.class",
+        "references": [
+          "()Lnet/minecraft/world/level/ChunkPos;",
+          "()Lnet/minecraft/world/level/Level;",
+          "()Lnet/minecraft/world/level/LevelAccessor;",
+          "()Lnet/minecraft/world/level/chunk/ChunkAccess;",
+          "()Lnet/minecraft/world/level/material/FogType;"
+        ]
+      },
+      {
+        "member_index": 195,
+        "path": "nolijium/aj.class",
+        "references": [
+          "()Lnet/minecraft/world/level/lighting/LevelLightEngine;",
+          "(I)Lnet/minecraft/world/level/chunk/LevelChunkSection;",
+          "(II)Lnet/minecraft/world/level/chunk/ChunkAccess;",
+          "(III)Lnet/minecraft/world/level/block/state/BlockState;",
+          "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"
+        ]
+      },
+      {
+        "member_index": 203,
+        "path": "nolijium/G.class",
+        "references": [
+          "()Lnet/minecraft/world/level/material/FogType;",
+          "Lnet/minecraft/world/level/material/FogType;",
+          "net/minecraft/world/level/material/FogType"
+        ]
+      },
+      {
+        "member_index": 217,
+        "path": "nolijium/mixin/lexforge20/LivingEntityMixin.class",
+        "references": [
+          "(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDLnolijium/mixinextras/injector/wrapoperation/Operation;)V",
+          "Lnet/minecraft/world/level/Level;m_7106_(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V",
+          "net/minecraft/world/level/Level"
+        ]
+      },
+      {
+        "member_index": 225,
+        "path": "nolijium/mixin/lexforge20/common/LevelLightEngineMixin.class",
+        "references": [
+          "Lnet/minecraft/world/level/LevelHeightAccessor;",
+          "Lnet/minecraft/world/level/lighting/LevelLightEngine;",
+          "Lnet/minecraft/world/level/lighting/LevelLightEngine;m_7174_(Lnet/minecraft/core/BlockPos;)V",
+          "Lnet/minecraft/world/level/lighting/LevelLightEngine;m_9323_()I"
+        ]
+      },
+      {
+        "member_index": 227,
+        "path": "nolijium/mixin/lexforge20/common/LevelRendererMixin.class",
+        "references": [
+          "Lnet/minecraft/client/renderer/LevelRenderer;m_109637_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/"
+        ]
+      },
+      {
+        "member_index": 231,
+        "path": "nolijium/mixin/lexforge20/common/ParticleEngineMixin.class",
+        "references": [
+          "Lnet/minecraft/client/particle/ParticleEngine;m_107355_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V"
+        ]
+      }
+    ]
+  },
+  "collision_groups": [
+    [
+      {
+        "member_index": 1,
+        "path": "nolijium/a.class",
+        "sha256": "e5326c34834de6a55f5c14638f5b5b099fa552ed669df850a5fe9aeafe44d448"
+      },
+      {
+        "member_index": 156,
+        "path": "nolijium/A.class",
+        "sha256": "bb575ae0b4f225145aca694cea4cd7914f10483d93f67671c8ead9bda1c334f5"
+      }
+    ],
+    [
+      {
+        "member_index": 10,
+        "path": "nolijium/S.class",
+        "sha256": "69703ac327ec7e46590cbbe25624da993be5996d8acfca156d9a85f9ae46f9dc"
+      },
+      {
+        "member_index": 149,
+        "path": "nolijium/s.class",
+        "sha256": "170537533c9cde4770bf0f526cd45dfa656c110ba4b13093aee3015add9dbdca"
+      }
+    ],
+    [
+      {
+        "member_index": 11,
+        "path": "nolijium/T.class",
+        "sha256": "0f1b408b47249832d9c55521a9caa26db961549468aecc131d7e89859d64f336"
+      },
+      {
+        "member_index": 150,
+        "path": "nolijium/t.class",
+        "sha256": "07af1f0e1ab5fff551a70b2fc490cdea408b1c8596ae2ea1174e130eea8c6081"
+      }
+    ],
+    [
+      {
+        "member_index": 12,
+        "path": "nolijium/U.class",
+        "sha256": "0a3d368a1e6fd16f7d2a0524d8fdbb5fd04be2293ec0428e6aaa4a5c0a23056f"
+      },
+      {
+        "member_index": 151,
+        "path": "nolijium/u.class",
+        "sha256": "30cdde4eeeb0a808afb15c44f8ff69911eb4a0729468794a3c1751506f3467d2"
+      }
+    ],
+    [
+      {
+        "member_index": 13,
+        "path": "nolijium/V.class",
+        "sha256": "bd7f5cf0e6bf724a6f6ececa88fa7ced16dc44dddf8a63caee5ef62a64126d9b"
+      },
+      {
+        "member_index": 154,
+        "path": "nolijium/v.class",
+        "sha256": "cb47c8ac1a427e99146aa1d8353e620c97a17f11e37e69e3a48e757865d44e67"
+      }
+    ],
+    [
+      {
+        "member_index": 147,
+        "path": "nolijium/q.class",
+        "sha256": "14ea185647ef6101d9ff504fd3a99462577f97aa165636574a55eb2bd01640bc"
+      },
+      {
+        "member_index": 212,
+        "path": "nolijium/Q.class",
+        "sha256": "9902a76f919653c3cf93e58fa52c8c890dab2f4342acbf15a2cd5627f7b2020a"
+      }
+    ],
+    [
+      {
+        "member_index": 148,
+        "path": "nolijium/r.class",
+        "sha256": "dda3de962580388086d2cf7eb3dd5ac278fee32222e9ba378dffd082841f7a5a"
+      },
+      {
+        "member_index": 213,
+        "path": "nolijium/R.class",
+        "sha256": "154732b6189e69dc23a0ecd4c60da84d4d6c8f8c5cdb9441f04500798df5f169"
+      }
+    ],
+    [
+      {
+        "member_index": 152,
+        "path": "nolijium/w.class",
+        "sha256": "803cb60fbe0e2fc91ebc0f52d285f42490fcf0c4531d05e9092c48dfb5e5a4db"
+      },
+      {
+        "member_index": 181,
+        "path": "nolijium/W.class",
+        "sha256": "28186428051e2ede7ea1c5aa1feb14b2ce78be902d17b6305fb4f57de3ebc055"
+      }
+    ],
+    [
+      {
+        "member_index": 153,
+        "path": "nolijium/x.class",
+        "sha256": "794e88515c4488b8ec2d7625039ede2af28a16172d6ada64ac711d03e717f646"
+      },
+      {
+        "member_index": 180,
+        "path": "nolijium/X.class",
+        "sha256": "cc3bc9a11a042573cf8600c7bbd91c73470dcded74c48411da936ac227abd653"
+      }
+    ],
+    [
+      {
+        "member_index": 155,
+        "path": "nolijium/y.class",
+        "sha256": "9bc13a5223200209cb3664c6260b11ea367ea8ec665115eba46531864365e8f9"
+      },
+      {
+        "member_index": 182,
+        "path": "nolijium/Y.class",
+        "sha256": "ba0baf99b969d2537d1543f86438e5d4b3c7d966b729d140261d6a81bc84d7c3"
+      }
+    ],
+    [
+      {
+        "member_index": 157,
+        "path": "nolijium/B.class",
+        "sha256": "d45fc30d892c6c9c7eda9840e6d5ab48385227b60baae1d33f5d9887bee49ca5"
+      },
+      {
+        "member_index": 233,
+        "path": "nolijium/b.class",
+        "sha256": "4a1dcf9a5208bc52a4cec06db24000ace5a0b0d58ef0dc68ac22d6b4fa568e8a"
+      }
+    ],
+    [
+      {
+        "member_index": 158,
+        "path": "nolijium/z.class",
+        "sha256": "1c09a0fbb7c8d0dd5af1e42cb5adaa9327f490d73bcbcd031aad0de574fb8d32"
+      },
+      {
+        "member_index": 184,
+        "path": "nolijium/Z.class",
+        "sha256": "548fe44fdced403e66adbd2439eb379dabdcefe112034d22df6285e14c910237"
+      }
+    ],
+    [
+      {
+        "member_index": 159,
+        "path": "nolijium/C.class",
+        "sha256": "8e4ba7cc0be03fe7eac9201628958c8b99490befbf64a5fd37d33a31f5959bdf"
+      },
+      {
+        "member_index": 234,
+        "path": "nolijium/c.class",
+        "sha256": "00af96925206595e9878914fae94fbebb3b60b3cfe97a973eddb00c57142f068"
+      }
+    ],
+    [
+      {
+        "member_index": 199,
+        "path": "nolijium/E.class",
+        "sha256": "de824bf35489876b4f979310440d52340dbe946e8ed4aa743daf8d2b1fe4f6a2"
+      },
+      {
+        "member_index": 236,
+        "path": "nolijium/e.class",
+        "sha256": "80a58b14c9714418ad48628d9f0734a3e4fd7abb0e6ad2b2de166208839bfef5"
+      }
+    ],
+    [
+      {
+        "member_index": 200,
+        "path": "nolijium/D.class",
+        "sha256": "7d8bb6ace806c67b54b81eb2bd3fb6afb3c56465fdbbd0a351ad6b0362276001"
+      },
+      {
+        "member_index": 235,
+        "path": "nolijium/d.class",
+        "sha256": "ed754527a098cafc8a38a6b9296658d0a622e1e33e64ff252b2bc836b5310165"
+      }
+    ],
+    [
+      {
+        "member_index": 201,
+        "path": "nolijium/F.class",
+        "sha256": "f24ffec0696cbbe9ed378d14c29b2fd455d60fe68a18e6cc65e99b2230ed8130"
+      },
+      {
+        "member_index": 237,
+        "path": "nolijium/f.class",
+        "sha256": "73774a930bdd7550e33df2d8514f3b437a5a88bc709f75690b6578572362a4e6"
+      }
+    ],
+    [
+      {
+        "member_index": 202,
+        "path": "nolijium/H.class",
+        "sha256": "1a1861b7f15950a03d76148c681ff08763b4befce292e275425a228c68ad2a9c"
+      },
+      {
+        "member_index": 242,
+        "path": "nolijium/h.class",
+        "sha256": "58884573510ab860aa179700517b3e66a1206f7dcebfc82a36e00fe5d0a1e602"
+      }
+    ],
+    [
+      {
+        "member_index": 203,
+        "path": "nolijium/G.class",
+        "sha256": "05e38d91a57a18d0ff0047e9ef85913c56d143ca332234fc412fab6bae74e918"
+      },
+      {
+        "member_index": 238,
+        "path": "nolijium/g.class",
+        "sha256": "211e80b0ed6d124907dfda0d153f764dc8c18eb3bdfd688e5a0de195708aefc9"
+      }
+    ],
+    [
+      {
+        "member_index": 204,
+        "path": "nolijium/I.class",
+        "sha256": "419a9ef2b6f0bfe74162926d820146cae48b9ad1ed25c38353a9a011f1da48dd"
+      },
+      {
+        "member_index": 239,
+        "path": "nolijium/i.class",
+        "sha256": "cd1980c2a237d3ac76b22648ae705311ca4d7a0edfc2d8da5638223b18be140e"
+      }
+    ],
+    [
+      {
+        "member_index": 205,
+        "path": "nolijium/J.class",
+        "sha256": "0be78481941077d66d8ed303b36caa65f13c48898907637d883cf185ac3bc800"
+      },
+      {
+        "member_index": 241,
+        "path": "nolijium/j.class",
+        "sha256": "4d68619a472cf4975f720c026ade0d4ccf917d654086aee6d02b6a4a28f1d102"
+      }
+    ],
+    [
+      {
+        "member_index": 206,
+        "path": "nolijium/K.class",
+        "sha256": "cc31caa35e1658d0d2675fdbc252efeffa943f0cdf315fe7db72aba8c24a7c8f"
+      },
+      {
+        "member_index": 240,
+        "path": "nolijium/k.class",
+        "sha256": "826e4f41289a6fb2109d55e9a73ecb7f1cc709282b6a0ad4479a685ca1be431f"
+      }
+    ],
+    [
+      {
+        "member_index": 207,
+        "path": "nolijium/M.class",
+        "sha256": "89c0698544a5f4180972b92433f6144d3a8b8321143e5f2d3cef5c85dff29d12"
+      },
+      {
+        "member_index": 243,
+        "path": "nolijium/m.class",
+        "sha256": "59d35f501f285c70555842d50592be797746231c22cb25d23283a76d89eab39e"
+      }
+    ],
+    [
+      {
+        "member_index": 208,
+        "path": "nolijium/O.class",
+        "sha256": "1c02382a171ec58c8ab13ea8e115721b13db272ef0ea3d376d62f6e8c502ca72"
+      },
+      {
+        "member_index": 247,
+        "path": "nolijium/o.class",
+        "sha256": "32467d08157848fc2a334c1f401d28c65619cda4b007b601a83d04518c343df5"
+      }
+    ],
+    [
+      {
+        "member_index": 209,
+        "path": "nolijium/N.class",
+        "sha256": "f49e144035ec461f717791ceb0adfd41f39fc0ac2f0185a0701fa1cb44f4de3f"
+      },
+      {
+        "member_index": 244,
+        "path": "nolijium/n.class",
+        "sha256": "385032c11e4dda32aa0373e5d607bedfa6403a66bd0b7de2c479c316ba57dd69"
+      }
+    ],
+    [
+      {
+        "member_index": 210,
+        "path": "nolijium/L.class",
+        "sha256": "d63a9659e1de416ce6be5bca114af9765cf73ac2ab0fec89ec59f80b4330b7e5"
+      },
+      {
+        "member_index": 245,
+        "path": "nolijium/l.class",
+        "sha256": "a2b3ea4d6c70114e3b9797c8f3b028246647c9f27ede8214838fb562bd6a53d6"
+      }
+    ],
+    [
+      {
+        "member_index": 211,
+        "path": "nolijium/P.class",
+        "sha256": "42bd3e55d6b98f0efad1b6a85bcbcb1153059926f0bcacf13fb28c1e5b7fbf54"
+      },
+      {
+        "member_index": 246,
+        "path": "nolijium/p.class",
+        "sha256": "cf7124acb2440cf0a308f9bcf7fa304daa2a01ac3477024a7718c667d07fd351"
+      }
+    ]
+  ],
+  "entries": 272,
+  "errors": [],
+  "expanded_bytes": 764315,
+  "limitations": [
+    "Only class constant-pool UTF-8 references were inspected; code was not loaded, decompiled or executed.",
+    "Archive members are read by ZipInfo object, never extracted; case collisions remain unsafe for ambiguous extraction.",
+    "Signals do not prove reachability or compatibility; loader behavior and runtime are unverified.",
+    "Nested archives and non-class resources are not inspected."
+  ],
+  "limits": {
+    "class_bytes": 268435456,
+    "classes": 20000,
+    "examples_per_category": 20,
+    "per_class_bytes": 2097152
+  },
+  "nested_jars_uninspected": [],
+  "record_id": "manifest:000772",
+  "scanned": 256,
+  "schema": "eog-case-collision-class-probe/v1",
+  "sha256": "ccb2a49a592af42afffb25d7fca6cf4ff9b872694cce24875bef1c45fbdb3086",
+  "skipped": 0
+}
