@@ -24,15 +24,21 @@ class AcquisitionBacklogTests(unittest.TestCase):
                 self.assertTrue(row['path'].startswith('.cache/mod-research/artifacts/'))
                 self.assertTrue(row['receipt_path'].startswith('.cache/mod-research/artifacts/'))
                 self.assertNotIn((row['record_id'], row['sha256']), catalog)
-                self.assertTrue(any(f['field'] == 'artifact_candidate' and f['source_url'] == row['source_url']
-                                    and row['sha256'] in f['summary']
-                                    for f in findings[row['record_id']]['findings']))
+                matches = [f for f in findings[row['record_id']]['findings']
+                           if f['field'] in ('artifact_candidate', 'alternative_candidate')
+                           and f['source_url'] == row['source_url'] and row['sha256'] in f['summary']]
+                self.assertTrue(matches)
+                if all(f['field'] == 'alternative_candidate' for f in matches):
+                    self.assertRegex(row['scope'].lower(), r'alternat(?:ive|e)')
+                    self.assertTrue(any(re.search(r'alternat(?:ive|e)', f['scope'].lower()) for f in matches))
                 if row['outer_audit_errors']:
                     self.assertEqual('verified_candidate_needs_audit_review', row['status'])
                     self.assertTrue(row['outer_audit_limits'])
                 elif row['status'] == 'verified_candidate_packaging_review':
                     self.assertTrue(row['packaging_review_reason'])
-                    self.assertTrue(any(f['field'] == 'loader_packaging_mismatch' for f in findings[row['record_id']]['findings']))
+                    self.assertTrue(any(f['field'] in ('loader_packaging_mismatch', 'metadata_structure_risk')
+                                        and f['source_url'] == row['source_url']
+                                        for f in findings[row['record_id']]['findings']))
                 else:
                     self.assertEqual('verified_candidate_pending_catalog', row['status'])
 

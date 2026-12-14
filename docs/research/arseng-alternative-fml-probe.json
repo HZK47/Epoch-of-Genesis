@@ -1,0 +1,40 @@
+{
+  "schema": "eog-arseng-alternative-fml-probe/v1",
+  "candidate": {
+    "record_id": "manifest:000571",
+    "version": "2.0.1-beta",
+    "provider_version_id": "aIFIb6vE",
+    "source_url": "https://cdn.modrinth.com/data/IJI3QuK8/versions/aIFIb6vE/arseng-2.0.1-beta.jar",
+    "checksum_source": "https://api.modrinth.com/v2/version/aIFIb6vE",
+    "sha512": "97074a4c39f1a9e3b567718f697d131349ee3fc5014096e9b639b2fa5f07fc8203594cd7810ac29e10b89bb22abb3c694cd3a7de940050c495136293aaeff54b",
+    "sha256": "5589841040431acdde0c4cc8df9ad523338841fa031077acb8e5e66c776647e6",
+    "size_bytes": 123291,
+    "cache_path": ".cache/mod-research/artifacts/manifest-000571--5589841040431acdde0c4cc8df9ad523338841fa031077acb8e5e66c776647e6.jar"
+  },
+  "tool_inputs": [
+    {
+      "path": ".tools\\gradle\\caches\\modules-2\\files-2.1\\net.neoforged.fancymodloader\\loader\\4.0.45\\4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5\\loader-4.0.45.jar",
+      "sha256": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4"
+    },
+    {
+      "path": ".tools\\gradle\\caches\\modules-2\\files-2.1\\com.electronwill.night-config\\core\\3.8.3\\b442a95f09e349927f5a945ecb594455870fcf4f\\core-3.8.3.jar",
+      "sha256": "971dc88c1c22085611ee1c300f5bbf8595938178e819befbb5e98c3cbd272b79"
+    },
+    {
+      "path": ".tools\\gradle\\caches\\modules-2\\files-2.1\\com.electronwill.night-config\\toml\\3.8.3\\90b2fd6efcb4a7d5b9810cf78f9d824994d717f2\\toml-3.8.3.jar",
+      "sha256": "ccb92882264bf071e3916ab122fe5ea3e211b8ebf199201698a1324f151f928f"
+    },
+    {
+      "path": "tools/agent/FmlDependencyProbe.java",
+      "sha256": "e1d2664328f7815a357ffda74f541a617079d94eeaeb1e1f17ff14a63cd75c29",
+      "sha256_lf": "1bd488879c2e4629cd608e708e07a67ec84fc0ef686602b46288948d94653c46"
+    }
+  ],
+  "observed_stdout": "actual root=java.util.ArrayList\nactual dependencies.arseng size=0\nactual dependencies size=2\ncontrol root=com.electronwill.nightconfig.core.SimpleCommentedConfig\ncontrol dependencies.arseng size=2\ncontrol root deps error=net.neoforged.neoforgespi.locating.InvalidModFileException:The configuration path [dependencies] is invalid. Expecting a collection! (MISSING FILE NAME)\n",
+  "comparison": "The alternative uses the same root-array metadata structure as the 2.1.1-beta candidate; loader wrapper returned zero scoped dependencies. Its root AE2 and Ars Nouveau version ranges are [19,) and [5,) respectively. The synthetic scoped-header control returned two entries.",
+  "audit": {
+    "outer_classes_scanned": 41,
+    "errors": 0
+  },
+  "scope": "Static archive and isolated pinned library wrapper only; candidate unselected. No full mod discovery, Mixin application, Minecraft runtime, save migration or end-to-end compatibility test was performed. The metadata risk is not proof that the mod cannot load or work."
+}

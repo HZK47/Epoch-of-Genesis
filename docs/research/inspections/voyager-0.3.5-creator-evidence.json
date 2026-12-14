@@ -1,0 +1,23 @@
+{
+  "schema": "eog-creator-jar-evidence/v1",
+  "record_id": "manifest:000036",
+  "name": "Voyager - End Expeditions for MineColonies",
+  "source_url": "https://github.com/Lovkar-Squid/voyager/releases/download/v0.3.5/voyager-0.3.5.jar",
+  "checksum_source": "https://api.github.com/repos/Lovkar-Squid/voyager/releases/tags/v0.3.5",
+  "source_tag": "v0.3.5",
+  "source_tag_git_ref": "c0212a11ac147ae04219d892b3fc058822b5e918",
+  "sha256": "6d0cbbdbc53b644480d378744113544a34265a7a8e701ca53ae9eb16accf5235",
+  "size_bytes": 1091451,
+  "scope": "Unselected 0.3.5 creator GitHub release candidate; SHA-256 checked against the release API. Same filename as CurseForge file 8950561 but cross-provider byte identity is not established. Static outer audit only; no runtime test.",
+  "curseforge_listing": "https://www.curseforge.com/minecraft/mc-mods/voyager-end-expeditions-for-minecolonies/files/8950561",
+  "cf_byte_identity": "not independently verified",
+  "outer_scan": {
+    "entries": 517,
+    "class_files": 77,
+    "scanned": 77,
+    "skipped": 0,
+    "errors": 0,
+    "nested_content": "not inspected"
+  },
+  "observed_at": "2026-12-14T05:23:10+00:00"
+}
