@@ -53,8 +53,8 @@ class QualifiedBaselineTests(unittest.TestCase):
         rows=[json.loads(x) for x in p.OUTPUT.read_text(encoding='utf-8').splitlines()];header=rows[0]
         self.assertEqual(header['unknown_pairs'],len(rows)-1);self.assertEqual(header['baseline_versions'],{'minecraft':'1.21.1','neoforge':'21.1.268'})
         self.assertTrue(header['pinned_matrix_modeled']);self.assertTrue(header['scan_incomplete'])
-        rare=next(r for r in rows[1:] if r['source_record_id']=='manifest:000420' and r['declared_range']=='[1.21.1, 1.21.1)')
-        self.assertEqual(rare['status'],'maven_parse_error');self.assertEqual(rare['modeled_range_result'],'unknown')
+        self.assertFalse(any(r['source_record_id']=='manifest:000420' and r['declared_range']=='[1.21.1, 1.21.1)' for r in rows[1:]))
+        self.assertTrue(any(r['record_id']=='manifest:000420' and r['declaring_mod_id']=='rare-ice' for r in header['unowned_dependency_tables']))
         ballast=next(r for r in rows[1:] if r['source_record_id']=='reserve:000029' and r['declared_range']=='[21.0.0-beta,21.1.227)')
         self.assertFalse(ballast['direct_maven_range_contains']);self.assertTrue(ballast['fallback_maven_range_contains'])
         self.assertEqual(ballast['modeled_range_result'],'direct_mismatch_fallback_range_contains')

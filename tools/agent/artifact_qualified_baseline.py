@@ -111,8 +111,7 @@ def build(root):
     canonical=lambda path:hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     lock_sha=canonical(LOCK);baseline=json.loads(LOCK.read_text(encoding='utf-8'))['neoforge_mdk']
     policy=artifact_rights.load_policy_with_backlog(rows);held=artifact_rights.held_refs(rows,policy)
-    coverage={'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
-              'scope':'Held candidate declarations are excluded from new baseline comparisons.'}
+    coverage=artifact_baseline.coverage(rows)
     if comparisons!=[coverage]+artifact_baseline.build(rows,baseline,lock_sha):raise ValueError('Baseline comparison input is stale or modified')
     results,jobs,exact=prepare(rows,comparisons,baseline,policy)
     if exact and jobs:verify_matrix(root)
@@ -126,7 +125,7 @@ def build(root):
        'pinned_matrix_modeled':bool(exact and jobs),'matrix_loader_sha256':LOADER_SHA if exact and jobs else None,
        'unknown_pairs':len(results),'maven_compared':sum(r['status']=='maven_direct_comparison' for r in results),
        'unsupported_or_unresolved':sum(r['status']=='unresolved' for r in results),'maven_parse_errors':sum(r['status']=='maven_parse_error' for r in results),
-       'modeled_range_results':counts,'rights_hold_skipped':held,'scan_incomplete':bool(held or any(r['modeled_range_result'] in ('unknown','direct_mismatch_fallback_not_modeled','direct_mismatch_fallback_parse_error') for r in results)),
+       'modeled_range_results':counts,'rights_hold_skipped':held,'unowned_dependency_tables':coverage['unowned_dependency_tables'],'scan_incomplete':bool(coverage['scan_incomplete'] or any(r['modeled_range_result'] in ('unknown','direct_mismatch_fallback_not_modeled','direct_mismatch_fallback_parse_error') for r in results)),
        'tool_inputs':{**base.TOOL_HASHES,LOADER:LOADER_SHA},'limits':{'cases':MAX_CASES,'java_timeout_seconds':30,'java_heap_mib':128},
        'scope':'Literal Maven comparison for previously unknown baseline declarations only. Direct match and scoped fallback are distinguished; a range match is not proof of loader execution, actual mod selection, correct dependency semantics, binary compatibility or runtime. '
                'Fallback is modeled only for exact Minecraft 1.21.1 / NeoForge 21.1.268 after pinned loader hash and bytecode checks. Bare or unsupported syntax remains unresolved. '

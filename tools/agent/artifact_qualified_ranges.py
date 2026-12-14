@@ -133,8 +133,7 @@ def build(root):
     rows=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
     comparisons=[json.loads(x) for x in INPUT.read_text(encoding='utf-8').splitlines() if x]
     policy=artifact_rights.load_policy_with_backlog(rows)
-    coverage={'type':'rights_hold_coverage','rights_hold_skipped':artifact_rights.held_refs(rows,policy),'scan_incomplete':bool(artifact_rights.held_refs(rows,policy)),
-              'scope':'Held candidate declarations are excluded from new comparisons.'}
+    coverage=artifact_compat.coverage(rows)
     if comparisons!=[coverage]+artifact_compat.build(rows):raise ValueError('Pairwise compatibility input is stale or modified')
     results,pending=prepare(rows,comparisons,root,policy);answers=run_maven(root,pending)
     for idx,answer in answers.items():
@@ -145,7 +144,7 @@ def build(root):
        'probe_java_sha256_lf':canonical(SOURCE),'probe_python_sha256_lf':canonical(Path(__file__)),'unknown_pairs':len(results),'maven_compared':sum(r['status']=='maven_direct_comparison' for r in results),
        'directly_in_range':sum(r['maven_range_contains'] is True for r in results),'directly_outside_range':sum(r['maven_range_contains'] is False for r in results),
        'unresolved':sum(r['status']=='unresolved' for r in results),'parse_errors':sum(r['status']=='maven_parse_error' for r in results),
-       'rights_hold_skipped':coverage['rights_hold_skipped'],'scan_incomplete':bool(coverage['rights_hold_skipped'] or any(r['status']!='maven_direct_comparison' for r in results)),'tool_inputs':base.TOOL_HASHES,
+       'rights_hold_skipped':coverage['rights_hold_skipped'],'unowned_dependency_tables':coverage['unowned_dependency_tables'],'scan_incomplete':bool(coverage['scan_incomplete'] or any(r['status']!='maven_direct_comparison' for r in results)),'tool_inputs':base.TOOL_HASHES,
        'limits':{'cases':MAX_CASES,'version_chars':MAX_VERSION,'range_chars':MAX_RANGE,'input_bytes':MAX_INPUT,'output_bytes':MAX_OUTPUT,'java_timeout_seconds':30,'java_heap_mib':128},
        'scope':'Literal Maven 3.8.5 comparison of existing range_unknown candidate pairs only. Both artifacts are unselected; expressions are not interpreted as wildcards. '
                'Maven qualifier ordering may not match creator intent or release chronology. Manifest substitution is based on NeoForge docs, not runtime observation. '

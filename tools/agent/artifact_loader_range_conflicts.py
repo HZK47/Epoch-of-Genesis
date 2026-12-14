@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import artifact_rights
 import sys
-from artifact_compat import compare, in_range, numeric, NEOFORGE_METADATA
+from artifact_compat import compare, in_range, numeric, NEOFORGE_METADATA, known_declared_owners, unowned_tables
 from artifact_baseline import PINNED_MATRIX
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -62,12 +62,14 @@ def build(rows,baseline):
     policy=artifact_rights.load_policy_with_backlog(rows)
     held=artifact_rights.held_refs(rows,policy)
     rows=[row for row in rows if not artifact_rights.is_held(row,policy)]
-    groups=defaultdict(list);coverage={'declarations':0,'eligible':0,'unsupported_range':0,'unsupported_side':0,'unsupported_loader':0}
+    unowned=unowned_tables(rows,policy)
+    groups=defaultdict(list);coverage={'declarations':0,'eligible':0,'unsupported_range':0,'unsupported_side':0,'unsupported_loader':0,'unowned_required_declarations':0}
     for row in rows:
         for modid,deps in row.get('declared_dependencies',{}).items():
             for dep in deps:
                 if dep.get('modId')!='neoforge' or str(dep.get('type','required')).lower()!='required':continue
                 coverage['declarations']+=1
+                if modid not in known_declared_owners(row):coverage['unowned_required_declarations']+=1;continue
                 if row.get('dependency_metadata_source')!=NEOFORGE_METADATA:coverage['unsupported_loader']+=1;continue
                 side=str(dep.get('side','BOTH')).upper()
                 if side not in SIDES:coverage['unsupported_side']+=1;continue
@@ -76,7 +78,8 @@ def build(rows,baseline):
                 coverage['eligible']+=1;groups[(str(expression) if expression is not None else '*',side)].append({'record_id':row['record_id'],'sha256':row['sha256'],'source_url':row['source_url'],'declaring_mod_id':modid,'declared_version':row.get('declared_mod_versions',{}).get(modid),'candidate_scope':row.get('scope','')})
     out=[{'type':'coverage','counts':coverage,'baseline':{'minecraft':baseline['minecraft'],'neoforge':baseline['neoforge']},'scope':'Only required NeoForge dependencies with simple numeric intervals and recognized sides. Unmodeled declarations and unselected candidate artifacts are not resolved.'}]
     out[0]['rights_hold_skipped']=held
-    out[0]['scan_incomplete']=bool(held or coverage['unsupported_range'] or coverage['unsupported_side'] or coverage['unsupported_loader'])
+    out[0]['unowned_dependency_tables']=unowned
+    out[0]['scan_incomplete']=bool(held or unowned or coverage['unsupported_range'] or coverage['unsupported_side'] or coverage['unsupported_loader'])
     for (ka,ga),(kb,gb) in combinations(sorted(groups.items()),2):
         if not (SIDES[ka[1]] & SIDES[kb[1]]) or not disjoint(bounds(ka[0]),bounds(kb[0])):continue
         if not any(a['record_id']!=b['record_id'] or (a['sha256']==b['sha256'] and a['declaring_mod_id']!=b['declaring_mod_id']) for a in ga for b in gb):continue

@@ -34,8 +34,7 @@ def classify(kind, version, expression):
     return 'discouraged_if_present' if tested else 'range_does_not_apply'
 
 
-def build(catalog, inventory, policy=None):
-    policy=policy if policy is not None else artifact_rights.load_policy_with_backlog(catalog)
+def collect_nodes(catalog, inventory, policy):
     parent={(r['record_id'],r['sha256']):r for r in catalog}
     if len(parent)!=len(catalog): raise ValueError('Duplicate parent catalog identity')
     nodes=[]
@@ -43,7 +42,7 @@ def build(catalog, inventory, policy=None):
         if artifact_rights.is_held(r,policy): continue
         if r.get('dependency_metadata_source')!=META: continue
         nodes.append({'record_id':r['record_id'],'parent_sha256':r['sha256'],'parent_source_url':r['source_url'],
-                      'nested_path':None,'nested_sha256':None,'mods':r.get('declared_mod_versions',{}),'dependencies':r.get('declared_dependencies',{})})
+                      'nested_path':None,'nested_sha256':None,'mods':{k:v for k,v in r.get('declared_mod_versions',{}).items() if k in artifact_compat.known_declared_owners(r)},'owners':artifact_compat.known_declared_owners(r),'dependencies':r.get('declared_dependencies',{})})
     seen=set()
     for inv in inventory:
         key=(inv['record_id'],inv['parent_sha256'])
@@ -61,8 +60,14 @@ def build(catalog, inventory, policy=None):
             deps=meta.get('dependencies',{})
             if not isinstance(deps,dict): continue
             nodes.append({'record_id':src['record_id'],'parent_sha256':src['sha256'],'parent_source_url':src['source_url'],
-                          'nested_path':nested['path'],'nested_sha256':nested['sha256'],'mods':mods,'dependencies':deps})
+                          'nested_path':nested['path'],'nested_sha256':nested['sha256'],'mods':mods,'owners':set(mods),'dependencies':deps})
     if seen != set(parent): raise ValueError('Nested inventory is missing catalog parents')
+    return nodes
+
+
+def build(catalog, inventory, policy=None):
+    policy=policy if policy is not None else artifact_rights.load_policy_with_backlog(catalog)
+    nodes=collect_nodes(catalog, inventory, policy)
     targets={}
     for n in nodes:
         for mod_id,version in n['mods'].items():targets.setdefault(mod_id,[]).append((n,version))
@@ -70,7 +75,7 @@ def build(catalog, inventory, policy=None):
     def ref(n):return {k:n[k] for k in ('record_id','parent_sha256','parent_source_url','nested_path','nested_sha256')}
     for source in nodes:
         for mod_id,deps in source['dependencies'].items():
-            if not isinstance(deps,list):continue
+            if mod_id not in source['owners'] or not isinstance(deps,list):continue
             for dep in deps:
                 if not isinstance(dep,dict) or not isinstance(dep.get('modId'),str):continue
                 for target,version in targets.get(dep['modId'],[]):
@@ -91,8 +96,18 @@ def rights_coverage(catalog, inventory, policy):
                         for r in inventory for n in r['nested'] if n.get('sha256') and
                         artifact_rights.is_held({'record_id':r['record_id'],'sha256':n['sha256']},policy)],
                        key=lambda x:(x['record_id'],x['parent_sha256'],x['nested_path']))
-    coverage={'type':'rights_hold_coverage','scan_incomplete':bool(held or held_nested),'rights_hold_skipped':held,
-              'scope':'Held outer and nested candidate declarations are excluded from this comparison.'}
+    unowned=[]
+    for node in collect_nodes(catalog, inventory, policy):
+        for owner,deps in node['dependencies'].items():
+            if owner not in node['owners']:
+                unowned.append({'record_id':node['record_id'],'parent_sha256':node['parent_sha256'],
+                    'nested_path':node['nested_path'],'nested_sha256':node['nested_sha256'],
+                    'declaring_mod_id':owner,'dependency_count':len(deps) if isinstance(deps,list) else None,
+                    'reason':'owner_not_declared' if node['owners'] else 'owner_not_established'})
+    unowned.sort(key=lambda x:(x['record_id'],x['parent_sha256'],x['nested_path'] or '',x['declaring_mod_id']))
+    coverage={'type':'rights_hold_coverage','scan_incomplete':bool(held or held_nested or unowned),'rights_hold_skipped':held,
+              'unowned_dependency_tables':unowned,
+              'scope':'Held outer and nested candidate declarations and tables with unestablished owners are excluded from this comparison.'}
     if held_nested: coverage['rights_hold_nested_skipped']=held_nested
     return coverage
 

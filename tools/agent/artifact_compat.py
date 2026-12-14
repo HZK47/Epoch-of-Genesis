@@ -61,6 +61,42 @@ def in_range(version, expression):
     return True
 
 
+
+def known_declared_owners(row):
+    """Return IDs actually declared in this candidate; missing metadata proves nothing."""
+    ids = row.get('mod_ids')
+    versions = row.get('declared_mod_versions')
+    listed = {x for x in ids if isinstance(x, str) and x} if isinstance(ids, list) else set()
+    versioned = {x for x in versions if isinstance(x, str) and x} if isinstance(versions, dict) else set()
+    # When two nonempty metadata views disagree, only corroborated IDs are safe.
+    return listed & versioned if listed and versioned else listed or versioned
+
+
+def unowned_tables(rows, policy):
+    """List unbound tables explicitly, after omitting held candidate identities."""
+    result = []
+    for row in rows:
+        if artifact_rights.is_held(row, policy):
+            continue
+        owners = known_declared_owners(row)
+        for key, deps in row.get('declared_dependencies', {}).items():
+            if key not in owners:
+                result.append({'record_id': row['record_id'], 'sha256': row['sha256'],
+                    'source_url': row['source_url'], 'declaring_mod_id': key,
+                    'dependency_count': len(deps),
+                    'reason': 'owner_not_declared' if owners else 'owner_not_established'})
+    return sorted(result, key=lambda x:(x['record_id'], x['sha256'], x['declaring_mod_id']))
+
+
+def coverage(rows):
+    policy = artifact_rights.load_policy_with_backlog(rows)
+    held = artifact_rights.held_refs(rows, policy)
+    unowned = unowned_tables(rows, policy)
+    return {'type':'rights_hold_coverage', 'rights_hold_skipped':held,
+            'unowned_dependency_tables':unowned, 'scan_incomplete':bool(held or unowned),
+            'scope':'Held candidate declarations and tables whose owners are not established are excluded from comparisons.'}
+
+
 def build(rows):
     policy = artifact_rights.load_policy_with_backlog(rows)
     rows = [row for row in rows if not artifact_rights.is_held(row, policy)]
@@ -71,6 +107,8 @@ def build(rows):
     results = []
     for source in rows:
         for declaring_id, deps in source.get('declared_dependencies', {}).items():
+            if declaring_id not in known_declared_owners(source):
+                continue
             for dep in deps:
                 kind = str(dep.get('type', 'required')).lower()
                 dep_id = dep.get('modId')
@@ -136,10 +174,8 @@ def main():
     args = parser.parse_args()
     with CATALOG.open(encoding='utf-8') as f:
         rows = [json.loads(line) for line in f if line.strip()]
-    held = artifact_rights.held_refs(rows, artifact_rights.load_policy_with_backlog(rows))
-    coverage = {'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
-                'scope':'Held candidate declarations are excluded from new comparisons.'}
-    contents = ''.join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n' for row in [coverage]+build(rows))
+    coverage_row = coverage(rows)
+    contents = ''.join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n' for row in [coverage_row]+build(rows))
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8').replace('\r\n','\n') != contents:
             print('Artifact comparison is missing or stale.', file=sys.stderr); return 1

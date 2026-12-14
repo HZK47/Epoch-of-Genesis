@@ -73,6 +73,19 @@ class OrderingCyclesTest(unittest.TestCase):
             summary = subject.analyze(rows, 'x')[0]
         self.assertTrue(summary['budget_used']['expansion_limit_reached'])
 
+    def test_unowned_or_disagreeing_metadata_does_not_form_an_edge(self):
+        a=row('A','sha_a','a'); b=row('B','sha_b','b')
+        a['declared_dependencies']['ghost']=[dep('b','BEFORE')]
+        result=subject.analyze([a,b],'digest')
+        self.assertFalse(any(x['type']=='order_edge' for x in result))
+        self.assertEqual(result[0]['counts']['unmatched_owner_groups'],1)
+        self.assertEqual(result[0]['unowned_dependency_tables'][0]['declaring_mod_id'],'ghost')
+        a['declared_mod_versions']={'other':'1'}
+        a['declared_dependencies']={'a':[dep('b','BEFORE')]}
+        result=subject.analyze([a,b],'digest')
+        self.assertFalse(any(x['type']=='order_edge' for x in result))
+        self.assertEqual(result[0]['counts']['inconsistent_owner_metadata_ids'],1)
+
     def test_invalid_shapes_and_unsupported_are_visible(self):
         rows = [row('A','sha1','a',[dep('b','BEFORE',kind='incompatible')]),
                 row('B','sha2','b')]

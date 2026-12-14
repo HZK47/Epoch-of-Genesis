@@ -15,3 +15,5 @@ python tools/agent/run_bounded.py --seconds 120 -- python -m unittest discover -
 ```
 
 The probe depends on `artifact_qualified_ranges.py` and `QualifiedRangeProbe.java` from the separate candidate-pair screen. In an isolated worktree `--input-root C:\EoG` reads parent project caches only when rights policies agree. The baseline report and lock must match the current catalog. See `docs/research/loader-matrix-evidence.md` for the verified loader-version context.
+
+Correction: the historical Rare Ice parse-error observation came from a dependency table keyed rare-ice while the candidate declares mod ID rare_ice. The previous screen did not validate table ownership; this parse error must not be presented as an effective Rare Ice dependency or a demonstrated startup failure. See CW-194 and rare-ice-owner-correction-20261214.jsonl.

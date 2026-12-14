@@ -160,7 +160,7 @@ def calculate(base,observed):
     if artifact_rights.load_current_policy()!=policy:raise artifact_rights.RightsHoldError("rights policy changed during comparison")
     statuses=collections.Counter(row["status"] for row in rows)
     coverage={"type":"coverage","schema":"eog-excluded-mit-compatibility/v1","verified_receipts":len(verified_ids),
-              "candidates_with_neoforge_metadata":len(new),"skipped":skipped,"pairwise_rows":sum(r["type"]=="pairwise" for r in rows),
+              "candidates_with_neoforge_metadata":len(new),"skipped":skipped,"unowned_dependency_tables":artifact_compat.unowned_tables(new,policy),"pairwise_rows":sum(r["type"]=="pairwise" for r in rows),
               "baseline_rows":sum(r["type"]=="baseline" for r in rows),"statuses":dict(sorted(statuses.items())),
               "catalog_sha256_lf_canonical":hashlib.sha256((base/"docs/research/artifact-catalog.jsonl").read_bytes().replace(b"\r\n",b"\n")).hexdigest(),
               "baseline_lock_sha256":lock_sha,"rights_held_record_ids":sorted(policy["record_ids"]),"rights_held_sha256":sorted(policy["sha256"]),

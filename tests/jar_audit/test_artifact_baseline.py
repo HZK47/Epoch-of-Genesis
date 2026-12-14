@@ -15,7 +15,7 @@ mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 class BaselineTests(unittest.TestCase):
     def fixture(self, dep, metadata='META-INF/neoforge.mods.toml'):
         return {'record_id':'manifest:000001','sha256':'a'*64,'source_url':'https://example.org/test.jar',
-                'dependency_metadata_source':metadata,'declared_dependencies':{'test':[dep]}}
+                'dependency_metadata_source':metadata,'declared_mod_versions':{'test':'1'},'declared_dependencies':{'test':[dep]}}
 
     def test_exclusive_upper_bound_uses_verified_loader_fallback(self):
         row=self.fixture({'modId':'minecraft','type':'required','versionRange':'[1.21,1.21.1)'})

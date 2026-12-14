@@ -1,5 +1,7 @@
 # Research checkpoint: qualified ranges and exact variants
 
+Correction: the historical Rare Ice parse-error observation below came from a dependency table keyed rare-ice, not the declared mod ID rare_ice. The earlier screen did not validate ownership; the finding does not establish an effective dependency or startup failure. See CW-194 and docs/research/inspections/rare-ice-owner-correction-20261214.jsonl.
+
 Parent checkpoint: `d71968d09dc49b93d959614b0ad730102ca6881eadf54ea2c9e4da45521ce346` on `task/mod-research-index`. Check actual Git HEAD/status for the successor commit. No candidate was selected, installed or executed; no Minecraft game was launched.
 
 ## Candidate and source findings

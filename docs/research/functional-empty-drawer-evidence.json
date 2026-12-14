@@ -1,0 +1,20 @@
+{
+  "candidate_sha256": "407fef5c4869cc81341a03dd80dfd6c128e048c965e215eda4a9cfce4c360910",
+  "candidate_version": "1.21-1.5.7",
+  "class_sha256": {
+    "inventory": "7c3c862d55ef4478820e9b43b1596af767cd7210ee491266dc310b22bb05aa73",
+    "tile": "0b736a66bdfeb5fc626c4bea4c821e431964485d3198e072272bb03302574dde"
+  },
+  "flags": {
+    "insert_calls_stack_aware_slot_limit_twice": true,
+    "invalidate_capabilities_contains_server_controller_rebuild": true,
+    "stack_aware_limit_uses_incoming_max_stack_size": true
+  },
+  "limits": [
+    "Unselected candidate; no Minecraft or mod code executed.",
+    "Static anchors resemble specific upstream changes but do not independently establish source ancestry.",
+    "Reachability, network synchronization, save state and runtime conservation are untested."
+  ],
+  "record_id": "manifest:000136",
+  "schema": "eog-functional-empty-drawer/v1"
+}

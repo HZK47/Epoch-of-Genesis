@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 import artifact_rights
-from artifact_compat import in_range, NEOFORGE_METADATA
+from artifact_compat import in_range, NEOFORGE_METADATA, known_declared_owners, unowned_tables
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
@@ -28,6 +28,8 @@ def build(rows, baseline, lock_sha256):
     result = []
     for source in rows:
         for declaring, deps in source.get('declared_dependencies', {}).items():
+            if declaring not in known_declared_owners(source):
+                continue
             for dep in deps:
                 name = dep.get('modId')
                 if name not in versions:
@@ -67,15 +69,23 @@ def build(rows, baseline, lock_sha256):
     return sorted(result,key=lambda x:(x['source_record_id'],x['source_sha256'],x['declaring_mod_id'],x['dependency_mod_id']))
 
 
+
+def coverage(rows):
+    policy=artifact_rights.load_policy_with_backlog(rows)
+    held=artifact_rights.held_refs(rows,policy)
+    unowned=unowned_tables(rows,policy)
+    return {'type':'rights_hold_coverage','rights_hold_skipped':held,
+            'unowned_dependency_tables':unowned,'scan_incomplete':bool(held or unowned),
+            'scope':'Held candidate declarations and tables whose owners are not established are excluded from baseline comparisons.'}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group(); group.add_argument('--write',action='store_true'); group.add_argument('--check',action='store_true')
     args=parser.parse_args(); rows=[json.loads(s) for s in CATALOG.read_text(encoding='utf-8').splitlines() if s]
     raw=LOCK.read_bytes(); lock=json.loads(raw); results=build(rows,lock['neoforge_mdk'],hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest())
-    held=artifact_rights.held_refs(rows,artifact_rights.load_policy_with_backlog(rows))
-    coverage={'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
-              'scope':'Held candidate declarations are excluded from new baseline comparisons.'}
-    text=''.join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for r in [coverage]+results)
+    coverage_row=coverage(rows)
+    text=''.join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for r in [coverage_row]+results)
     if args.write:
         OUTPUT.write_text(text,encoding='utf-8',newline='\n'); print('Wrote',len(results),'baseline comparisons.'); return 0
     if args.check:

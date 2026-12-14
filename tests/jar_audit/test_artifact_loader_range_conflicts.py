@@ -12,7 +12,7 @@ class LoaderRangeConflictTests(unittest.TestCase):
     def row(self,rid,expression,side='BOTH'):
         return {'record_id':rid,'sha256':rid*64,'source_url':'https://example.org/'+rid+'.jar',
                 'dependency_metadata_source':'META-INF/neoforge.mods.toml',
-                'declared_dependencies':{rid:[{'modId':'neoforge','type':'required','versionRange':expression,'side':side}]}}
+                'declared_mod_versions':{rid:'1'}, 'declared_dependencies':{rid:[{'modId':'neoforge','type':'required','versionRange':expression,'side':side}]}}
 
     def test_known_disjoint_ranges_and_pinned_result(self):
         a=self.row('a','[21.1.200,21.1.248]');b=self.row('b','[21.1.265,21.2)')
@@ -37,6 +37,16 @@ class LoaderRangeConflictTests(unittest.TestCase):
         result=audit.build([a,b,c],self.baseline)
         self.assertEqual(len(result),1)
         self.assertEqual(result[0]['counts']['unsupported_range'],1)
+
+    def test_unowned_required_range_is_visible_but_not_compared(self):
+        a=self.row('a','[21.1.200,21.1.248]')
+        b=self.row('b','[21.1.265,21.2)')
+        b['declared_dependencies']={'wrong_owner':b['declared_dependencies']['b']}
+        result=audit.build([a,b],self.baseline)
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]['counts']['unowned_required_declarations'],1)
+        self.assertEqual(result[0]['unowned_dependency_tables'][0]['declaring_mod_id'],'wrong_owner')
+        self.assertTrue(result[0]['scan_incomplete'])
 
     def test_unverified_loader_fallback_is_not_assumed(self):
         result=audit.pinned_match('[21.0,21.1)',{'minecraft':'1.21.1','neoforge':'21.1.267'})

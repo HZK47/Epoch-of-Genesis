@@ -111,7 +111,7 @@ def build(root):
        'directly_in_range':sum(r['maven_range_contains'] is True for r in results),
        'directly_outside_range':sum(r['maven_range_contains'] is False for r in results),
        'unresolved':sum(r['status']=='unresolved' for r in results),'parse_errors':sum(r['status']=='maven_parse_error' for r in results),
-       'rights_hold_skipped':held,'inventory_incomplete_parents':sum(bool(r.get('scan_incomplete')) for r in inventory),
+       'rights_hold_skipped':held,'unowned_dependency_tables':coverage['unowned_dependency_tables'],'inventory_incomplete_parents':sum(bool(r.get('scan_incomplete')) for r in inventory),
        'scan_incomplete':bool(coverage['scan_incomplete'] or any(r.get('scan_incomplete') for r in inventory) or any(r['status']!='maven_direct_comparison' for r in results)),
        'tool_inputs':qualified.base.TOOL_HASHES,
        'limits':{'cases':MAX_CASES,'version_chars':qualified.MAX_VERSION,'range_chars':qualified.MAX_RANGE,'input_bytes':qualified.MAX_INPUT,'output_bytes':qualified.MAX_OUTPUT,'java_timeout_seconds':30,'java_heap_mib':128},

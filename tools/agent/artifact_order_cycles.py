@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import artifact_rights
+import artifact_compat
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -90,6 +91,9 @@ def analyze(rows, digest):
             continue
         for mod in mods:
             if not isinstance(mod, str) or not mod: raise ValueError('invalid mod ID')
+            if mod not in artifact_compat.known_declared_owners(row):
+                counts['inconsistent_owner_metadata_ids'] += 1
+                continue
             v = (record, sha, mod)
             if v in vertices: raise ValueError('duplicate candidate mod ID')
             vertices[v] = {'record_id': record, 'sha256': sha, 'mod_id': mod,
@@ -201,11 +205,12 @@ def analyze(rows, digest):
     incomplete = bool(budget['length_limited_paths'] or budget['oversized_components'] or
                       budget['cycle_limit_reached'] or budget['expansion_limit_reached'] or
                       counts['unsupported_metadata_candidates'] or counts['unsupported_ordered_declarations'] or
-                      counts['unsupported_declarations'] or counts['unmatched_owner_groups'] or
+                      counts['unsupported_declarations'] or counts['unmatched_owner_groups'] or counts['inconsistent_owner_metadata_ids'] or
                       counts['ordered_declarations_without_observed_provider'])
     summary = {'type': 'coverage', 'schema': 'eog-conditional-ordering-cycles/v1',
                'catalog_sha256_lf_canonical': digest, 'catalog_candidates': total_candidates,
                'rights_hold_skipped': held,
+               'unowned_dependency_tables': artifact_compat.unowned_tables([r for r in rows if r.get('dependency_metadata_source') == artifact_compat.NEOFORGE_METADATA], policy),
                'candidate_mod_nodes': len(vertices), 'counts': dict(sorted(counts.items())),
                'side_specific_unique_edges': len(edges), 'cyclic_components': side_scc,
                'cycle_witnesses': len(cycles), 'budget_used': budget, 'scan_incomplete': bool(incomplete or held),

@@ -21,6 +21,20 @@ class NestedCompatibilityTests(unittest.TestCase):
         self.assertEqual(r['target']['parent_sha256'],'b'*64);self.assertEqual(r['target']['nested_sha256'],'c'*64)
         self.assertEqual(r['target']['nested_path'],'META-INF/jarjar/veil.jar');self.assertIn('unselected',r['scope'])
 
+    def test_outer_and_nested_tables_use_their_own_declared_mod_ids(self):
+        cat,inv=fixture()
+        cat[0]['declared_dependencies']['wrong_outer']=[{'modId':'veil','versionRange':'[1,)'}]
+        inner=inv[1]['nested'][0]['metadata'][report.META]
+        inner['dependencies']={'sodium':[{'modId':'sodium','versionRange':'[1,)'}],
+                               'veil':[{'modId':'sodium','versionRange':'[1,)'}]}
+        rows=report.build(cat,inv)
+        self.assertEqual({('sodium',None),('veil','META-INF/jarjar/veil.jar')},
+                         {(r['declaring_mod_id'],r['source']['nested_path']) for r in rows})
+        policy=report.artifact_rights.load_policy_with_backlog(cat)
+        skipped=report.rights_coverage(cat,inv,policy)['unowned_dependency_tables']
+        self.assertEqual({('wrong_outer',None),('sodium','META-INF/jarjar/veil.jar')},
+                         {(r['declaring_mod_id'],r['nested_path']) for r in skipped})
+
     def test_numeric_upper_bound_is_exclusive(self):
         cat,inv=fixture();inv[1]['nested'][0]['metadata'][report.META]['mods'][0]['version']='4.5.3'
         self.assertEqual(report.build(cat,inv)[0]['status'],'range_does_not_apply')
