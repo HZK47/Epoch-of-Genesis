@@ -135,6 +135,26 @@ class EngineeringSetupTests(unittest.TestCase):
         self.write_json('.engineering/skills-lock.json',lock)
         with self.assertRaisesRegex(ValueError,'digest differs'):setup.validate(self.root)
 
+    def test_locked_support_detects_drift_and_path_escape(self):
+        setup.apply_local(self.root)
+        records=[]
+        for name in setup.SKILLS:
+            path='skills/'+name+'/SKILL.md'
+            digest=hashlib.sha256((self.root/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+            records.append({'name':name,'path':path,'sha256_lf':digest})
+        reference=self.root/'skills/eog-context/REFERENCE.md'
+        reference.write_bytes(b'original\r\n')
+        records[0]['supporting_files']=[{'path':'skills/eog-context/REFERENCE.md',
+            'sha256_lf':hashlib.sha256(b'original\n').hexdigest()}]
+        lock={'schema':'eog-skills-lock/v1','local_skills':records}
+        self.write_json('.engineering/skills-lock.json',lock)
+        self.assertTrue(setup.validate(self.root)['skill_lock_checked'])
+        reference.write_bytes(b'changed\n')
+        with self.assertRaisesRegex(ValueError,'support digest differs'):setup.validate(self.root)
+        records[0]['supporting_files'][0]['path']='skills/eog-context/../../outside'
+        self.write_json('.engineering/skills-lock.json',lock)
+        with self.assertRaises(ValueError):setup.validate(self.root)
+
     def test_context_path_symlink_is_refused_without_modifying_settings(self):
         path=self.root/'.claude/settings.local.json'
         before=b'{"unrelated": "preserved"}\n'

@@ -1,0 +1,34 @@
+{
+  "builder_flags": {
+    "catches_throwable_from_first_attempt": true,
+    "checks_external_and_jdk_asm_then_fallback_builder": true,
+    "throws_if_no_supported_library": true,
+    "tries_classfile_builder_first": true
+  },
+  "jdk_jarfile_view": {
+    "asm_root_entry_visible": true,
+    "java24_explicit_entries_visible": 5,
+    "java24_logical_entries_visible": 0,
+    "multi_release": true,
+    "runtime_feature": 21
+  },
+  "limits": [
+    "Exact unselected candidate; no mod classes or game code were executed.",
+    "JDK 21 JarFile resource lookup is not a test of NeoForge SecureJar, class-loader selection, ASM availability or application runtime.",
+    "A bytecode fallback path does not prove it is reached or succeeds in the selected pack."
+  ],
+  "nested_metadata": {
+    "asm_major": 52,
+    "asm_sha256": "715d4cb9aed78082c98780cb0c1803d3ed930e81f623b7ff2e654262cde7774f",
+    "builder_major": 52,
+    "builder_sha256": "f82b5a0e6dadd85fd797ae943b470be7f5e2c7ae112a4da8809b29215c51cabe",
+    "no_root_counterparts": true,
+    "versioned_classes": 5,
+    "versioned_major": 68
+  },
+  "nested_path": "META-INF/jars/Reflect-1.6.2.jar",
+  "nested_sha256": "2ba24d511ec40ac0ad18134d42e585d210a2bc86beb45239e6f8e9691e6cdd54",
+  "outer_sha256": "7d7b1d7b9f71d5303e42b2fa45f222a5ab06e0ef5982abb6da5dd9cc449b3702",
+  "record_id": "manifest:000089",
+  "schema": "eog-immediatelyfast-reflect-java21/v1"
+}

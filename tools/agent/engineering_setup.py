@@ -179,6 +179,22 @@ def validate_lock(root):
             raise ValueError('Locked skill is missing or oversized')
         digest=hashlib.sha256(source.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
         if digest!=expected:raise ValueError('Skill lock digest differs')
+        supporting=row.get('supporting_files',[])
+        if not isinstance(supporting,list):raise ValueError('Skill support inventory is invalid')
+        support_seen=set()
+        for item in supporting:
+            if not isinstance(item,dict):raise ValueError('Skill support entry is invalid')
+            rel=item.get('path'); expected_support=item.get('sha256_lf')
+            if not isinstance(rel,str) or not rel.startswith('skills/'+name+'/') or rel==row['path'] or rel in support_seen:
+                raise ValueError('Skill support identity is invalid')
+            if not isinstance(expected_support,str) or not re.fullmatch(r'[0-9a-f]{64}',expected_support):
+                raise ValueError('Skill support digest is invalid')
+            support=safe_path(root,rel)
+            if not support.is_file() or support.stat().st_size>MAX_TEXT_BYTES:
+                raise ValueError('Locked skill support is missing or oversized')
+            actual=hashlib.sha256(support.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+            if actual!=expected_support:raise ValueError('Skill support digest differs')
+            support_seen.add(rel)
         seen.add(name)
     if seen!=set(SKILLS):raise ValueError('Skill lock inventory differs')
     return True
