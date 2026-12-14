@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
 OUTPUT = ROOT / 'docs/research/artifact-resource-overlaps.jsonl'
 MAX_RESOURCE_BYTES = 8 * 1024 * 1024
-MAX_TOTAL_BYTES = 256 * 1024 * 1024
+MAX_TOTAL_BYTES = 384 * 1024 * 1024
 MAX_CATALOG_ARTIFACTS = 10_000
 MAX_INDEXED_ENTRIES = 2_000_000
 MAX_READ_ATTEMPTS = 100_000
@@ -89,11 +89,11 @@ def build(rows):
         except ARCHIVE_ERRORS as e:
             missing.append(dict(ref, reason=str(e)))
 
-    # Allocate bounded read work in path order before grouping by archive. Failed
+    # Allocate bounded read work with datapack paths first, then assets. Failed
     # reads consume their allocation too, so malformed data cannot evade budgets.
     remaining, attempts = MAX_TOTAL_BYTES, 0
     overlap_entries, tasks = [], defaultdict(list)
-    for name, items in sorted(candidates.items()):
+    for name, items in sorted(candidates.items(), key=lambda item: (not item[0].startswith('data/'), item[0])):
         if len({item[0]['record_id'] for item in items}) < 2:
             continue
         entries = []
@@ -135,7 +135,7 @@ def build(rows):
                     skipped.append(dict({k:entry[k] for k in ('record_id','sha256','source_url')}, path=name, reason=str(e)))
 
     result = []
-    for name, entries in overlap_entries:
+    for name, entries in sorted(overlap_entries, key=lambda item: item[0]):
         hashes = [x['resource_sha256'] for x in entries]
         relation = 'unknown' if any(x is None for x in hashes) else ('identical_bytes' if len(set(hashes)) == 1 else 'different_bytes')
         key_owners = defaultdict(set)
@@ -157,6 +157,7 @@ def build(rows):
               'resource_json_unknown':json_unknown,'data_maps_with_truncated_keys':truncated_maps,
               'catalog_skipped_due_to_limit':catalog_skipped,'indexed_zip_entries':indexed_entries,
               'scheduled_read_attempts':attempts,'reserved_resource_bytes':MAX_TOTAL_BYTES-remaining,
+              'allocation_priority':'data paths first, then asset paths; lexicographic within each group',
               'limits':{'max_resource_bytes':MAX_RESOURCE_BYTES,'max_total_bytes':MAX_TOTAL_BYTES,
                         'max_catalog_artifacts':MAX_CATALOG_ARTIFACTS,'max_indexed_entries':MAX_INDEXED_ENTRIES,
                         'max_read_attempts':MAX_READ_ATTEMPTS},

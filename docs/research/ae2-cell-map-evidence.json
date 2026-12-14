@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077",
+  "artifact_url": "https://github.com/AppliedEnergistics/Applied-Energistics-2/releases/download/neoforge/v19.2.20/appliedenergistics2-19.2.20.jar",
+  "class_path": "appeng/me/cells/BasicCellInventory.class",
+  "class_sha256": "e1b60a36fd4051d43ce48cbdd1f2d66c0ce487e1ea84f12f884bddbb7e6dfc71",
+  "flags": {
+    "iterator_loop_present": true,
+    "key_then_amount_then_map_put": true,
+    "put_return_discarded": true,
+    "stack_list_read": true
+  },
+  "interpretation": "The disassembled method reads stored stacks, derives each key and amount, and calls a map put while discarding its previous value. If decoded keys compare equal, standard map replacement semantics can overwrite an earlier mapped amount.",
+  "limitations": [
+    "Static disassembly only; the mod class was not loaded or executed.",
+    "The probe does not establish how item components are decoded, whether two keys become equal, when persistence occurs, or behavior of the selected runtime.",
+    "The source reference is release-commit evidence; byte identity is established only for the inspected JAR and class hashes."
+  ],
+  "limits": {
+    "class_bytes": 2097152,
+    "javap_output_characters": 2097152,
+    "javap_timeout_seconds": 30
+  },
+  "method": "loadCellItems",
+  "record_id": "manifest:000131",
+  "schema": "eog-ae2-cell-map-bytecode/v1",
+  "source_reference": "https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/ef54477d756dca07800904777b3b4b1f400f4bcb/src/main/java/appeng/me/cells/BasicCellInventory.java",
+  "version": "19.2.20"
+}

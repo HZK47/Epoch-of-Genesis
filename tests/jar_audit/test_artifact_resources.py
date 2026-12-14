@@ -112,6 +112,21 @@ class ResourceOverlapTests(unittest.TestCase):
         self.assertEqual('unknown',report[1]['byte_relation'])
         self.assertEqual(1,len(report[0]['skipped']))
 
+    def test_datapack_resources_are_allocated_before_assets_under_budget(self):
+        data='data/example/tags/item/test.json'
+        asset='assets/example/large.png'
+        files={data:'{}',asset:'0123456789'}
+        a=self.artifact('a','manifest:000001',files)
+        b=self.artifact('b','manifest:000002',files)
+        with patch.object(mod,'MAX_TOTAL_BYTES',4):
+            report=mod.build([a,b])
+        paths={x['path']:x for x in report[1:]}
+        self.assertEqual('identical_bytes',paths[data]['byte_relation'])
+        self.assertEqual('unknown',paths[asset]['byte_relation'])
+        self.assertEqual([asset,data],[x['path'] for x in report[1:]])
+        self.assertIn('data paths first',report[0]['allocation_priority'])
+        self.assertTrue(report[0]['scan_incomplete'])
+
     def test_catalog_limit_is_explicit(self):
         a=self.artifact('a','manifest:000001',{'assets/example/a.png':'a'})
         b=self.artifact('b','manifest:000002',{'assets/example/b.png':'b'})
