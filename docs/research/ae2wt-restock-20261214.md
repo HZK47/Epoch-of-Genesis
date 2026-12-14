@@ -1,0 +1,9 @@
+# Wireless terminal restock: item integrity and Mechanical Arms
+
+An [upstream report](https://github.com/Mari023/AE2WirelessTerminalLibrary/issues/366) describes duplicate Create packages with AE2WTLib 19.3.0, Create 6.0.8 and AE2 19.2.17 on 1.21.1; a separate commenter reported tank-fluid duplication and suspected a related cause. The maintainer closed the issue with [commit 384136e](https://github.com/Mari023/AE2WirelessTerminalLibrary/commit/384136e), adding a nonempty current-stack item-and-components equality guard before restock storage operations.
+
+The exact unselected [AE2WTLib 19.6.0 candidate](https://modmaven.dev/de/mari_023/ae2wtlib/19.6.0/ae2wtlib-19.6.0.jar), SHA-256 bb6c926f171870440e6af57492bc1b66553848c67b1613e6b17d47773e0df0c3, has a bytecode guard with the same shape and ordering relative to its observed extract and insert calls. Run python tools/agent/ae2wt_restock_probe.py --input-root C:/EoG --check. This does not prove source ancestry, the effective caller path, binary equivalence with any other provider, or conservation in runtime.
+
+A separate [dedicated-server issue](https://github.com/Mari023/AE2WirelessTerminalLibrary/issues/385) reports Mechanical Arm target selection clearing with AE2WTLib 19.5.x, Create 6.0.10, and restock enabled; the maintainer [19.6.0 release](https://github.com/Mari023/AE2WirelessTerminalLibrary/releases/tag/19.6.0) reports a fix. The described pack was heavily modded and the cached candidate's equivalence to the release is unverified.
+
+On the actual selected versions, test item and component conservation for package opening and fluid containers with restock enabled/disabled, and test Mechanical Arm target selection on an authorized isolated dedicated server. Record exact versions and account for items and fluids before and after. No mod code was executed here.
