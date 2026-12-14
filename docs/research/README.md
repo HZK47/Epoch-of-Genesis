@@ -204,3 +204,7 @@ artifact-cache-coverage.jsonl inventories source-linked canonical receipts and c
 excluded-spdx-acquisition-20261214.md documents 115 additional excluded-list research JARs, with exact provider SHA-512 and local SHA-256, bounded outer audits and project-license labels. Seventy-four differing or absent JAR labels are review leads, not legal conclusions; no list or pack selection was changed. Reproduce with python tools/agent/excluded_spdx_acquire.py --check and the matching project cache; its helper hashes are pinned and must be reviewed if helpers change.
 
 excluded-mit-release-cues.jsonl screens the exact provider release notes of the 123 earlier verified candidates: all matched their provider project/version/SHA-512 and 55 records have lexical or issue-link leads. Reproduce with python tools/agent/excluded_mit_release_cues.py --check. These are unverified leads; the Trading Network creator notes demonstrate why context matters: its issue #13 link concerns translations, not the separately listed Blur+ crash fix.
+
+## Qualified and bare baseline ranges
+
+The supplementary artifact-maven-baseline.jsonl report uses the pinned Maven 3.8.5 library to evaluate previously unknown candidate ranges, filters undeclared owners and holds, and identifies unrestricted bare expressions. See [Maven baseline evidence](maven-baseline-evidence-20261214.md). The older generic dependency report can include dependency tables keyed to an undeclared mod ID; treat those results as unverified until ownership is checked. Neither report establishes runtime compatibility.

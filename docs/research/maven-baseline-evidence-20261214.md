@@ -1,0 +1,15 @@
+# Maven baseline range evidence
+
+The pre-existing baseline comparison conservatively marked qualified and bare version expressions unknown. A supplemental report evaluates those exact catalog metadata declarations using Apache Maven Artifact 3.8.5, the version named by the cached FancyModLoader 4.0.45 POM for the project's pinned NeoForge baseline. The cached Maven JAR SHA-256 is 91172bc294d6eab02fc9f45f4ea01fd0e418962d128cf489abea7b6957d988ee. The cached commons-lang3 3.14.0 utility used by the probe has SHA-256 7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c; this local utility choice is not proof of the exact runtime dependency graph.
+
+The previously checksum-linked loader 4.0.45 source archive shows ModInfo passing the declared string to MavenVersionAdapter, which calls VersionRange.createFromVersionSpec; ModSorter tests containsVersion and the pinned VersionSupportMatrix has baseline-specific fallback versions. See [pinned ModSorter source](https://github.com/neoforged/FancyModLoader/blob/44982c69cddbb01b27318dfcac0b3c707b3e94a9/loader/src/main/java/net/neoforged/fml/loading/ModSorter.java), [version matrix source](https://github.com/neoforged/FancyModLoader/blob/44982c69cddbb01b27318dfcac0b3c707b3e94a9/loader/src/main/java/net/neoforged/fml/loading/VersionSupportMatrix.java), and [NeoForge mod-file documentation](https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/).
+
+For 247 formerly unknown owned NeoForge declarations, the library reports 189 bounded and 58 unrestricted ranges. The 58 include 48 main-manifest candidate declarations; they include ordinary bare numbers as well as placeholder or comparator-like strings. In direct library checks, a bare 1.21.1 and a literal placeholder such as ${minecraft_version_range} produce an unrestricted recommendation: containsVersion returns true for the tested baseline and fallback. This says nothing about the candidate's intended supported versions, actual loader startup, compatibility or correctness. A true comparison is not a successful mod load. Dependency type and side still matter, and the full FML context, substitutions, special cases and nested JAR selection are not executed by the probe.
+
+Three catalog declarations were skipped because the dependency table key was not among that candidate's declared mod IDs. The recent SPDX dependency screen found additional such tables; the older generic comparison may include them and needs separate review. Current rights holds are checked before candidate metadata is considered. The report uses previously cataloged metadata and source links; it does not reopen or rehash each mod JAR. Exact selection, dependency closure, actual pack order and runtime remain unresolved.
+
+Reproduce with the matching project-local Java and dependency cache:
+
+    python tools/agent/run_bounded.py --seconds 150 -- python tools/agent/maven_baseline_probe.py check
+
+The helper verifies both cached library hashes, runs only its own Java source against those utility libraries, and uses a 90-second subprocess timeout. It does not launch Minecraft or execute mod code.
