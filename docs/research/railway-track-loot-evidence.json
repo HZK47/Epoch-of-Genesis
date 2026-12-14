@@ -1,0 +1,39 @@
+{
+  "archive_entries": 26251,
+  "caps": {
+    "single_json_bytes": 131072,
+    "track_files": 1000,
+    "track_total_bytes": 33554432
+  },
+  "limits": [
+    "Root key shape is not proof of codec behavior, registry membership, effective pack order or runtime results.",
+    "The general archive guard still rejects the known case collision; this probe permits only the pinned two equal-hash model assets.",
+    "Unconditional files include ordinary tracks; prefix labels do not establish absent mods or unregistered items."
+  ],
+  "record_id": "manifest:001091",
+  "root_key_counts": {
+    "root_conditions": 210,
+    "without_root_conditions": 120,
+    "without_root_neoforge_conditions": 330
+  },
+  "root_mod_loaded_modids": {
+    "biomesoplenty": 30,
+    "byg": 84,
+    "hexcasting": 3,
+    "quark": 9,
+    "tfc": 60,
+    "twilightforest": 24
+  },
+  "schema": "eog-railway-track-loot/v1",
+  "scope": "Exact unselected candidate only; archive members read by ZIP identity without extraction or mod execution.",
+  "sha256": "64b74ddad661deae1cfe7e8334cfa3d39bb8ef7b761f83595ba0476c4a9bb1d5",
+  "source_url": "https://cdn.modrinth.com/data/L3Jv0QZI/versions/czVeSmZo/railways-0.3.0-beta.2%2Bneoforge-mc1.21.1.jar",
+  "track_bytes": 157731,
+  "track_files": 330,
+  "track_paths_and_hashes_sha256": "301388a2e5c52eb855bbc99ce8fb39beb99b66a1f71acef2fa22e37e78063c77",
+  "unconditional_selected_prefix_counts": {
+    "blue_skies": 18,
+    "create_dd": 12,
+    "natures_spirit": 36
+  }
+}

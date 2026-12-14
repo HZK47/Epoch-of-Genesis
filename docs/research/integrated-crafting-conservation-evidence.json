@@ -1,0 +1,20 @@
+{
+  "candidate": {
+    "record_id": "manifest:000550",
+    "sha256": "dcd78b7705200d14a078fc4821a7f1b07dd62d08885232c2a2acc041c5654ae3"
+  },
+  "classes_sha256": {
+    "org.cyclops.integratedcrafting.core.CraftingHelpers": "6974a9131d87dd3226826203841de8e1d5ea7b1ed1d0c8bfc22114eeeb5e0614",
+    "org.cyclops.integratedcrafting.core.CraftingJobHandler": "6deabf1e78b130c7480ff34db5e771fb0b61798b3ab4d06224a29e0d4acea0e9"
+  },
+  "failure": {
+    "job_buffer_getter_passed_to_default_insertion": true,
+    "pending_entry_removal_guards_observer_cleanup": true
+  },
+  "remainder": {
+    "result_added_to_remaining_list": true,
+    "returned_slot": 10
+  },
+  "schema": "eog-integrated-crafting-conservation/v1",
+  "scope": "One unselected candidate; selected anchors only. Default insertion path can be bypassed by applicable process overrides. No mod code or game executed; no runtime, storage contract, source ancestry or conservation proved."
+}
