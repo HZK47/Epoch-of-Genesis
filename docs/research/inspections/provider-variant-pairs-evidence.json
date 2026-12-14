@@ -1,0 +1,458 @@
+{
+  "limitations": [
+    "Same paths with different bytes do not establish semantic differences, reachability or runtime behavior.",
+    "NeoForge declarations, provider release IDs and names do not establish actual selection or distribution rights.",
+    "Header screening does not establish API availability, bytecode verification or successful class loading."
+  ],
+  "limits": {
+    "max_expanded_bytes": 33554432,
+    "max_files": 2000,
+    "max_member_bytes": 8388608
+  },
+  "pairs": [
+    {
+      "comparison": {
+        "changed_by_category": {
+          "assets": 1,
+          "class": 3,
+          "metadata_or_other": 1
+        },
+        "changed_shared_paths": [
+          "META-INF/neoforge.mods.toml",
+          "assets/enhancedcelestials/lang/en_us.json",
+          "dev/corgitaco/enhancedcelestials/client/gui/EC2AnnouncementScreen.class",
+          "dev/corgitaco/enhancedcelestials/client/gui/EC2LinksScreen$Platform.class",
+          "dev/corgitaco/enhancedcelestials/client/gui/EC2LinksScreen.class"
+        ],
+        "first_only_paths": [],
+        "second_only_paths": [],
+        "unchanged_shared_count": 118
+      },
+      "record_id": "manifest:000414",
+      "variants": [
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "52.0": 1,
+              "65.0": 73
+            },
+            "declared_mod_versions": {
+              "enhancedcelestials": "6.0.2.6"
+            },
+            "dependencies": {
+              "enhancedcelestials": [
+                {
+                  "modId": "neoforge",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[21,)"
+                },
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.0,)"
+                },
+                {
+                  "modId": "corgilib",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[5.0.0.9,)"
+                },
+                {
+                  "modId": "dataanchor",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[2.0.0.3,)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "bPhEKzZO",
+          "sha256": "e333e4b62d204c7aafe365331a940ed5af349ba24e529368e15970785ff65b75",
+          "source_url": "https://cdn.modrinth.com/data/2rL16t1O/versions/bPhEKzZO/Enhanced-Celestials-NeoForge-1.21.1-6.0.2.6.jar"
+        },
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "52.0": 1,
+              "65.0": 73
+            },
+            "declared_mod_versions": {
+              "enhancedcelestials": "6.0.2.6"
+            },
+            "dependencies": {
+              "enhancedcelestials": [
+                {
+                  "modId": "neoforge",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[21,)"
+                },
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.0,)"
+                },
+                {
+                  "modId": "corgilib",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[5.0.0.9,)"
+                },
+                {
+                  "modId": "dataanchor",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[2.0.0.3,)"
+                },
+                {
+                  "modId": "timecore",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.0.1,)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "ykrnQZia",
+          "sha256": "c70a4c5540b41a4fb4561a4d8255d2814e17f0609e7ee032fbc00216c35c5bec",
+          "source_url": "https://cdn.modrinth.com/data/2rL16t1O/versions/ykrnQZia/Enhanced-Celestials-NeoForge-1.21.1-6.0.2.6.jar"
+        }
+      ]
+    },
+    {
+      "comparison": {
+        "changed_by_category": {
+          "assets": 25,
+          "class": 14,
+          "metadata_or_other": 2,
+          "recipe": 13
+        },
+        "changed_shared_paths": [
+          ".cache/9fb1092f32d4fcbf9e061ffd718d4ec689c6c95e",
+          "META-INF/neoforge.mods.toml",
+          "assets/trailandtales_delight/models/block/budding_crystal_crabapple.json",
+          "assets/trailandtales_delight/models/block/budding_lantern_fruits_stage0.json",
+          "assets/trailandtales_delight/models/block/budding_lantern_fruits_stage1.json",
+          "assets/trailandtales_delight/models/block/budding_lantern_fruits_stage2.json",
+          "assets/trailandtales_delight/models/block/budding_lantern_fruits_stage3.json",
+          "assets/trailandtales_delight/models/block/cherry_cheese_pie.json",
+          "assets/trailandtales_delight/models/block/cherry_cheese_pie_slice1.json",
+          "assets/trailandtales_delight/models/block/cherry_cheese_pie_slice2.json",
+          "assets/trailandtales_delight/models/block/cherry_cheese_pie_slice3.json",
+          "assets/trailandtales_delight/models/block/crystal_crabapple_pie.json",
+          "assets/trailandtales_delight/models/block/crystal_crabapple_pie_slice1.json",
+          "assets/trailandtales_delight/models/block/crystal_crabapple_pie_slice2.json",
+          "assets/trailandtales_delight/models/block/crystal_crabapple_pie_slice3.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_cheesecake.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_cheesecake_slice1.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_cheesecake_slice2.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_cheesecake_slice3.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_vine_stage0.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_vine_stage1.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_vine_stage2.json",
+          "assets/trailandtales_delight/models/block/lantern_fruit_vine_stage3.json",
+          "assets/trailandtales_delight/models/block/lantern_fruits_stage0.json",
+          "assets/trailandtales_delight/models/block/lantern_fruits_stage1.json",
+          "assets/trailandtales_delight/models/block/lantern_fruits_stage2.json",
+          "assets/trailandtales_delight/models/block/lantern_fruits_stage3.json",
+          "data/minecraft/recipe/cutting/cherry_leaves.json",
+          "data/minecraft/recipe/cutting/cherry_sapling.json",
+          "data/minecraft/recipe/cutting/pink_petals.json",
+          "data/trailandtales_delight/recipe/cutting/cheese_wheel.json",
+          "data/trailandtales_delight/recipe/cutting/cherry_cake.json",
+          "data/trailandtales_delight/recipe/cutting/cherry_cheese_pie.json",
+          "data/trailandtales_delight/recipe/cutting/cherry_cheese_wheel.json",
+          "data/trailandtales_delight/recipe/cutting/cooked_sniffer_egg_block.json",
+          "data/trailandtales_delight/recipe/cutting/crystal_crabapple.json",
+          "data/trailandtales_delight/recipe/cutting/crystal_crabapple_pie.json",
+          "data/trailandtales_delight/recipe/cutting/lantern_fruit_cheesecake.json",
+          "data/trailandtales_delight/recipe/cutting/pitcher_plant.json",
+          "data/trailandtales_delight/recipe/cutting/unripe_crystal_crabapple.json",
+          "show/tatd/mod/block/BambooTubeRiceBlock.class",
+          "show/tatd/mod/block/CheeseBlock.class",
+          "show/tatd/mod/block/CherryCakeBlock.class",
+          "show/tatd/mod/block/CrystalCrabappleFreshCutBlock.class",
+          "show/tatd/mod/block/LanternFruitVineBlock.class",
+          "show/tatd/mod/block/RawBambooTubeRiceBlock.class",
+          "show/tatd/mod/datagen/recipes/ModCookingRecipes.class",
+          "show/tatd/mod/datagen/recipes/ModCuttingRecipes.class",
+          "show/tatd/mod/init/ModItems.class",
+          "show/tatd/mod/item/BigWoodenSpoonItem.class",
+          "show/tatd/mod/item/CherryIronKnifeItem$1.class",
+          "show/tatd/mod/item/CrimsonCrystalKnifeItem$1.class",
+          "show/tatd/mod/item/CyanCrystalKnifeItem$1.class",
+          "show/tatd/mod/item/SnifferEggshellKnifeItem$1.class"
+        ],
+        "first_only_paths": [],
+        "second_only_paths": [],
+        "unchanged_shared_count": 1086
+      },
+      "record_id": "manifest:000513",
+      "variants": [
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "65.0": 93
+            },
+            "declared_mod_versions": {
+              "trailandtales_delight": "2.40"
+            },
+            "dependencies": {
+              "trailandtales_delight": [
+                {
+                  "modId": "neoforge",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[21.1.226,)"
+                },
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.1]"
+                },
+                {
+                  "mandatory": true,
+                  "modId": "farmersdelight",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "versionRange": "[1.2,)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "JAkdcjxJ",
+          "sha256": "7b020d8cc1de2c4f49bec71d16df8838fb55e580ea8b37b146eac60b10a371fa",
+          "source_url": "https://cdn.modrinth.com/data/Koee7vhY/versions/JAkdcjxJ/%5B1.2support%5Dtrailandtales_delight-2.40.jar"
+        },
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "65.0": 93
+            },
+            "declared_mod_versions": {
+              "trailandtales_delight": "2.40"
+            },
+            "dependencies": {
+              "trailandtales_delight": [
+                {
+                  "modId": "neoforge",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[21.1.226,)"
+                },
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.1]"
+                },
+                {
+                  "mandatory": true,
+                  "modId": "farmersdelight",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "versionRange": "[1.3,)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "t7NVzCoW",
+          "sha256": "ba2b091127dc5bbff4f9ea2b6e04593544b4f64cc602c9eef6154808963bbc16",
+          "source_url": "https://cdn.modrinth.com/data/Koee7vhY/versions/t7NVzCoW/%5B1.3support%5Dtrailandtales_delight-2.40.jar"
+        }
+      ]
+    },
+    {
+      "comparison": {
+        "changed_by_category": {
+          "class": 2
+        },
+        "changed_shared_paths": [
+          "net/rev/darkermagic/events/CommonSetup.class",
+          "net/rev/darkermagic/item/armor/WardenMageArmorItem.class"
+        ],
+        "first_only_paths": [],
+        "second_only_paths": [],
+        "unchanged_shared_count": 76
+      },
+      "record_id": "manifest:000577",
+      "variants": [
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "65.0": 26
+            },
+            "declared_mod_versions": {
+              "darkermagic": "1.3.3-1.21.1"
+            },
+            "dependencies": {
+              "darkermagic": [
+                {
+                  "modId": "neoforge",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[21.1.219,)"
+                },
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.1]"
+                },
+                {
+                  "modId": "irons_spellbooks",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.1-3.15.0,)"
+                },
+                {
+                  "modId": "deeperdarker",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.3,)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "bDhRLJVp",
+          "sha256": "3ddf2c8212f20ad978ba296297a22da9a41f32a090714e54d7e2f431176b74c4",
+          "source_url": "https://cdn.modrinth.com/data/bY4q13Xr/versions/bDhRLJVp/darkermagic-1.3.3-1.21.1-ver.a.jar"
+        },
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "65.0": 26
+            },
+            "declared_mod_versions": {
+              "darkermagic": "1.3.3-1.21.1"
+            },
+            "dependencies": {
+              "darkermagic": [
+                {
+                  "modId": "neoforge",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[21.1.219,)"
+                },
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.1]"
+                },
+                {
+                  "modId": "irons_spellbooks",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21.1-3.15.0,)"
+                },
+                {
+                  "modId": "deeperdarker",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.3,)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "oBllvIgO",
+          "sha256": "b8e73636dca82c849591a6d7769e7b39a1b20f75f82637656604027f5f947bcf",
+          "source_url": "https://cdn.modrinth.com/data/bY4q13Xr/versions/oBllvIgO/darkermagic-1.3.3-1.21.1-ver.b.jar"
+        }
+      ]
+    },
+    {
+      "comparison": {
+        "changed_by_category": {
+          "class": 1,
+          "metadata_or_other": 1
+        },
+        "changed_shared_paths": [
+          "META-INF/MANIFEST.MF",
+          "com/kreezcraft/badwithernocookiereloaded/handler/SoundEventHandler.class"
+        ],
+        "first_only_paths": [],
+        "second_only_paths": [],
+        "unchanged_shared_count": 14
+      },
+      "record_id": "manifest:000697",
+      "variants": [
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "65.0": 9
+            },
+            "declared_mod_versions": {
+              "bwncr": "${file.jarVersion}"
+            },
+            "dependencies": {
+              "bwncr": [
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21,1.22)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "FRuLJsBp",
+          "sha256": "5ad29f3287e9c6f5b20638f051597918657886a0cdbc5123cf20505210584ac4",
+          "source_url": "https://cdn.modrinth.com/data/lL2MtE37/versions/FRuLJsBp/bwncr-neoforge-1.21.1-3.20.4.jar"
+        },
+        {
+          "metadata": {
+            "classfile_major_minor_counts": {
+              "65.0": 9
+            },
+            "declared_mod_versions": {
+              "bwncr": "${file.jarVersion}"
+            },
+            "dependencies": {
+              "bwncr": [
+                {
+                  "modId": "minecraft",
+                  "ordering": "NONE",
+                  "side": "BOTH",
+                  "type": "required",
+                  "versionRange": "[1.21,1.22)"
+                }
+              ]
+            }
+          },
+          "provider_version_id": "kXoWG6li",
+          "sha256": "a29a48365871fe95cabf0a1127136bba8584da6802386bf1bb81d893fd01b614",
+          "source_url": "https://cdn.modrinth.com/data/lL2MtE37/versions/kXoWG6li/bwncr-neoforge-1.21.1-3.20.4.jar"
+        }
+      ]
+    }
+  ],
+  "schema": "eog-provider-variant-pairs/v1",
+  "scope": "Exact unselected candidate bytes and archive-member hashes only; no mod code executed and no runtime or compatibility inference."
+}

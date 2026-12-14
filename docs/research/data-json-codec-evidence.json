@@ -1,0 +1,789 @@
+{
+  "cases_sha256_lf": "945a84e797c3bff709c4062d313c38f8a51b9dbb28b6b12c7a2f896d29a91bf9",
+  "harness_sha256_lf": "6249250d815c2d483f7eae1a447322b5bfccdc093d7270f91a948a2139a6a6ef",
+  "inputs_sha256_lf": "59f06f511f9c80406e180e438ab931ca8589ff23fc4d7c08e56ef20c5803f0ec",
+  "java_major": 21,
+  "libraries": [
+    {
+      "path": ".tools/gradle/caches/neoformruntime/intermediate_results/sourcesAndCompiledWithNeoForge_6b4e0ffd54745d471e5a66a85e42e459ac81e2ae_output.jar",
+      "sha256": "b6ef597be101c9b1e38e893c8066ac801c64cc9ce31cd57bb3dff0bcae632409"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar",
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar",
+      "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar",
+      "sha256": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar",
+      "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar",
+      "sha256": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar",
+      "sha256": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar",
+      "sha256": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar",
+      "sha256": "b5543ee08d062d551cf0a5c9bc0fb70588b0382079029ba48941fa9c9be8a5d4"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar",
+      "sha256": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar",
+      "sha256": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar",
+      "sha256": "bcc96737a0f912fcf031cf8c45ebda352a90a40437db0832caad3d5a63618b38"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar",
+      "sha256": "a8aca0c8e9347acc75c885ecc749195d9775369aa520b9276f2d1128210a6c17"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar",
+      "sha256": "a4393f5b395486cc74d0325c9b41311abb9513ba0fd7ef8cf46e9345c3bffbea"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar",
+      "sha256": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4"
+    },
+    {
+      "path": ".tools/gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar",
+      "sha256": "fd9b9fc7cf043d2264ea0113eac6b258f0a71fece5b00e831bfbdf9726c78a24"
+    }
+  ],
+  "limitations": [
+    "Tags are decoded without registry resolution, resource-pack merging, actual selection or game startup.",
+    "Recipe JSON is read only; recipe serializers, conditions, registry resolution and runtime are not exercised.",
+    "Cooking defaults are pinned-source observations and are conditional on successful later recipe decoding.",
+    "Case selection is limited to the named files and does not establish that other resources are valid."
+  ],
+  "limits": {
+    "case_count": 40,
+    "entry_bytes": 262144,
+    "java_heap_mib": 192,
+    "java_timeout_seconds": 30
+  },
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "probe_sha256_lf": "d794856af6c92370ecd75cceda3966972fb62ad7fce52a36e66f3ae4da4891d0",
+  "results": [
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/butchery/recipe/guide.json",
+      "entry_sha256": "b7ba4fd628709ae8991031c919d1c3126be835872f5a48b226de0a9fcfe87673",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "minecraft:crafting_shapeless"
+      },
+      "reason": "strict_json_error",
+      "record_id": "excluded:000177",
+      "sha256": "4a92a2c90e8ad47b030cf76908ce32e8531a8b42418036c66221312f77339a6e",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/6YfOmC9t/ln41xz3j/6YfOmC9t-ln41xz3j.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/cornexpansion/recipe/farm_and_charm/cutting_board_assembly/buttery_polenta.json",
+      "entry_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "recipe",
+      "reader_result": {
+        "failure_class": "com.google.gson.JsonParseException",
+        "failure_message": "java.io.EOFException: End of input at line 1 column 1 path $"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000430",
+      "sha256": "d2f1ccf69ee9938cd89dc7d9b6cda2bdf0494f6bcd3112657516c40457300b7b",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/20p2kirx/PFmgoFck/20p2kirx-PFmgoFck.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/pamhc2foodextended/recipe/cookedtofabbititem_campfire.json",
+      "entry_sha256": "e7115fd33d3384b5b692d3d048272f3346a3879d4b0894f498316fb74b119350",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "minecraft:campfire_cooking"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000498",
+      "sha256": "d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/bdPeAbPS/8Jv3MDxv/bdPeAbPS-8Jv3MDxv.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/pamhc2foodextended/recipe/cookedtofabbititem_forge.json",
+      "entry_sha256": "a5eceee971858ed5107f8f505645e7b1b2ddead6487584a5d175a135eee85dc9",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "minecraft:smelting"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000498",
+      "sha256": "d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/bdPeAbPS/8Jv3MDxv/bdPeAbPS-8Jv3MDxv.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/pamhc2foodextended/recipe/cookedtofabbititem_smoker.json",
+      "entry_sha256": "2e95e3358631d6cd01642476c557e79fe5313190b0bccee14b7225849ef60399",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "minecraft:smoking"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000498",
+      "sha256": "d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/bdPeAbPS/8Jv3MDxv/bdPeAbPS-8Jv3MDxv.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/kaleidoscope_cookery/tags/block/sickle_breakable_no_drops.json",
+      "entry_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "rejected",
+        "error": "Not a JSON object: null",
+        "json": "null"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000535",
+      "sha256": "9876abc5bba1eaa06ea0c4ef140d1eb3b5a8fe9fa17150392a63e0449bc9eb34",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/Xm1eP54z/K9qzZOOA/Xm1eP54z-K9qzZOOA.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/kaleidoscope_cookery/tags/block/sickle_breakable_with_drops.json",
+      "entry_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "rejected",
+        "error": "Not a JSON object: null",
+        "json": "null"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000535",
+      "sha256": "9876abc5bba1eaa06ea0c4ef140d1eb3b5a8fe9fa17150392a63e0449bc9eb34",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/Xm1eP54z/K9qzZOOA/Xm1eP54z-K9qzZOOA.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/malum/tags/damage_type/bypasses_malignant_aegis.json",
+      "entry_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "rejected",
+        "error": "Not a JSON object: null",
+        "json": "null"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:000595",
+      "sha256": "d3322de374d5b8d6545a5678540af9300fe971a00b3809bacdd9f8b89afb94ef",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/uQxjcep8/1tLe9f0L/uQxjcep8-1tLe9f0L.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/sable/tags/block/bouncy.json",
+      "entry_sha256": "75daafb2f8107d45ab68e3fbd5f62dde095ad7b691dc4a2c85808a287305a1ba",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "rejected",
+        "error": "Failed to parse either. First: Not a string: null; Second: Not a JSON object: null",
+        "json": "object"
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001087",
+      "sha256": "d5dbff984a89f63ac76ad9b9bedafbced87b0092f6d8ae90e30142e8427642c6",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/sZbcIrJb/Ucq7afTi/sZbcIrJb-Ucq7afTi.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/sable/tags/block/float_025.json",
+      "entry_sha256": "c8ff7c6a6ddb54e6b3278cdcd376bfa9d68a3d02c93e10a82ba719ae9b5e97b8",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 0
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001087",
+      "sha256": "d5dbff984a89f63ac76ad9b9bedafbced87b0092f6d8ae90e30142e8427642c6",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/sZbcIrJb/Ucq7afTi/sZbcIrJb-Ucq7afTi.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/sable/tags/block/float_05.json",
+      "entry_sha256": "05c63901d4f876032f970d45d99bb31e4dbd239adf2662c052689234a0adaf7c",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 0
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001087",
+      "sha256": "d5dbff984a89f63ac76ad9b9bedafbced87b0092f6d8ae90e30142e8427642c6",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/sZbcIrJb/Ucq7afTi/sZbcIrJb-Ucq7afTi.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/sable/tags/block/negative_friction.json",
+      "entry_sha256": "aafb4a3843a342f81cf1eb242ae2751ec9357f1ca6fd0337bf9768f0275819df",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 0
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001087",
+      "sha256": "d5dbff984a89f63ac76ad9b9bedafbced87b0092f6d8ae90e30142e8427642c6",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/sZbcIrJb/Ucq7afTi/sZbcIrJb-Ucq7afTi.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/adorabuild_structures/tags/worldgen/biome/has_structure/end.json",
+      "entry_sha256": "d9ef42e15b495771630a8d26c375cd76eb8a32769843b6505d7f26896ba10f2c",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 25
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001101",
+      "sha256": "6f399680da36dbb95b9a0dbf8b600f173e650be4d6bc25f50fcac792dcce081e",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/rYlnn25U/l7GS6bZj/rYlnn25U-l7GS6bZj.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/adorabuild_structures/tags/worldgen/biome/has_structure/nether.json",
+      "entry_sha256": "fde8251cf40f872391822059ef008170c7a1301b678ffdaad3112999c1b38f63",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 44
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001101",
+      "sha256": "6f399680da36dbb95b9a0dbf8b600f173e650be4d6bc25f50fcac792dcce081e",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/rYlnn25U/l7GS6bZj/rYlnn25U-l7GS6bZj.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/adorabuild_structures/tags/worldgen/biome/has_structure/nether_fossil.json",
+      "entry_sha256": "38cfb2f83674b7bf616cc512b878f6bcc369ca16c029a4a28fa11804df4e12b6",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 16
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001101",
+      "sha256": "6f399680da36dbb95b9a0dbf8b600f173e650be4d6bc25f50fcac792dcce081e",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/rYlnn25U/l7GS6bZj/rYlnn25U-l7GS6bZj.jar"
+    },
+    {
+      "duplicate_members": [],
+      "duplicate_scan": "malformed",
+      "entry": "data/minecraft/tags/worldgen/configured_structure_features/on_ocean_explorer_maps.json",
+      "entry_sha256": "53715bf60e1ee2b336f50118ce8a0d631b05bf7b6e3df38dd7fa397a4af115b4",
+      "mode": "tag",
+      "reader_result": {
+        "codec": "accepted",
+        "json": "object",
+        "remove": 0,
+        "values": 0
+      },
+      "reason": "strict_json_error",
+      "record_id": "manifest:001378",
+      "sha256": "8a0aaee82b287c22abf4a7ea79e88fdbbe717418a0fbd8e44d4bd86146db9a1a",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/KdJhOYVV/EQHGxQAv/KdJhOYVV-EQHGxQAv.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": true,
+          "count": 2,
+          "key": "amount",
+          "ordered_kinds": [
+            "number",
+            "number"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/delightfulcreators/recipe/sequenced_assembly/pasta_with_meatballs.json",
+      "entry_sha256": "cb3c7344b7ec00f7c40416776f569867e4bb65acfdc5145dbb5e61164e85d790",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": false,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [
+          250
+        ],
+        "recipe_type": "create:sequenced_assembly"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:000460",
+      "sha256": "a639782d829bac212567b0bb07bbcc3f2d98f2a3d1e37d87111bcfccf1765aa8",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/jmJ87gsb/xde79BbO/jmJ87gsb-xde79BbO.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": true,
+          "count": 2,
+          "key": "amount",
+          "ordered_kinds": [
+            "number",
+            "number"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/delightfulcreators/recipe/sequenced_assembly/pasta_with_mutton_chop.json",
+      "entry_sha256": "d399d76181ffd5b2c0f2752efa1d3039051cb0170815d6b0f8374a11eeee954c",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": false,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [
+          250
+        ],
+        "recipe_type": "create:sequenced_assembly"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:000460",
+      "sha256": "a639782d829bac212567b0bb07bbcc3f2d98f2a3d1e37d87111bcfccf1765aa8",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/jmJ87gsb/xde79BbO/jmJ87gsb-xde79BbO.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/azalea_chest_boat.json",
+      "entry_sha256": "ed62bb91675d0198e4fb10463d35d34e0df0277f758bf360c8a8a55f5b2c5a22",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/azalea_furniture.json",
+      "entry_sha256": "ffb20cb9861eae13dd17a34be7c839cda2fe96858e8b47b55e2bba10667daf29",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/coconut_chest_boat.json",
+      "entry_sha256": "bf07de74213f40cc843cdb8b3b989fbfe2ebd81cefe774abf46c28de3e524746",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/coconut_furniture.json",
+      "entry_sha256": "69a268d326cab68df903671256a3898b35c363622786ac96dd78d4ac0d4f096a",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/flowering_azalea_chest_boat.json",
+      "entry_sha256": "154aef3e7bfcb2a1821ef4edf1e4da9b15e0d7d897bcc35283df92599b270edb",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/flowering_azalea_furniture.json",
+      "entry_sha256": "7e13ec1ce7078bc4352a5afac835d5c4aa1b3e631cdce87356d241b71000fd7c",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/maple_chest_boat.json",
+      "entry_sha256": "89acdb05de00a5184b6aa82a80b08ff7955d9595d62da6f2b2e190616b061a13",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/maple_furniture.json",
+      "entry_sha256": "457a6204afffda3e464041e104372db3767fe4d7ad93d964cbe204714b4f159f",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/walnut_chest_boat.json",
+      "entry_sha256": "952317d06a290a29f50515357cc094fee03f2ded15bb1f5f2c97fa1c7fb3bad5",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    },
+    {
+      "duplicate_members": [
+        {
+          "all_values_equal": false,
+          "count": 2,
+          "key": "tool",
+          "ordered_kinds": [
+            "object",
+            "array"
+          ]
+        }
+      ],
+      "duplicate_scan": "parsed",
+      "entry": "data/ecologics/recipe/salvaging/walnut_furniture.json",
+      "entry_sha256": "417964310b29ca8d0ffcb7b0876acdde202ceb83203b77758218f009fac1824d",
+      "mode": "recipe",
+      "reader_result": {
+        "has_cookingtime": false,
+        "has_experience": false,
+        "has_result": true,
+        "has_type": true,
+        "json": "object",
+        "numeric_amounts": [],
+        "recipe_type": "farmersdelight:cutting",
+        "tool_count": 2,
+        "tool_kind": "array"
+      },
+      "reason": "duplicate_json_key",
+      "record_id": "manifest:001115",
+      "sha256": "abf200cc7a3e6c5583845b7f69f12a9b22127b52aadd8a71848b22acbfa40340",
+      "source_url": "https://api.modrinth.com/maven/maven/modrinth/NCKpPR0Z/2aCTaWD7/NCKpPR0Z-2aCTaWD7.jar"
+    }
+  ],
+  "schema": "eog-data-json-codec-evidence/v1",
+  "scope": "Exact unselected candidates only. Isolated pinned JsonParser/TagFile.CODEC or GsonHelper parsing; no mod classes or game are launched.",
+  "source_anchors": [
+    {
+      "entry": "net/minecraft/tags/TagLoader.java",
+      "sha256": "615da89312378adca55bb13940487be7cdaf1dcb328a893fc160820de3ca5d7a"
+    },
+    {
+      "entry": "net/minecraft/tags/TagFile.java",
+      "sha256": "3af4d8ac328d2eb7b48a55d98a0088e4341fac69485f789db2bbb5d91b533f90"
+    },
+    {
+      "entry": "net/minecraft/util/GsonHelper.java",
+      "sha256": "d4349003dba8363e2c9bd43e067244cb34c53840a5bcf8f532e5029bc5015153"
+    },
+    {
+      "entry": "net/minecraft/server/packs/resources/SimpleJsonResourceReloadListener.java",
+      "sha256": "13402e7918b05c6b409b549404c3028baf8863b2748b5b26d19df174a41c3728"
+    },
+    {
+      "entry": "net/minecraft/world/item/crafting/RecipeManager.java",
+      "sha256": "6fc4f0de4ab2baf59151a17d5c7c9f1d5dc37901befffc25757f3f777c5d6891"
+    },
+    {
+      "entry": "net/minecraft/world/item/crafting/SimpleCookingSerializer.java",
+      "sha256": "de7d95f45f82f7144225ef73c0f47661dffef161e4dcfa7a9e17dd77d5da13d7"
+    },
+    {
+      "entry": "net/minecraft/world/item/crafting/RecipeSerializer.java",
+      "sha256": "5eb3e1458e4d4350b7c49004cbf60a523664f4b1e47f8f42faf6cf2d8422d0e5"
+    }
+  ],
+  "source_observation": "Pinned RecipeManager uses SimpleJsonResourceReloadListener; GsonHelper reads one JSON element. Pinned SimpleCookingSerializer defaults missing experience to 0.0 and missing cookingtime to its constructor value. RecipeSerializer passes 200 smelting, 100 smoking and 100 campfire ticks.",
+  "toolchain_lock_sha256_lf": "9311feb6c1034c9335b38fbdbdcdd324939a6d7b6ffa0f85a0fe6b946e2eb773"
+}
