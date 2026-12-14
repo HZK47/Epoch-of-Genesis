@@ -61,7 +61,7 @@ class SpdxTests(unittest.TestCase):
         receiptpath=self.cache/"receipt.json";receiptpath.write_text(json.dumps(receipt),encoding="utf-8")
         (self.receipts/"excluded-000001.json").write_text(json.dumps({"receipt":receiptpath.relative_to(BASE).as_posix(),"sha256":sha,"version_id":"Zyxw9876"}),encoding="utf-8")
         original=m.core.license_review_finding
-        with patch.object(m,"BASE",BASE),patch.object(m,"RECEIPTS",self.receipts),patch.object(m.core,"CACHE",self.cache),patch.object(m.artifact_rights,"load_current_policy",return_value=self.policy):
+        with patch.object(m,"BASE",BASE),patch.object(m,"RECEIPTS",self.receipts),patch.object(m.core,"ROOT",BASE),patch.object(m.core,"CACHE",self.cache),patch.object(m.artifact_rights,"load_current_policy",return_value=self.policy):
             result=m.build([item],self.policy,self.identity)
             self.assertEqual("excluded_spdx_artifact_static_audit",result[0]["findings"][0]["field"])
             self.assertIn("Apache-2.0",result[0]["findings"][0]["scope"])
