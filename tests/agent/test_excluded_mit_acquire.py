@@ -139,7 +139,7 @@ class AcquireTests(unittest.TestCase):
         receipt={"record_id":"excluded:000001","project_id":"Abcd1234","version_id":"Zyxw9876","version":"1","sha256":digest,"sha512":self.file["sha512"],"source_url":"https://evil.example/a.jar","checksum_source":"https://api.modrinth.com/v2/version/Zyxw9876","name":"Fixture","path":"cache/a.jar","size_bytes":len(content),"audit_status":"unavailable","summary":{},"audit_path":None,"audit_sha256":None}
         (cache/"a.json").write_text(json.dumps(receipt),encoding="utf-8")
         (receipts/"excluded-000001.json").write_text(json.dumps({"receipt":"cache/a.json","sha256":digest,"version_id":"Zyxw9876"}),encoding="utf-8")
-        with patch.object(m,"ROOT",self.path),patch.object(m,"CACHE",cache),patch.object(m,"RECEIPTS",receipts):
+        with patch.object(m,"ROOT",self.path),patch.object(m,"CACHE",cache),patch.object(m,"RECEIPTS",receipts),patch.object(m.artifact_rights,"load_current_policy",return_value=self.policy):
             with self.assertRaisesRegex(ValueError,"receipt identity mismatch"):m.build([self.item],self.policy,self.identity)
 
 if __name__=="__main__":unittest.main()

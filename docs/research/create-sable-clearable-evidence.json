@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "192c7b0be13f523dcec9a7a2393bbc2614c3c9bd3edb1f7720a97bcd4f0b87a7",
+  "candidate_version": "6.0.10-280",
+  "class_sha256": {
+    "arm": "983bf6da7afd388d02f2b5b48a8d52543eb447337baebf8559f85429f2bb46b9",
+    "depot": "adf33165414d9e2e1b5c72cf4fef689a9532afe224bf948c2166e39eb0e1d22d",
+    "drain": "6792918ca2e21f5149abfb69fa18e342c5f65a7d31c98f26bb7356746a3a77ae"
+  },
+  "flags": {
+    "all_three_write_held_item": true,
+    "arm_destroy_checks_and_drops_held_item_without_direct_field_write": true,
+    "depot_direct_clearable_clears_buffer_incoming_and_held_item": true,
+    "depot_writes_output_buffer_and_incoming": true,
+    "drain_and_arm_no_direct_clearable_or_clearcontent": true
+  },
+  "limits": [
+    "Unselected candidate only; no Minecraft or mod code executed.",
+    "No direct declaration does not exclude an inherited interface or method.",
+    "Static bytecode does not establish runtime movement, conservation or a reproducible exploit.",
+    "Manifest Git hash is not independent proof of exact source ancestry."
+  ],
+  "manifest_git_hash": "ac0c444d9828da3453ae8cc65338e8de063286fb",
+  "record_id": "manifest:000148",
+  "schema": "eog-create-sable-clearable/v1"
+}

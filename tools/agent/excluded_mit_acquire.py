@@ -309,6 +309,7 @@ def build(items,policy,identities):
     for item in items:
         rid=item["record_id"]; marker=RECEIPTS/(rid.replace(":","-")+".json")
         if not marker.exists():continue
+        if artifact_rights.load_current_policy()!=policy:raise artifact_rights.RightsHoldError("rights policy changed")
         obj=json.loads(marker.read_text(encoding="utf-8"))
         path=(ROOT/obj["receipt"]).resolve()
         if not path.is_relative_to(CACHE.resolve()) or not path.is_file():raise ValueError("receipt path outside cache")

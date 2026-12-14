@@ -1,0 +1,103 @@
+{
+  "historical": {
+    "documents": 3,
+    "operations": [
+      "ADDITION",
+      "MULTIPLY_BASE",
+      "MULTIPLY_TOTAL"
+    ],
+    "root_keys": {
+      "bonuses": 3,
+      "dimensions": 3,
+      "min_rarity": 1,
+      "quality": 3,
+      "unique": 3,
+      "weight": 3
+    },
+    "value_keys": [
+      "ancient",
+      "common",
+      "epic",
+      "mythic",
+      "rare",
+      "uncommon"
+    ]
+  },
+  "historical_members_sha256": {
+    "data/zoeygems/gems/core/astral.json": "490eae6c1c542b5ecbe6481f1365521dc78293c88e90b7f866244ac4a51023b2",
+    "data/zoeygems/gems/core/terror.json": "a159d2f8f0e9f5dd7b52ec8af5f4d3a6df79d8deca0d66ea2c95bfef3aafe4e9",
+    "data/zoeygems/gems/the_end/egg.json": "dd1baeb01f1a4d6ac78ac5153fc4c409587655aa55bbfa585ec515fc35818a0a"
+  },
+  "historical_sha256": "e2b44692b707a04eb528fd45ba308793c84b08ff4d8039d94f84f6931a6a6bb4",
+  "schema": "eog-insignis-gem-format/v1",
+  "scope": "Historic unselected Forge add-on and one unselected target Apotheosis candidate only. JSON shapes and static bytecode are not a codec execution, complete loader test, migration, compatibility or runtime proof. No mod or Minecraft code is run.",
+  "target": {
+    "documents": 23,
+    "operations": [
+      "add_multiplied_base",
+      "add_multiplied_total",
+      "add_value"
+    ],
+    "root_keys": {
+      "bonuses": 23,
+      "constraints": 10,
+      "min_purity": 10,
+      "neoforge:conditions": 3,
+      "type": 23,
+      "unique": 15,
+      "weights": 23
+    },
+    "value_keys": [
+      "chipped",
+      "cracked",
+      "flawed",
+      "flawless",
+      "normal",
+      "perfect"
+    ]
+  },
+  "target_apotheosis_sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+  "target_class_sha256": {
+    "dev.shadowsoffire.apotheosis.socket.gem.Gem": "83d6c42b4b0a60ffb71c78a35f06867bd41b1535109ad0f6ad4cc74b1c99238b",
+    "dev.shadowsoffire.apotheosis.socket.gem.Purity": "0162b513a5c012df06ccfdc007325f9c288b64b76ed73e8c316df7c7da78bd80"
+  },
+  "target_gem_codec_anchor": {
+    "codec_field": "TieredWeights.CODEC",
+    "field": "weights",
+    "method": "lambda$static$0",
+    "operation": "MapCodec.fieldOf"
+  },
+  "target_gem_paths": [
+    "data/apotheosis/gems/core/ballast.json",
+    "data/apotheosis/gems/core/brawlers.json",
+    "data/apotheosis/gems/core/breach.json",
+    "data/apotheosis/gems/core/combatant.json",
+    "data/apotheosis/gems/core/guardian.json",
+    "data/apotheosis/gems/core/lightning.json",
+    "data/apotheosis/gems/core/lunar.json",
+    "data/apotheosis/gems/core/samurai.json",
+    "data/apotheosis/gems/core/slipstream.json",
+    "data/apotheosis/gems/core/solar.json",
+    "data/apotheosis/gems/core/splendor.json",
+    "data/apotheosis/gems/core/tyrannical.json",
+    "data/apotheosis/gems/core/warlord.json",
+    "data/apotheosis/gems/overworld/earth.json",
+    "data/apotheosis/gems/overworld/royalty.json",
+    "data/apotheosis/gems/overworld/verdant_ruin.json",
+    "data/apotheosis/gems/the_end/endersurge.json",
+    "data/apotheosis/gems/the_end/mageslayer.json",
+    "data/apotheosis/gems/the_nether/blood_lord.json",
+    "data/apotheosis/gems/the_nether/inferno.json",
+    "data/apotheosis/gems/the_nether/molten_breach.json",
+    "data/apotheosis/gems/twilight/forest.json",
+    "data/apotheosis/gems/twilight/queen.json"
+  ],
+  "target_purity_initializers": [
+    "cracked",
+    "chipped",
+    "flawed",
+    "normal",
+    "flawless",
+    "perfect"
+  ]
+}
