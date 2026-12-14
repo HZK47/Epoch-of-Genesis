@@ -59,6 +59,18 @@ class ClassOverlapTests(unittest.TestCase):
         self.assertEqual(report[0]['counts']['overlap_paths_omitted'],1);self.assertTrue(report[0]['scan_incomplete'])
         with patch.dict(scan.LIMITS,{'class_entries_total':1}):report=scan.build([a,b],'fixture')
         self.assertEqual(report[0]['counts']['candidates_unavailable'],2);self.assertTrue(report[0]['scan_incomplete'])
+    def test_zip_budget_rejects_whole_archive_and_keeps_later_eligible_candidate(self):
+        too_large=self.make('large.jar','manifest:000001',[('A.class',b'a'),('B.class',b'b')])
+        fits=self.make('small.jar','manifest:000002',[('C.class',b'c')])
+        with patch.dict(scan.LIMITS,{'zip_entries_total':1}):
+            summary, *overlaps=scan.build([too_large,fits],'fixture')
+        self.assertEqual(summary['counts']['candidates_unavailable'],1)
+        self.assertEqual(summary['counts']['candidates_indexed'],1)
+        self.assertEqual(summary['budget_used']['zip_entries'],1)
+        self.assertIn('aggregate ZIP entry limit exceeded',summary['unavailable_examples'][0]['reason'])
+        self.assertEqual(overlaps,[])
+        self.assertTrue(summary['scan_incomplete'])
+
     def test_cli_write_check_and_crlf(self):
         a=self.make('a.jar','manifest:000001',[('A.class',b'a')]);b=self.make('b.jar','manifest:000002',[('A.class',b'a')])
         catalog=self.root/'catalog.jsonl';output=self.root/'report.jsonl';catalog.write_text(json.dumps(a)+'\n'+json.dumps(b)+'\n',encoding='utf-8')

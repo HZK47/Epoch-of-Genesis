@@ -22,7 +22,7 @@ CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
 OUTPUT = ROOT / 'docs/research/artifact-class-overlaps.jsonl'
 VERSIONED = re.compile(r'^META-INF/versions/([1-9][0-9]*)/(.+\.class)$')
 LIMITS = {'catalog_bytes': 32*1024*1024, 'candidates': 10000,
-          'archive_bytes_total': 8*1024*1024*1024, 'zip_entries_total': 2000000,
+          'archive_bytes_total': 8*1024*1024*1024, 'zip_entries_total': 2200000,
           'class_entries_total': 1000000, 'distinct_class_paths': 500000,
           'overlap_paths': 50000, 'participants_per_path': 200,
           'class_bytes': jar_audit.MAX_CLASS, 'read_bytes_total': 512*1024*1024,

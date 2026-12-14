@@ -1,0 +1,85 @@
+{
+  "artifact_sha256": "0901bf4a63c2c5b2251b0e05a7e1f00e56a4d7b0d67eafd7d56ef8dcbab50c8a",
+  "chemical_bytecode_flags": {
+    "execute_then_extraction_after_insertion": true,
+    "insertion_after_simulated_extraction": true,
+    "simulate_then_extraction": true
+  },
+  "class_sha256": "870376b52acb824a2723d08a7f3143a963054f109f4fd6fef9961e80d245a0e1",
+  "collision_members_sha256": {
+    "assets/advancedperipherals/lang/en_US.json": "d55be1a4d9b032abccbd91e446152bfec9fbb947aa7df3a1503eb20f51883243",
+    "assets/advancedperipherals/lang/en_us.json": "995a492b0b0fadca888e3b6722e9b350fd15d98751a997d4b4c8c51fe92a5c56"
+  },
+  "dependencies": [
+    {
+      "modId": "neoforge",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "required",
+      "versionRange": "[21.1.200,)"
+    },
+    {
+      "modId": "minecraft",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "required",
+      "versionRange": "[1.21.1,)"
+    },
+    {
+      "modId": "computercraft",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "required",
+      "versionRange": "[1.116.2,)"
+    },
+    {
+      "modId": "ae2",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "optional",
+      "versionRange": "[19.2.13,)"
+    },
+    {
+      "modId": "minecolonies",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "optional",
+      "versionRange": "[1.1.1282-1.21.1-snapshot,)"
+    },
+    {
+      "modId": "patchouli",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "optional",
+      "versionRange": "[1.21-88,)"
+    },
+    {
+      "modId": "mekanism",
+      "ordering": "NONE",
+      "side": "BOTH",
+      "type": "optional",
+      "versionRange": "[1.21.1-10.7.15.81,)"
+    }
+  ],
+  "entries": 692,
+  "limitations": [
+    "A specific static probe for one unselected candidate; no mod, loader or game code executed.",
+    "Normal archive auditing still refuses the differing case-colliding files; do not extract ambiguously.",
+    "Bytecode ordering does not prove reachability, transfer atomicity, item conservation or runtime compatibility.",
+    "Dependency metadata is not an actual selected mod graph or proof of loader compatibility."
+  ],
+  "record_id": "manifest:000060",
+  "schema": "eog-advanced-peripherals-legacy/v1",
+  "translation_keys": {
+    "different_values": [],
+    "lower_count": 86,
+    "lower_only": [],
+    "upper_count": 89,
+    "upper_only": [
+      "block.advancedperipherals.ar_controller",
+      "block.advancedperipherals.redstone_integrator",
+      "item.advancedperipherals.tooltip.redstone_integrator"
+    ]
+  },
+  "version": "1.21.1-0.7.61b"
+}
