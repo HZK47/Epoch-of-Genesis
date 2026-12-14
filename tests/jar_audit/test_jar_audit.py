@@ -157,6 +157,41 @@ versionRange="[21.1,)"
             result = m.inspect(self.jar)
         self.assertEqual(result['indicators']['uninspected_native_bundles'], [known])
 
+    def test_known_optical_source_art_is_listed_without_reading(self):
+        info = zipfile.ZipInfo('cards.xcf')
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'other.xcf'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([('cards.xcf', b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Source art was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_bulk_data'], ['cards.xcf'])
+
+    def test_known_super_resolution_native_is_listed_without_reading(self):
+        known = 'lib/libSuperResolution+linux64+release.so'
+        info = zipfile.ZipInfo(known)
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'lib/unlisted.so'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([(known, b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Native code was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_native_bundles'], [known])
+
+    def test_known_entityjs_mapping_is_listed_without_reading(self):
+        known = 'entityjs/parchment/parchment.json'
+        info = zipfile.ZipInfo(known)
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'entityjs/parchment/other.json'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([(known, b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Mapping data was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_bulk_data'], [known])
+
     def test_known_mapping_table_is_listed_without_reading(self):
         info = zipfile.ZipInfo('mappings/mappings.tiny')
         info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size

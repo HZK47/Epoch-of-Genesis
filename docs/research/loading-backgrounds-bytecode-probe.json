@@ -1,0 +1,910 @@
+{
+  "attempted": 165,
+  "class_bytes": 253907,
+  "class_count": 165,
+  "class_reference_counts": {
+    "client_references": 4,
+    "filesystem_references": 1,
+    "mixin": 2,
+    "networking": 2,
+    "process_references": 1,
+    "reflection_references": 16,
+    "world_or_chunk": 1
+  },
+  "class_reference_examples": {
+    "client_references": [
+      {
+        "member_index": 8,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/LoadingBackgrounds.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/GuiGraphics;)Z",
+          "net/minecraft/client/gui/GuiGraphics",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 9,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/LoadingBackgroundsKt.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/renderer/ShaderInstance;",
+          "()Lnet/minecraft/client/renderer/texture/TextureManager;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)Z",
+          "(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/GuiGraphics;)Z"
+        ]
+      },
+      {
+        "member_index": 20,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/mixin/LevelLoadingScreenMixin.class",
+        "references": [
+          "Lnet/minecraft/client/gui/screens/LevelLoadingScreen;",
+          "net/minecraft/client/gui/screens/Screen",
+          "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"
+        ]
+      },
+      {
+        "member_index": 21,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/mixin/ScreenMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/GuiGraphics;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "(Lnet/minecraft/client/gui/GuiGraphics;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "Lnet/minecraft/client/gui/GuiGraphics;",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "m_280039_(Lnet/minecraft/client/gui/GuiGraphics;)V"
+        ]
+      }
+    ],
+    "filesystem_references": [
+      {
+        "member_index": 5,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/Config$Companion.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ljava/lang/String;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;)Ljava/io/BufferedReader;",
+          "(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;"
+        ]
+      }
+    ],
+    "mixin": [
+      {
+        "member_index": 20,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/mixin/LevelLoadingScreenMixin.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Final;",
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/Shadow;",
+          "Lorg/spongepowered/asm/mixin/injection/At;",
+          "Lorg/spongepowered/asm/mixin/injection/ModifyVariable;"
+        ]
+      },
+      {
+        "member_index": 21,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/mixin/ScreenMixin.class",
+        "references": [
+          "(FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "(Lnet/minecraft/client/gui/GuiGraphics;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "(Lnet/minecraft/client/gui/GuiGraphics;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "Lorg/spongepowered/asm/mixin/Mixin;"
+        ]
+      }
+    ],
+    "networking": [
+      {
+        "member_index": 9,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/LoadingBackgroundsKt.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "(Lnet/minecraft/network/chat/Component;)Z",
+          "Lnet/minecraft/network/chat/Component;",
+          "Lnet/minecraft/network/chat/ComponentContents;"
+        ]
+      },
+      {
+        "member_index": 20,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/mixin/LevelLoadingScreenMixin.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "Lnet/minecraft/network/chat/Component;"
+        ]
+      }
+    ],
+    "process_references": [
+      {
+        "member_index": 18,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/impl/async/Promise$Companion.class",
+        "references": [
+          "Ljava/lang/RuntimeException;",
+          "java/lang/RuntimeException"
+        ]
+      }
+    ],
+    "reflection_references": [
+      {
+        "member_index": 5,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/Config$Companion.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 9,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/LoadingBackgroundsKt.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 12,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/impl/PNG$Companion.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 13,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/impl/PNG.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 17,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/impl/async/Promise$Companion$AwaitingCompletableFuture.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 18,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/impl/async/Promise$Companion.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 19,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/impl/async/Promise.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 36,
+        "path": "dev/foxgirl/bundled/m.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 95,
+        "path": "dev/foxgirl/bundled/aj.class",
+        "references": [
+          "(Ljava/lang/String;)Ljava/lang/reflect/Field;",
+          "Ljava/lang/reflect/Field;",
+          "java/lang/reflect/Field"
+        ]
+      },
+      {
+        "member_index": 97,
+        "path": "dev/foxgirl/bundled/al$a.class",
+        "references": [
+          "(Ljava/lang/reflect/Method;Ljava/lang/reflect/Method;Ljava/lang/reflect/Method;)V",
+          "Ljava/lang/reflect/Method;"
+        ]
+      },
+      {
+        "member_index": 98,
+        "path": "dev/foxgirl/bundled/al.class",
+        "references": [
+          "(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+          "(Ljava/lang/reflect/Method;Ljava/lang/reflect/Method;Ljava/lang/reflect/Method;)V",
+          "Ljava/lang/reflect/Method;",
+          "java/lang/reflect/Method"
+        ]
+      },
+      {
+        "member_index": 105,
+        "path": "dev/foxgirl/bundled/as$a.class",
+        "references": [
+          "()[Ljava/lang/reflect/Method;",
+          "Ljava/lang/reflect/Method;",
+          "[Ljava/lang/reflect/Method;",
+          "java/lang/reflect/Method"
+        ]
+      },
+      {
+        "member_index": 106,
+        "path": "dev/foxgirl/bundled/as.class",
+        "references": [
+          "Ljava/lang/reflect/Method;",
+          "java/lang/reflect/Method"
+        ]
+      },
+      {
+        "member_index": 109,
+        "path": "dev/foxgirl/bundled/av$a.class",
+        "references": [
+          "(Ljava/lang/String;)Ljava/lang/reflect/Field;",
+          "java/lang/reflect/Field"
+        ]
+      },
+      {
+        "member_index": 138,
+        "path": "dev/foxgirl/bundled/aX.class",
+        "references": [
+          "java/lang/reflect/Array"
+        ]
+      },
+      {
+        "member_index": 143,
+        "path": "dev/foxgirl/bundled/bc.class",
+        "references": [
+          "()[Ljava/lang/reflect/Type;"
+        ]
+      }
+    ],
+    "world_or_chunk": [
+      {
+        "member_index": 20,
+        "path": "dev/foxgirl/mc/loadingbackgrounds/mixin/LevelLoadingScreenMixin.class",
+        "references": [
+          "Lnet/minecraft/server/level/progress/StoringChunkProgressListener;",
+          "net/minecraft/server/level/progress/StoringChunkProgressListener"
+        ]
+      }
+    ]
+  },
+  "collision_groups": [
+    [
+      {
+        "member_index": 22,
+        "path": "dev/foxgirl/bundled/a.class",
+        "sha256": "cff4c172e9843d2ecc18e611e24dff7f55e5a3872efcbfbc11bbad68d951f826"
+      },
+      {
+        "member_index": 54,
+        "path": "dev/foxgirl/bundled/A.class",
+        "sha256": "d9f67d93b5bdcbef006f584a0a529404fb1a9da5d2ba79fe13db537bf0c27f04"
+      }
+    ],
+    [
+      {
+        "member_index": 23,
+        "path": "dev/foxgirl/bundled/b.class",
+        "sha256": "ac0a33fa4a9049d584342e750544c837efdba5e64a3b06615c6561e0683dd0f0"
+      },
+      {
+        "member_index": 55,
+        "path": "dev/foxgirl/bundled/B.class",
+        "sha256": "ee3f1d066b92cc99dfcee2442866192c9adb114abbab665d4cb0b4c6654e69a2"
+      }
+    ],
+    [
+      {
+        "member_index": 24,
+        "path": "dev/foxgirl/bundled/c.class",
+        "sha256": "9e339782958133ab1b0ea9c70de7571257231f8963f1db576e142272605af14d"
+      },
+      {
+        "member_index": 56,
+        "path": "dev/foxgirl/bundled/C.class",
+        "sha256": "6788b5696ce0b4e4f6cbc3cf8fd72925b401112651aedcc472c3b3e1e28762ec"
+      }
+    ],
+    [
+      {
+        "member_index": 25,
+        "path": "dev/foxgirl/bundled/d.class",
+        "sha256": "54db3d506d4b3466a6033fc20465405ed8911c3feacb74f7841d13f4431bd02c"
+      },
+      {
+        "member_index": 57,
+        "path": "dev/foxgirl/bundled/D.class",
+        "sha256": "346f898c6ca101c56c5caae6753ceef3b30393d1e2d3dba469ed52be4c82829c"
+      }
+    ],
+    [
+      {
+        "member_index": 26,
+        "path": "dev/foxgirl/bundled/e.class",
+        "sha256": "e2809e3b1718f66bc251a4d3dabe1982e7897ddccecb805f974618f2bb697641"
+      },
+      {
+        "member_index": 58,
+        "path": "dev/foxgirl/bundled/E.class",
+        "sha256": "ba166aa66b2884a70960e64f86a9ffebbc69a2a0548bdfb30a0a2b5ae60b7f2b"
+      }
+    ],
+    [
+      {
+        "member_index": 27,
+        "path": "dev/foxgirl/bundled/f.class",
+        "sha256": "72f31519f9a7d7c26205474087e666ccf2d8408859285dfc19eae89ed89f0263"
+      },
+      {
+        "member_index": 59,
+        "path": "dev/foxgirl/bundled/F.class",
+        "sha256": "0e9a71035ccc41bf9734bcb59ac1441900d592edb8d113f15005b75e2e3f4dfa"
+      }
+    ],
+    [
+      {
+        "member_index": 28,
+        "path": "dev/foxgirl/bundled/g.class",
+        "sha256": "90e3c77b18c16338172d87cbb6846645d96ccd6eab5b6f9b4db771f6c470d5a3"
+      },
+      {
+        "member_index": 60,
+        "path": "dev/foxgirl/bundled/G.class",
+        "sha256": "68671445a501d01cd77f03aea5be4e0f130a61034a01b4f34532768c326a9d4d"
+      }
+    ],
+    [
+      {
+        "member_index": 31,
+        "path": "dev/foxgirl/bundled/h.class",
+        "sha256": "d8716d8188a14153200c7659f43aa1c30a0f47cfeaf103a3e369c5c49e247861"
+      },
+      {
+        "member_index": 61,
+        "path": "dev/foxgirl/bundled/H.class",
+        "sha256": "82377a4c69e7cc1ae725066befbf9135d23496967541c102409713b84a2243d8"
+      }
+    ],
+    [
+      {
+        "member_index": 32,
+        "path": "dev/foxgirl/bundled/i.class",
+        "sha256": "fb2f3d631ba50951a77d2858ae3c0e4a75e66f49976f470fee569127e8199927"
+      },
+      {
+        "member_index": 62,
+        "path": "dev/foxgirl/bundled/I.class",
+        "sha256": "05045493620011ef58446f13b135e0203a30c4185d7813f6e82cd549bc1cd81b"
+      }
+    ],
+    [
+      {
+        "member_index": 33,
+        "path": "dev/foxgirl/bundled/j.class",
+        "sha256": "7c563a94372207e4f891c13f157f94367b14b3b299769e6d1315f13ee78bbc73"
+      },
+      {
+        "member_index": 63,
+        "path": "dev/foxgirl/bundled/J.class",
+        "sha256": "18db9ed3a9e02fb9a8b70d5ee788ad8506d8a3cfa89c36f19ea958b3f7aec6e9"
+      }
+    ],
+    [
+      {
+        "member_index": 34,
+        "path": "dev/foxgirl/bundled/k.class",
+        "sha256": "4dd4aba6faa560ecd671b38ce26a84cd2d14b6e4e1cdc62a43343d6819361904"
+      },
+      {
+        "member_index": 64,
+        "path": "dev/foxgirl/bundled/K.class",
+        "sha256": "c6906bd5695639b32c4ea342bbdf8b625870c57c82c7838fb15026dfa3a2cebb"
+      }
+    ],
+    [
+      {
+        "member_index": 35,
+        "path": "dev/foxgirl/bundled/l.class",
+        "sha256": "91a5a8f32532e0ccdf781a00316606bad802807b49b17568d434bbede0b6610b"
+      },
+      {
+        "member_index": 65,
+        "path": "dev/foxgirl/bundled/L.class",
+        "sha256": "80d10fdd24f39eb826ad030eac905afe1cd0cccf93532021ad19a4ce8a01e447"
+      }
+    ],
+    [
+      {
+        "member_index": 36,
+        "path": "dev/foxgirl/bundled/m.class",
+        "sha256": "4f92785db91de29a3271841872ebc9da96bb3f2cf17089ee79085c50332a2b9b"
+      },
+      {
+        "member_index": 66,
+        "path": "dev/foxgirl/bundled/M.class",
+        "sha256": "2f242a848490b7637e0e3db2833938906e7c2a397851a10bbf320598ed1b090d"
+      }
+    ],
+    [
+      {
+        "member_index": 41,
+        "path": "dev/foxgirl/bundled/n.class",
+        "sha256": "920d7b3dcca861f31aa4457de9caea6bdfac2800bfaed83d2ab8f3d827e8f526"
+      },
+      {
+        "member_index": 67,
+        "path": "dev/foxgirl/bundled/N.class",
+        "sha256": "bbcdf3b93cb1eb842d8eac28903db0b6cb5193c8510691d45f4978b1d016badc"
+      }
+    ],
+    [
+      {
+        "member_index": 42,
+        "path": "dev/foxgirl/bundled/o.class",
+        "sha256": "300d50e7ceed3b14fd3bb26379e313e94432d6f8a70bc379ebb7d808265ce26d"
+      },
+      {
+        "member_index": 68,
+        "path": "dev/foxgirl/bundled/O.class",
+        "sha256": "f4f62b4f1550359772049049bf5cd004c233593c7a579f6ac26ad75aaab27f01"
+      }
+    ],
+    [
+      {
+        "member_index": 43,
+        "path": "dev/foxgirl/bundled/p.class",
+        "sha256": "0121fee3febea2b2e43160b81952a8e2b9d7c94807cff4f2f80490070c1490d0"
+      },
+      {
+        "member_index": 69,
+        "path": "dev/foxgirl/bundled/P.class",
+        "sha256": "e75fa8f8c8aacbcbaf4bf87acc4813ad08b80a162fc469e90277307c4927b992"
+      }
+    ],
+    [
+      {
+        "member_index": 44,
+        "path": "dev/foxgirl/bundled/q.class",
+        "sha256": "8c539398b6ee290ab6e7ed23021245714f442f24f1eaee1c4026631881ed13d8"
+      },
+      {
+        "member_index": 70,
+        "path": "dev/foxgirl/bundled/Q.class",
+        "sha256": "06e0716db03682720d4b68bf58db2ea59676227dffdbfd6521ca5eeb4a166ed8"
+      }
+    ],
+    [
+      {
+        "member_index": 45,
+        "path": "dev/foxgirl/bundled/r.class",
+        "sha256": "260deabecd7508194fd6663910726a07107a08ee70a06f0da637db0b4767bcaa"
+      },
+      {
+        "member_index": 71,
+        "path": "dev/foxgirl/bundled/R.class",
+        "sha256": "b04abc669adaff8317ff3e762b4a7c40fa3b7f31a1c4a95b377e0ccbcc1c5487"
+      }
+    ],
+    [
+      {
+        "member_index": 46,
+        "path": "dev/foxgirl/bundled/s.class",
+        "sha256": "5ac20a037b45c7cfa1b0e0959efc5a16896b2cc0c9a3d4227ef43f35b77ca709"
+      },
+      {
+        "member_index": 72,
+        "path": "dev/foxgirl/bundled/S.class",
+        "sha256": "2b2b815615da4300ec56b2fc7e5954091addeaeb91f028be1f8cc7511d8dc103"
+      }
+    ],
+    [
+      {
+        "member_index": 47,
+        "path": "dev/foxgirl/bundled/t.class",
+        "sha256": "1a2b49c7c375547e7213dc717b9b81976fd5b51df5e751295ea408e31ffb0b18"
+      },
+      {
+        "member_index": 73,
+        "path": "dev/foxgirl/bundled/T.class",
+        "sha256": "fad0c4c9820fa4b089efec0c1ce448045dad78fe4b0568ab4c81818bf8549644"
+      }
+    ],
+    [
+      {
+        "member_index": 48,
+        "path": "dev/foxgirl/bundled/u.class",
+        "sha256": "0a27300910a36cd4ef779ff52c64fab0d6a6adcddc7cd96f6aa45cb948751b8e"
+      },
+      {
+        "member_index": 74,
+        "path": "dev/foxgirl/bundled/U.class",
+        "sha256": "389819079121c189712ac313e98305555c1cca3180f767092a005549336dccdb"
+      }
+    ],
+    [
+      {
+        "member_index": 49,
+        "path": "dev/foxgirl/bundled/v.class",
+        "sha256": "6a8a99023973cc14865490046c94423c7b8dd9fd4c386192811337c8266bee4e"
+      },
+      {
+        "member_index": 76,
+        "path": "dev/foxgirl/bundled/V.class",
+        "sha256": "b993541fcf3ecf75aaf1adc836e7a463bd4ede3c3ea6a720ddcd9f04837c8b5d"
+      }
+    ],
+    [
+      {
+        "member_index": 50,
+        "path": "dev/foxgirl/bundled/w.class",
+        "sha256": "059f40fc5f497cdd3ce80092566c15151a8e3e2c1eaeb3160240fe14b369bce9"
+      },
+      {
+        "member_index": 77,
+        "path": "dev/foxgirl/bundled/W.class",
+        "sha256": "0082f4e4cec4a0257300e04ad369e6996bb9cb6890a0111c41e953059d0fb8b1"
+      }
+    ],
+    [
+      {
+        "member_index": 51,
+        "path": "dev/foxgirl/bundled/x.class",
+        "sha256": "11bfdb94bf6d1bcc668b9a0e79c7e09d9ad0425da5d088bca5b58764d9ebaa54"
+      },
+      {
+        "member_index": 80,
+        "path": "dev/foxgirl/bundled/X.class",
+        "sha256": "c619eae190aa53a31d5a3475dc42a616a42ad7a7fec914fda29e773843d2f433"
+      }
+    ],
+    [
+      {
+        "member_index": 52,
+        "path": "dev/foxgirl/bundled/y.class",
+        "sha256": "d50088c842885809fa06525cb35a5e3cd1c6d890a6bff153442de6c375aa1346"
+      },
+      {
+        "member_index": 81,
+        "path": "dev/foxgirl/bundled/Y.class",
+        "sha256": "43231ad8c5f9b56684a0731365aad00eab8ffdf80e980d23a8203e2d1dd142c1"
+      }
+    ],
+    [
+      {
+        "member_index": 53,
+        "path": "dev/foxgirl/bundled/z.class",
+        "sha256": "660adc5a31813d5bb05add7d168316514d26f4d681f3cf0ec6f4344359efcf68"
+      },
+      {
+        "member_index": 83,
+        "path": "dev/foxgirl/bundled/Z.class",
+        "sha256": "b6dd6d879cdc74238d8d604824ef92737f96f035c2678a86b5b82dd35880b6e8"
+      }
+    ],
+    [
+      {
+        "member_index": 84,
+        "path": "dev/foxgirl/bundled/aa.class",
+        "sha256": "7070c9cb87471021f035e453ae0fcc22ef907dae31fb15563ff0582c47e3bb0c"
+      },
+      {
+        "member_index": 115,
+        "path": "dev/foxgirl/bundled/aA.class",
+        "sha256": "fbb6ef58210eaf926f081d1b19a267d0d925ee6eb9d5a9584bbddd63ea042be0"
+      }
+    ],
+    [
+      {
+        "member_index": 85,
+        "path": "dev/foxgirl/bundled/ab.class",
+        "sha256": "0e3f06e7908ad5c2a5415ddcc2e5a61446e3c30a6cebb8c02bbca01b7b5ae156"
+      },
+      {
+        "member_index": 116,
+        "path": "dev/foxgirl/bundled/aB.class",
+        "sha256": "c91916b2b7cc42ddea23d6a178bb837698a4c2ca7f87cf32f4e41ff28559dd30"
+      }
+    ],
+    [
+      {
+        "member_index": 88,
+        "path": "dev/foxgirl/bundled/ac.class",
+        "sha256": "b00c11484ecfd062be28c419207608246d6acfc1820dc7b3d51192946dda34d0"
+      },
+      {
+        "member_index": 117,
+        "path": "dev/foxgirl/bundled/aC.class",
+        "sha256": "f85bdf9e0e4be221b798ff656997a42e61f6998a2e11999bbc9a615b9ef94af3"
+      }
+    ],
+    [
+      {
+        "member_index": 89,
+        "path": "dev/foxgirl/bundled/ad.class",
+        "sha256": "8443b4a33f64d868db0aeb0e643b38068e90b34a16e25d8a312691f8b7167f27"
+      },
+      {
+        "member_index": 118,
+        "path": "dev/foxgirl/bundled/aD.class",
+        "sha256": "ceaf993b8cccd092be938e08ab76503666965fd51fcf09268cddf4eaa2d98660"
+      }
+    ],
+    [
+      {
+        "member_index": 90,
+        "path": "dev/foxgirl/bundled/ae.class",
+        "sha256": "1109dc78b4a6c1cad2f1aa06c296a0bcdcc732858b08c513a7e250f584623b8a"
+      },
+      {
+        "member_index": 119,
+        "path": "dev/foxgirl/bundled/aE.class",
+        "sha256": "12f95bc88742e25e056e17216cbe5af7da830962792008148f14a9c40314f6d0"
+      }
+    ],
+    [
+      {
+        "member_index": 91,
+        "path": "dev/foxgirl/bundled/af.class",
+        "sha256": "44da7ad90eae3ec04a410ac3d0dbe851bd6390791e61671349b00aec0c0b7fa4"
+      },
+      {
+        "member_index": 120,
+        "path": "dev/foxgirl/bundled/aF.class",
+        "sha256": "0968ba558ca1f6295107a3fff00e86fbbc198a12e3ab82b61da664084962b719"
+      }
+    ],
+    [
+      {
+        "member_index": 92,
+        "path": "dev/foxgirl/bundled/ag.class",
+        "sha256": "c322fd9240cbf5f51ed97e1b568e1706673734b594f0143a5ca68df33007a2b3"
+      },
+      {
+        "member_index": 121,
+        "path": "dev/foxgirl/bundled/aG.class",
+        "sha256": "e3d8369444051e94bd87ce4ea17c96a39bf9fbbf0436c61a937e00ae779b4326"
+      }
+    ],
+    [
+      {
+        "member_index": 93,
+        "path": "dev/foxgirl/bundled/ah.class",
+        "sha256": "d2f5ebd2918ea9bb564cb222b50f81098e4cbb59b6f1dc6847d022ee202aee7d"
+      },
+      {
+        "member_index": 122,
+        "path": "dev/foxgirl/bundled/aH.class",
+        "sha256": "8dac8ffec5c68183ab96729302b046de2f6f084c695b1b4f61b3bb3665e6186d"
+      }
+    ],
+    [
+      {
+        "member_index": 94,
+        "path": "dev/foxgirl/bundled/ai.class",
+        "sha256": "674a38baaaf09e7b21ed44ab90bc27cc3a0fe59fb4a971e8dfeb778d3fe9e21f"
+      },
+      {
+        "member_index": 123,
+        "path": "dev/foxgirl/bundled/aI.class",
+        "sha256": "aab4fa9ae0b2847df7c006faedc131c1ce45916086d92c76d9c85b28827c4d48"
+      }
+    ],
+    [
+      {
+        "member_index": 95,
+        "path": "dev/foxgirl/bundled/aj.class",
+        "sha256": "7082507ed392b4e076fd06a4efcb031047b30b84ac9d11b4d6ad91e3efbac598"
+      },
+      {
+        "member_index": 124,
+        "path": "dev/foxgirl/bundled/aJ.class",
+        "sha256": "d8e460b5b17790f09fa45360c7c39f6eea11b800f6e9282bf05a089c3c131491"
+      }
+    ],
+    [
+      {
+        "member_index": 96,
+        "path": "dev/foxgirl/bundled/ak.class",
+        "sha256": "7dbe6312c840ffad68427d43636953e5fd896c9a0570a951d5f87f19c35b049b"
+      },
+      {
+        "member_index": 125,
+        "path": "dev/foxgirl/bundled/aK.class",
+        "sha256": "925cf68e1fda9f92b67af75f3e26f1feb268c1e9898758562843cc65c85c18d2"
+      }
+    ],
+    [
+      {
+        "member_index": 98,
+        "path": "dev/foxgirl/bundled/al.class",
+        "sha256": "7780b335e37defb2f2fdb588df65edebd2d3bbebec84aafe790fdb62cafd818b"
+      },
+      {
+        "member_index": 126,
+        "path": "dev/foxgirl/bundled/aL.class",
+        "sha256": "1d326974837614a91ded51cf7c608b6048119ee01b8ec862ae761a0a4656ea6f"
+      }
+    ],
+    [
+      {
+        "member_index": 99,
+        "path": "dev/foxgirl/bundled/am.class",
+        "sha256": "e6afbc407397660a82bab3ebba01861074053ee9915e5267b25977f1c0bb9157"
+      },
+      {
+        "member_index": 127,
+        "path": "dev/foxgirl/bundled/aM.class",
+        "sha256": "d63bac27a3246ee7531737e15ba45477cbec88e80bc3a7dfbfb1b48707687cdc"
+      }
+    ],
+    [
+      {
+        "member_index": 100,
+        "path": "dev/foxgirl/bundled/an.class",
+        "sha256": "6d924b03f3d4320283539dc38a890e490c7b9d73b131ef2017d08e085d0d53a9"
+      },
+      {
+        "member_index": 128,
+        "path": "dev/foxgirl/bundled/aN.class",
+        "sha256": "8aa6e4ce063a188bdb0d5fd6e4a7ee42f3f9198cdb1f26aa0b50b9cc3e29125c"
+      }
+    ],
+    [
+      {
+        "member_index": 101,
+        "path": "dev/foxgirl/bundled/ao.class",
+        "sha256": "9d50294cd13c56458bdca0720f8d8bcce1f149556b04801039ff449345ed302d"
+      },
+      {
+        "member_index": 129,
+        "path": "dev/foxgirl/bundled/aO.class",
+        "sha256": "a632f6f05e36f8642fcfd9ab35fb355468497a696781e5ad801e7fccc37c4341"
+      }
+    ],
+    [
+      {
+        "member_index": 102,
+        "path": "dev/foxgirl/bundled/ap.class",
+        "sha256": "5af11575bb9dc087d8e55b4f32de442d26a4cd21c51b961e6d23edc7cecb64f0"
+      },
+      {
+        "member_index": 130,
+        "path": "dev/foxgirl/bundled/aP.class",
+        "sha256": "7881b8529ed4f542c3ac60debbb89f65cfdbb21c5a88b23cbf89c55375853d14"
+      }
+    ],
+    [
+      {
+        "member_index": 103,
+        "path": "dev/foxgirl/bundled/aq.class",
+        "sha256": "4f38ca99eef8c667214bbbb5d75f5dc0e8a2976841aabef26be4341f07a11691"
+      },
+      {
+        "member_index": 131,
+        "path": "dev/foxgirl/bundled/aQ.class",
+        "sha256": "31a11d74c726db4aa3c8187f6219082866f9a5f304bad8591b35959c1493fb57"
+      }
+    ],
+    [
+      {
+        "member_index": 104,
+        "path": "dev/foxgirl/bundled/ar.class",
+        "sha256": "cac0f33a31a6078c3ba3e51df9c56818acba8a93f4288d07e374c5812451acec"
+      },
+      {
+        "member_index": 132,
+        "path": "dev/foxgirl/bundled/aR.class",
+        "sha256": "f5b2da8becf9f52c74128a336b05d78749702fed5fe8d6443da1b9c91be7a23c"
+      }
+    ],
+    [
+      {
+        "member_index": 106,
+        "path": "dev/foxgirl/bundled/as.class",
+        "sha256": "010d8621f6ee16621082220c9dd3273a353ea90533a35fa9a43448633ffb7194"
+      },
+      {
+        "member_index": 133,
+        "path": "dev/foxgirl/bundled/aS.class",
+        "sha256": "58f536f8544d61999dc5c616e55d6303ad632d1d02520186ac9513f180f141ae"
+      }
+    ],
+    [
+      {
+        "member_index": 107,
+        "path": "dev/foxgirl/bundled/at.class",
+        "sha256": "f300ca29c6673abd28837999282c81d5139211f0b226385ea63c13c01c8397ce"
+      },
+      {
+        "member_index": 134,
+        "path": "dev/foxgirl/bundled/aT.class",
+        "sha256": "a10fd912ff3cbb5de82061a2e2dd89d45216c7eba577c6ef99d2bee64410aba3"
+      }
+    ],
+    [
+      {
+        "member_index": 108,
+        "path": "dev/foxgirl/bundled/au.class",
+        "sha256": "444b85fbf6d689e5c8f071ec7471f8ea164d463f9f641ac28feb4d5bfc8d25c6"
+      },
+      {
+        "member_index": 135,
+        "path": "dev/foxgirl/bundled/aU.class",
+        "sha256": "faee925da6b6e444e8bc6c440e21763edc24fc16c97e7f30bfd69ef1e1cfbe9a"
+      }
+    ],
+    [
+      {
+        "member_index": 110,
+        "path": "dev/foxgirl/bundled/av.class",
+        "sha256": "90db301a69a297eb8afe13dace065bfdc20098c962d496ae95f0c26eca07ba95"
+      },
+      {
+        "member_index": 136,
+        "path": "dev/foxgirl/bundled/aV.class",
+        "sha256": "bed868ea879b173fe77205578456e711711c116c120dee986cc055f8a38e29f1"
+      }
+    ],
+    [
+      {
+        "member_index": 111,
+        "path": "dev/foxgirl/bundled/aw.class",
+        "sha256": "943cb39b34b2cb8535b97414988632f625c20b53787e582afd43ffeb70551b8d"
+      },
+      {
+        "member_index": 137,
+        "path": "dev/foxgirl/bundled/aW.class",
+        "sha256": "b1f9274cb06c170a4f82afe1c49b55d5e2fd8fc8ad6fd50e0f1a992d39847408"
+      }
+    ],
+    [
+      {
+        "member_index": 112,
+        "path": "dev/foxgirl/bundled/ax.class",
+        "sha256": "914b052714bb88bdda6208e1e43a391010e0ce0b9ccf309232bbf87c674a1b88"
+      },
+      {
+        "member_index": 138,
+        "path": "dev/foxgirl/bundled/aX.class",
+        "sha256": "2e8cd518c311989b42b2737b4417e9036d5e5a9844671470115dda04888a67de"
+      }
+    ],
+    [
+      {
+        "member_index": 113,
+        "path": "dev/foxgirl/bundled/ay.class",
+        "sha256": "2647b084edcb3f203794df9bdb7c6cd8d2d20b758a40bf11932cfdfb4883f788"
+      },
+      {
+        "member_index": 139,
+        "path": "dev/foxgirl/bundled/aY.class",
+        "sha256": "857ae1e35ae92d2833d984c5cf03ea505d14d674fde519359da711f5d694741a"
+      }
+    ],
+    [
+      {
+        "member_index": 114,
+        "path": "dev/foxgirl/bundled/az.class",
+        "sha256": "0dde211035f8758efe072c70fc115a81f1e16fb41fad3b087cb32d1a648c045a"
+      },
+      {
+        "member_index": 140,
+        "path": "dev/foxgirl/bundled/aZ.class",
+        "sha256": "a9ca6e904efd4bf928fcea57a6206301a3de4bb3b726f9753b4b6532c4fab6d4"
+      }
+    ]
+  ],
+  "entries": 174,
+  "errors": [],
+  "expanded_bytes": 295067,
+  "limitations": [
+    "Only class constant-pool UTF-8 references were inspected; code was not loaded, decompiled or executed.",
+    "Archive members are read by ZipInfo object, never extracted; case collisions remain unsafe for ambiguous extraction.",
+    "Signals do not prove reachability or compatibility; loader behavior and runtime are unverified.",
+    "Nested archives and non-class resources are not inspected."
+  ],
+  "limits": {
+    "class_bytes": 268435456,
+    "classes": 20000,
+    "examples_per_category": 20,
+    "per_class_bytes": 2097152
+  },
+  "nested_jars_uninspected": [],
+  "record_id": "reserve:000088",
+  "scanned": 165,
+  "schema": "eog-case-collision-class-probe/v1",
+  "scope": "Reserve, unselected research candidate; reserve status unchanged. Static class constant-pool evidence only; runtime is unverified.",
+  "sha256": "b6a8294942e841c3844254fa4eb1dbb88d1ffe2674aa1829e3f9eccf36a775ba",
+  "skipped": 0,
+  "source_url": "https://api.modrinth.com/maven/maven/modrinth/dH40biZd/JlI4EiOe/dH40biZd-JlI4EiOe.jar"
+}

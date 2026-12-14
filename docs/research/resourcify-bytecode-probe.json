@@ -1,0 +1,918 @@
+{
+  "attempted": 1414,
+  "class_bytes": 6238257,
+  "class_count": 1414,
+  "class_reference_counts": {
+    "client_references": 64,
+    "filesystem_references": 40,
+    "mixin": 5,
+    "networking": 21,
+    "process_references": 6,
+    "reflection_references": 168,
+    "world_or_chunk": 1
+  },
+  "class_reference_examples": {
+    "client_references": [
+      {
+        "member_index": 52,
+        "path": "dev/dediamondpro/resourcify/Resourcify.class",
+        "references": [
+          "(Lnet/neoforged/fml/ModContainer;Lnet/minecraft/client/gui/screens/Screen;)Lnet/minecraft/client/gui/screens/Screen;",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 58,
+        "path": "dev/dediamondpro/resourcify/config/SettingsPage.class",
+        "references": [
+          "()Lnet/minecraft/client/gui/screens/Screen;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)Lkotlin/jvm/functions/Function0;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)Lnet/minecraft/client/gui/screens/Screen;",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 74,
+        "path": "dev/dediamondpro/resourcify/elements/McImage.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "net/minecraft/client/Minecraft"
+        ]
+      },
+      {
+        "member_index": 75,
+        "path": "dev/dediamondpro/resourcify/elements/Paginator.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 94,
+        "path": "dev/dediamondpro/resourcify/gui/ConfirmLinkScreen.class",
+        "references": [
+          "(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;",
+          "(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Z)V",
+          "(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/gui/screens/ConfirmLinkScreen;"
+        ]
+      },
+      {
+        "member_index": 96,
+        "path": "dev/dediamondpro/resourcify/gui/DownloadWatcherScreen.class",
+        "references": [
+          "(Ljava/net/URI;Ljava/lang/String;JLjava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Ljava/util/function/Consumer;)V",
+          "(Ljava/net/URI;Ljava/lang/String;JLjava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Ljava/util/function/Consumer<Ljava/nio/file/Path;>;)V",
+          "(Ljava/net/URI;Lnet/minecraft/client/gui/screens/Screen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;",
+          "(Ljava/net/URI;Lnet/minecraft/client/gui/screens/Screen;Z)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V"
+        ]
+      },
+      {
+        "member_index": 97,
+        "path": "dev/dediamondpro/resourcify/gui/PaginatedScreen$Companion.class",
+        "references": [
+          "()Ljava/util/List<Lnet/minecraft/client/gui/screens/Screen;>;",
+          "()Lnet/minecraft/client/Minecraft;",
+          "(Lkotlin/jvm/functions/Function0<+Lnet/minecraft/client/gui/screens/Screen;>;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/Minecraft;"
+        ]
+      },
+      {
+        "member_index": 98,
+        "path": "dev/dediamondpro/resourcify/gui/PaginatedScreen.class",
+        "references": [
+          "()Lnet/minecraft/client/gui/screens/Screen;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Ljava/util/List<Lnet/minecraft/client/gui/screens/Screen;>;",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 100,
+        "path": "dev/dediamondpro/resourcify/gui/browsepage/BrowseScreen.class",
+        "references": [
+          "()Lnet/minecraft/client/gui/screens/Screen;",
+          "(Ldev/dediamondpro/resourcify/gui/browsepage/BrowseScreen;Ldev/dediamondpro/resourcify/services/IService;)Lnet/minecraft/client/gui/screens/Screen;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 102,
+        "path": "dev/dediamondpro/resourcify/gui/browsepage/components/ResourceCard.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 108,
+        "path": "dev/dediamondpro/resourcify/gui/injections/ImageButton.class",
+        "references": [
+          "(IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;Lnet/minecraft/client/gui/components/Button$CreateNarration;)V",
+          "(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/gui/components/Button$OnPress;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;Lkotlin/jvm/functions/Function1<-Ljava/lang/Integer;Ljava/lang/Integer;>;Lkotlin/jvm/functions/Function1<-Ljava/lang/Integer;Ljava/lang/Integer;>;Lnet/minecraft/resources/ResourceLocation;Lnet/minec"
+        ]
+      },
+      {
+        "member_index": 109,
+        "path": "dev/dediamondpro/resourcify/gui/injections/PackScreensAddition.class",
+        "references": [
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)Lnet/minecraft/client/gui/components/Button$OnPress;",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Lnet/minecraft/client/gui/components/Button;)V",
+          "(Lnet/minecraft/client/gui/components/Button;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)Ljava/io/File;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V"
+        ]
+      },
+      {
+        "member_index": 118,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/ProjectScreen.class",
+        "references": [
+          "(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Z)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 119,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/VersionWrapper.class",
+        "references": [
+          "(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Z)V",
+          "(Ljava/net/URI;Ljava/lang/String;JLjava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Ljava/util/function/Consumer;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/gui/screens/ConfirmScreen;",
+          "net/minecraft/client/gui/screens/ConfirmScreen"
+        ]
+      },
+      {
+        "member_index": 120,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/VersionsPage.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 124,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/components/VersionCard$Companion.class",
+        "references": [
+          "(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;Z)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 128,
+        "path": "dev/dediamondpro/resourcify/gui/update/UpdateGui.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/gui/screens/Screen;",
+          "net/minecraft/client/gui/screens/Screen"
+        ]
+      },
+      {
+        "member_index": 132,
+        "path": "dev/dediamondpro/resourcify/gui/update/components/UpdateCard.class",
+        "references": [
+          "()Lnet/minecraft/client/gui/screens/packs/PackSelectionModel;",
+          "(Lnet/minecraft/client/gui/screens/Screen;)Ljava/lang/String;",
+          "(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;Lkotlin/jvm/internal/Ref$ObjectRef;)Lkotlin/Unit;",
+          "(Lnet/minecraft/client/gui/screens/Screen;Lkotlin/jvm/internal/Ref$ObjectRef;)Lkotlin/jvm/functions/Function0;"
+        ]
+      },
+      {
+        "member_index": 135,
+        "path": "dev/dediamondpro/resourcify/gui/world/DownloadWorldTab.class",
+        "references": [
+          "(Ljava/util/function/Consumer<Lnet/minecraft/client/gui/components/AbstractWidget;>;)V",
+          "(Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)V",
+          "Lnet/minecraft/client/gui/components/AbstractWidget;",
+          "Lnet/minecraft/client/gui/components/tabs/Tab;"
+        ]
+      },
+      {
+        "member_index": 136,
+        "path": "dev/dediamondpro/resourcify/gui/world/WorldDownloadingScreen$Companion.class",
+        "references": [
+          "()Lnet/minecraft/client/Minecraft;",
+          "()Lnet/minecraft/client/gui/screens/worldselection/WorldOpenFlows;",
+          "(Ljava/lang/String;)Lnet/minecraft/client/gui/screens/Screen;",
+          "(Lnet/minecraft/client/Minecraft;Ljava/lang/String;)Ljava/lang/Runnable;",
+          "(Lnet/minecraft/client/Minecraft;Ljava/lang/String;)V"
+        ]
+      }
+    ],
+    "filesystem_references": [
+      {
+        "member_index": 56,
+        "path": "dev/dediamondpro/resourcify/config/Config$Companion.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ljava/io/File;)V",
+          "(Ljava/io/File;Ljava/nio/charset/Charset;ILjava/lang/Object;)Ljava/lang/String;",
+          "Ljava/io/File;",
+          "java/io/FileOutputStream"
+        ]
+      },
+      {
+        "member_index": 57,
+        "path": "dev/dediamondpro/resourcify/config/Config.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ljava/lang/String;)Ljava/io/File;",
+          "Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 58,
+        "path": "dev/dediamondpro/resourcify/config/SettingsPage.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Ldev/dediamondpro/resourcify/services/IService;)V"
+        ]
+      },
+      {
+        "member_index": 95,
+        "path": "dev/dediamondpro/resourcify/gui/DownloadWatcherScreen$Companion.class",
+        "references": [
+          "()Ljava/nio/file/Path;",
+          "(Ldev/dediamondpro/resourcify/gui/DownloadWatcherScreen$Companion;)Ljava/nio/file/Path;",
+          "(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z",
+          "Ljava/nio/file/Path;",
+          "[Ljava/nio/file/LinkOption;"
+        ]
+      },
+      {
+        "member_index": 96,
+        "path": "dev/dediamondpro/resourcify/gui/DownloadWatcherScreen.class",
+        "references": [
+          "()Ljava/io/File;",
+          "()Ljava/nio/file/FileSystem;",
+          "()Ljava/nio/file/Path;",
+          "()Ljava/nio/file/WatchEvent$Kind;",
+          "()Ljava/nio/file/WatchKey;"
+        ]
+      },
+      {
+        "member_index": 100,
+        "path": "dev/dediamondpro/resourcify/gui/browsepage/BrowseScreen.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/services/IProject;Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)V",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Ldev/dediamondpro/resourcify/services/IService;)V",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Ldev/dediamondpro/resourcify/services/IService;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+          "Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 102,
+        "path": "dev/dediamondpro/resourcify/gui/browsepage/components/ResourceCard.class",
+        "references": [
+          "(Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/services/IProject;Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)Lkotlin/jvm/functions/Function2;",
+          "(Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/services/IProject;Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)V",
+          "(Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/services/IProject;Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Ldev/dediamondpro/resourcify/libs/elementa/UIComponent;Ldev/dediamondpro/resourci",
+          "Ljava/io/File;",
+          "java/io/File"
+        ]
+      },
+      {
+        "member_index": 109,
+        "path": "dev/dediamondpro/resourcify/gui/injections/PackScreensAddition.class",
+        "references": [
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)Lnet/minecraft/client/gui/components/Button$OnPress;",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)V",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Ldev/dediamondpro/resourcify/services/IService;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Lnet/minecraft/client/gui/components/Button;)V",
+          "(Lnet/minecraft/client/gui/screens/Screen;)Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 118,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/ProjectScreen.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/services/IProject;Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)V",
+          "(Ljava/io/File;)Ljava/util/List;",
+          "(Ljava/io/File;)Ljava/util/function/Supplier;",
+          "(Ljava/io/File;Ldev/dediamondpro/resourcify/libs/elementa/components/UIText;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;Ljava/lang/String;)V"
+        ]
+      },
+      {
+        "member_index": 119,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/VersionWrapper.class",
+        "references": [
+          "()Ljava/io/File;",
+          "()Ljava/nio/file/Path;",
+          "(Ldev/dediamondpro/resourcify/gui/PaginatedScreen;Ljava/io/File;Ljava/net/URI;)V",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Ljava/io/File;Ldev/dediamondpro/resourcify/libs/elementa/components/UIText;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;)Ljava/util/function/Consumer;",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Ljava/io/File;Ldev/dediamondpro/resourcify/libs/elementa/components/UIText;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;Ljava/lang/String;ILjava/lang/Object;)V"
+        ]
+      },
+      {
+        "member_index": 120,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/VersionsPage.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Ljava/io/File;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;)Ldev/dediamondpro/resourcify/libs/elementa/UIComponent;",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionsPage;Ldev/dediamondpro/resourcify/services/IVersion;Ldev/dediamondpro/resourcify/services/IService;Ljava/util/List;Ljava/io/File;Ldev/dediamondpro/resourcify/services/ProjectType;)V",
+          "(Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/services/IProject;Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)V",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 124,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/components/VersionCard$Companion.class",
+        "references": [
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Ljava/io/File;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;)Ldev/dediamondpro/resourcify/libs/elementa/UIComponent;",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Ljava/io/File;Ldev/dediamondpro/resourcify/libs/elementa/components/UIText;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;Ljava/lang/String;ILjava/lang/Object;)V",
+          "(Ljava/io/File;Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Lkotlin/jvm/internal/Ref$ObjectRef;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;)Lkotlin/jvm/functions/Function2;",
+          "(Ljava/io/File;Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Lkotlin/jvm/internal/Ref$ObjectRef;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;Ldev/dediamondpro/resourcify/libs/elementa/UIComponent;Ldev/dediamondpro/resourci",
+          "Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 125,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/components/VersionCard.class",
+        "references": [
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionWrapper;Ljava/io/File;Ldev/dediamondpro/resourcify/gui/PaginatedScreen;)Ldev/dediamondpro/resourcify/libs/elementa/UIComponent;",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionsPage;Ldev/dediamondpro/resourcify/services/IVersion;Ldev/dediamondpro/resourcify/services/IService;Ljava/util/List;Ljava/io/File;Ldev/dediamondpro/resourcify/services/ProjectType;)V",
+          "(Ldev/dediamondpro/resourcify/gui/projectpage/VersionsPage;Ldev/dediamondpro/resourcify/services/IVersion;Ldev/dediamondpro/resourcify/services/IService;Ljava/util/List<Ljava/lang/String;>;Ljava/io/File;Ldev/dediamondpro/resourcify/services",
+          "Ljava/io/File;",
+          "java/io/File"
+        ]
+      },
+      {
+        "member_index": 128,
+        "path": "dev/dediamondpro/resourcify/gui/update/UpdateGui.class",
+        "references": [
+          "()Ljava/util/List<Ljava/io/File;>;",
+          "()Ljava/util/concurrent/CompletableFuture<Ljava/util/Map<Ljava/io/File;Ljava/util/Map<Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/gui/update/UpdateGui$UpdateData;>;>;>;",
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;)V",
+          "(Ljava/io/File;)Ljava/lang/String;",
+          "(Ljava/io/File;)Ljava/util/List;"
+        ]
+      },
+      {
+        "member_index": 132,
+        "path": "dev/dediamondpro/resourcify/gui/update/components/UpdateCard.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ldev/dediamondpro/resourcify/util/DownloadManager;Ljava/io/File;Ljava/lang/String;Ljava/net/URI;ZLdev/dediamondpro/resourcify/services/modrinth/ModrinthAnalytics$DownloadReason;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V",
+          "(Ljava/io/File;Ljava/lang/String;)V",
+          "(Ljava/util/Map;Ljava/io/File;Ldev/dediamondpro/resourcify/gui/update/UpdateGui;)V",
+          "(Ljava/util/Map<Ldev/dediamondpro/resourcify/services/IService;Ldev/dediamondpro/resourcify/gui/update/UpdateGui$UpdateData;>;Ljava/io/File;Ldev/dediamondpro/resourcify/gui/update/UpdateGui;)V"
+        ]
+      },
+      {
+        "member_index": 135,
+        "path": "dev/dediamondpro/resourcify/gui/world/DownloadWorldTab.class",
+        "references": [
+          "(Ldev/dediamondpro/resourcify/services/ProjectType;Ljava/io/File;Ldev/dediamondpro/resourcify/services/IService;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+          "(Ljava/lang/String;)Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 137,
+        "path": "dev/dediamondpro/resourcify/gui/world/WorldDownloadingScreen.class",
+        "references": [
+          "()Ljava/io/File;",
+          "(Ldev/dediamondpro/resourcify/gui/PaginatedScreen;Ljava/io/File;Ljava/net/URI;)V",
+          "Ljava/io/File;",
+          "java/io/File"
+        ]
+      },
+      {
+        "member_index": 453,
+        "path": "dev/dediamondpro/resourcify/libs/elementa/components/UIImage$Companion.class",
+        "references": [
+          "(Ljava/io/File;)Ldev/dediamondpro/resourcify/libs/elementa/components/UIImage;",
+          "(Ljava/io/File;)Ljava/awt/image/BufferedImage;",
+          "(Ljava/io/File;)Ljava/util/function/Supplier;",
+          "Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 455,
+        "path": "dev/dediamondpro/resourcify/libs/elementa/components/UIImage.class",
+        "references": [
+          "(Ljava/io/File;)Ldev/dediamondpro/resourcify/libs/elementa/components/UIImage;",
+          "Ljava/io/File;"
+        ]
+      },
+      {
+        "member_index": 489,
+        "path": "dev/dediamondpro/resourcify/libs/elementa/components/image/BlurHashImage$Companion.class",
+        "references": [
+          "(Ljava/io/File;)Ljava/awt/image/BufferedImage;",
+          "(Ljava/io/File;)Ljava/util/function/Supplier;",
+          "(Ljava/lang/String;Ljava/io/File;)Ldev/dediamondpro/resourcify/libs/elementa/components/UIImage;",
+          "Ljava/io/File;"
+        ]
+      }
+    ],
+    "mixin": [
+      {
+        "member_index": 1400,
+        "path": "dev/dediamondpro/resourcify/mixins/CreateWorldScreenMixin.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/injection/At;",
+          "Lorg/spongepowered/asm/mixin/injection/ModifyArg;"
+        ]
+      },
+      {
+        "member_index": 1401,
+        "path": "dev/dediamondpro/resourcify/mixins/MinecraftMixin.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/injection/At;",
+          "Lorg/spongepowered/asm/mixin/injection/Inject;",
+          "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;"
+        ]
+      },
+      {
+        "member_index": 1402,
+        "path": "dev/dediamondpro/resourcify/mixins/PackScreenAccessor.class",
+        "references": [
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/gen/Accessor;"
+        ]
+      },
+      {
+        "member_index": 1403,
+        "path": "dev/dediamondpro/resourcify/mixins/ScreenMixin.class",
+        "references": [
+          "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "Lorg/spongepowered/asm/mixin/Final;",
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/Shadow;",
+          "Lorg/spongepowered/asm/mixin/Unique;"
+        ]
+      },
+      {
+        "member_index": 1404,
+        "path": "dev/dediamondpro/resourcify/mixins/TabManagerMixin.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/components/tabs/Tab;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+          "Lorg/spongepowered/asm/mixin/Mixin;",
+          "Lorg/spongepowered/asm/mixin/injection/At;",
+          "Lorg/spongepowered/asm/mixin/injection/Inject;",
+          "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;"
+        ]
+      }
+    ],
+    "networking": [
+      {
+        "member_index": 96,
+        "path": "dev/dediamondpro/resourcify/gui/DownloadWatcherScreen.class",
+        "references": [
+          "(Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 108,
+        "path": "dev/dediamondpro/resourcify/gui/injections/ImageButton.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/MutableComponent;",
+          "(IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;Lnet/minecraft/client/gui/components/Button$CreateNarration;)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 134,
+        "path": "dev/dediamondpro/resourcify/gui/world/DownloadWorldTab$Companion.class",
+        "references": [
+          "Lnet/minecraft/network/chat/Component;"
+        ]
+      },
+      {
+        "member_index": 135,
+        "path": "dev/dediamondpro/resourcify/gui/world/DownloadWorldTab.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 136,
+        "path": "dev/dediamondpro/resourcify/gui/world/WorldDownloadingScreen$Companion.class",
+        "references": [
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 137,
+        "path": "dev/dediamondpro/resourcify/gui/world/WorldDownloadingScreen.class",
+        "references": [
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;",
+          "Lnet/minecraft/network/chat/Component;"
+        ]
+      },
+      {
+        "member_index": 817,
+        "path": "dev/dediamondpro/resourcify/libs/elementa/dsl/UtilitiesKt.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;FLdev/dediamondpro/resourcify/libs/elementa/font/FontProvider;)F",
+          "(Lnet/minecraft/network/chat/Component;FLdev/dediamondpro/resourcify/libs/elementa/font/FontProvider;ILjava/lang/Object;)F",
+          "Lnet/minecraft/network/chat/Component;"
+        ]
+      },
+      {
+        "member_index": 1210,
+        "path": "dev/dediamondpro/resourcify/libs/universal/UGraphics.class",
+        "references": [
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Ljava/util/List;)Lnet/minecraft/network/chat/FormattedText$ContentConsumer;",
+          "(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;",
+          "(Lnet/minecraft/network/chat/FormattedText;ILnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/FormattedText;",
+          "(Lnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/MutableComponent;"
+        ]
+      },
+      {
+        "member_index": 1216,
+        "path": "dev/dediamondpro/resourcify/libs/universal/UKeyboard.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "(Lnet/minecraft/network/chat/Component;)Ljava/lang/String;"
+        ]
+      },
+      {
+        "member_index": 1228,
+        "path": "dev/dediamondpro/resourcify/libs/universal/UPacket.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "(Lnet/minecraft/network/chat/Component;Z)V",
+          "(Lnet/minecraft/network/protocol/game/ClientboundSystemChatPacket;)V",
+          "Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 1236,
+        "path": "dev/dediamondpro/resourcify/libs/universal/UScreen.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/Component;",
+          "(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 1370,
+        "path": "dev/dediamondpro/resourcify/libs/universal/utils/TextBuilder$Companion.class",
+        "references": [
+          "Lnet/minecraft/network/chat/TextColor;"
+        ]
+      },
+      {
+        "member_index": 1371,
+        "path": "dev/dediamondpro/resourcify/libs/universal/utils/TextBuilder.class",
+        "references": [
+          "()Lnet/minecraft/network/chat/TextColor;",
+          "(ILnet/minecraft/network/chat/Style;I)Z",
+          "(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/TextColor;",
+          "(Lnet/minecraft/network/chat/Style;)Ljava/lang/String;",
+          "Ljava/util/Map<Lnet/minecraft/network/chat/TextColor;Lnet/minecraft/ChatFormatting;>;"
+        ]
+      },
+      {
+        "member_index": 1372,
+        "path": "dev/dediamondpro/resourcify/libs/universal/utils/TextUtilsKt.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)Ljava/lang/String;",
+          "Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 1373,
+        "path": "dev/dediamondpro/resourcify/libs/universal/utils/TypealisesKt.class",
+        "references": [
+          "Lnet/minecraft/network/chat/ClickEvent$Action;",
+          "Lnet/minecraft/network/chat/ClickEvent;",
+          "Lnet/minecraft/network/chat/Component;",
+          "Lnet/minecraft/network/chat/HoverEvent$Action;",
+          "Lnet/minecraft/network/chat/HoverEvent;"
+        ]
+      },
+      {
+        "member_index": 1393,
+        "path": "dev/dediamondpro/resourcify/libs/universal/wrappers/UPlayer.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "Lnet/minecraft/network/chat/Component;",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 1395,
+        "path": "dev/dediamondpro/resourcify/libs/universal/wrappers/message/UMessage.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;",
+          "(Lnet/minecraft/network/chat/MutableComponent;)V",
+          "Lnet/minecraft/network/chat/MutableComponent;",
+          "net/minecraft/network/chat/Component",
+          "net/minecraft/network/chat/MutableComponent"
+        ]
+      },
+      {
+        "member_index": 1396,
+        "path": "dev/dediamondpro/resourcify/libs/universal/wrappers/message/UMessageKt.class",
+        "references": [
+          "(Lnet/minecraft/client/gui/components/ChatComponent;Lnet/minecraft/network/chat/Component;I)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 1397,
+        "path": "dev/dediamondpro/resourcify/libs/universal/wrappers/message/UTextComponent$Companion.class",
+        "references": [
+          "(Lnet/minecraft/network/chat/Component;)V",
+          "net/minecraft/network/chat/Component"
+        ]
+      },
+      {
+        "member_index": 1398,
+        "path": "dev/dediamondpro/resourcify/libs/universal/wrappers/message/UTextComponent.class",
+        "references": [
+          "()Ljava/util/List<Lnet/minecraft/network/chat/Component;>;",
+          "()Lnet/minecraft/network/chat/ClickEvent$Action;",
+          "()Lnet/minecraft/network/chat/ClickEvent;",
+          "()Lnet/minecraft/network/chat/ComponentContents;",
+          "()Lnet/minecraft/network/chat/HoverEvent$Action;"
+        ]
+      }
+    ],
+    "process_references": [
+      {
+        "member_index": 328,
+        "path": "dev/dediamondpro/resourcify/libs/commonmark/renderer/html/HtmlWriter.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 340,
+        "path": "dev/dediamondpro/resourcify/libs/commonmark/renderer/text/TextContentWriter.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 1149,
+        "path": "dev/dediamondpro/resourcify/libs/minemark/providers/DefaultImageProvider.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 1196,
+        "path": "dev/dediamondpro/resourcify/libs/tagsoup/jaxp/SAXParserImpl.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      },
+      {
+        "member_index": 1205,
+        "path": "dev/dediamondpro/resourcify/libs/universal/UDesktop.class",
+        "references": [
+          "()Ljava/lang/Runtime;",
+          "java/lang/Runtime"
+        ]
+      },
+      {
+        "member_index": 1273,
+        "path": "dev/dediamondpro/resourcify/libs/universal/render/UGpuFenceImpl.class",
+        "references": [
+          "java/lang/RuntimeException"
+        ]
+      }
+    ],
+    "reflection_references": [
+      {
+        "member_index": 52,
+        "path": "dev/dediamondpro/resourcify/Resourcify.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 56,
+        "path": "dev/dediamondpro/resourcify/config/Config$Companion.class",
+        "references": [
+          "()Ljava/lang/reflect/Type;",
+          "(Ljava/lang/Object;Ljava/lang/reflect/Type;)Ljava/lang/String;",
+          "(Ljava/lang/String;Ljava/lang/reflect/Type;)Ljava/lang/Object;",
+          "Ljava/lang/reflect/Type;",
+          "java/lang/reflect/Type"
+        ]
+      },
+      {
+        "member_index": 58,
+        "path": "dev/dediamondpro/resourcify/config/SettingsPage.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 60,
+        "path": "dev/dediamondpro/resourcify/config/components/CheckBox.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 71,
+        "path": "dev/dediamondpro/resourcify/elements/DropDown$DropDownElement.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 72,
+        "path": "dev/dediamondpro/resourcify/elements/DropDown.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 74,
+        "path": "dev/dediamondpro/resourcify/elements/McImage.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 75,
+        "path": "dev/dediamondpro/resourcify/elements/Paginator.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 82,
+        "path": "dev/dediamondpro/resourcify/elements/image/UIAnimatedImage$Frame$Companion.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 83,
+        "path": "dev/dediamondpro/resourcify/elements/image/UIAnimatedImage$Frame.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 84,
+        "path": "dev/dediamondpro/resourcify/elements/image/UIAnimatedImage.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 91,
+        "path": "dev/dediamondpro/resourcify/elements/markdown/SummaryElement$Companion.class",
+        "references": [
+          "()Ljava/lang/reflect/Field;",
+          "Ljava/lang/reflect/Field;",
+          "java/lang/reflect/Field"
+        ]
+      },
+      {
+        "member_index": 92,
+        "path": "dev/dediamondpro/resourcify/elements/markdown/SummaryElement.class",
+        "references": [
+          "()Ljava/lang/reflect/Field;",
+          "(Ljava/lang/String;)Ljava/lang/reflect/Field;",
+          "Ljava/lang/reflect/Field;",
+          "java/lang/reflect/Field"
+        ]
+      },
+      {
+        "member_index": 94,
+        "path": "dev/dediamondpro/resourcify/gui/ConfirmLinkScreen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 96,
+        "path": "dev/dediamondpro/resourcify/gui/DownloadWatcherScreen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 100,
+        "path": "dev/dediamondpro/resourcify/gui/browsepage/BrowseScreen.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 102,
+        "path": "dev/dediamondpro/resourcify/gui/browsepage/components/ResourceCard.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 105,
+        "path": "dev/dediamondpro/resourcify/gui/data/Colors.class",
+        "references": [
+          "()Ljava/lang/reflect/Type;",
+          "(Ljava/io/Reader;Ljava/lang/reflect/Type;)Ljava/lang/Object;",
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;",
+          "Ljava/lang/reflect/Type;"
+        ]
+      },
+      {
+        "member_index": 109,
+        "path": "dev/dediamondpro/resourcify/gui/injections/PackScreensAddition.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      },
+      {
+        "member_index": 111,
+        "path": "dev/dediamondpro/resourcify/gui/projectpage/DescriptionPage.class",
+        "references": [
+          "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;"
+        ]
+      }
+    ],
+    "world_or_chunk": [
+      {
+        "member_index": 136,
+        "path": "dev/dediamondpro/resourcify/gui/world/WorldDownloadingScreen$Companion.class",
+        "references": [
+          "()Lnet/minecraft/world/level/storage/LevelStorageSource;",
+          "net/minecraft/world/level/storage/LevelStorageSource"
+        ]
+      }
+    ]
+  },
+  "collision_groups": [
+    [
+      {
+        "member_index": 4,
+        "path": "META-INF/Elementa.shadow.kotlin_module",
+        "sha256": "85ed5faedb7f49ae8bb2dd5e80a66a7228732fd365b62014e780b039d17181e5"
+      },
+      {
+        "member_index": 9,
+        "path": "META-INF/elementa.shadow.kotlin_module",
+        "sha256": "9321e6211761f8fbeb9c49c7db88cbf1f5d7f61195861ed7d46e55dc077d6fa4"
+      }
+    ]
+  ],
+  "entries": 1571,
+  "errors": [],
+  "expanded_bytes": 6509471,
+  "limitations": [
+    "Class constant-pool UTF-8 references and two bounded Kotlin metadata byte hashes were inspected; code was not loaded, decompiled or executed.",
+    "Archive members are read by ZipInfo object, never extracted; case collisions remain unsafe for ambiguous extraction.",
+    "Signals do not prove reachability or compatibility; loader behavior and runtime are unverified.",
+    "Nested archives and other non-class resources are not inspected."
+  ],
+  "limits": {
+    "class_bytes": 268435456,
+    "classes": 20000,
+    "examples_per_category": 20,
+    "per_class_bytes": 2097152
+  },
+  "nested_jars_uninspected": [],
+  "record_id": "manifest:000897",
+  "scanned": 1414,
+  "schema": "eog-case-collision-class-probe/v1",
+  "sha256": "1589259e7c6adfcd742c829ee607b49345f569b07c7e771281b2ec2a744d8824",
+  "skipped": 0
+}

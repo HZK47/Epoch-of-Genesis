@@ -79,6 +79,15 @@ def is_native_bundle(name):
         'libs/ffmpeg-windows.zip',
         'META-INF/native/libysm-core.so', 'META-INF/native/libysm-core-android.so',
         'META-INF/native/ysm-core.dll',
+        'lib/libSuperResolution+linux64+release.so',
+        'lib/libSuperResolution+win64+release.dll',
+        'lib/libSuperResolutionFSR+linux64+release.so',
+        'lib/libSuperResolutionFSR+win64+release.dll',
+        'lib/libSuperResolutionFSR4+win64+release.dll',
+        'lib/libSuperResolutionNGX+linux64+release.so',
+        'lib/libSuperResolutionNGX+win64+release.dll',
+        'lib/libSuperResolutionStreamline+win64+release.dll',
+        'lib/libSuperResolutionXeSS+win64+release.dll',
         'discord_game_sdk/lib/x86/discord_game_sdk.dll',
         'discord_game_sdk/lib/x86_64/discord_game_sdk.bundle',
         'discord_game_sdk/lib/x86_64/discord_game_sdk.dll',
@@ -106,7 +115,7 @@ def is_native_bundle(name):
 
 def is_uninspected_bulk_data(name):
     """List known bulk assets without reading or extracting them."""
-    return name in {'mappings/mappings.tiny', 'wan_ancient_beasts_logo.png'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
+    return name in {'mappings/mappings.tiny', 'wan_ancient_beasts_logo.png', 'cards.xcf', 'entityjs/parchment/parchment.json'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
 
 
 def validate_entries(infos):
