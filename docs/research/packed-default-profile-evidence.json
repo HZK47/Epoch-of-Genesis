@@ -1,0 +1,31 @@
+{
+  "anchors": {
+    "declared_options_mixin_anchors": true,
+    "default_options_journal_guard_and_selection_path": true,
+    "packed_constructor_conditional_profile_list_replacement": true,
+    "packed_new_config_supplier_and_old_condition_field": true,
+    "packed_version_state_filename_and_prior_version": true
+  },
+  "candidates": {
+    "defaults": {
+      "class_sha256": {
+        "net.blay09.mods.defaultoptions.mixin.OptionsMixin": "3c2b8914df71e482f46949b8f18d0e37cf7693306a007c6bf0237610bee62c09",
+        "net.blay09.mods.defaultoptions.resources.DefaultResourcePacksHandler": "ee6c9cfecf09a2339dfda30354785c99fc617f7851b1480947bbcf56cc6801fa"
+      },
+      "record_id": "manifest:000736",
+      "sha256": "d12790dc1f0857778d282c00ad5be56882ac6fce44769c1f012be09b5604874a"
+    },
+    "packed": {
+      "class_sha256": {
+        "io.github.fishstiz.packed_packs.config.DevConfig": "57a3f6b495ec6beb25faf1d704c6ab6a015629d732687e8918752e9aeda15801",
+        "io.github.fishstiz.packed_packs.config.DevConfig$ResourcePacks": "f91caa7bfb4477cede9d3077a902be8777ce443fedace4b6dc377d02be0c64fd",
+        "io.github.fishstiz.packed_packs.config.VersionState": "cf932e5dec634cb9fab491563c38be10eb0586684af490475e41d2095361685e",
+        "io.github.fishstiz.packed_packs.transform.mixin.overrides.OptionsMixin": "3fd7f0fc5cdf0cd5ec2bbf5fc5e15a37bef067bcc72cb0c5d8c5d63aeb190857"
+      },
+      "record_id": "manifest:000888",
+      "sha256": "10c6f4dc6ce09961e282113b9994da6b28806952f2962c199d6c2159dd026478"
+    }
+  },
+  "limits": "Exact unselected candidates only. Static branches and annotation targets do not establish Mixin application, startup ordering, effective configuration, runtime profile selection or world behavior.",
+  "schema": "eog-packed-default-profile-static/v1"
+}

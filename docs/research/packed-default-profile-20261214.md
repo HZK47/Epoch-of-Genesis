@@ -1,0 +1,16 @@
+# Packed Packs and Default Options: resource-profile initialization
+
+EoG needs distinct original-style and pack-specific texture choices; preserve player selection and order across first launch and updates. Both candidate versions below are research artifacts, not selected or installed versions. No Minecraft or mod code was run.
+
+- [Creator issue #67](https://github.com/fishstiz/packed_packs/issues/67) reports a default resource profile not applied with Packed Packs 2.2.1 and Default Options 21.1.7 on Minecraft 1.21.1 when an options file was already present. The maintainer later described a configurable tracking-file condition and cautioned that changing existing installations to the new condition can reset their resource-pack selection.
+- The [NeoForge 1.21.1 Packed Packs 2.2.3 release](https://modrinth.com/mod/packed-packs/version/xh6cTtxs) describes the new and legacy conditions, says a newly created config uses the new condition, advises against shipping the __version.json tracking file, and warns about resetting existing selections if switching conditions.
+- Static bytecode in the exact unselected Packed Packs 2.5.0 candidate, SHA-256 10c6f4dc6ce09961e282113b9994da6b28806952f2962c199d6c2159dd026478, contains an Options constructor TAIL injection. The conditional code tests options-file existence and, in the new mode, the prior tracking version. With a default profile it clears the resourcePacks list and adds the profile's reversed IDs. The new-config supplier sets NO_OPTIONS_OR_VERSION_FILE; the ResourcePacks field constructor starts at NO_OPTIONS_FILE.
+- Static bytecode in the exact unselected Default Options 21.1.8 candidate, SHA-256 d12790dc1f0857778d282c00ad5be56882ac6fce44769c1f012be09b5604874a, has an Options.load()V HEAD injection and a separate resource handler with a journal guard and configured-pack selection path. These anchors do not establish whether either Mixin applies, the ordering of their mutations, effective settings, or the final selected packs.
+- [Current creator documentation](https://github.com/fishstiz/packed_packs) cautions that aliases for missing pack IDs can break data-pack worlds. Treat that as an upstream warning and test migrations on disposable worlds after selection; it is not proof of an EoG failure.
+
+With Java 21 activated and both rights-cleared candidate JARs cached, reproduce using:
+
+    python tools/agent/run_bounded.py --seconds 90 -- python tools/agent/packed_default_profile_probe.py --input-root C:/EoG --check
+    python tools/agent/run_bounded.py --seconds 45 -- python -m unittest discover -s tests/agent -p test_packed_default_profile_probe.py -v
+
+After versions are selected and external client testing is authorized, test a clean first launch with and without an options file; test both load conditions, existing metadata and tracking files, distinct profile choices and ordering, and updates with a deliberate player-selected order. Verify which process owns initial default selection and document whether the tracking and Default Options journal files are generated locally. For any data-pack alias migration, back up and test a disposable world separately. These are proposed tests, not executed results.
