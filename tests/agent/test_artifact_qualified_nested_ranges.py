@@ -57,6 +57,60 @@ class NestedQualifiedTests(unittest.TestCase):
                   patch.object(p.artifact_rights,'load_policy',return_value={}),patch.object(p.artifact_rights,'held_refs',return_value=[]),
                   patch.object(p.nested,'build',return_value=[])):
                 with self.assertRaisesRegex(ValueError,'stale or modified'):p.build(root)
+    def test_held_embedded_candidate_fails_before_metadata_read(self):
+        policy={'record_ids':frozenset(),'sha256':frozenset([self.dst['nested_sha256']]),'reason':'fixture'}
+        with patch.object(p.qualified,'manifest_version',side_effect=AssertionError('opened held artifact')):
+            with self.assertRaises(artifact_rights.RightsHoldError):
+                p.prepare([self.source,self.target],self.inventory,[self.pair],ROOT,policy)
+        self.src['nested_path']='META-INF/jarjar/held.jar';self.src['nested_sha256']=self.dst['nested_sha256']
+        self.dst['nested_path']=None;self.dst['nested_sha256']=None
+        with self.assertRaises(artifact_rights.RightsHoldError):
+            p.prepare([self.source,self.target],self.inventory,[self.pair],ROOT,policy)
+
+    def test_held_child_coverage_matches_shared_producer_and_is_incomplete(self):
+        policy={'record_ids':frozenset(),'sha256':frozenset([self.dst['nested_sha256']]),'reason':'fixture'}
+        source=dict(self.source,dependency_metadata_source=p.nested.META,
+                    declared_mod_versions={'source':'1'},
+                    declared_dependencies={'source':[{'modId':'target','versionRange':'[1,)'}]})
+        target=dict(self.target,dependency_metadata_source=p.nested.META,
+                    declared_mod_versions={},declared_dependencies={})
+        self.inventory[1]['nested'][0]['metadata'][p.nested.META]={'mods':[{'modId':'target','version':'1-beta'}]}
+        catalog=[source,target];coverage=p.nested.rights_coverage(catalog,self.inventory,policy)
+        self.assertTrue(coverage['scan_incomplete']);self.assertEqual(coverage['rights_hold_skipped'],[])
+        self.assertEqual(coverage['rights_hold_nested_skipped'][0]['nested_sha256'],self.dst['nested_sha256'])
+        self.assertEqual([],p.nested.build(catalog,self.inventory,policy))
+        parent=ROOT/'.tmp';parent.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='qualified-held-',dir=parent) as d:
+            root=Path(d);c=root/'catalog';i=root/'inventory';r=root/'compatibility'
+            c.write_text(''.join(json.dumps(x)+'\n' for x in catalog),encoding='utf-8')
+            i.write_text(''.join(json.dumps(x)+'\n' for x in self.inventory),encoding='utf-8')
+            r.write_text(json.dumps(coverage)+'\n',encoding='utf-8')
+            with (patch.object(p,'ROOT',root),patch.object(p,'CATALOG',c),patch.object(p,'INVENTORY',i),patch.object(p,'INPUT',r),
+                  patch.object(p.artifact_rights,'load_policy_with_backlog',return_value=policy),patch.object(p.qualified,'run_maven',return_value={}),patch.object(p,'canonical',return_value='f'*64)):
+                summary=p.build(root)[0]
+            self.assertTrue(summary['scan_incomplete']);self.assertEqual(summary['rights_hold_nested_skipped'],coverage['rights_hold_nested_skipped'])
+            self.assertEqual(summary['unknown_pairs'],0)
+
+    def test_different_parent_backlog_fails_closed(self):
+        parent=ROOT/'.tmp';parent.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='qualified-backlog-',dir=parent) as d:
+            root=Path(d);child=root/'child';child.mkdir();(root/'.git').mkdir()
+            for base in (root,child):
+                (base/'docs/research').mkdir(parents=True)
+                (base/'docs/research/artifact-rights-hold.json').write_text('{}',encoding='utf-8')
+            (root/'docs/research/artifact-acquisition-backlog.jsonl').write_text('one\n',encoding='utf-8')
+            (child/'docs/research/artifact-acquisition-backlog.jsonl').write_text('two\n',encoding='utf-8')
+            with patch.object(p,'ROOT',child),self.assertRaisesRegex(ValueError,'backlog inputs differ'):
+                p.build(root)
+
+    def test_parent_backlog_fingerprint_is_bounded_and_normalizes_line_endings(self):
+        parent=ROOT/'.tmp';parent.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='qualified-backlog-size-',dir=parent) as d:
+            f=Path(d)/'backlog';f.write_bytes(b'{}\r\n')
+            self.assertEqual(p.backlog_fingerprint(f),hashlib.sha256(b'{}\n').hexdigest())
+            with patch.object(p.artifact_rights,'MAX_BACKLOG_BYTES',2):
+                with self.assertRaisesRegex(ValueError,'byte limit'):p.backlog_fingerprint(f)
+
     def test_recorded_report_keeps_selection_and_runtime_uncertain(self):
         report=[json.loads(x) for x in p.OUTPUT.read_text(encoding='utf-8').splitlines()]
         self.assertEqual(report[0]['unknown_pairs'],len(report)-1);self.assertGreater(report[0]['maven_compared'],0)

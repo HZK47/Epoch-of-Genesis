@@ -32,6 +32,9 @@ def prepare(catalog, inventory, comparisons, root, policy):
         src=parents[(source['record_id'],source['parent_sha256'])]
         dst=parents[(target['record_id'],target['parent_sha256'])]
         artifact_rights.assert_allowed(src,policy);artifact_rights.assert_allowed(dst,policy)
+        for ref in (source,target):
+            if ref['nested_path'] is not None:
+                artifact_rights.assert_allowed({'record_id':ref['record_id'],'sha256':ref['nested_sha256']},policy)
         if src['source_url']!=source['parent_source_url'] or dst['source_url']!=target['parent_source_url']:
             raise ValueError('Candidate provenance differs')
         version=item['target_declared_version'];expression=item['declared_range']
@@ -70,6 +73,15 @@ def prepare(catalog, inventory, comparisons, root, policy):
 def canonical(path):return hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 
 
+def backlog_fingerprint(path):
+    if path.stat().st_size > artifact_rights.MAX_BACKLOG_BYTES:
+        raise ValueError('Rights backlog byte limit exceeded')
+    raw=path.read_bytes()
+    if len(raw) > artifact_rights.MAX_BACKLOG_BYTES:
+        raise ValueError('Rights backlog byte limit exceeded')
+    return hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()
+
+
 def build(root):
     root=root.resolve(strict=True)
     if not (root==ROOT or (ROOT.is_relative_to(root) and (root/'.git').is_dir())):
@@ -78,13 +90,14 @@ def build(root):
         a=json.loads((ROOT/'docs/research/artifact-rights-hold.json').read_text(encoding='utf-8'))
         b=json.loads((root/'docs/research/artifact-rights-hold.json').read_text(encoding='utf-8'))
         if a!=b:raise ValueError('Rights policies differ')
+        if backlog_fingerprint(ROOT/'docs/research/artifact-acquisition-backlog.jsonl') != backlog_fingerprint(root/'docs/research/artifact-acquisition-backlog.jsonl'):
+            raise ValueError('Rights backlog inputs differ')
     catalog=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
     inventory=[json.loads(x) for x in INVENTORY.read_text(encoding='utf-8').splitlines() if x]
     comparisons=[json.loads(x) for x in INPUT.read_text(encoding='utf-8').splitlines() if x]
-    policy=artifact_rights.load_policy(catalog);held=artifact_rights.held_refs(catalog,policy)
-    coverage={'type':'rights_hold_coverage','scan_incomplete':bool(held),'rights_hold_skipped':held,
-              'scope':'Held outer and nested candidate declarations are excluded from this comparison.'}
-    if comparisons!=[coverage]+nested.build(catalog,inventory):raise ValueError('Nested compatibility input is stale or modified')
+    policy=artifact_rights.load_policy_with_backlog(catalog)
+    coverage=nested.rights_coverage(catalog,inventory,policy);held=coverage['rights_hold_skipped']
+    if comparisons!=[coverage]+nested.build(catalog,inventory,policy):raise ValueError('Nested compatibility input is stale or modified')
     results,pending=prepare(catalog,inventory,comparisons,root,policy)
     answers=qualified.run_maven(root,pending)
     for idx,answer in answers.items():
@@ -99,11 +112,13 @@ def build(root):
        'directly_outside_range':sum(r['maven_range_contains'] is False for r in results),
        'unresolved':sum(r['status']=='unresolved' for r in results),'parse_errors':sum(r['status']=='maven_parse_error' for r in results),
        'rights_hold_skipped':held,'inventory_incomplete_parents':sum(bool(r.get('scan_incomplete')) for r in inventory),
-       'scan_incomplete':bool(held or any(r.get('scan_incomplete') for r in inventory) or any(r['status']!='maven_direct_comparison' for r in results)),
+       'scan_incomplete':bool(coverage['scan_incomplete'] or any(r.get('scan_incomplete') for r in inventory) or any(r['status']!='maven_direct_comparison' for r in results)),
        'tool_inputs':qualified.base.TOOL_HASHES,
        'limits':{'cases':MAX_CASES,'version_chars':qualified.MAX_VERSION,'range_chars':qualified.MAX_RANGE,'input_bytes':qualified.MAX_INPUT,'output_bytes':qualified.MAX_OUTPUT,'java_timeout_seconds':30,'java_heap_mib':128},
        'scope':'Literal Maven 3.8.5 comparison of previously unknown outer/nested pairs only. Nested versions and manifests come from the separately hash-checkable nested inventory: reproduce nested_jar_audit.py --check against the matching catalog/cache to verify it. Candidates are unselected; a range result does not establish side applicability, jar-in-jar selection, dependency closure, loader overrides or fallback, creator intent, version chronology or runtime compatibility. Unsupported syntax, unresolved placeholders and parse errors stay unknown.',
        'references':['https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/','https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268.pom','https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/3.8.5/']}
+    if coverage.get('rights_hold_nested_skipped'):
+        summary['rights_hold_nested_skipped']=coverage['rights_hold_nested_skipped']
     return [summary]+[dict(type='pair',**r) for r in results]
 
 

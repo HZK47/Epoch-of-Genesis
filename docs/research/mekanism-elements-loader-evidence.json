@@ -1,0 +1,202 @@
+{
+  "candidate_sha256": "61cc939c337672e6e2b903eb99c663e52bec7295d6cd93509ed8ceb13a633b0c",
+  "candidate_source": "https://www.curseforge.com/api/v1/mods/1103224/files/8839186/download",
+  "cases": [
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "21.1.240",
+      "version": "1"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "21.1.240",
+      "version": "4.0.45"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "21.1.240",
+      "version": "21.1.240"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "21.1.240",
+      "version": "999"
+    },
+    {
+      "fml_matrix_result": false,
+      "maven_contains": false,
+      "spec": "[21.1.240,)",
+      "version": "1"
+    },
+    {
+      "fml_matrix_result": false,
+      "maven_contains": false,
+      "spec": "[21.1.240,)",
+      "version": "4.0.45"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "[21.1.240,)",
+      "version": "21.1.240"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "[21.1.240,)",
+      "version": "999"
+    },
+    {
+      "fml_matrix_result": false,
+      "maven_contains": false,
+      "spec": "[21.1.240]",
+      "version": "1"
+    },
+    {
+      "fml_matrix_result": false,
+      "maven_contains": false,
+      "spec": "[21.1.240]",
+      "version": "4.0.45"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "[21.1.240]",
+      "version": "21.1.240"
+    },
+    {
+      "fml_matrix_result": false,
+      "maven_contains": false,
+      "spec": "[21.1.240]",
+      "version": "999"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "1.21.1",
+      "version": "1"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "1.21.1",
+      "version": "4.0.45"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "1.21.1",
+      "version": "21.1.240"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "1.21.1",
+      "version": "999"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "10.7.19.85",
+      "version": "1"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "10.7.19.85",
+      "version": "4.0.45"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "10.7.19.85",
+      "version": "21.1.240"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "10.7.19.85",
+      "version": "999"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "19.39.0.369",
+      "version": "1"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "19.39.0.369",
+      "version": "4.0.45"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "19.39.0.369",
+      "version": "21.1.240"
+    },
+    {
+      "fml_matrix_result": true,
+      "maven_contains": true,
+      "spec": "19.39.0.369",
+      "version": "999"
+    }
+  ],
+  "fml_loader_sha256": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4",
+  "interpretation": "For these bare literals, Maven uses an unbounded restriction with a recommended version; the isolated FML language matrix accepted all four sampled versions. Bracketed controls reject lower versions. A required dependency can still be absent or fail for other reasons.",
+  "jdk_automatic_module": {
+    "name": "fml_loader",
+    "raw_version": "4.0.45"
+  },
+  "limits": [
+    "Only metadata, tooling code, and FML support matrix were run; no mod or Minecraft code executed.",
+    "Synthetic FMLLoader/VersionInfo stubs supply Minecraft 1.21.1 to the real matrix; this is not full loader discovery or a launched game.",
+    "The JDK automatic module descriptor is not proof of the descriptor or provider version in the actual launch layer; official 1.21.1 documentation describes javafml version 1.",
+    "Static membership and requirement metadata do not establish pack selection, presence, successful mod loading, semantic compatibility or runtime behavior."
+  ],
+  "maven_artifact_sha256": "91172bc294d6eab02fc9f45f4ea01fd0e418962d128cf489abea7b6957d988ee",
+  "metadata": {
+    "bare_dependency_ranges": {
+      "jei": "19.39.0.369",
+      "mekanism": "10.7.19.85",
+      "mekanismgenerators": "10.7.19.85",
+      "minecraft": "1.21.1"
+    },
+    "loader_version": "21.1.240",
+    "mod_loader": "javafml"
+  },
+  "probe_source_sha256_lf": "1ce197664c8ed96b09cdf1e992d3f2debdd4ff8ba2954bb4d9959addfd1c1a63",
+  "ranges": {
+    "1.21.1": {
+      "recommended": "1.21.1",
+      "restrictions": "[(,)]"
+    },
+    "10.7.19.85": {
+      "recommended": "10.7.19.85",
+      "restrictions": "[(,)]"
+    },
+    "19.39.0.369": {
+      "recommended": "19.39.0.369",
+      "restrictions": "[(,)]"
+    },
+    "21.1.240": {
+      "recommended": "21.1.240",
+      "restrictions": "[(,)]"
+    },
+    "[21.1.240,)": {
+      "recommended": "null",
+      "restrictions": "[[21.1.240,)]"
+    },
+    "[21.1.240]": {
+      "recommended": "null",
+      "restrictions": "[[21.1.240,21.1.240]]"
+    }
+  },
+  "record_id": "manifest:000024",
+  "schema": "eog-elements-loader-range/v1"
+}
