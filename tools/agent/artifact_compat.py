@@ -122,7 +122,7 @@ def build(rows):
                            'source_url': target['source_url'], 'declared_version': version,
                            'metadata_source': target.get('dependency_metadata_source')}})
     return sorted(results, key=lambda x:(x['source_record_id'], x['source_sha256'], x['declaring_mod_id'],
-        x['dependency_mod_id'], (x['target'] or {}).get('sha256', '')))
+        x['dependency_mod_id'], (x['target'] or {}).get('sha256', ''), (x['target'] or {}).get('record_id', '')))
 
 
 def main():

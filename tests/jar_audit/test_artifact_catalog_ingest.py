@@ -50,6 +50,13 @@ class IngestTests(unittest.TestCase):
     def test_missing_neoforge_metadata_requires_review(self):
         self.a['loader_metadata']={};self.write()
         with self.assertRaisesRegex(ValueError,'manual review'):ingest.candidate(self.root,self.receipt,self.index)
+    def test_malformed_dependency_groups_require_manual_review(self):
+        for deps in ({'1':{'21-1':{'10':[{'modId':'neoforge'}]}}}, {'fixture':['not a table']}):
+            with self.subTest(deps=deps):
+                self.a['loader_metadata'][ingest.META]['dependencies']=deps;self.write()
+                with self.assertRaisesRegex(ValueError,'dependency declaration groups'):
+                    ingest.candidate(self.root,self.receipt,self.index)
+
     def test_idempotent_merge_and_conflicting_source(self):
         row=ingest.candidate(self.root,self.receipt,self.index);out,added=ingest.merge([row],[row]);self.assertEqual(added,0);self.assertEqual(len(out),1)
         conflicting=dict(row,source_url='https://other.example/mod.jar')

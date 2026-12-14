@@ -203,6 +203,18 @@ versionRange="[21.1,)"
             result = m.inspect(self.jar)
         self.assertEqual(result['indicators']['uninspected_bulk_data'], ['mappings.tsrg'])
 
+    def test_known_broken_script_bulk_assets_are_listed_without_reading(self):
+        known=['sites/clancraft_forums/file.bin','nostalgia/assets/minecraft/sounds/music/menu/menu3.ogg']
+        for name in known:
+            info=zipfile.ZipInfo(name);info.file_size=m.MAX_METADATA+1;info.compress_size=info.file_size
+            self.assertEqual(m.validate_entries([info]),info.file_size)
+        info.filename='sites/clancraft_forums/unlisted.bin'
+        with self.assertRaisesRegex(ValueError,'safe inspection'):m.validate_entries([info])
+        self.create([(name,b'not read') for name in known])
+        with patch.object(zipfile.ZipFile,'open',side_effect=AssertionError('Bulk asset was opened')):
+            result=m.inspect(self.jar)
+        self.assertCountEqual(result['indicators']['uninspected_bulk_data'],known)
+
     def test_known_mapping_table_is_listed_without_reading(self):
         info = zipfile.ZipInfo('mappings/mappings.tiny')
         info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size

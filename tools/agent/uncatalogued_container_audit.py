@@ -1,4 +1,4 @@
-"""Audit pinned, researched wrapper candidates outside the mod-ID catalog.
+"""Audit pinned, researched candidates outside the mod-ID catalog.
 
 Only one nested JAR level is inspected; no archive is extracted or executed.
 """
@@ -22,7 +22,28 @@ PINNED = (
  ('manifest:000920','a66a3e25d4f9029eb4d9c044bba5718e0aa1b35269e7ece308f509143385150e'),
  ('reserve:000021','f653c453d12e9b6b4db0a2abbac1fd1de25753950167b9bbf5b1f695f2cafb91'),
  ('reserve:000104','082f181eac3d4b65a50a071605ca80174fea4262e1b2c0562a00c5ed05140507'),
+ ('manifest:000571','9e2b78101f08bf325589cb98ffba9d91171fdd76ba587d54bdef9d5de18080bc'),
+ ('manifest:001344','48cc7a8b4448d539aa7f4b56ae899b1484ec40ed8481af56818416726ee01193'),
+ ('manifest:001306','016810b9853ec512dd259d5054ce2354864833ef2c247eca696d2d1ae6d3149b'),
+ ('manifest:001306','1ba11be0a6db029ecb865e03d01662b490f28b358cbdf2527fbc6c62ff8b5e74'),
+ ('manifest:001306','86ac6fee5c1144ba60eab3168728e73e5843c090c9e73dddf873f7e49016b745'),
+ ('manifest:001306','ecbc5a33e12497169bf7058f282043ea03fdb4c2102734520fa05649fc9e4d6e'),
 )
+
+
+def checksum_basis(record_id, receipt, findings, sha256):
+    """Accept provider SHA-512 or the four pinned Kotlin publisher-SHA256 observations."""
+    expected512 = receipt.get('upstream_checksum')
+    if (receipt.get('upstream_checksum_algorithm') == 'sha512' and isinstance(expected512,str)
+        and len(expected512) == 128 and all(c in '0123456789abcdef' for c in expected512)):
+        return 'provider_sha512_receipt', expected512
+    source = receipt.get('checksum_source','')
+    if (record_id == 'manifest:001306' and (record_id,sha256) in PINNED
+        and isinstance(source,str) and source.startswith('https://thedarkcolour.github.io/KotlinForForge/')
+        and source.endswith('.jar.sha256') and any(sha256 in f.get('summary','')
+            and 'matches the creator Maven .sha256' in f.get('summary','') for f in findings)):
+        return 'publisher_sha256_prior_observation', None
+    raise ValueError('authenticated checksum evidence unavailable')
 
 
 def inspect_one(root, record_id, sha256, index, catalog_ids):
@@ -44,14 +65,12 @@ def inspect_one(root, record_id, sha256, index, catalog_ids):
     findings = record.get('fresh_research',{}).get('findings',[])
     if not any(f.get('field') in ('artifact_candidate','alternative_candidate') and f.get('source_url') == source and sha256 in f.get('summary','') for f in findings):
         raise ValueError('matching source-linked candidate research missing')
-    expected512 = receipt.get('upstream_checksum')
-    if receipt.get('upstream_checksum_algorithm') != 'sha512' or not isinstance(expected512,str) or len(expected512)!=128 or any(c not in '0123456789abcdef' for c in expected512):
-        raise ValueError('upstream SHA-512 receipt unavailable')
+    basis, expected512 = checksum_basis(record_id, receipt, findings, sha256)
     h256, h512 = hashlib.sha256(), hashlib.sha512()
     with jar.open('rb') as handle:
         for block in iter(lambda: handle.read(1024*1024), b''):
             h256.update(block); h512.update(block)
-    if h256.hexdigest()!=sha256 or h512.hexdigest()!=expected512:
+    if h256.hexdigest()!=sha256 or (expected512 is not None and h512.hexdigest()!=expected512):
         raise ValueError('cached bytes do not match receipt hashes')
     audit_path=ingest.under(root,ingest.CACHE/(stem+'.audit.json'),ingest.CACHE)
     audit=ingest.read_json(audit_path);artifact=audit.get('artifact',{})
@@ -60,7 +79,7 @@ def inspect_one(root, record_id, sha256, index, catalog_ids):
         ingest.under(root,artifact['path'],ingest.CACHE)!=jar):
         raise ValueError('outer audit identity mismatch')
     result=nested.inspect_parent(receipt)
-    result.update(type='candidate',outer_metadata=audit.get('loader_metadata',{}),
+    result.update(type='candidate',checksum_basis=basis,outer_metadata=audit.get('loader_metadata',{}),
                   outer_services=audit.get('indicators',{}).get('services',[]),
                   outer_class_scan=audit.get('class_scan',{}),
                   outer_audit_errors=audit.get('errors',[]),
@@ -82,7 +101,7 @@ def build(root=ROOT,pinned=PINNED):
              'pinned_candidates':len(records),'embedded_jars':sum(len(r['nested']) for r in records),
              'incomplete_candidates':sum(bool(r['scan_incomplete']) for r in records),
              'limitations':['Pinned candidates only, not all uncatalogued artifacts.',
-                'Recorded SHA-512 comparisons verify cached bytes against receipts; source authentication relies on prior provider evidence.',
+                'Cached bytes are checked against pinned SHA-256 and, where available, receipt SHA-512; source authentication relies on prior provider or publisher evidence.',
                 'One nested level only, with class-count and byte limits; deeper JARs, native code and runtime are unverified.',
                 'Observed embedded metadata does not establish loader selection, dependency closure, or pack approval.']}
     return [summary]+records

@@ -44,6 +44,15 @@ class ContainerAuditTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'audit identity'):self.inspect()
   self.receipt['source_url']='http://example.org/a.jar';self.receipt_path.write_text(json.dumps(self.receipt),encoding='utf-8')
   with self.assertRaisesRegex(ValueError,'HTTPS'):self.inspect()
+ def test_kotlin_publisher_sha256_requires_pinned_identity_and_evidence(self):
+  sha='016810b9853ec512dd259d5054ce2354864833ef2c247eca696d2d1ae6d3149b'
+  receipt={'checksum_source':'https://thedarkcolour.github.io/KotlinForForge/a.jar.sha256'}
+  findings=[{'summary':'SHA-256 '+sha+' matches the creator Maven .sha256'}]
+  self.assertEqual(m.checksum_basis('manifest:001306',receipt,findings,sha)[0],'publisher_sha256_prior_observation')
+  for rid,rec,fs,digest in [('manifest:000001',receipt,findings,sha),('manifest:001306',{'checksum_source':'https://evil.example/a.jar.sha256'},findings,sha),('manifest:001306',receipt,[],sha),('manifest:001306',receipt,findings,'0'*64)]:
+   with self.subTest(rid=rid,rec=rec),self.assertRaisesRegex(ValueError,'checksum evidence'):
+    m.checksum_basis(rid,rec,fs,digest)
+
  def test_build_is_deterministic_and_tracks_catalog_presence(self):
   (self.root/'docs/research/mod-index.jsonl').write_text(json.dumps(self.index[self.rid])+'\n',encoding='utf-8')
   catalog=self.root/'docs/research/artifact-catalog.jsonl';catalog.write_text('',encoding='utf-8')

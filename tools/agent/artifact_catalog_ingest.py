@@ -68,6 +68,9 @@ def candidate(root, receipt_file, index):
     if not mod_versions:raise ValueError('No declared mod IDs; manual packaging review needed')
     deps=meta.get('dependencies',{})
     if not isinstance(deps,dict):raise ValueError('Malformed dependency declarations')
+    if any(not isinstance(owner,str) or not isinstance(group,list) or any(not isinstance(dep,dict) for dep in group)
+           for owner,group in deps.items()):
+        raise ValueError('Malformed dependency declaration groups; manual review needed')
     result=dict(receipt)
     result.update({'dependency_metadata_source':META,'inspection_report':audit_file.relative_to(root).as_posix(),
         'inspection_schema':audit['schema'],'class_scan':audit['class_scan'],'mod_ids':list(mod_versions),
