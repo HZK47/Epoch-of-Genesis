@@ -1,0 +1,13 @@
+# Research checkpoint: culling, inventory actions and candidates
+
+Base ed71db4 on task/mod-research-index. This file belongs to the next checkpoint; use git rev-parse HEAD and git status --short to identify it.
+
+Research remains incomplete: 2,216 in-progress records, 13,888 attempts, 18,083 findings and 334 watchlist entries. The local cache audit identifies 2,076 records with 2,106 verified source-linked candidate JARs, 132 non-held records without a verified candidate in the scanned scope, and eight rights-held records. Candidates are not selected or installed solely by this research. Require ten distinct genuine negative leads before recording failure.
+
+Five excluded, unselected official candidates were acquired and audited: Configurable Extra Mob Drops 4.1, Configurable Mob Potion Effects 4.1, Tree Harvester 11.1, Biome Spawn Point 4.1 and Satisfying Buttons 2.0.0. Exact hashes, source URLs, creator terms and dependencies are in docs/research/serilum-candidates-20261214.md and docs/research/satisfying-buttons-candidate-20261214.md. The project-linked Satisfying Buttons license revision was retrieved through GitHub API after the older raw URL returned 404. Its JAR and project license labels differ; equivalence and exact-release distribution remain unresolved. Lists and holds are unchanged.
+
+A historical Entity Culling/Mekanism crash discussion has later maintainer updates describing list-capture changes and probable resolution in newer releases. The exact Entity Culling candidate has list allocation and task handoff anchors, which do not establish execution threads or runtime safety. See docs/research/entity-culling-thread-20261214.md and CW-333; repeat with python tools/agent/entity_culling_capture_probe.py --check.
+
+Historical Quark/Sophisticated inventory-action reports and warnings describe possible item loss; exact candidate screen-eligibility anchors do not establish effective configuration or runtime behavior. See docs/research/quark-sophisticated-screens-20261214.md and CW-334; repeat with python tools/agent/quark_sophisticated_probe.py --input-root C:/EoG --check.
+
+Additional source-only crop and rendering research is in docs/research/round5-crops-rendering-20261214.md. All source lists and rights holds were preserved. Index build --check, index, JAR-audit and agent suites, backlog check, and both static probes and focused tests passed; no Minecraft client or mod code was executed. Next: continue primary-source research and authorized artifact acquisition; investigate unresolved license and identity discrepancies; validate selected-version dependency and item-conservation behavior under the user's runtime constraints.

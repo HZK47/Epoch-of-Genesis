@@ -1,0 +1,7 @@
+# Satisfying Buttons: creator license revision and candidate
+
+The current [provider project](https://modrinth.com/mod/satisfying-buttons) links a historical raw gist URL that returned 404 after an account rename. The [exact linked gist revision via GitHub API](https://api.github.com/gists/42d45dd915bb19af3789d498ef13b022/192fc5295c5861a0df078a45fa677e7fa5596516) returned untruncated text under owner txnitxnichopper. Its content SHA-256 is 734cde1f0d5ccbf48ce535141cb0ffe438db125d23c399e2e1ca310b3e45ac33. It permits modpack use subject to conditions, including official-host downloads; review exact-release application and distribution independently.
+
+The official unselected 2.0.0+1.21.1-neoforge candidate was downloaded from Modrinth, provider SHA-512 verified, SHA-256 aecfcb2a1c9b17ac888ca1fc1c301fe39296bd4b766084ec520bc4783dc74447, and outer-audited within bounds. Provider project license label is LicenseRef-Tonis-MMC-License; exact candidate NeoForge metadata instead says ol1v3's MMC License. The difference is unresolved; do not assume legal equivalence or permission to redistribute.
+
+The exact candidate declares required client TxniLib [2.0.0,) and Minecraft [1.21.1,1.22). The unselected indexed TxniLib candidate declares 2.0.0+1.21.1-neoforge; verify NeoForge comparison and client behavior. The historical 1.1.2/1.1.1 world-rejoin issue is not established for 2.0.0. No excluded mod was installed or executed.
