@@ -73,12 +73,14 @@ def validate_url(value):
 
 def is_native_bundle(name):
     """Known native bundles are listed, never read, decompressed or extracted."""
-    watermedia = {
+    known_native_paths = {
         'libs/ffmpeg-linux-arm64.zip', 'libs/ffmpeg-linux.zip',
         'libs/ffmpeg-macos-arm64.zip', 'libs/ffmpeg-macos.zip',
         'libs/ffmpeg-windows.zip',
+        'META-INF/native/libysm-core.so', 'META-INF/native/libysm-core-android.so',
+        'META-INF/native/ysm-core.dll',
     }
-    return (name.startswith('natives/') and name.endswith('.zip.l4z')) or name in watermedia
+    return (name.startswith('natives/') and name.endswith('.zip.l4z')) or name in known_native_paths
 
 
 def is_uninspected_bulk_data(name):

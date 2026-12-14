@@ -123,6 +123,17 @@ versionRange="[21.1,)"
         self.assertEqual(result['class_scan']['scanned'], 1)
         self.assertEqual(result['indicators']['uninspected_native_bundles'], ['libs/ffmpeg-windows.zip'])
 
+    def test_known_ysm_native_binary_is_listed_without_reading(self):
+        info = zipfile.ZipInfo('META-INF/native/ysm-core.dll')
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'META-INF/native/unlisted.dll'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([('META-INF/native/ysm-core.dll', b'not read')])
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('Native code was opened')):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_native_bundles'], ['META-INF/native/ysm-core.dll'])
+
     def test_known_mapping_table_is_listed_without_reading(self):
         info = zipfile.ZipInfo('mappings/mappings.tiny')
         info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
