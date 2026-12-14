@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -60,6 +61,16 @@ class IngestTests(unittest.TestCase):
         self.jar.unlink()
         with self.assertRaisesRegex(ValueError,'rights review hold'):
             ingest.candidate(self.root,self.receipt,self.index,policy)
+
+    def test_default_policy_rejects_catalog_only_held_alias_before_file_access(self):
+        # The fixture root still owns the receipt path; policy paths are explicitly
+        # patched to an independent fixture instead of the real project catalog.
+        catalog=self.root/'catalog.jsonl';backlog=self.root/'backlog.jsonl'
+        catalog.write_text(json.dumps({'record_id':'excluded:000161','sha256':self.hash})+'\n',encoding='utf-8')
+        backlog.write_text('',encoding='utf-8');self.audit.unlink();self.jar.unlink()
+        with patch.object(ingest.artifact_rights,'CATALOG_PATH',catalog),patch.object(ingest.artifact_rights,'BACKLOG_PATH',backlog):
+            with self.assertRaises(ingest.artifact_rights.RightsHoldError):
+                ingest.candidate(self.root,self.receipt,self.index)
 
     def test_missing_neoforge_metadata_requires_review(self):
         self.a['loader_metadata']={};self.write()

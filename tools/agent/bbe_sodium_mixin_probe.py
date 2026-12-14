@@ -53,8 +53,11 @@ def read_archive(data):
     return z
 
 
-def bbe_targets(data):
+def bbe_targets(data, policy=None):
     """Parse only the exact JAR's declared configs and class-level targets."""
+    if len(data) > MAX_JAR: raise ValueError("archive exceeds byte cap")
+    policy = policy if policy is not None else artifact_rights.load_current_policy()
+    artifact_rights.assert_allowed({"record_id": "manifest:001194", "sha256": hashlib.sha256(data).hexdigest()}, policy)
     targets = {}
     with read_archive(data) as z:
         metadata = tomllib.loads(jar_audit.read_limited(
@@ -87,11 +90,13 @@ def bbe_targets(data):
 
 def sodium_hashes(data, version, targets, policy=None):
     """Inspect only the one declared Sodium embedded mod JAR and target members."""
+    if len(data) > MAX_JAR: raise ValueError("archive exceeds byte cap")
+    policy = policy if policy is not None else artifact_rights.load_current_policy()
+    artifact_rights.assert_allowed({"record_id": "manifest:000093", "sha256": hashlib.sha256(data).hexdigest()}, policy)
     nested_name = "META-INF/jarjar/net.caffeinemc.sodium-neoforge-" + version + "+mc1.21.1-mod.jar"
     with read_archive(data) as outer:
         nested = jar_audit.read_limited(outer, outer.getinfo(nested_name), MAX_JAR)
     nested_sha = hashlib.sha256(nested).hexdigest()
-    policy = policy if policy is not None else artifact_rights.load_policy()
     artifact_rights.assert_allowed({"record_id": "manifest:000093", "sha256": nested_sha}, policy)
     with read_archive(nested) as inner:
         names = set(inner.namelist())
@@ -122,7 +127,7 @@ def build():
         path = ROOT / ".cache/mod-research/artifacts" / (prefix + "--" + digest + ".jar")
         artifact_rights.assert_allowed({"record_id": prefix.replace("-", ":", 1), "sha256": digest}, policy)
         loaded[name] = verified_bytes(path, digest)
-    targets = bbe_targets(loaded.pop("bbe"))
+    targets = bbe_targets(loaded.pop("bbe"), policy)
     snapshots = {version: sodium_hashes(data, version, targets, policy)
                  for version, data in sorted(loaded.items())}
     return {

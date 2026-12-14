@@ -46,7 +46,7 @@ def bounded_counter(counter):
 
 
 def inspect(row, policy=None):
-    policy = policy if policy is not None else artifact_rights.load_policy()
+    policy = policy if policy is not None else artifact_rights.load_current_policy()
     artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     before = path.stat()
@@ -113,7 +113,7 @@ def inspect(row, policy=None):
 
 
 def build(rows):
-    policy = artifact_rights.load_policy(rows)
+    policy = artifact_rights.load_policy_with_backlog(rows)
     result = []
     for row in rows:
         if artifact_rights.is_held(row, policy):

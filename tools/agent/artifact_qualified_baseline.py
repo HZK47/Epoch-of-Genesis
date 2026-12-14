@@ -104,11 +104,13 @@ def build(root):
         local=json.loads((ROOT/'docs/research/artifact-rights-hold.json').read_text(encoding='utf-8'))
         external=json.loads((root/'docs/research/artifact-rights-hold.json').read_text(encoding='utf-8'))
         if local!=external:raise ValueError('Rights policies differ')
+        if artifact_rights.backlog_fingerprint(ROOT/'docs/research/artifact-acquisition-backlog.jsonl') != artifact_rights.backlog_fingerprint(root/'docs/research/artifact-acquisition-backlog.jsonl'):
+            raise ValueError('Rights backlog inputs differ')
     rows=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
     comparisons=[json.loads(x) for x in INPUT.read_text(encoding='utf-8').splitlines() if x]
     canonical=lambda path:hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     lock_sha=canonical(LOCK);baseline=json.loads(LOCK.read_text(encoding='utf-8'))['neoforge_mdk']
-    policy=artifact_rights.load_policy(rows);held=artifact_rights.held_refs(rows,policy)
+    policy=artifact_rights.load_policy_with_backlog(rows);held=artifact_rights.held_refs(rows,policy)
     coverage={'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
               'scope':'Held candidate declarations are excluded from new baseline comparisons.'}
     if comparisons!=[coverage]+artifact_baseline.build(rows,baseline,lock_sha):raise ValueError('Baseline comparison input is stale or modified')

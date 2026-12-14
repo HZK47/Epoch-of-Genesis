@@ -7,6 +7,9 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_PATH = ROOT / 'docs/research/artifact-rights-hold.json'
 BACKLOG_PATH = ROOT / 'docs/research/artifact-acquisition-backlog.jsonl'
+CATALOG_PATH = ROOT / 'docs/research/artifact-catalog.jsonl'
+MAX_CATALOG_BYTES = 64 * 1024 * 1024
+MAX_CATALOG_ROWS = 10000
 MAX_BACKLOG_BYTES = 32 * 1024 * 1024
 MAX_BACKLOG_ROWS = 10_000
 ID = re.compile(r'^(manifest|excluded|reserve):[0-9]{6}$')
@@ -85,6 +88,42 @@ def load_policy_with_backlog(catalog_rows=()):
         raise ValueError('Rights backlog unavailable or invalid: ' + str(exc)) from exc
 
 
+def load_current_policy():
+    """Include held-ID hashes in both project catalog and backlog; fail closed."""
+    try:
+        if CATALOG_PATH.stat().st_size > MAX_CATALOG_BYTES:
+            raise ValueError('catalog byte limit exceeded')
+        raw = CATALOG_PATH.read_bytes()
+        if len(raw) > MAX_CATALOG_BYTES:
+            raise ValueError('catalog byte limit exceeded')
+        rows = []
+        for line in raw.decode('utf-8-sig').splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line, object_pairs_hook=unique_pairs,
+                             parse_constant=lambda value: (_ for _ in ()).throw(ValueError('non-finite JSON number')))
+            if not isinstance(row, dict) or not isinstance(row.get('record_id'), str):
+                raise ValueError('invalid catalog candidate identity')
+            rows.append(row)
+            if len(rows) > MAX_CATALOG_ROWS:
+                raise ValueError('catalog row limit exceeded')
+        return load_policy_with_backlog(rows)
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+        raise ValueError('Rights catalog unavailable or invalid: ' + str(exc)) from exc
+
+
+def backlog_fingerprint(path):
+    """Bounded canonical hash for comparing cross-worktree backlog inputs."""
+    import hashlib
+    path = Path(path)
+    if path.stat().st_size > MAX_BACKLOG_BYTES:
+        raise ValueError('Rights backlog byte limit exceeded')
+    raw = path.read_bytes()
+    if len(raw) > MAX_BACKLOG_BYTES:
+        raise ValueError('Rights backlog byte limit exceeded')
+    return hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest()
+
+
 def is_held(row, policy):
     if not isinstance(row, dict) or not isinstance(row.get('record_id'), str):
         raise ValueError('candidate record identity is required for rights check')
@@ -106,7 +145,7 @@ def held_refs(rows, policy):
 
 def assert_named_path_allowed(value, policy=None):
     """Guard canonical cache names without opening content; row checks remain authoritative."""
-    policy = policy if policy is not None else load_policy()
+    policy = policy if policy is not None else load_policy_with_backlog()
     name = str(value).replace('\\', '/').rsplit('/', 1)[-1]
     stem = name.rsplit('.', 1)[0].lower()
     parts = stem.split('--')

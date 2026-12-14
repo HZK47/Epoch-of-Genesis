@@ -28,7 +28,7 @@ def reject_constant(value):
 
 
 def checked_path(row, cache, policy=None):
-    policy=policy if policy is not None else artifact_rights.load_policy()
+    policy=policy if policy is not None else artifact_rights.load_current_policy()
     artifact_rights.assert_allowed(row,policy)
     key=(row['record_id'],row['sha256']);path=jar_audit.local_path(row['path']);stat=path.stat()
     stamp=(stat.st_size,stat.st_mtime_ns)
@@ -65,7 +65,7 @@ def read_recipe(row,name,cache,policy=None):
 
 
 def build(overlaps,catalog):
-    policy=artifact_rights.load_policy(catalog)
+    policy=artifact_rights.load_policy_with_backlog(catalog)
     lookup={(r['record_id'],r['sha256']):r for r in catalog}
     if len(lookup)!=len(catalog):raise ValueError('Duplicate catalog identity')
     selected=[]

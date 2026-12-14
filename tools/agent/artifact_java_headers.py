@@ -47,7 +47,7 @@ def header_findings(data):
 
 
 def scan(rows, digest):
-    policy = artifact_rights.load_policy(rows)
+    policy = artifact_rights.load_policy_with_backlog(rows)
     if len(rows) > LIMITS['catalog_candidates']:
         raise ValueError('catalog candidate limit exceeded')
     totals = Counter()

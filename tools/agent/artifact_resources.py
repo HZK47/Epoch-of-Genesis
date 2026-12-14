@@ -90,7 +90,7 @@ def build(rows):
 
 
 def _build(rows, conn):
-    policy = artifact_rights.load_policy(rows)
+    policy = artifact_rights.load_policy_with_backlog(rows)
     references = []
     missing, inspected, skipped = [], [], []
     ordered = sorted(rows, key=lambda x:(x['record_id'], x['sha256']))

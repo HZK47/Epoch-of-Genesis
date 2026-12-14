@@ -49,7 +49,7 @@ def checksum_basis(record_id, receipt, findings, sha256):
 
 def inspect_one(root, record_id, sha256, index, catalog_ids, policy=None):
     """Verify a pinned receipt against cached bytes, audit and source-linked research."""
-    policy=policy if policy is not None else artifact_rights.load_policy()
+    policy=policy if policy is not None else artifact_rights.load_current_policy()
     artifact_rights.assert_allowed({'record_id':record_id,'sha256':sha256},policy)
     root = root.resolve()
     stem = record_id.replace(':','-') + '--' + sha256
@@ -100,7 +100,7 @@ def build(root=ROOT,pinned=PINNED):
     catalog_ids={(r['record_id'],r['sha256']) for r in catalog}
     if len(catalog_ids)!=len(catalog):raise ValueError('duplicate catalog identity')
     candidates=[{'record_id':rid,'sha256':sha} for rid,sha in pinned]
-    policy=artifact_rights.load_policy(catalog+candidates)
+    policy=artifact_rights.load_policy_with_backlog(catalog+candidates)
     records=[]
     for ref in candidates:
         rid,sha=ref['record_id'],ref['sha256']

@@ -35,7 +35,7 @@ def unique_pairs(pairs):
 
 
 def read_map(row, name, policy=None):
-    policy = policy if policy is not None else artifact_rights.load_policy()
+    policy = policy if policy is not None else artifact_rights.load_current_policy()
     artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     with path.open('rb') as handle:
@@ -68,7 +68,7 @@ def read_map(row, name, policy=None):
 
 
 def build(overlaps, catalog):
-    policy = artifact_rights.load_policy(catalog)
+    policy = artifact_rights.load_policy_with_backlog(catalog)
     lookup = {(r['record_id'], r['sha256']): r for r in catalog}
     if len(lookup) != len(catalog):
         raise ValueError('Duplicate catalog identity')
@@ -142,7 +142,7 @@ def main():
         catalog = [json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
         overlaps = [json.loads(x) for x in OVERLAPS.read_text(encoding='utf-8').splitlines() if x]
         rows = build(overlaps, catalog)
-        held = artifact_rights.held_refs(catalog, artifact_rights.load_policy(catalog))
+        held = artifact_rights.held_refs(catalog, artifact_rights.load_policy_with_backlog(catalog))
         rows.insert(0, {'type':'rights_hold_coverage', 'scan_incomplete':bool(held), 'rights_hold_skipped':held})
         content = ''.join(canonical(row) + '\n' for row in rows)
         if args.write:

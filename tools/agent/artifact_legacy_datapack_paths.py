@@ -50,7 +50,7 @@ def mapped(path):
 
 
 def build(rows,digest):
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     if len(rows)>LIMITS['catalog_candidates']:raise ValueError('catalog candidate limit exceeded')
     records=[];totals=Counter();budget=Counter()
     for row in sorted(rows,key=lambda r:(r['record_id'],r['sha256'],r['path'])):

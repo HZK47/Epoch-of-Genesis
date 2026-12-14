@@ -226,7 +226,7 @@ def manifest_headers(data):
 
 
 def build(rows):
-    policy = artifact_rights.load_policy(rows)
+    policy = artifact_rights.load_policy_with_backlog(rows)
     if len(rows) > MAX_CATALOG_ARTIFACTS:
         raise ValueError('catalog artifact count exceeds limit')
     result = []

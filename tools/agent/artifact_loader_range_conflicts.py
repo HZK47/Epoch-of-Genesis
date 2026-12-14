@@ -59,7 +59,7 @@ def pinned_match(expression,baseline):
 
 
 def build(rows,baseline):
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     held=artifact_rights.held_refs(rows,policy)
     rows=[row for row in rows if not artifact_rights.is_held(row,policy)]
     groups=defaultdict(list);coverage={'declarations':0,'eligible':0,'unsupported_range':0,'unsupported_side':0,'unsupported_loader':0}

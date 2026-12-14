@@ -214,6 +214,10 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
     with path.open('rb') as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             digest.update(chunk)
+    # A renamed file can match a held catalog/backlog hash even when its path does not.
+    import artifact_rights
+    policy = artifact_rights.load_current_policy()
+    artifact_rights.assert_allowed({'record_id': record_id or 'manifest:000000', 'sha256': digest.hexdigest()}, policy)
     findings, errors, counters, indicators = {}, [], Counter(), defaultdict(list)
     scanned, attempted, skipped, class_bytes, mixin_bytes, mixin_attempted = 0, 0, 0, 0, 0, 0
     with zipfile.ZipFile(path) as archive:

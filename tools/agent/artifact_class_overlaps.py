@@ -53,7 +53,7 @@ def scope_for(path):
 
 
 def build(rows, digest):
-    policy = artifact_rights.load_policy(rows)
+    policy = artifact_rights.load_policy_with_backlog(rows)
     if len(rows) > LIMITS['candidates']: raise ValueError('catalog candidate limit exceeded')
     refs = set(); paths = defaultdict(list); unavailable = []; budget = Counter()
     counts = Counter(); nested_candidates = 0; nested_count = 0

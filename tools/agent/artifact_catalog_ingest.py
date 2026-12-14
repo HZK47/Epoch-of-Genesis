@@ -40,7 +40,9 @@ def candidate(root, receipt_file, index, policy=None):
     receipt=read_json(receipt_file)
     if not isinstance(receipt,dict): raise ValueError('Receipt must be an object')
     record_id=receipt['record_id']; digest=receipt['sha256']; source=receipt['source_url']
-    if policy is None: policy=artifact_rights.load_policy([receipt])
+    # Direct callers must derive held hashes from the authoritative catalog as well as the backlog.
+    # The supplied root still controls receipt, audit and JAR lookup in under().
+    if policy is None: policy=artifact_rights.load_current_policy()
     artifact_rights.assert_allowed(receipt,policy)
     audit_file=under(root,receipt_file.with_name(receipt_file.stem+'.audit.json'),CACHE)
     audit=read_json(audit_file)
@@ -105,7 +107,7 @@ def main():
         if len(index)!=len(rows):raise ValueError('Duplicate index identity')
         existing=[json.loads(x) for x in (ROOT/CATALOG).read_text(encoding='utf-8').splitlines() if x]
         receipts=[read_json(under(ROOT,Path(x),CACHE)) for x in args.receipt]
-        policy=artifact_rights.load_policy(existing+receipts)
+        policy=artifact_rights.load_policy_with_backlog(existing+receipts)
         fresh=[candidate(ROOT,Path(x),index,policy) for x in args.receipt];combined,added=merge(existing,fresh)
         if added:
             output=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True)+'\n' for x in combined)

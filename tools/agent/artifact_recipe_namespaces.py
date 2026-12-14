@@ -113,7 +113,7 @@ def scan(row, policy, known_ids, totals):
 
 
 def build(rows):
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     if len({(r['record_id'],r['sha256']) for r in rows})!=len(rows):raise ValueError('Duplicate catalog identity')
     eligible=[r for r in rows if not artifact_rights.is_held(r,policy)]
     known_ids={'minecraft','neoforge'}

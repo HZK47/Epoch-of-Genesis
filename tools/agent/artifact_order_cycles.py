@@ -73,7 +73,7 @@ def components(nodes, adj):
     return sorted(out)
 
 def analyze(rows, digest):
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     held=artifact_rights.held_refs(rows,policy)
     total_candidates=len(rows)
     rows=[row for row in rows if not artifact_rights.is_held(row,policy)]

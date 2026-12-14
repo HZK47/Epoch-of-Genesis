@@ -33,7 +33,7 @@ MAX_DECLARATIONS = 5000
 
 
 def inspect_parent(row, policy=None):
-    policy = policy if policy is not None else artifact_rights.load_policy_with_backlog()
+    policy = policy if policy is not None else artifact_rights.load_current_policy()
     artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     before = path.stat()
@@ -142,7 +142,7 @@ def inspect_parent(row, policy=None):
 
 def find_shared(rows, policy=None):
     """Report declared shared Maven coordinates; this does not resolve loader selection."""
-    policy = policy if policy is not None else artifact_rights.load_policy_with_backlog()
+    policy = policy if policy is not None else artifact_rights.load_current_policy()
     groups = {}
     for parent in rows:
         for nested in parent['nested']:

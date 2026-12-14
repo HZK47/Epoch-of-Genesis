@@ -128,9 +128,11 @@ def build(root):
         local=json.loads((ROOT/'docs/research/artifact-rights-hold.json').read_text(encoding='utf-8'))
         external=json.loads((root/'docs/research/artifact-rights-hold.json').read_text(encoding='utf-8'))
         if local!=external:raise ValueError('Rights policies differ')
+        if artifact_rights.backlog_fingerprint(ROOT/'docs/research/artifact-acquisition-backlog.jsonl') != artifact_rights.backlog_fingerprint(root/'docs/research/artifact-acquisition-backlog.jsonl'):
+            raise ValueError('Rights backlog inputs differ')
     rows=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
     comparisons=[json.loads(x) for x in INPUT.read_text(encoding='utf-8').splitlines() if x]
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     coverage={'type':'rights_hold_coverage','rights_hold_skipped':artifact_rights.held_refs(rows,policy),'scan_incomplete':bool(artifact_rights.held_refs(rows,policy)),
               'scope':'Held candidate declarations are excluded from new comparisons.'}
     if comparisons!=[coverage]+artifact_compat.build(rows):raise ValueError('Pairwise compatibility input is stale or modified')

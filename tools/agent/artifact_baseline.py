@@ -22,7 +22,7 @@ MATRIX_LOADER_SHA256 = '8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc
 
 
 def build(rows, baseline, lock_sha256):
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     rows=[row for row in rows if not artifact_rights.is_held(row,policy)]
     versions = {'minecraft': baseline['minecraft'], 'neoforge': baseline['neoforge']}
     result = []
@@ -72,7 +72,7 @@ def main():
     group=parser.add_mutually_exclusive_group(); group.add_argument('--write',action='store_true'); group.add_argument('--check',action='store_true')
     args=parser.parse_args(); rows=[json.loads(s) for s in CATALOG.read_text(encoding='utf-8').splitlines() if s]
     raw=LOCK.read_bytes(); lock=json.loads(raw); results=build(rows,lock['neoforge_mdk'],hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest())
-    held=artifact_rights.held_refs(rows,artifact_rights.load_policy(rows))
+    held=artifact_rights.held_refs(rows,artifact_rights.load_policy_with_backlog(rows))
     coverage={'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
               'scope':'Held candidate declarations are excluded from new baseline comparisons.'}
     text=''.join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for r in [coverage]+results)

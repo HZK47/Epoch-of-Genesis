@@ -22,7 +22,7 @@ CATEGORIES=('mixin','event_hooks','registry_references','networking','world_or_c
 
 def build(rows):
     if len(rows)>MAX_CANDIDATES:raise ValueError('Candidate count exceeds limit')
-    policy=artifact_rights.load_policy(rows)
+    policy=artifact_rights.load_policy_with_backlog(rows)
     seen=set();output=[];used=0
     held=artifact_rights.held_refs(rows,policy)
     for r in sorted(rows,key=lambda x:(x['record_id'],x['sha256'])):

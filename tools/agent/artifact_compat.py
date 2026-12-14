@@ -62,7 +62,7 @@ def in_range(version, expression):
 
 
 def build(rows):
-    policy = artifact_rights.load_policy(rows)
+    policy = artifact_rights.load_policy_with_backlog(rows)
     rows = [row for row in rows if not artifact_rights.is_held(row, policy)]
     targets = {}
     for row in rows:
@@ -136,7 +136,7 @@ def main():
     args = parser.parse_args()
     with CATALOG.open(encoding='utf-8') as f:
         rows = [json.loads(line) for line in f if line.strip()]
-    held = artifact_rights.held_refs(rows, artifact_rights.load_policy(rows))
+    held = artifact_rights.held_refs(rows, artifact_rights.load_policy_with_backlog(rows))
     coverage = {'type':'rights_hold_coverage','rights_hold_skipped':held,'scan_incomplete':bool(held),
                 'scope':'Held candidate declarations are excluded from new comparisons.'}
     contents = ''.join(json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n' for row in [coverage]+build(rows))
