@@ -33,7 +33,7 @@ MAX_DECLARATIONS = 5000
 
 
 def inspect_parent(row, policy=None):
-    policy = policy if policy is not None else artifact_rights.load_policy()
+    policy = policy if policy is not None else artifact_rights.load_policy_with_backlog()
     artifact_rights.assert_allowed(row, policy)
     path = jar_audit.local_path(row['path'])
     before = path.stat()
@@ -94,6 +94,8 @@ def inspect_parent(row, policy=None):
             try:
                 raw = jar_audit.read_limited(outer, member, MAX_NESTED)
                 entry['sha256'] = hashlib.sha256(raw).hexdigest()
+                # A permitted parent can embed bytes matching a held artifact.
+                artifact_rights.assert_allowed({'record_id': row['record_id'], 'sha256': entry['sha256']}, policy)
                 with zipfile.ZipFile(io.BytesIO(raw)) as inner:
                     inner_infos = inner.infolist()
                     expanded = jar_audit.validate_entries(inner_infos)
@@ -138,11 +140,14 @@ def inspect_parent(row, policy=None):
     return result
 
 
-def find_shared(rows):
+def find_shared(rows, policy=None):
     """Report declared shared Maven coordinates; this does not resolve loader selection."""
+    policy = policy if policy is not None else artifact_rights.load_policy_with_backlog()
     groups = {}
     for parent in rows:
         for nested in parent['nested']:
+            sha = nested.get('sha256')
+            if sha and artifact_rights.is_held({'record_id':parent['record_id'],'sha256':sha}, policy): continue
             declaration = nested.get('declaration')
             if not isinstance(declaration, dict): continue
             identifier, version = declaration.get('identifier'), declaration.get('version')
@@ -169,7 +174,7 @@ def main():
     if args.write == args.check: parser.error('Specify exactly one of --write or --check')
     try:
         rows = [json.loads(line) for line in CATALOG.read_text(encoding='utf-8').splitlines() if line]
-        policy = artifact_rights.load_policy(rows)
+        policy = artifact_rights.load_policy_with_backlog(rows)
         data = []
         for row in rows:
             if artifact_rights.is_held(row, policy):
@@ -185,14 +190,23 @@ def main():
             if hasattr(value, 'isoformat'): return value.isoformat()
             raise TypeError('Unsupported metadata value')
         output = ''.join(json.dumps(x, ensure_ascii=False, sort_keys=True, default=encode_extra) + '\n' for x in data)
-        overlap_rows = [{'type':'rights_hold_coverage', 'scan_incomplete':bool(artifact_rights.held_refs(rows,policy)),
-                         'rights_hold_skipped':artifact_rights.held_refs(rows,policy),
-                         'scope':'Shared coordinate report omits held parent content; no missing overlap is ruled out.'}] + find_shared(data)
+        held_parents = artifact_rights.held_refs(rows,policy)
+        held_children = sorted([{'record_id':r['record_id'],'parent_sha256':r['parent_sha256'],'nested_path':n['path'],'nested_sha256':n['sha256']}
+                                for r in data for n in r['nested'] if n.get('sha256') and
+                                artifact_rights.is_held({'record_id':r['record_id'],'sha256':n['sha256']},policy)],
+                               key=lambda x:(x['record_id'],x['parent_sha256'],x['nested_path']))
+        coverage = {'type':'rights_hold_coverage', 'scan_incomplete':bool(held_parents or held_children),
+                    'rights_hold_skipped':held_parents,
+                    'scope':'Shared coordinate report omits held parent content; no missing overlap is ruled out.'}
+        if held_children:
+            coverage['rights_hold_nested_skipped'] = held_children
+            coverage['scope'] = 'Shared coordinate report omits held parent and embedded content; no missing overlap is ruled out.'
+        overlap_rows = [coverage] + find_shared(data, policy)
         overlap_output = ''.join(json.dumps(x, ensure_ascii=False, sort_keys=True) + '\n' for x in overlap_rows)
         if args.write:
             OUTPUT.write_text(output, encoding='utf-8', newline='\n')
             OVERLAPS.write_text(overlap_output, encoding='utf-8', newline='\n')
-            print('Wrote',len(data),'parents,',sum(len(x['nested']) for x in data),'embedded JARs and',len(find_shared(data)),'shared coordinates')
+            print('Wrote',len(data),'parents,',sum(len(x['nested']) for x in data),'embedded JARs and',len(find_shared(data, policy)),'shared coordinates')
         elif (not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != output or
               not OVERLAPS.exists() or OVERLAPS.read_text(encoding='utf-8') != overlap_output):
             print('Nested inventory or overlap report differs from catalog/cache',file=sys.stderr); return 1

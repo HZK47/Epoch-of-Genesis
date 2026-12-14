@@ -1,0 +1,25 @@
+{
+  "artifact_sha256": "1bf3e11a1aea4cb4ab024d2fd43261d02565c304a705c6a379e7ebfa4c2d277e",
+  "artifact_url": "https://api.modrinth.com/maven/maven/modrinth/SOw6jD6x/fxjzpAbL/SOw6jD6x-fxjzpAbL.jar",
+  "class_path": "de/srendi/advancedperipherals/common/util/inventory/ChemicalUtil.class",
+  "class_sha256": "d6b61485b1261e8aa3273025501be93fbbf5713ad93880db758122667fc4a3bb",
+  "collision_content_sha256": "b519df1302d30a6d5bb863281c30d16b7f0a32adc1d2ff9f0a2d30ef5c352a36",
+  "collision_paths": [
+    "assets/advancedperipherals/lang/en_US.json",
+    "assets/advancedperipherals/lang/en_us.json"
+  ],
+  "flags": {
+    "execute_then_extraction_after_insertion": true,
+    "insertion_after_simulated_extraction": true,
+    "simulate_then_extraction": true
+  },
+  "limitations": [
+    "Targeted static disassembly only; no mod or game code was run.",
+    "The exception applies only to these two byte-identical language files in this pinned candidate; it does not establish how every loader or filesystem handles their names.",
+    "The standard full-archive audit still rejects this archive; no catalog promotion or general collision allowance is implied.",
+    "The observed operation order is a bytecode clue, not proof of branch reachability, atomic transfer, handler correctness, selected artifacts, or runtime conservation."
+  ],
+  "method": "moveChemical",
+  "record_id": "manifest:000060",
+  "schema": "eog-ap-chemical-bytecode/v1"
+}

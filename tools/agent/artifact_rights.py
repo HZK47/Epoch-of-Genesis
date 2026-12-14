@@ -6,6 +6,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_PATH = ROOT / 'docs/research/artifact-rights-hold.json'
+BACKLOG_PATH = ROOT / 'docs/research/artifact-acquisition-backlog.jsonl'
+MAX_BACKLOG_BYTES = 32 * 1024 * 1024
+MAX_BACKLOG_ROWS = 10_000
 ID = re.compile(r'^(manifest|excluded|reserve):[0-9]{6}$')
 SHA = re.compile(r'^[0-9a-f]{64}$')
 
@@ -51,6 +54,35 @@ def load_policy(catalog_rows=()):
         return {'record_ids': ids, 'sha256': frozenset(hashes), 'reason': obj['reason']}
     except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
         raise ValueError('Rights-hold policy unavailable or invalid: ' + str(exc)) from exc
+
+
+def load_policy_with_backlog(catalog_rows=()):
+    """Include held IDs in the acquisition backlog when deriving hash aliases.
+
+    Backlog rows are inputs to the policy only; callers must not treat them as
+    catalogued candidates or open their artifacts. Missing or malformed backlog
+    data fails closed, including a missing digest for a held ID.
+    """
+    try:
+        if BACKLOG_PATH.stat().st_size > MAX_BACKLOG_BYTES:
+            raise ValueError('backlog byte limit exceeded')
+        raw = BACKLOG_PATH.read_bytes()
+        if len(raw) > MAX_BACKLOG_BYTES:
+            raise ValueError('backlog byte limit exceeded')
+        backlog = []
+        for line in raw.decode('utf-8-sig').splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line, object_pairs_hook=unique_pairs,
+                             parse_constant=lambda value: (_ for _ in ()).throw(ValueError('non-finite JSON number')))
+            if not isinstance(row, dict) or not isinstance(row.get('record_id'), str):
+                raise ValueError('invalid backlog candidate identity')
+            backlog.append(row)
+            if len(backlog) > MAX_BACKLOG_ROWS:
+                raise ValueError('backlog row limit exceeded')
+        return load_policy(list(catalog_rows) + backlog)
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+        raise ValueError('Rights backlog unavailable or invalid: ' + str(exc)) from exc
 
 
 def is_held(row, policy):

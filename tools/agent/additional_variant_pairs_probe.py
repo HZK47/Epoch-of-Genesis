@@ -38,6 +38,7 @@ def scan_bootstrap(jar,rid,sha,policy):
             manifest=jar_audit.read_limited(z,z.getinfo('META-INF/MANIFEST.MF'),256*1024).decode('utf-8-sig')
             service=jar_audit.read_limited(z,z.getinfo('META-INF/services/net.neoforged.neoforgespi.locating.IModFileCandidateLocator'),256*1024).decode('utf-8-sig')
             nested=jar_audit.read_limited(z,z.getinfo('META-INF/lightload/lightload-game.jar'),8*1024*1024)
+            artifact_rights.assert_allowed({'record_id':rid,'sha256':hashlib.sha256(nested).hexdigest()},policy)
             with zipfile.ZipFile(io.BytesIO(nested)) as inner:
                 inner_infos=inner.infolist();jar_audit.validate_entries(inner_infos)
                 meta=tomllib.loads(jar_audit.read_limited(inner,inner.getinfo('META-INF/neoforge.mods.toml'),256*1024).decode('utf-8-sig'))

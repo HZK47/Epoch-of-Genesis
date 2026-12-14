@@ -15,6 +15,7 @@ import tomllib
 import zipfile
 
 import artifact_mixin_targets
+import artifact_rights
 import jar_audit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,12 +85,14 @@ def bbe_targets(data):
     return {key: sorted(value) for key, value in sorted(targets.items())}
 
 
-def sodium_hashes(data, version, targets):
+def sodium_hashes(data, version, targets, policy=None):
     """Inspect only the one declared Sodium embedded mod JAR and target members."""
     nested_name = "META-INF/jarjar/net.caffeinemc.sodium-neoforge-" + version + "+mc1.21.1-mod.jar"
     with read_archive(data) as outer:
         nested = jar_audit.read_limited(outer, outer.getinfo(nested_name), MAX_JAR)
     nested_sha = hashlib.sha256(nested).hexdigest()
+    policy = policy if policy is not None else artifact_rights.load_policy()
+    artifact_rights.assert_allowed({"record_id": "manifest:000093", "sha256": nested_sha}, policy)
     with read_archive(nested) as inner:
         names = set(inner.namelist())
         result = {}
@@ -109,12 +112,18 @@ def compare(left, right):
 
 
 def build():
+    rows = []
+    for filename in ("artifact-catalog.jsonl", "artifact-acquisition-backlog.jsonl"):
+        with (ROOT / "docs/research" / filename).open(encoding="utf-8") as stream:
+            rows.extend(json.loads(line) for line in stream if line.strip())
+    policy = artifact_rights.load_policy(rows)
     loaded = {}
     for name, (prefix, digest) in ARTIFACTS.items():
         path = ROOT / ".cache/mod-research/artifacts" / (prefix + "--" + digest + ".jar")
+        artifact_rights.assert_allowed({"record_id": prefix.replace("-", ":", 1), "sha256": digest}, policy)
         loaded[name] = verified_bytes(path, digest)
     targets = bbe_targets(loaded.pop("bbe"))
-    snapshots = {version: sodium_hashes(data, version, targets)
+    snapshots = {version: sodium_hashes(data, version, targets, policy)
                  for version, data in sorted(loaded.items())}
     return {
         "schema": "eog-bbe-sodium-mixin-target-classes/v1",

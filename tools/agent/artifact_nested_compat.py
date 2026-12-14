@@ -35,7 +35,7 @@ def classify(kind, version, expression):
 
 
 def build(catalog, inventory):
-    policy=artifact_rights.load_policy(catalog)
+    policy=artifact_rights.load_policy_with_backlog(catalog)
     parent={(r['record_id'],r['sha256']):r for r in catalog}
     if len(parent)!=len(catalog): raise ValueError('Duplicate parent catalog identity')
     nodes=[]
@@ -51,8 +51,12 @@ def build(catalog, inventory):
         seen.add(key);src=parent[key]
         if artifact_rights.is_held(src,policy): continue
         for nested in inv['nested']:
+            sha=nested.get('sha256')
+            if not sha: continue
+            # Old inventory files may contain metadata collected before a hold.
+            if artifact_rights.is_held({'record_id':src['record_id'],'sha256':sha},policy): continue
             meta=nested.get('metadata',{}).get(META)
-            if not isinstance(meta,dict) or not nested.get('sha256'): continue
+            if not isinstance(meta,dict): continue
             mods={m['modId']:m.get('version') for m in meta.get('mods',[]) if isinstance(m,dict) and isinstance(m.get('modId'),str)}
             deps=meta.get('dependencies',{})
             if not isinstance(deps,dict): continue
@@ -85,9 +89,16 @@ def main():
     try:
         catalog=[json.loads(x) for x in CATALOG.read_text(encoding='utf-8').splitlines() if x]
         inv=[json.loads(x) for x in INVENTORY.read_text(encoding='utf-8').splitlines() if x]
-        held=artifact_rights.held_refs(catalog,artifact_rights.load_policy(catalog))
-        rows=[{'type':'rights_hold_coverage','scan_incomplete':bool(held),'rights_hold_skipped':held,
-               'scope':'Held outer and nested candidate declarations are excluded from this comparison.'}]+build(catalog,inv)
+        policy=artifact_rights.load_policy_with_backlog(catalog)
+        held=artifact_rights.held_refs(catalog,policy)
+        held_nested=sorted([{'record_id':r['record_id'],'parent_sha256':r['parent_sha256'],'nested_path':n['path'],'nested_sha256':n['sha256']}
+                            for r in inv for n in r['nested'] if n.get('sha256') and
+                            artifact_rights.is_held({'record_id':r['record_id'],'sha256':n['sha256']},policy)],
+                           key=lambda x:(x['record_id'],x['parent_sha256'],x['nested_path']))
+        coverage={'type':'rights_hold_coverage','scan_incomplete':bool(held or held_nested),'rights_hold_skipped':held,
+                  'scope':'Held outer and nested candidate declarations are excluded from this comparison.'}
+        if held_nested: coverage['rights_hold_nested_skipped']=held_nested
+        rows=[coverage]+build(catalog,inv)
         output=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for x in rows)
         if args.write:OUTPUT.write_text(output,encoding='utf-8',newline='\n');print('Wrote nested compatibility comparisons')
         elif not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8').replace('\r\n','\n')!=output:print('Nested compatibility report is missing or stale.',file=sys.stderr);return 1

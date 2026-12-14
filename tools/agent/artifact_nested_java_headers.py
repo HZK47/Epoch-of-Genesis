@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[2]
 CATALOG=ROOT/'docs/research/artifact-catalog.jsonl'
 OUTPUT=ROOT/'docs/research/artifact-nested-java-headers.jsonl'
 LIMITS={'catalog_bytes':32*1024*1024,'candidates':10000,'archive_bytes_total':8*1024*1024*1024,
-        'outer_entries_total':2000000,'nested_archives_total':10000,
+        'outer_entries_total':2100000,'nested_archives_total':10000,
         'nested_archives_per_parent':nested_limits.MAX_MEMBERS,
         'nested_bytes_per_file':nested_limits.MAX_NESTED,'nested_bytes_per_parent':nested_limits.MAX_PARENT_NESTED,
         'nested_bytes_total':1024*1024*1024,'inner_entries_per_archive':nested_limits.MAX_INNER_ENTRIES,
@@ -77,7 +77,7 @@ def validate_inner(infos,parent_sha,nested_path,digest):
 
 
 def scan(rows,digest):
- policy=artifact_rights.load_policy(rows)
+ policy=artifact_rights.load_policy_with_backlog(rows)
  if len(rows)>LIMITS['candidates']:raise ValueError('candidate count limit exceeded')
  budget=Counter();totals=Counter();records=[];identities=set()
  for row in sorted(rows,key=lambda x:(x['record_id'],x['sha256'],x['path'])):
@@ -116,6 +116,7 @@ def scan(rows,digest):
       versions=Counter();issues=Counter()
       try:
        raw=jar_audit.read_limited(archive,member,LIMITS['nested_bytes_per_file']);item['sha256']=hashlib.sha256(raw).hexdigest()
+       artifact_rights.assert_allowed({'record_id':row['record_id'],'sha256':item['sha256']},policy)
        with zipfile.ZipFile(io.BytesIO(raw)) as inner:
         inner_infos=inner.infolist();expanded,bulk,duplicates=validate_inner(inner_infos,row['sha256'],member.filename,item['sha256'])
         item['uninspected_bulk_members']=bulk;item['duplicate_directories_ignored']=duplicates
