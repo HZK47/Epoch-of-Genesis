@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LIMIT = 128 * 1024 * 1024
-LIMIT = 192 * 1024 * 1024
+LIMIT = 320 * 1024 * 1024
 
 
 def https_url(url):
@@ -112,7 +112,7 @@ def fetch(spec, root=ROOT, opener=None, max_bytes=DEFAULT_LIMIT, timeout=20, dea
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True, help='Project-local JSON file with exact identity, URL and verified SHA-256')
-    parser.add_argument('--max-bytes',type=int,default=DEFAULT_LIMIT, help='Explicit byte limit; default 128 MiB, maximum 192 MiB')
+    parser.add_argument('--max-bytes',type=int,default=DEFAULT_LIMIT, help='Explicit byte limit; default 128 MiB, maximum 320 MiB')
     args=parser.parse_args(); source=Path(args.input).resolve()
     if not source.is_relative_to(ROOT) or not source.is_file(): parser.error('Input must be a project-local JSON file')
     try:

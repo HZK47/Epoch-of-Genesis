@@ -81,6 +81,11 @@ def is_native_bundle(name):
     return (name.startswith('natives/') and name.endswith('.zip.l4z')) or name in watermedia
 
 
+def is_uninspected_bulk_data(name):
+    """List known bulk mapping and music data without reading or extracting it."""
+    return name == 'mappings/mappings.tiny' or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
+
+
 def validate_entries(infos):
     if len(infos) > MAX_ENTRIES:
         raise ValueError('Archive has too many entries')
@@ -107,7 +112,7 @@ def validate_entries(infos):
             raise ValueError('Archive exceeds total expanded-size limit')
         if info.file_size > MAX_METADATA and not (name.endswith('.class') or name.endswith('.jar') or
                                                    name.startswith(('assets/', 'data/')) or
-                                                   is_native_bundle(name)):
+                                                   is_native_bundle(name) or is_uninspected_bulk_data(name)):
             raise ValueError('Archive member exceeds safe inspection limit')
         if info.file_size > 1024 * 1024 and info.file_size > max(1, info.compress_size) * MAX_RATIO:
             raise ValueError('Archive entry exceeds expansion-ratio limit')
@@ -213,6 +218,8 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
                 indicators['nested_archives'].append(name)
             if is_native_bundle(name):
                 indicators['uninspected_native_bundles'].append(name)
+            if is_uninspected_bulk_data(name):
+                indicators['uninspected_bulk_data'].append(name)
             if name.startswith('assets/'):
                 counters['asset_files'] += 1
             if name.startswith('data/'):
@@ -261,7 +268,7 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
             'Bytecode categories are bounded lexical constant-pool clues; references need not be reachable or incompatible.',
             'Only bounded sets of class files and mixin configurations are inspected; nested archives are not traversed.',
             'Resource counts are archive entries, not a complete runtime registry.',
-            'Listed native bundles are not read, decompressed, or inspected.',
+            'Listed native bundles and bulk mapping or music data are not read, decompressed, or inspected.',
             'Repeated exact META-INF/LICENSE.txt or META-INF/NOTICE.txt paths are reported but not read; ZIP readers may handle duplicates differently.',
         ],
     }

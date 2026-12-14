@@ -41,6 +41,12 @@ class NestedAuditTests(unittest.TestCase):
         self.assertTrue(result['scan_incomplete'])
         self.assertEqual(result['outer_uninspected_native_bundles'], ['libs/ffmpeg-windows.zip'])
 
+    def test_outer_mapping_table_marks_scan_incomplete(self):
+        row = self.row(archive([('mappings/mappings.tiny', b'not read')]))
+        result = audit.inspect_parent(row)
+        self.assertTrue(result['scan_incomplete'])
+        self.assertEqual(result['outer_uninspected_bulk_data'], ['mappings/mappings.tiny'])
+
     def test_nested_metadata_digest_and_declaration(self):
         nested = archive([('META-INF/neoforge.mods.toml',b'[[mods]]\nmodId="nested"\nversion="1.0"\n')])
         declaration = {'jars':[{'path':'META-INF/jarjar/nested.jar','identifier':{'group':'example','artifact':'nested'},'version':{'range':'[1,)', 'artifactVersion':'1.0'}}]}
