@@ -1,0 +1,27 @@
+{
+  "candidates": {
+    "manifest:000003": "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875",
+    "manifest:000576": "46e66d47204a5e4d68e146b23920255d6958a22b10371f7365716b427c75d290"
+  },
+  "class_sha256": {
+    "com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.The_Leviathan.Dimensional_Rift_Entity": "3e38396046cae7e8110226a0aaba76d7cd8b2fada3f948ecb0b50de7e09bd78b",
+    "net.acetheeldritchking.cataclysm_spellbooks.compat.FTBChunksCompat": "d792e4646e4865f1f286ad2c260c057b03f656392e642715f66fbc37217a6a79",
+    "net.acetheeldritchking.cataclysm_spellbooks.compat.FTBChunksCompatImpl": "96eab49ca14e2937cb33adeba522ef6c7d6b3fe35a7a184561ad0a10e549e48e",
+    "net.acetheeldritchking.cataclysm_spellbooks.events.ServerEvents": "da50f14844025aadac81e5fe27ab1f129334f22db0cd3c8eae3645e140a594dd"
+  },
+  "flags": {
+    "ftb_disabled_wrapper_returns_true": true,
+    "ftb_enabled_wrapper_uses_chunk_at_supplied_position": true,
+    "rift_tick_passes_radius_15_on_each_axis": true,
+    "single_direct_grief_hook_precedes_offset_loop_and_block_writes": true,
+    "spell_marked_rift_handler_checks_rift_position_and_owner": true
+  },
+  "limits": [
+    "Exact unselected candidate static bytecode only; no game, loader or mod code executed.",
+    "The hook and event handler may not run or be last; other listeners or protection layers can change the result.",
+    "Block eligibility, random checks, claim permissions, gamerule, entity owner and effective runtime configurations remain unverified.",
+    "A center-position permission check does not establish that out-of-claim blocks were modified, or that a protection breach occurs.",
+    "The true-return path when FTB Chunks is absent is an event/gamerule interaction lead, not proof that a specific server overrides its rules."
+  ],
+  "schema": "eog-cataclysm-rift-claim/v1"
+}

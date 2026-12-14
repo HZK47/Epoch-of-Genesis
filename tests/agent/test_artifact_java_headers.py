@@ -59,6 +59,15 @@ class HeaderTests(unittest.TestCase):
         self.assertTrue(r['scan_incomplete'])
         with patch.dict(m.LIMITS,{'archive_bytes_total':1}):r=m.scan([row],'fixture')[1]
         self.assertIn('aggregate archive',r['archive_error'])
+    def test_zip_entry_budget_rejects_archive_before_header_reads(self):
+        row=self.make([('A.class',header(65)),('B.class',header(65))])
+        with patch.dict(m.LIMITS,{'zip_entries_total':1}), patch.object(zipfile.ZipFile,'open',side_effect=AssertionError('header should not be read')):
+            summary,item=m.scan([row],'fixture')
+        self.assertIn('aggregate ZIP entry limit',item['archive_error'])
+        self.assertEqual(item['headers_attempted'],0)
+        self.assertEqual(summary['totals']['archive_errors'],1)
+        self.assertTrue(summary['scan_incomplete'])
+
     def test_catalog_size_guard_runs_before_read(self):
         catalog=self.base/'catalog.jsonl';catalog.write_bytes(b'{}\n')
         with patch.object(m,'CATALOG',catalog),patch.dict(m.LIMITS,{'catalog_bytes':1}),patch.object(sys,'argv',['test']):

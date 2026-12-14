@@ -23,7 +23,7 @@ OUTPUT = ROOT / 'docs/research/artifact-java-headers.jsonl'
 JAVA_MAJOR = 65  # Java SE 21
 LIMITS = {'catalog_bytes': 32 * 1024 * 1024, 'catalog_candidates': 10000,
           'archive_bytes_total': 8 * 1024 * 1024 * 1024,
-          'zip_entries_total': 2000000, 'classes_per_candidate': 20000,
+          'zip_entries_total': 2200000, 'classes_per_candidate': 20000,
           'class_headers_total': 500000, 'class_member_bytes': jar_audit.MAX_CLASS,
           'examples_per_candidate': 30}
 VERSIONED = re.compile(r'^META-INF/versions/([1-9][0-9]*)/(.+\.class)$')

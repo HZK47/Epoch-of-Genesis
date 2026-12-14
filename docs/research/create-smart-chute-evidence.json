@@ -1,0 +1,17 @@
+{
+  "artifact_sha256": "192c7b0be13f523dcec9a7a2393bbc2614c3c9bd3edb1f7720a97bcd4f0b87a7",
+  "class_sha256": "18f2572c420411079639199360763135a60cdeb3a91df71edc39188263a98c7e",
+  "flags": {
+    "calls_parent_clear_before_emptying_filter": true
+  },
+  "limitations": [
+    "Static inspection of one unselected development candidate; no game, loader or mod code executed.",
+    "A parent clear call and filter clear do not prove item conservation, event order or runtime behavior.",
+    "The train relocation report involves a different source revision and loader; this probe does not assess that bug.",
+    "Manifest source hash is candidate metadata, not independently verified source-to-binary equivalence."
+  ],
+  "manifest_git_hash": "ac0c444d9828da3453ae8cc65338e8de063286fb",
+  "record_id": "manifest:000148",
+  "schema": "eog-create-smart-chute/v1",
+  "version": "6.0.10-280"
+}
