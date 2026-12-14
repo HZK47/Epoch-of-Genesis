@@ -1,0 +1,54 @@
+{
+  "scope": "Isolated Gson 2.10.1 TypeAdapter.read probe against raw archive entries and static inspection of unmodified 1.21.1 client bytecode; not a game or NeoForge runtime test.",
+  "artifact_entries": [
+    {
+      "record_id": "manifest:000430",
+      "artifact": ".cache/mod-research/artifacts/manifest-000430--d2f1ccf69ee9938cd89dc7d9b6cda2bdf0494f6bcd3112657516c40457300b7b.jar",
+      "artifact_sha256": "d2f1ccf69ee9938cd89dc7d9b6cda2bdf0494f6bcd3112657516c40457300b7b",
+      "entry": "data/cornexpansion/recipe/farm_and_charm/cutting_board_assembly/buttery_polenta.json"
+    },
+    {
+      "record_id": "manifest:000498",
+      "artifact": ".cache/mod-research/artifacts/manifest-000498--d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c.jar",
+      "artifact_sha256": "d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c",
+      "entry": "data/pamhc2foodextended/recipe/cookedtofabbititem_campfire.json"
+    },
+    {
+      "record_id": "manifest:000498",
+      "artifact": ".cache/mod-research/artifacts/manifest-000498--d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c.jar",
+      "artifact_sha256": "d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c",
+      "entry": "data/pamhc2foodextended/recipe/cookedtofabbititem_forge.json"
+    },
+    {
+      "record_id": "manifest:000498",
+      "artifact": ".cache/mod-research/artifacts/manifest-000498--d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c.jar",
+      "artifact_sha256": "d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c",
+      "entry": "data/pamhc2foodextended/recipe/cookedtofabbititem_smoker.json"
+    },
+    {
+      "record_id": "manifest:001378",
+      "artifact": ".cache/mod-research/artifacts/manifest-001378--8a0aaee82b287c22abf4a7ea79e88fdbbe717418a0fbd8e44d4bd86146db9a1a.jar",
+      "artifact_sha256": "8a0aaee82b287c22abf4a7ea79e88fdbbe717418a0fbd8e44d4bd86146db9a1a",
+      "entry": "data/minecraft/tags/worldgen/configured_structure_features/on_ocean_explorer_maps.json"
+    }
+  ],
+  "gson_path": ".tools\\gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.10.1\\b3add478d4382b78ea20b1671390a858002feb6c\\gson-2.10.1.jar",
+  "gson_sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+  "client_path": ".tools\\gradle\\caches\\neoformruntime\\artifacts\\minecraft_1.21.1_client.jar",
+  "client_sha256": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "mappings_path": ".tools\\gradle\\caches\\neoformruntime\\artifacts\\minecraft_1.21.1_client_mappings.txt",
+  "mappings_sha256": "140c47931cccc8fc9e4c22d7603e2d714d1a953a146f51ea7397d95c955536ec",
+  "probe_source": "tools/agent/GsonRecipeProbe.java",
+  "probe_source_sha256": "0f07e0c6ef0394486a58db11607b771f7d1f1d8b7f3c31af644e5de7be3d464b",
+  "compile_command": "javac -cp .tools\\gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.10.1\\b3add478d4382b78ea20b1671390a858002feb6c\\gson-2.10.1.jar .tmp\\research-batches\\GsonRecipeProbe.java",
+  "probe_command": "java -cp .tmp/research-batches;.tools/gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar GsonRecipeProbe .cache/mod-research/artifacts/manifest-000430--d2f1ccf69ee9938cd89dc7d9b6cda2bdf0494f6bcd3112657516c40457300b7b.jar!data/cornexpansion/recipe/farm_and_charm/cutting_board_assembly/buttery_polenta.json .cache/mod-research/artifacts/manifest-000498--d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c.jar!data/pamhc2foodextended/recipe/cookedtofabbititem_campfire.json .cache/mod-research/artifacts/manifest-000498--d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c.jar!data/pamhc2foodextended/recipe/cookedtofabbititem_forge.json .cache/mod-research/artifacts/manifest-000498--d61dda7d00ab69bfaef45854df01ab6cfd64243d7f9a5ae870c89dd954247a8c.jar!data/pamhc2foodextended/recipe/cookedtofabbititem_smoker.json .cache/mod-research/artifacts/manifest-001378--8a0aaee82b287c22abf4a7ea79e88fdbbe717418a0fbd8e44d4bd86146db9a1a.jar!data/minecraft/tags/worldgen/configured_structure_features/on_ocean_explorer_maps.json",
+  "bytecode_commands": [
+    "javap -c -p -classpath .tools\\gradle\\caches\\neoformruntime\\artifacts\\minecraft_1.21.1_client.jar aye",
+    "javap -c -p -classpath .tools\\gradle\\caches\\neoformruntime\\artifacts\\minecraft_1.21.1_client.jar aui"
+  ],
+  "bytecode_observation": "Official mappings map aye to GsonHelper and aui to SimpleJsonResourceReloadListener. aui scan calls aye.a(Gson,Reader,Class); that overload passes false to aye.b, whose nullable helper creates a JsonReader, sets lenient to false, calls Gson.getAdapter(Class).read(JsonReader), and returns without an explicit END_DOCUMENT check. NeoForge patches/mixins and precedence not inspected.",
+  "probe_stdout": "data/cornexpansion/recipe/farm_and_charm/cutting_board_assembly/buttery_polenta.json lenient=false readError=EOFException:End of input at line 1 column 1 path $\ndata/cornexpansion/recipe/farm_and_charm/cutting_board_assembly/buttery_polenta.json lenient=true readError=EOFException:End of input at line 1 column 1 path $\ndata/pamhc2foodextended/recipe/cookedtofabbititem_campfire.json lenient=false element={\"type\":\"minecraft:campfire_cooking\",\"ingredient\":{\"item\":\"pamhc2foodextended:rawtofabbititem\"},\"result\":{\"id\":\"pamhc2foodextended:cookedtofabbititem\"}}\nremainingError=MalformedJsonException:Use JsonReader.setLenient(true) to accept malformed JSON at line 9 column 5 path $\ndata/pamhc2foodextended/recipe/cookedtofabbititem_campfire.json lenient=true element={\"type\":\"minecraft:campfire_cooking\",\"ingredient\":{\"item\":\"pamhc2foodextended:rawtofabbititem\"},\"result\":{\"id\":\"pamhc2foodextended:cookedtofabbititem\"}}\nremainingError=MalformedJsonException:Unexpected value at line 9 column 5 path $\ndata/pamhc2foodextended/recipe/cookedtofabbititem_forge.json lenient=false element={\"type\":\"minecraft:smelting\",\"ingredient\":{\"item\":\"pamhc2foodextended:rawtofabbititem\"},\"result\":{\"id\":\"pamhc2foodextended:cookedtofabbititem\"}}\nremainingError=MalformedJsonException:Use JsonReader.setLenient(true) to accept malformed JSON at line 9 column 5 path $\ndata/pamhc2foodextended/recipe/cookedtofabbititem_forge.json lenient=true element={\"type\":\"minecraft:smelting\",\"ingredient\":{\"item\":\"pamhc2foodextended:rawtofabbititem\"},\"result\":{\"id\":\"pamhc2foodextended:cookedtofabbititem\"}}\nremainingError=MalformedJsonException:Unexpected value at line 9 column 5 path $\ndata/pamhc2foodextended/recipe/cookedtofabbititem_smoker.json lenient=false element={\"type\":\"minecraft:smoking\",\"ingredient\":{\"item\":\"pamhc2foodextended:rawtofabbititem\"},\"result\":{\"id\":\"pamhc2foodextended:cookedtofabbititem\"}}\nremainingError=MalformedJsonException:Use JsonReader.setLenient(true) to accept malformed JSON at line 9 column 5 path $\ndata/pamhc2foodextended/recipe/cookedtofabbititem_smoker.json lenient=true element={\"type\":\"minecraft:smoking\",\"ingredient\":{\"item\":\"pamhc2foodextended:rawtofabbititem\"},\"result\":{\"id\":\"pamhc2foodextended:cookedtofabbititem\"}}\nremainingError=MalformedJsonException:Unexpected value at line 9 column 5 path $\ndata/minecraft/tags/worldgen/configured_structure_features/on_ocean_explorer_maps.json lenient=false readError=MalformedJsonException:Use JsonReader.setLenient(true) to accept malformed JSON at line 3 column 6 path $.replace\ndata/minecraft/tags/worldgen/configured_structure_features/on_ocean_explorer_maps.json lenient=true element={\"replace\":false,\"values\":[]}\nremaining=END_DOCUMENT\n",
+  "reproduce_command": "python tools/agent/reproduce_gson_probe.py",
+  "notes": "Original commands below record the observed temporary-path invocation. The reproducibility wrapper uses the same source bytes with bounded subprocesses and verifies all pinned input hashes.",
+  "probe_source_sha256_lf": "69800f4ced3b116155199dfb3ef68c6c8438356ba7a8e3b6253fafcd00bada34"
+}

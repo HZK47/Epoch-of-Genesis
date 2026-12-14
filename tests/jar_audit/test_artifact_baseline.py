@@ -41,6 +41,19 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual('outside_baseline_range',unknown['status'])
         self.assertIsNone(unknown['loader_fallback_version'])
 
+    def test_chemistry_and_computercraft_candidates_diverge_on_pinned_loader(self):
+        baseline={'minecraft':'1.21.1','neoforge':'21.1.268'}
+        chemistry=self.fixture({'modId':'neoforge','type':'required','versionRange':'[21.1.200,21.1.248]'})
+        computer=self.fixture({'modId':'neoforge','type':'required','versionRange':'[21.1.265,21.2)'})
+        chemistry_result=mod.build([chemistry],baseline,'x')[0]
+        computer_result=mod.build([computer],baseline,'x')[0]
+        self.assertEqual('outside_baseline_range',chemistry_result['status'])
+        self.assertFalse(chemistry_result['loader_fallback_match'])
+        self.assertEqual('within_baseline_range',computer_result['status'])
+        self.assertFalse(mod.in_range('21.1.248','[21.1.265,21.2)'))
+        self.assertFalse(mod.in_range('21.1.265','[21.1.200,21.1.248]'))
+        self.assertFalse(mod.in_range('21.0.166','[21.1.265,21.2)'))
+
     def test_unrecognized_versions_and_loader_do_not_assert_compatibility(self):
         row=self.fixture({'modId':'neoforge','versionRange':'21.1.216'})
         baseline={'minecraft':'1.21.1','neoforge':'21.1.268'}
