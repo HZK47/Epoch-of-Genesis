@@ -1,0 +1,19 @@
+{
+  "candidates": [
+    {
+      "class": "de.melanx.simplebackups.BackupThread$1",
+      "class_sha256": "0ae39f180690c67a64d2dec598c2a9aa850059a6d2a324e73610c1469466fcab",
+      "record_id": "manifest:000720",
+      "sha256": "0c322781b3c559f7d2c62ac87eb9d7ce459f3f3b5ab771a8794d009b42c729ec"
+    },
+    {
+      "class": "com.github.elenterius.spatialdb.SpatialDBManager",
+      "class_sha256": "3712da68b49b4a4df08aa4ac806738c2da0b3d79f25f30bbcc447694cc879717",
+      "record_id": "manifest:000574",
+      "sha256": "22b43944ded8bf13fed902e4a3cca6c2bd50bc3c175648ba2899444a4440e81a"
+    }
+  ],
+  "limits": "Static disassembly of two unselected candidates, not a runtime backup or restore test; rights policy checked before reading; no mod code executed.",
+  "result": "backup visitFile skips a path ending biomancy.spatial.db; Biomancy openDB resolves and opens that filename in overworld data storage; Biomancy overworld save handling submits a database backup task",
+  "schema": "eog-simple-backups-biomancy-static/v1"
+}

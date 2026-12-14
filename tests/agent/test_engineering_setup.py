@@ -28,6 +28,12 @@ class EngineeringSetupTests(unittest.TestCase):
                 p=self.root/base/name/'SKILL.md'
                 p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text(text,encoding='utf8',newline='\n')
+        records=[]
+        for name in setup.SKILLS:
+            path='skills/'+name+'/SKILL.md'
+            digest=hashlib.sha256((self.root/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+            records.append({'name':name,'path':path,'sha256_lf':digest})
+        self.write_json('.engineering/skills-lock.json',{'schema':'eog-skills-lock/v1','local_skills':records})
         for name,(model,effort,readonly) in setup.AGENTS.items():
             tools='Read, Glob, Grep' if readonly else 'Read, Glob, Grep, Edit, Write'
             text=('---\nname: '+name+'\ndescription: Fixture role.\ntools: '+tools+
@@ -144,6 +150,8 @@ class EngineeringSetupTests(unittest.TestCase):
             records.append({'name':name,'path':path,'sha256_lf':digest})
         reference=self.root/'skills/eog-context/REFERENCE.md'
         reference.write_bytes(b'original\r\n')
+        for base in ('.agents/skills','.claude/skills'):
+            (self.root/base/'eog-context/REFERENCE.md').write_bytes(reference.read_bytes())
         records[0]['supporting_files']=[{'path':'skills/eog-context/REFERENCE.md',
             'sha256_lf':hashlib.sha256(b'original\n').hexdigest()}]
         lock={'schema':'eog-skills-lock/v1','local_skills':records}
@@ -154,6 +162,31 @@ class EngineeringSetupTests(unittest.TestCase):
         records[0]['supporting_files'][0]['path']='skills/eog-context/../../outside'
         self.write_json('.engineering/skills-lock.json',lock)
         with self.assertRaises(ValueError):setup.validate(self.root)
+
+    def test_missing_lock_and_extra_discovered_skill_are_rejected(self):
+        setup.apply_local(self.root)
+        lock=self.root/'.engineering/skills-lock.json'
+        saved=lock.read_bytes()
+        lock.unlink()
+        with self.assertRaisesRegex(ValueError,'lock is missing'):setup.validate(self.root)
+        lock.write_bytes(saved)
+        extra=self.root/'.claude/skills/unexpected/SKILL.md'
+        extra.parent.mkdir(parents=True)
+        extra.write_text('---\nname: unexpected\ndescription: Extra.\n---\n',encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'skill inventory differs'):setup.validate(self.root)
+
+    def test_supporting_skill_mirror_drift_is_rejected(self):
+        setup.apply_local(self.root)
+        paths=[self.root/base/'eog-context/REFERENCE.md' for base in ('skills','.agents/skills','.claude/skills')]
+        for path in paths:path.write_bytes(b'correct\n')
+        lockpath=self.root/'.engineering/skills-lock.json'
+        lock=json.loads(lockpath.read_text(encoding='utf8'))
+        lock['local_skills'][0]['supporting_files']=[{'path':'skills/eog-context/REFERENCE.md',
+            'sha256_lf':hashlib.sha256(b'correct\n').hexdigest()}]
+        self.write_json('.engineering/skills-lock.json',lock)
+        self.assertEqual(setup.validate(self.root)['status'],'PASS')
+        paths[-1].write_bytes(b'stale\n')
+        with self.assertRaisesRegex(ValueError,'support mirror differs'):setup.validate(self.root)
 
     def test_context_path_symlink_is_refused_without_modifying_settings(self):
         path=self.root/'.claude/settings.local.json'

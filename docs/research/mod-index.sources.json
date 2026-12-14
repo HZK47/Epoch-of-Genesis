@@ -92,7 +92,7 @@
     "matching_policy": "Case-sensitive literal whole-name text match; only names unique by exact and casefold comparison and containing at least five alphanumeric characters are eligible."
   },
   "research_overlay": {
-    "attempt_count": 7485,
+    "attempt_count": 8143,
     "by_research_list": {
       "excluded": {
         "attempt_count": 1554,
@@ -107,8 +107,8 @@
         }
       },
       "manifest": {
-        "attempt_count": 5241,
-        "finding_count": 8396,
+        "attempt_count": 5899,
+        "finding_count": 9054,
         "records": 1378,
         "status_counts": {
           "blocked": 0,
@@ -131,11 +131,11 @@
         }
       }
     },
-    "finding_count": 11568,
+    "finding_count": 12226,
     "interpretation": "New source-cited observations remain scoped claims; researched does not mean exhaustive. Failed requires ten distinct definitive negative leads and no success.",
     "path": "docs/research/research-findings.jsonl",
     "records_with_research": 2216,
-    "sha256_lf_canonical": "ded1a166ecec615ee66516053debc9c661a8df7cbb41faefa215d9cf516c4f0e",
+    "sha256_lf_canonical": "1c6a3b69d72690df45d04cab56df769b9d5ce0043214520de45049075600c21d",
     "status_counts_including_pending": {
       "blocked": 0,
       "failed": 0,

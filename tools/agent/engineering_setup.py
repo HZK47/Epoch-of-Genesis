@@ -161,7 +161,7 @@ def apply_local(root=ROOT):
 
 def validate_lock(root):
     path=safe_path(root,'.engineering/skills-lock.json')
-    if not path.exists():return False
+    if not path.exists():raise ValueError('Skill lock is missing')
     lock=read_object(path,'Skill lock')
     rows=lock.get('local_skills')
     if lock.get('schema')!='eog-skills-lock/v1' or not isinstance(rows,list):
@@ -194,6 +194,11 @@ def validate_lock(root):
                 raise ValueError('Locked skill support is missing or oversized')
             actual=hashlib.sha256(support.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
             if actual!=expected_support:raise ValueError('Skill support digest differs')
+            relative=Path(rel).relative_to('skills')
+            for base in ('.agents/skills','.claude/skills'):
+                mirror=safe_path(root,Path(base)/relative)
+                if not mirror.is_file() or mirror.read_bytes()!=support.read_bytes():
+                    raise ValueError('Skill support mirror differs from canonical source')
             support_seen.add(rel)
         seen.add(name)
     if seen!=set(SKILLS):raise ValueError('Skill lock inventory differs')
@@ -229,6 +234,10 @@ def validate(root=ROOT, require_local=True):
     if not canonical.is_dir():raise ValueError('Canonical skills are missing')
     names={p.name for p in canonical.glob('eog-*') if p.is_dir()}
     if names!=set(SKILLS):raise ValueError('Canonical skill inventory differs')
+    for base in ('.agents/skills','.claude/skills'):
+        discovery=safe_path(root,base)
+        actual={p.parent.name for p in discovery.glob('*/SKILL.md')}
+        if actual!=set(SKILLS):raise ValueError('Discovered project skill inventory differs')
     for name in SKILLS:
         source=safe_path(root,Path('skills')/name/'SKILL.md')
         fields=frontmatter(source,'Skill')

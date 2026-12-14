@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": [
+    "3bb8ff7096c87920ecda1bc9d81a3ca5df6e7830b9dcfe1836be4e205ea02049",
+    "10f84e7f2d1bc7b655d8398d8c2e7146c4929c3ad2c97408f940ca86c1bf898c",
+    "04aae75bfd61b46bde2a5cb17b29b776ae12517314925600cb2add4c2e54759f"
+  ],
+  "class_name": "me.desht.modularrouters.block.ModularRouterBlock",
+  "class_sha256": "23b4ac07224d18bc11d3b95e3fa2c028279f69477eedec07c20a8c17bba73690",
+  "flags": {
+    "flag_captured_by_callback": true,
+    "true_flag_skips_direct_buffer_drop": true
+  },
+  "limits": [
+    "Unselected candidate JARs only; no game or mod execution.",
+    "The flag actually supplied during Sable movement and whole-system item conservation are unverified.",
+    "Equal class hashes do not imply identical JARs or source ancestry."
+  ],
+  "record_id": "manifest:000139",
+  "schema": "eog-router-moving/v1",
+  "version": "13.2.7"
+}
