@@ -1,0 +1,9 @@
+# Tool Belt item-acceptance evidence
+
+The creator 1.21.1 branch commit `b2eed6942212f511a400f585a418d8279b8a90b6` declares Tool Belt 2.2.10. Its ConfigData source checks whitelist before blacklist and defaults to allowing nonstackable items. Its belt slot source calls that acceptance check. Source links are in `docs/research/inspections/toolbelt-pinned-config-20261214.jsonl`; source branch/version labels alone do not establish binary provenance.
+
+The separately downloaded official CurseForge file 8309722 candidate has SHA-256 `918b35093dfaf8033115acd8dacd8978e325dcba36355f8d1a938ee92d5ab4ff`, computed from one official transfer and matched on a second. A third-party listing's SHA-1 also matched; this is not a publisher-authenticated SHA-256. After checking current rights policy and rehashing the candidate, reproduce static bytecode inspection from an activated project shell:
+
+    python tools/agent/run_bounded.py --seconds 30 -- javap -c -p -classpath .cache/mod-research/artifacts/manifest-000402--918b35093dfaf8033115acd8dacd8978e325dcba36355f8d1a938ee92d5ab4ff.jar dev.gigaherz.toolbelt.ConfigData dev.gigaherz.toolbelt.common.BeltSlot
+
+Inspect `isItemStackAllowed` and `mayPlace`. The exact candidate contains the corresponding order and slot call, but that does not demonstrate every insertion path or that a blacklist prevents the reported issue. For an authorized future disposable-world test, verify exact selected Tool Belt and Minecraft versions and configuration, blacklist/whitelist precedence, already-stored bundles, all insertion paths, bundle inventory counts and saves across client/server and reconnects. Do not change owner settings or assume a mitigation is effective without that test. See CW-191 and creator issue https://github.com/gigaherz/ToolBelt/issues/178. No game was launched.

@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "classes_scanned": 19,
+      "constant_pool_signal_class_counts": {
+        "forge": 9,
+        "kotlin": 19,
+        "loader": 7,
+        "neoforge": 5
+      },
+      "manifest": "Manifest-Version: 1.0\r\nFMLModType: LIBRARY\r\nImplementation-Version: 5.13.0\r\n\r\n",
+      "path": "META-INF/jarjar/thedarkcolour.kfflang-5.13.0.jar",
+      "sha256": "50437e4a4f83b2723e46adcfa1beb99a67207bf053099a728376886b40365d80",
+      "zip_entries": 29
+    },
+    {
+      "classes_scanned": 46,
+      "constant_pool_signal_class_counts": {
+        "forge": 7,
+        "kotlin": 46,
+        "minecraft": 20,
+        "neoforge": 5
+      },
+      "manifest": "Manifest-Version: 1.0\r\nFMLModType: GAMELIBRARY\r\n\r\n",
+      "path": "META-INF/jarjar/thedarkcolour.kfflib-5.13.0.jar",
+      "sha256": "446936d38f43d4ef9e35630a9430e537ba1a4f5d352f6148dc8f1a232aae2276",
+      "zip_entries": 66
+    },
+    {
+      "classes_scanned": 2,
+      "constant_pool_signal_class_counts": {
+        "forge": 1,
+        "kotlin": 2,
+        "neoforge": 1
+      },
+      "manifest": "Manifest-Version: 1.0\r\n\r\n",
+      "neoforge_metadata": {
+        "dependencies": {
+          "kotlinforforge": [
+            {
+              "mandatory": true,
+              "modId": "minecraft",
+              "ordering": "NONE",
+              "side": "BOTH",
+              "type": "required",
+              "versionRange": "[1.20.6,1.21.9)"
+            }
+          ]
+        },
+        "license": "LGPL",
+        "loaderVersion": "[5,)",
+        "modLoader": "kotlinforforge",
+        "modproperties": {
+          "kotlinforforge": {
+            "catalogueImageIcon": "kotlinforforge_icon.png"
+          }
+        },
+        "mods": [
+          {
+            "authors": "thedarkcolour",
+            "credits": "thedarkcolour and his \"minions\"",
+            "description": "Makes Kotlin forge-friendly\n",
+            "displayName": "Kotlin For Forge",
+            "logoFile": "kotlinforforge_icon.png",
+            "modId": "kotlinforforge",
+            "version": "5.13.0"
+          }
+        ]
+      },
+      "path": "META-INF/jarjar/thedarkcolour.kffmod-5.13.0.jar",
+      "sha256": "8b92f4926d7015d47ed7a0ac15551ee18b82e7866b8f5998d7bb2bafe97809c2",
+      "zip_entries": 15
+    }
+  ],
+  "declared_nested_count": 11,
+  "outer_entries": 15,
+  "outer_has_neoforge_metadata": false,
+  "outer_manifest": "Manifest-Version: 1.0\r\nFMLModType: LIBRARY\r\n\r\n",
+  "outer_sha256": "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de",
+  "record_id": "manifest:001306",
+  "schema": "eog-kff-combined-static/v1",
+  "scope": "Only the exact unselected outer wrapper and three creator components are inspected. Eight other nested libraries, loader behavior, selection and runtime remain unverified.",
+  "source_url": "https://api.modrinth.com/maven/maven/modrinth/ordsPcFz/9ZlVvei8/ordsPcFz-9ZlVvei8.jar"
+}
