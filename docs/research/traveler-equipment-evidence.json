@@ -1,0 +1,21 @@
+{
+  "artifact_sha256": "33aaf272a8227b42d32d7ff8cceaf96cef1ea74381507f3ff484a8276d66c299",
+  "class_sha256": {
+    "com.tiviacz.travelersbackpack.TravelersBackpack": "3d4ac28f36616dd025e0d0a08facb2b984d35e05c450d58fc3771d1d259fcefd",
+    "com.tiviacz.travelersbackpack.capability.AttachmentUtils": "1e4afabb182996d7b329e9c5696fbd45d66a1632f2deecf6f9c039f4df118ee0"
+  },
+  "flags": {
+    "both_optional_gates_use_shared_back_slot_config": true,
+    "curios_matching_lookup_precedes_accessories_fallback": true,
+    "integration_checks_server_spec_loaded": true,
+    "internal_attachment_path_when_integration_disabled": true
+  },
+  "limits": [
+    "Static bytecode of one unselected candidate; no game or mod code executed.",
+    "Actual mod discovery, configuration, mirrored inventories, equipment persistence and runtime interactions remain unverified.",
+    "Lookup order does not establish data loss, duplication, or conflicts."
+  ],
+  "record_id": "manifest:000982",
+  "schema": "eog-traveler-equipment/v1",
+  "version": "1.21.1-10.1.42"
+}
