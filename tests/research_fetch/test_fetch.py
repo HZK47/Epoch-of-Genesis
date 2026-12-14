@@ -1,7 +1,9 @@
-import hashlib, importlib.util, io, json, tempfile, unittest, zipfile
+import hashlib, importlib.util, io, json, tempfile, unittest, zipfile, sys
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'tools/agent'))
 spec=importlib.util.spec_from_file_location('research_fetch',ROOT/'tools/agent/research_fetch.py')
 fetch=importlib.util.module_from_spec(spec); spec.loader.exec_module(fetch)
 
@@ -17,6 +19,8 @@ class FetchTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(dir=ROOT/'.tmp'); self.root=Path(self.tmp.name)
         (self.root/'docs/research').mkdir(parents=True)
         (self.root/'docs/research/mod-index.jsonl').write_text(json.dumps({'record_id':'manifest:000001','name':'Example'})+'\n',encoding='utf-8')
+        (self.root/'docs/research/artifact-catalog.jsonl').write_text('',encoding='utf-8')
+        (self.root/'docs/research/artifact-acquisition-backlog.jsonl').write_text('',encoding='utf-8')
         data=io.BytesIO()
         with zipfile.ZipFile(data,'w') as z: z.writestr('META-INF/neoforge.mods.toml','modLoader="javafml"')
         self.data=data.getvalue(); self.digest=hashlib.sha256(self.data).hexdigest()
@@ -28,6 +32,38 @@ class FetchTests(unittest.TestCase):
         path=self.root/result['path']; self.assertEqual(path.read_bytes(),self.data)
         second=fetch.fetch(self.row,root=self.root,opener=opener); self.assertTrue(second['reused']); self.assertEqual(opener.calls,1)
         self.assertEqual(json.loads(path.with_suffix('.json').read_text(encoding='utf-8'))['record_id'],'manifest:000001')
+    def test_rights_held_id_or_hash_is_rejected_before_network_or_cache(self):
+        policy={'record_ids':frozenset({'manifest:000001'}),'sha256':frozenset(),'reason':'fixture'}
+        opener=Opener(self.data)
+        with patch.object(fetch.artifact_rights,'load_policy',return_value=policy):
+            with self.assertRaisesRegex(ValueError,'rights review hold'):
+                fetch.fetch(self.row,root=self.root,opener=opener)
+        self.assertEqual(opener.calls,0)
+        self.assertFalse((self.root/'.cache').exists())
+        policy={'record_ids':frozenset(),'sha256':frozenset({self.digest}),'reason':'fixture'}
+        with patch.object(fetch.artifact_rights,'load_policy',return_value=policy):
+            with self.assertRaisesRegex(ValueError,'rights review hold'):
+                fetch.fetch(self.row,root=self.root,opener=opener)
+        self.assertEqual(opener.calls,0)
+        self.assertFalse((self.root/'.cache').exists())
+
+    def test_same_hash_alias_from_held_catalog_entry_is_blocked(self):
+        held={'record_id':'manifest:000180','sha256':self.digest}
+        (self.root/'docs/research/artifact-catalog.jsonl').write_text(json.dumps(held)+'\n',encoding='utf-8')
+        opener=Opener(self.data)
+        with self.assertRaisesRegex(ValueError,'rights review hold'):
+            fetch.fetch(self.row,root=self.root,opener=opener)
+        self.assertEqual(opener.calls,0)
+        self.assertFalse((self.root/'.cache').exists())
+
+    def test_missing_rights_context_fails_before_network(self):
+        (self.root/'docs/research/artifact-catalog.jsonl').unlink()
+        opener=Opener(self.data)
+        with self.assertRaises(OSError):
+            fetch.fetch(self.row,root=self.root,opener=opener)
+        self.assertEqual(opener.calls,0)
+        self.assertFalse((self.root/'.cache').exists())
+
     def test_hash_mismatch_removes_partial(self):
         bad=dict(self.row,sha256='0'*64)
         with self.assertRaisesRegex(ValueError,'SHA-256 mismatch'): fetch.fetch(bad,root=self.root,opener=Opener(self.data))

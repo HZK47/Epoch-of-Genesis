@@ -4,6 +4,7 @@ import argparse, hashlib, json, os, re, tempfile, time, urllib.request, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+import artifact_rights
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LIMIT = 128 * 1024 * 1024
@@ -32,6 +33,12 @@ def check_spec(spec, root):
         record = next((r for r in map(json.loads, f) if r['record_id'] == spec['record_id']), None)
     if record is None or record['name'] != spec['name']:
         raise ValueError('Identity does not match current index')
+    known=[]
+    for name in ('artifact-catalog.jsonl','artifact-acquisition-backlog.jsonl'):
+        with (root/'docs/research'/name).open(encoding='utf-8') as handle:
+            known.extend(json.loads(line) for line in handle if line.strip())
+    policy=artifact_rights.load_policy(known+[spec])
+    artifact_rights.assert_allowed(spec,policy)
 
 
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
