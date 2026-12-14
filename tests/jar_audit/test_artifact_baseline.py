@@ -17,12 +17,29 @@ class BaselineTests(unittest.TestCase):
         return {'record_id':'manifest:000001','sha256':'a'*64,'source_url':'https://example.org/test.jar',
                 'dependency_metadata_source':metadata,'declared_dependencies':{'test':[dep]}}
 
-    def test_exclusive_upper_bound_flags_project_target(self):
+    def test_exclusive_upper_bound_uses_verified_loader_fallback(self):
         row=self.fixture({'modId':'minecraft','type':'required','versionRange':'[1.21,1.21.1)'})
         result=mod.build([row],{'minecraft':'1.21.1','neoforge':'21.1.268'},'b'*64)
-        self.assertEqual('outside_baseline_range',result[0]['status'])
+        self.assertEqual('within_loader_fallback_range',result[0]['status'])
+        self.assertFalse(result[0]['direct_baseline_match'])
+        self.assertEqual('1.21',result[0]['loader_fallback_version'])
+        self.assertTrue(result[0]['loader_fallback_applied'])
         self.assertEqual('1.21.1',result[0]['baseline_version'])
         self.assertEqual('BOTH',result[0]['declared_side'])
+
+    def test_fallback_is_scoped_and_preserves_incompatible_semantics(self):
+        baseline={'minecraft':'1.21.1','neoforge':'21.1.268'}
+        row=self.fixture({'modId':'minecraft','type':'required','versionRange':'[1.20,1.21)'})
+        self.assertEqual('outside_baseline_range',mod.build([row],baseline,'x')[0]['status'])
+        row=self.fixture({'modId':'minecraft','type':'incompatible','versionRange':'[1.21,1.21.1)'})
+        self.assertEqual('declared_incompatible_via_loader_fallback',mod.build([row],baseline,'x')[0]['status'])
+        row=self.fixture({'modId':'neoforge','type':'required','versionRange':'[21.0,21.1)'})
+        self.assertEqual('within_loader_fallback_range',mod.build([row],baseline,'x')[0]['status'])
+        row=self.fixture({'modId':'minecraft','type':'required','versionRange':'[1.21,1.21.1)'})
+        different={'minecraft':'1.21.1','neoforge':'21.1.267'}
+        unknown=mod.build([row],different,'x')[0]
+        self.assertEqual('outside_baseline_range',unknown['status'])
+        self.assertIsNone(unknown['loader_fallback_version'])
 
     def test_unrecognized_versions_and_loader_do_not_assert_compatibility(self):
         row=self.fixture({'modId':'neoforge','versionRange':'21.1.216'})
@@ -37,7 +54,7 @@ class BaselineTests(unittest.TestCase):
         report=[json.loads(x) for x in mod.OUTPUT.read_text(encoding='utf-8').splitlines()]
         self.assertEqual(mod.build(rows,baseline,hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()),report)
         jei=[x for x in report if x['source_record_id']=='manifest:001303' and x['dependency_mod_id']=='minecraft']
-        self.assertEqual(1,len(jei)); self.assertEqual('outside_baseline_range',jei[0]['status'])
+        self.assertEqual(1,len(jei)); self.assertEqual('within_loader_fallback_range',jei[0]['status'])
 
 
 if __name__=='__main__': unittest.main()

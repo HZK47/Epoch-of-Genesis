@@ -12,6 +12,13 @@ CATALOG = ROOT / 'docs/research/artifact-catalog.jsonl'
 LOCK = ROOT / 'tools/toolchain/lock.json'
 OUTPUT = ROOT / 'docs/research/artifact-baseline-compatibility.jsonl'
 
+# Official NeoForge 21.1.268 metadata depends on FML loader 4.0.45. Its
+# checksum-verified VersionSupportMatrix bytecode retries these core-mod
+# versions on Minecraft 1.21.1. This is a scoped static model, not a game run.
+PINNED_MATRIX = {'minecraft': '1.21', 'neoforge': '21.0.166'}
+MATRIX_SOURCE = 'https://github.com/neoforged/FancyModLoader/blob/44982c69cddbb01b27318dfcac0b3c707b3e94a9/loader/src/main/java/net/neoforged/fml/loading/VersionSupportMatrix.java'
+MATRIX_LOADER_SHA256 = '8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4'
+
 
 def build(rows, baseline, lock_sha256):
     versions = {'minecraft': baseline['minecraft'], 'neoforge': baseline['neoforge']}
@@ -23,7 +30,14 @@ def build(rows, baseline, lock_sha256):
                 if name not in versions:
                     continue
                 kind = str(dep.get('type', 'required')).lower()
-                matched = in_range(versions[name], dep.get('versionRange'))
+                direct_match = in_range(versions[name], dep.get('versionRange'))
+                matrix_modeled = (baseline['minecraft'] == '1.21.1' and baseline['neoforge'] == '21.1.268'
+                                  and source.get('dependency_metadata_source') == NEOFORGE_METADATA)
+                fallback_version = PINNED_MATRIX[name] if matrix_modeled else None
+                fallback_match = (in_range(fallback_version, dep.get('versionRange'))
+                                  if direct_match is False and fallback_version is not None else None)
+                fallback_applied = direct_match is False and fallback_match is True
+                matched = True if fallback_applied else direct_match
                 if source.get('dependency_metadata_source') != NEOFORGE_METADATA:
                     status = 'loader_scope_unknown'
                 elif kind not in ('required','optional','incompatible','discouraged'):
@@ -31,18 +45,22 @@ def build(rows, baseline, lock_sha256):
                 elif matched is None:
                     status = 'range_unknown'
                 elif kind in ('required','optional'):
-                    status = 'within_baseline_range' if matched else 'outside_baseline_range'
+                    status = ('within_loader_fallback_range' if fallback_applied else 'within_baseline_range') if matched else 'outside_baseline_range'
                 elif kind == 'incompatible':
-                    status = 'declared_incompatible_with_baseline' if matched else 'range_does_not_apply'
+                    status = ('declared_incompatible_via_loader_fallback' if fallback_applied else 'declared_incompatible_with_baseline') if matched else 'range_does_not_apply'
                 else:
-                    status = 'discouraged_with_baseline' if matched else 'range_does_not_apply'
+                    status = ('discouraged_via_loader_fallback' if fallback_applied else 'discouraged_with_baseline') if matched else 'range_does_not_apply'
                 result.append({'source_record_id':source['record_id'], 'source_sha256':source['sha256'],
                     'source_url':source['source_url'], 'source_metadata':source.get('dependency_metadata_source'),
                     'declaring_mod_id':declaring, 'dependency_mod_id':name, 'dependency_type':kind,
                     'declared_range':dep.get('versionRange'), 'declared_side':dep.get('side','BOTH'),
                     'declared_reason':dep.get('reason'), 'baseline_version':versions[name],
                     'baseline_source':'tools/toolchain/lock.json', 'baseline_source_sha256':lock_sha256,
-                    'status':status, 'scope':'Static candidate declaration against pinned development baseline only; artifact identity, side applicability, final pack selection and runtime remain unverified.'})
+                    'direct_baseline_match':direct_match, 'loader_fallback_version':fallback_version,
+                    'loader_fallback_match':fallback_match, 'loader_fallback_applied':fallback_applied,
+                    'loader_matrix_source':MATRIX_SOURCE if matrix_modeled else None,
+                    'loader_matrix_jar_sha256':MATRIX_LOADER_SHA256 if matrix_modeled else None,
+                    'status':status, 'scope':'Static limited range model against the pinned baseline; FML fallback is modeled only for the exact verified baseline. Loader execution, side applicability, selection and runtime remain unverified.'})
     return sorted(result,key=lambda x:(x['source_record_id'],x['source_sha256'],x['declaring_mod_id'],x['dependency_mod_id']))
 
 
