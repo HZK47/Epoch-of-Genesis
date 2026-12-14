@@ -72,8 +72,13 @@ def validate_url(value):
 
 
 def is_native_bundle(name):
-    """A narrowly identified native bundle is listed, never read or extracted."""
-    return name.startswith('natives/') and name.endswith('.zip.l4z')
+    """Known native bundles are listed, never read, decompressed or extracted."""
+    watermedia = {
+        'libs/ffmpeg-linux-arm64.zip', 'libs/ffmpeg-linux.zip',
+        'libs/ffmpeg-macos-arm64.zip', 'libs/ffmpeg-macos.zip',
+        'libs/ffmpeg-windows.zip',
+    }
+    return (name.startswith('natives/') and name.endswith('.zip.l4z')) or name in watermedia
 
 
 def validate_entries(infos):
@@ -256,7 +261,7 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
             'Bytecode categories are bounded lexical constant-pool clues; references need not be reachable or incompatible.',
             'Only bounded sets of class files and mixin configurations are inspected; nested archives are not traversed.',
             'Resource counts are archive entries, not a complete runtime registry.',
-            'Listed native .zip.l4z bundles are not read, decompressed, or inspected.',
+            'Listed native bundles are not read, decompressed, or inspected.',
             'Repeated exact META-INF/LICENSE.txt or META-INF/NOTICE.txt paths are reported but not read; ZIP readers may handle duplicates differently.',
         ],
     }

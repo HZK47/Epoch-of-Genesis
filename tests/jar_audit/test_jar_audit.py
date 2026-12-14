@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import warnings
 import zipfile
 
@@ -102,6 +103,25 @@ versionRange="[21.1,)"
         self.create([('natives/library/package.zip.l4z', b'not read')])
         result = m.inspect(self.jar)
         self.assertEqual(result['indicators']['uninspected_native_bundles'], ['natives/library/package.zip.l4z'])
+
+    def test_known_ffmpeg_bundles_are_listed_without_reading(self):
+        info = zipfile.ZipInfo('libs/ffmpeg-windows.zip')
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        info.filename = 'libs/ffmpeg-unknown.zip'
+        with self.assertRaisesRegex(ValueError, 'safe inspection'): m.validate_entries([info])
+        self.create([('libs/ffmpeg-windows.zip', b'not a ZIP and never read'),
+                     ('good.class', fake_class('java/lang/Object'))])
+        original_open = zipfile.ZipFile.open
+        def guarded_open(archive, member, *args, **kwargs):
+            name = member.filename if isinstance(member, zipfile.ZipInfo) else member
+            if name == 'libs/ffmpeg-windows.zip':
+                raise AssertionError('Native bundle was opened')
+            return original_open(archive, member, *args, **kwargs)
+        with patch.object(zipfile.ZipFile, 'open', new=guarded_open):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['class_scan']['scanned'], 1)
+        self.assertEqual(result['indicators']['uninspected_native_bundles'], ['libs/ffmpeg-windows.zip'])
 
     def test_malformed_class_is_reported_not_executed(self):
         self.create([('META-INF/mods.toml', b'not valid = [toml'), ('Bad.class', b'not a class')])

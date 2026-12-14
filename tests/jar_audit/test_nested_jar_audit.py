@@ -35,6 +35,12 @@ class NestedAuditTests(unittest.TestCase):
         return {'record_id':'test:1','name':'Fixture','path':str(self.path),
                 'sha256':hashlib.sha256(content).hexdigest(),'source_url':'https://example.org/a.jar'}
 
+    def test_outer_native_bundle_is_visible_and_marks_scan_incomplete(self):
+        row = self.row(archive([('libs/ffmpeg-windows.zip', b'not read')]))
+        result = audit.inspect_parent(row)
+        self.assertTrue(result['scan_incomplete'])
+        self.assertEqual(result['outer_uninspected_native_bundles'], ['libs/ffmpeg-windows.zip'])
+
     def test_nested_metadata_digest_and_declaration(self):
         nested = archive([('META-INF/neoforge.mods.toml',b'[[mods]]\nmodId="nested"\nversion="1.0"\n')])
         declaration = {'jars':[{'path':'META-INF/jarjar/nested.jar','identifier':{'group':'example','artifact':'nested'},'version':{'range':'[1,)', 'artifactVersion':'1.0'}}]}

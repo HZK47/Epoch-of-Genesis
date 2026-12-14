@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-LIMIT = 128 * 1024 * 1024
+DEFAULT_LIMIT = 128 * 1024 * 1024
+LIMIT = 192 * 1024 * 1024
 
 
 def https_url(url):
@@ -49,7 +50,7 @@ def sha_file(path):
     return digest.hexdigest()
 
 
-def fetch(spec, root=ROOT, opener=None, max_bytes=LIMIT, timeout=20, deadline_seconds=120):
+def fetch(spec, root=ROOT, opener=None, max_bytes=DEFAULT_LIMIT, timeout=20, deadline_seconds=120):
     root = root.resolve(); check_spec(spec, root)
     if not 1 <= max_bytes <= LIMIT or not 1 <= timeout <= 30 or not 1 <= deadline_seconds <= 180:
         raise ValueError('Invalid size or time limit')
@@ -111,7 +112,7 @@ def fetch(spec, root=ROOT, opener=None, max_bytes=LIMIT, timeout=20, deadline_se
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True, help='Project-local JSON file with exact identity, URL and verified SHA-256')
-    parser.add_argument('--max-bytes',type=int,default=LIMIT)
+    parser.add_argument('--max-bytes',type=int,default=DEFAULT_LIMIT, help='Explicit byte limit; default 128 MiB, maximum 192 MiB')
     args=parser.parse_args(); source=Path(args.input).resolve()
     if not source.is_relative_to(ROOT) or not source.is_file(): parser.error('Input must be a project-local JSON file')
     try:

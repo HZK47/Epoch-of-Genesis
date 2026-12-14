@@ -46,6 +46,10 @@ def inspect_parent(row):
         infos = outer.infolist()
         jar_audit.validate_entries(infos)
         result['duplicate_documentation_entries'] = jar_audit.duplicate_documentation(infos)
+        native = sorted(i.filename for i in infos if not i.is_dir() and jar_audit.is_native_bundle(i.filename))
+        if native:
+            result['outer_uninspected_native_bundles'] = native
+            result['scan_incomplete'] = True
         files = {x.filename: x for x in infos}
         declarations = {}
         declaration_path = 'META-INF/jarjar/metadata.json'
