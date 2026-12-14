@@ -1,0 +1,17 @@
+# Ender IO / Mekanism: metadata identity and connection behavior
+
+The exact unselected Mekanism 10.7.19.85 candidate (SHA-256 `004dbc9f3106f4d192aeaa1ee1190dd16ec9ca8059ed3d093b80034f4c574f43`, [creator-linked JAR](https://modmaven.dev/mekanism/Mekanism/1.21.1-10.7.19.85/Mekanism-1.21.1-10.7.19.85.jar)) declares `enderio_conduits_modded` incompatible for `[,6.0.24.351-nightly+d8261275]`, citing a Chemical API change. The exact unselected [Ender IO 8.2.14-beta candidate](https://github.com/Team-EnderIO/EnderIO/releases/download/v8.2.14-beta/enderio-8.2.14-beta.jar) (SHA-256 `1f6131db148b9bff5faa2c8678bcea0f5e8a097557d65119df7ced8db090856d`) embeds a module with SHA-256 `93e11c7d10289a0548df6fb0e9d8506de6c66c9c47b9b9c89bf50fb95aa51cac`, which declares a different literal mod ID `enderio_modded_conduits` and version `8.2.14-beta`. The nested inventory independently reports this module's optional Mekanism range `[10.7.0,)` and the Mekanism candidate's declared mod version `10.7.19`.
+
+A [historical Mekanism crash report](https://github.com/mekanism/Mekanism/issues/8505) identifies Ender IO Modded Conduits `8.0.4-alpha` by the *old* `enderio_conduits_modded` literal. This shows that ID was in actual reported use and is not just a string invented in Mekanism metadata. It does not establish the renaming commit, why Mekanism's rule remains, or a defect in 8.2.14-beta. The mismatch alone does not establish loader discovery, another old-ID provider, or any compatibility result. The incompatibility rule's old upper version is independently important: matching the literal alone would not establish a triggering rule for a newer module.
+
+Reproduce the static observations from the project root with Python 3.11 or newer, a current valid `docs/research/artifact-rights-hold.json`, the catalog/backlog and the exact cached JARs present:
+
+```powershell
+python tools/agent/run_bounded.py --seconds 30 -- python tools/agent/enderio_mekanism_identity_probe.py
+```
+
+The probe validates the rights policy and known hash aliases before reading either artifact, rejects candidates outside the project root and verifies both parent hashes and the nested hash. It reads only named bounded metadata and executes no mod classes. It asserts the exact incompatible rule and unequal module IDs. This is a metadata test, not an FML runtime test. Cache absence, rights-policy changes, candidate changes and unreadable or ambiguous metadata cause a failure, rather than a conclusion.
+
+Separately, [Ender IO issue #1433](https://github.com/Team-EnderIO/EnderIO/issues/1433) reports intermittent energy transfer failure between Ender IO 8.2.11-beta conduits and Mekanism universal cables on Minecraft 1.21.1; the Mekanism version was not specified. Placement order and tick timing are reported factors; a contributor's capability-invalidation hypothesis and proposed delayed recheck are disputed or unconfirmed, and the issue was open when inspected. This report does not determine behavior of 8.2.14-beta or 10.7.19.85.
+
+For later authorized runtime testing on disposable data, test both placement orders with actual measured energy movement, repeat to exercise intermittent behavior, unload/reload chunks, reconnect and restart. Record the exact selected artifact hashes, loader, sides, configuration and timing; compare indicated connections with actual transfer and preserve logs. Do not infer the chemical conduit interaction from the separate energy report. No Minecraft or mod code was executed in this investigation.
