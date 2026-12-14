@@ -47,6 +47,19 @@ class NestedAuditTests(unittest.TestCase):
         self.assertTrue(result['scan_incomplete'])
         self.assertEqual(result['outer_uninspected_bulk_data'], ['mappings/mappings.tiny'])
 
+    def test_towntalk_sound_manifest_is_uninspected_and_incomplete(self):
+        name = 'respack/assets/minecolonies/sounds.json'
+        row = self.row(archive([(name, b'not read')]))
+        original_open = zipfile.ZipFile.open
+        def guarded_open(archive_file, member, *args, **kwargs):
+            path = member.filename if isinstance(member, zipfile.ZipInfo) else member
+            if path == name: raise AssertionError('Sound manifest was opened')
+            return original_open(archive_file, member, *args, **kwargs)
+        with patch.object(zipfile.ZipFile, 'open', new=guarded_open):
+            result = audit.inspect_parent(row)
+        self.assertTrue(result['scan_incomplete'])
+        self.assertEqual(result['outer_uninspected_bulk_data'], [name])
+
     def test_nested_metadata_digest_and_declaration(self):
         nested = archive([('META-INF/neoforge.mods.toml',b'[[mods]]\nmodId="nested"\nversion="1.0"\n')])
         declaration = {'jars':[{'path':'META-INF/jarjar/nested.jar','identifier':{'group':'example','artifact':'nested'},'version':{'range':'[1,)', 'artifactVersion':'1.0'}}]}

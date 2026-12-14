@@ -215,6 +215,38 @@ versionRange="[21.1,)"
             result=m.inspect(self.jar)
         self.assertCountEqual(result['indicators']['uninspected_bulk_data'],known)
 
+    def test_towntalk_sound_manifest_is_exact_uninspected_bulk(self):
+        known = 'respack/assets/minecolonies/sounds.json'
+        info = zipfile.ZipInfo(known)
+        info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size
+        self.assertEqual(m.validate_entries([info]), info.file_size)
+        for other in ('respack/assets/minecolonies/other.json',
+                      'respack/assets/other/sounds.json',
+                      'META-INF/neoforge.mods.toml'):
+            info.filename = other
+            with self.assertRaisesRegex(ValueError, 'safe inspection'):
+                m.validate_entries([info])
+        info.filename = known; info.compress_size = 1
+        with self.assertRaisesRegex(ValueError, 'expansion-ratio'):
+            m.validate_entries([info])
+        info.compress_size = info.file_size; info.file_size = m.MAX_TOTAL_UNPACKED + 1
+        with self.assertRaisesRegex(ValueError, 'total expanded-size'):
+            m.validate_entries([info])
+        self.create([(known, b'not read'),
+                     ('META-INF/neoforge.mods.toml', '[[mods]]\nmodId="example"\nversion="1"\n'),
+                     ('good.class', fake_class('java/lang/Object'))])
+        original_open = zipfile.ZipFile.open
+        def guarded_open(archive, member, *args, **kwargs):
+            name = member.filename if isinstance(member, zipfile.ZipInfo) else member
+            if name == known:
+                raise AssertionError('Sound manifest was opened')
+            return original_open(archive, member, *args, **kwargs)
+        with patch.object(zipfile.ZipFile, 'open', new=guarded_open):
+            result = m.inspect(self.jar)
+        self.assertEqual(result['indicators']['uninspected_bulk_data'], [known])
+        self.assertEqual(result['loader_metadata']['META-INF/neoforge.mods.toml']['mods'][0]['modId'], 'example')
+        self.assertEqual(result['class_scan']['scanned'], 1)
+
     def test_known_mapping_table_is_listed_without_reading(self):
         info = zipfile.ZipInfo('mappings/mappings.tiny')
         info.file_size = m.MAX_METADATA + 1; info.compress_size = info.file_size

@@ -119,7 +119,8 @@ def is_uninspected_bulk_data(name):
     """List known bulk assets without reading or extracting them."""
     return name in {'mappings/mappings.tiny', 'mappings.tsrg', 'wan_ancient_beasts_logo.png', 'cards.xcf', 'entityjs/parchment/parchment.json',
                     'sites/clancraft_forums/file.bin',
-                    'nostalgia/assets/minecraft/sounds/music/menu/menu3.ogg'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
+                    'nostalgia/assets/minecraft/sounds/music/menu/menu3.ogg',
+                    'respack/assets/minecolonies/sounds.json'} or (name.startswith('musicpack/music/') and name.endswith('.mp3'))
 
 
 def validate_entries(infos):
@@ -308,7 +309,7 @@ def inspect(path, source_url=None, record_id=None, max_classes=None):
             'Bytecode categories are bounded lexical constant-pool clues; references need not be reachable or incompatible.',
             'Only bounded sets of class files and mixin configurations are inspected; nested archives are not traversed.',
             'Resource counts are archive entries, not a complete runtime registry.',
-            'Listed native bundles and bulk mapping or music data are not read, decompressed, or inspected.',
+            'Listed native bundles and bulk mapping, sound metadata, or music data are not read, decompressed, or inspected.',
             'Repeated exact META-INF/LICENSE.txt or META-INF/NOTICE.txt paths are reported but not read; ZIP readers may handle duplicates differently.',
         ],
     }
