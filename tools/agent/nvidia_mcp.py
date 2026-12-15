@@ -129,23 +129,48 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def query(task, keys):
+class GuardedAttemptAbort(Exception):
+    """Stop failover when source, rights, or durable budget validation fails."""
+
+
+def _attempt_callback(callback, phase, key_index):
+    try:
+        outcome = callback(phase, key_index)
+        if outcome is not None and outcome is not True:
+            raise ValueError('attempt callback rejected')
+    except Exception:
+        # No exception details, source text, or credentials are returned.
+        raise GuardedAttemptAbort('guarded NVIDIA attempt aborted') from None
+
+
+def query(task, keys, *, attempt_guard=None, attempt_reserve=None):
+    guarded = attempt_guard is not None or attempt_reserve is not None
+    if guarded and (not callable(attempt_guard) or not callable(attempt_reserve)):
+        raise ValueError('Guarded attempts require both a guard and durable budget reservation.')
     payload = json.dumps({'model': MODEL, 'messages': [
         {'role': 'system', 'content': 'You are an independent assistant for Epochs of Genesis. Work only from the supplied context. You have no browsing, filesystem or tools. Do not claim to have performed actions or checked facts. Distinguish evidence from inference; be concise and use English.'},
         {'role': 'user', 'content': task['prompt']},
     ], 'max_tokens': task.get('max_tokens', 4096), 'reasoning_effort': 'medium', 'stream': False}).encode('utf-8')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     statuses = []
-    for key in keys:
+    for key_index, key in enumerate(keys):
         request = urllib.request.Request(URL, data=payload, headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Accept': 'application/json'}, method='POST')
         try:
             with request_slot():
                 reserve_request()
-                with opener.open(request, timeout=90) as response:
-                    raw = response.read(MAX_RESPONSE_BYTES + 1)
-                    if len(raw) > MAX_RESPONSE_BYTES:
-                        raise ValueError('NVIDIA response exceeded byte limit')
-                    result = json.loads(raw)
+                if guarded:
+                    _attempt_callback(attempt_guard, 'before_reservation', key_index)
+                    _attempt_callback(attempt_reserve, 'reserve', key_index)
+                    _attempt_callback(attempt_guard, 'before_request', key_index)
+                try:
+                    with opener.open(request, timeout=90) as response:
+                        raw = response.read(MAX_RESPONSE_BYTES + 1)
+                        if len(raw) > MAX_RESPONSE_BYTES:
+                            raise ValueError('NVIDIA response exceeded byte limit')
+                        result = json.loads(raw)
+                finally:
+                    if guarded:
+                        _attempt_callback(attempt_guard, 'after_request', key_index)
             choice = result['choices'][0]
             content = choice['message'].get('content')
             if not isinstance(content, str) or not content.strip():

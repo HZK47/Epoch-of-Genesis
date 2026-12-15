@@ -1,3 +1,4 @@
 # Keep generated research data stable across Windows and Unix checkouts.
 /docs/research/*.jsonl text eol=lf
 /docs/research/mod-index.sources.json text eol=lf
+/tools/agent/nvidia_mcp.py text eol=lf

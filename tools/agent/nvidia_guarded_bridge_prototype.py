@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT/'tools/agent'))
 import github_readme_capture as readme
 import nvidia_mcp as bridge
 
-PINNED_BRIDGE_SHA256='a48772795062826bd74d5db43d1198755aa9648605592ca2550bfdf274b28c83'
+PINNED_BRIDGE_SHA256='257ceb7784a610f9779af638a914b134689c60258a1855263e04289d9851fd5f'
 SHA=re.compile(r'^[0-9a-f]{64}$')
 
 class GuardAbort(Exception):
