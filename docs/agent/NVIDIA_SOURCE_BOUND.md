@@ -1,6 +1,6 @@
 # Source-bound NVIDIA research candidates
 
-`tools/agent/nvidia_source_bound_scheduler.py` processes a finite, provisional plan of distinct research records with verified original Modrinth project receipts and useful public project text. It waits for the current source and candidate queues to finish, takes the common phase locks and rejects pending JAR transactions before planning. It never marks a mod researched, promotes model output to the canonical index, launches Minecraft, or proves compatibility. Non-Modrinth and missing-evidence records remain open for separate research.
+`tools/agent/nvidia_source_bound_scheduler.py` processes a finite, provisional plan of distinct research records with verified original Modrinth project receipts and useful public project text. Default source-bound mode waits for current source and candidate queues to finish. The separately reviewed concurrent batch mode can use already captured source while those queues continue, subject to its bounded phase and rights guards. Both use common phase locks and reject pending JAR transactions before planning; see NVIDIA_BATCH_DRIVER.md and NVIDIA_DRIVER_SUPERVISOR.md for batch operation. It never marks a mod researched, promotes model output to the canonical index, launches Minecraft, or proves compatibility. Non-Modrinth and missing-evidence records remain open for separate research.
 
 Each source-backed job has a project-wide scheduler singleton and at most eight worker processes; that job limit is separate from the bridge-wide ceiling. Current cooperating v2 clients share 16 agent leases and 16 in-flight request slots, with at most 80 local request starts per rolling minute across keys and 40 per key. The provider may enforce stricter limits. Ordered keys remain in ignored project-private configuration. Old in-memory clients and external applications may not use the v2 limiter; they consume provider quota outside these shared counts. See [NVIDIA delegation](NVIDIA_DELEGATION.md) for key order, cooldowns and reconnect requirements.
 
@@ -10,7 +10,7 @@ From `C:\EoG`, substitute the persisted run ID from `.cache/agent/nvidia-source-
 
 ```powershell
 $jobId = '<32-lowercase-hex-run-id>'
-$python = 'C:\EoG\.tools\venv-python-3.13.17-local\Scripts\python.exe'
+$python = 'C:\EoG\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe'
 & $python tools/agent/run_bounded.py --seconds 30 -- $python tools/agent/nvidia_source_bound_scheduler.py --run-id $jobId --status
 & $python tools/agent/run_bounded.py --seconds 30 -- $python tools/agent/nvidia_source_bound_scheduler.py --run-id $jobId --stop
 # Resume in the background only after checking state and preserved claim history.
