@@ -44,7 +44,7 @@ def atomic(path,value):
             last=exc
     raise last
 
-def build_plan(stop=lambda:False,report=lambda value:None):
+def build_plan(stop=lambda:False,report=lambda value:None,limit=None):
     """Select one verified useful original-project receipt per record, no calls."""
     directory=safe(child.builder.capture.CACHE/'state');groups={};count=0
     if not directory.exists():
@@ -59,13 +59,14 @@ def build_plan(stop=lambda:False,report=lambda value:None):
             groups.setdefault(rid,[]).append((entry.name,match.group(2)))
             count+=1
             if count>30000:raise ValueError('too_many_source_states')
-    tasks=[];deferred=0;record_ids=sorted(groups)
+    tasks=[];deferred=0;checked=0;record_ids=sorted(groups)
     report({'phase':'discovery','checked':0,'total':len(record_ids),'eligible':0,'deferred':0})
     for offset in range(0,len(record_ids),4):
         if stop():raise PlanStopped()
         with child.source_admission(),state_gate.hold(wait=30),rights.guarded_metadata(ROOT) as snapshot:
             rights.check_unchanged(ROOT,snapshot)
             for rid in record_ids[offset:offset+4]:
+                checked+=1
                 if stop():raise PlanStopped()
                 projects=set(snapshot['project_candidates'].get(rid,[]))
                 if (len(groups[rid])>64 or snapshot['statuses'].get(rid)!='allowed' or len(projects)!=1):
@@ -82,12 +83,16 @@ def build_plan(stop=lambda:False,report=lambda value:None):
                         receipt=stage.get('receipt_sha256') if isinstance(stage,dict) else None
                         if not isinstance(receipt,str) or not child.HEX.fullmatch(receipt):continue
                         result=child._load_guarded(rid,receipt,key)
-                        if result['has_useful_text']:found.append(receipt)
+                        if result['has_useful_text']:
+                            found.append(receipt)
+                            if limit==1:break
                     if not found:deferred+=1;continue
                     tasks.append({'record_id':rid,'receipt_sha256':sorted(set(found))[0]})
+                    if limit is not None and len(tasks)>=limit:break
                 except (OSError,ValueError,TypeError,KeyError,child.SourceAbort):deferred+=1
             rights.check_unchanged(ROOT,snapshot)
-        report({'phase':'discovery','checked':min(offset+4,len(record_ids)),'total':len(record_ids),'eligible':len(tasks),'deferred':deferred})
+        report({'phase':'discovery','checked':checked,'total':len(record_ids),'eligible':len(tasks),'deferred':deferred})
+        if limit is not None and len(tasks)>=limit:break
     return child.validate_tasks(tasks) if tasks else [],{'eligible':len(tasks),'deferred':deferred}
 
 def load_job(run_id):
@@ -105,7 +110,7 @@ def load_job(run_id):
         if len(tasks)!=run.get('eligible_count') or run.get('max_attempts')!=child.MAX_ATTEMPTS*len(tasks):raise ValueError('invalid_job')
         return tasks,run['plan_sha256']
 
-def prepare_job(run_id,stop,report=lambda value:None):
+def prepare_job(run_id,stop,report=lambda value:None,canary=False):
     """Create one immutable source-backed plan, or resume its partial creation."""
     directory=child.WORK/'runs';run_path=safe(directory/(run_id+'.json'));plan_path=safe(directory/(run_id+'.plan.json'));ready_path=safe(directory/(run_id+'.ready.json'))
     if run_path.exists() and ready_path.exists():return load_job(run_id)
@@ -113,8 +118,9 @@ def prepare_job(run_id,stop,report=lambda value:None):
         plan=parse(child.builder.read(plan_path,2*1024*1024))
         if not isinstance(plan,dict) or plan.get('schema')!='eog-nvidia-job-plan/v1' or plan.get('run_id')!=run_id or plan.get('scope')!=child.PLAN_SCOPE:raise ValueError('invalid_job')
         tasks=child.validate_tasks(plan.get('tasks'))
-    else:tasks,_=build_plan(stop,report)
+    else:tasks,_=build_plan(stop,report,limit=1) if canary else build_plan(stop,report)
     if not tasks:raise ValueError('no_useful_source_evidence')
+    if canary and len(tasks)!=1:raise ValueError('invalid_canary_plan')
     if stop():raise PlanStopped()
     try:child.initialize_run(run_id,tasks,stop=stop,report=report)
     except child.SourceAbort as exc:
@@ -174,6 +180,30 @@ def source_phase(stop,status,sleep=time.sleep):
         if stop.exists():raise PhaseStopped()
         sleep(2)
 
+@contextlib.contextmanager
+def canary_phase(stop,status,sleep=time.sleep):
+    """Single worker may share source producers, but excludes other deferred phases."""
+    paths=(coordinator.COORD/'coordinator.lock',coordinator.SCHEDULER_LOCK,STATE/'global-scheduler.lock')
+    while True:
+        if stop.exists():raise PhaseStopped()
+        stack=contextlib.ExitStack()
+        try:
+            for path in paths:
+                safe(path);path.parent.mkdir(parents=True,exist_ok=True)
+                stack.enter_context(bridge.file_lock(path,wait=0))
+            if stop.exists():raise PhaseStopped()
+            jar_safe()
+        except TimeoutError:
+            stack.close();atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'waiting_for_phase_locks','counts':{}})
+        except BaseException:
+            stack.close();raise
+        else:
+            try:yield
+            finally:stack.close()
+            return
+        if stop.exists():raise PhaseStopped()
+        sleep(2)
+
 def _creation_time(handle):
     import ctypes
     from ctypes import wintypes
@@ -194,17 +224,17 @@ def worker_command(item,run_id):
     interpreter=Path(getattr(sys,'_base_executable','')).resolve()
     if not venv.is_relative_to(project) or not (venv/'pyvenv.cfg').is_file() or not interpreter.is_file():raise ValueError('invalid_python_environment')
     coordinator.require_project_path(CHILD)
-    bootstrap=("import os,runpy,site,sys; venv=sys.argv[1]; target=sys.argv[2]; "
-      "site.addsitedir(os.path.join(venv,'Lib','site-packages')); sys.prefix=venv; "
+    bootstrap=("import os,runpy,sys; venv=sys.argv[1]; target=sys.argv[2]; "
+      "sys.path.insert(0,os.path.join(venv,'Lib','site-packages')); sys.prefix=venv; "
       "sys.exec_prefix=venv; sys.argv=[target]+sys.argv[3:]; runpy.run_path(target,run_name='__main__')")
-    return [str(interpreter),'-S','-c',bootstrap,str(venv),str(CHILD),'--record-id',item['record_id'],
+    return [str(interpreter),'-IS','-c',bootstrap,str(venv),str(CHILD),'--record-id',item['record_id'],
             '--receipt-sha256',item['receipt_sha256'],'--run-id',run_id]
 
 def worker_environment():
     """Isolate Python packages and temporary files without changing the base interpreter."""
     temp=INSTALL_ROOT/'.tmp';coordinator.require_project_path(temp);temp.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy()
-    for key in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE'):env.pop(key,None)
+    for key in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE','PYTHONPYCACHEPREFIX'):env.pop(key,None)
     env.update(PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',TMP=str(temp),TEMP=str(temp),TMPDIR=str(temp))
     return env
 
@@ -215,11 +245,12 @@ def current_process_identity():
     kernel=ctypes.WinDLL('kernel32',use_last_error=True);kernel.GetCurrentProcess.restype=wintypes.HANDLE
     return os.getpid(),_creation_time(kernel.GetCurrentProcess())
 
-def create_worker_lease(run_id,item):
+def create_worker_lease(run_id,item,canary=False):
     token=secrets.token_hex(32);token_sha=child.sha(token.encode('ascii'));pid,created=current_process_identity()
     path=safe(STATE/run_id/'leases'/(token_sha+'.json'))
     value={'schema':'eog-nvidia-worker-lease/v1','run_id':run_id,'record_id':item['record_id'],
       'receipt_sha256':item['receipt_sha256'],'token_sha256':token_sha,'parent_pid':pid,'parent_created':created}
+    if canary:value['phase_mode']='concurrent_canary_v1'
     child.importer.write_immutable(path,child.canonical(value)+b'\n')
     return token,path
 
@@ -269,7 +300,7 @@ def validate_cached(task,result):
         if result.get(key)!=expected.get(key):raise ValueError('invalid_worker_result')
     return {key:expected[key] for key in ('request_id','candidate_sha256','candidate')}
 
-def _work(run_id,resume=False):
+def _work(run_id,resume=False,canary=False):
     if not LIVE_ENABLED or not child.LIVE_ENABLED:raise RuntimeError('disabled_pending_independent_review')
     if not isinstance(run_id,str) or not child.RUN_ID.fullmatch(run_id):raise ValueError('invalid_job')
     safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
@@ -278,15 +309,28 @@ def _work(run_id,resume=False):
     active={};circuit=0
     if resume:
         with bridge.file_lock(safe(jobdir/'job.lock'),wait=0):stop.unlink(missing_ok=True)
-    with source_phase(stop,status),bridge.file_lock(safe(jobdir/'job.lock'),wait=0):
+    with (canary_phase(stop,status) if canary else source_phase(stop,status)),bridge.file_lock(safe(jobdir/'job.lock'),wait=0):
+        mode_path=safe(jobdir/'canary-mode.json')
+        if canary:
+            expected_mode={'schema':'eog-nvidia-canary/v1','mode':'concurrent_canary_v1','run_id':run_id}
+            if mode_path.exists():
+                if parse(child.builder.read(mode_path,4096))!=expected_mode:raise ValueError('invalid_canary_mode')
+            else:
+                if checkpoint.exists() or any((child.WORK/'runs'/(run_id+suffix)).exists() for suffix in ('.json','.plan.json','.ready.json')):raise ValueError('invalid_canary_mode')
+                atomic(mode_path,expected_mode)
+        elif mode_path.exists():raise ValueError('invalid_canary_mode')
         if global_orphan_exists():
             atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'awaiting_global_orphan','counts':{}});return 'awaiting_global_orphan'
         def report_planning(value):
             atomic(status,dict(schema='eog-nvidia-job-progress/v1',state='planning',**value))
         report_planning({'phase':'discovery','checked':0,'total':0,'eligible':0,'deferred':0})
-        try:tasks,plan_sha=prepare_job(run_id,stop.exists,report_planning)
+        try:tasks,plan_sha=prepare_job(run_id,stop.exists,report_planning,canary=True) if canary else prepare_job(run_id,stop.exists,report_planning)
         except PlanStopped:
             atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'stopped','counts':{}});return 'stopped'
+        except TimeoutError:
+            if not canary:raise
+            atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'source_busy_deferred','stage':'planning','counts':{}});return 'source_busy_deferred'
+        if canary and len(tasks)!=1:raise ValueError('invalid_canary_plan')
         if checkpoint.exists():
             ledger=parse(child.builder.read(checkpoint,4*1024*1024))
             if not isinstance(ledger,dict) or ledger.get('schema')!='eog-nvidia-job-checkpoint/v1' or ledger.get('run_id')!=run_id or ledger.get('plan_sha256')!=plan_sha:raise ValueError('invalid_checkpoint')
@@ -314,14 +358,14 @@ def _work(run_id,resume=False):
                 while pending or active:
                     if stop.exists():
                         progress(status,'stopped',records);return 'stopped'
-                    while pending and len(active)<MAX_WORKERS:
+                    while pending and len(active)<(1 if canary else MAX_WORKERS):
                         item=pending.pop(0);rid=item['record_id'];row=records[rid]
                         if row['launches']>=MAX_LAUNCHES:row.update(status='deferred',reason='launch_budget_exhausted');save();continue
                         row.update(status='started',launches=row['launches']+1);save()
                         fd,name=tempfile.mkstemp(prefix='.worker-',suffix='.out',dir=jobdir);out=os.fdopen(fd,'wb')
                         args=worker_command(item,run_id)
                         flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
-                        token,lease_path=create_worker_lease(run_id,item)
+                        token,lease_path=create_worker_lease(run_id,item,canary=True) if canary else create_worker_lease(run_id,item)
                         try:proc=subprocess.Popen(args,cwd=ROOT,env=worker_environment(),stdin=subprocess.PIPE,stdout=out,stderr=subprocess.DEVNULL,creationflags=flags)
                         except BaseException:out.close();Path(name).unlink(missing_ok=True);lease_path.unlink(missing_ok=True);raise
                         active[rid]=(proc,out,Path(name),time.monotonic()+TIMEOUT_SECONDS,item,lease_path)
@@ -335,6 +379,19 @@ def _work(run_id,resume=False):
                         row=records[rid];row.pop('pid',None);row.pop('process_created',None)
                         try:
                             result=parse(raw)
+                            if canary and result=={'status':'deferred','reason':'source_busy_before_reservation'}:
+                                busy=row.get('source_busy_count',0)
+                                if type(busy) is not int or not 0<=busy<3:raise ValueError('invalid_checkpoint')
+                                row['source_busy_count']=busy+1;row['launches']-=1
+                                if row['source_busy_count']<3:
+                                    row.update(status='pending',reason='source_busy_before_reservation');save()
+                                    progress(status,'source_gate_cooldown',records,source_busy_count=row['source_busy_count'])
+                                    for _ in range(3):
+                                        if stop.exists():progress(status,'stopped',records);return 'stopped'
+                                        time.sleep(1)
+                                    pending.append(item);continue
+                                row.update(status='deferred',reason='source_busy_before_reservation');save()
+                                progress(status,'source_busy_deferred',records,source_busy_count=row['source_busy_count']);return 'source_busy_deferred'
                             if proc.returncode or not isinstance(result,dict) or result.get('status')!='candidate_unverified':raise ValueError('worker_failed')
                             row.update(status='candidate_unverified',**validate_cached(item,result));row.pop('reason',None);circuit=0
                         except (OSError,ValueError,TypeError,KeyError,child.SourceAbort):
@@ -354,7 +411,7 @@ SAFE_BLOCK_REASONS=frozenset(('jar_pending_reconciliation','invalid_jar_checkpoi
     'plan_verification_timeout','invalid_job','invalid_checkpoint','invalid_python_environment','too_many_source_states',
     'unsafe_capture_state','too_many_jobs','unsafe_job_directory'))
 
-def work(run_id,resume=False):
+def work(run_id,resume=False,canary=False):
     if not isinstance(run_id,str) or not child.RUN_ID.fullmatch(run_id):raise ValueError('invalid_job')
     directory=safe(STATE/run_id);directory.mkdir(parents=True,exist_ok=True)
     # This private per-run entry lock is never acquired by source/README
@@ -364,7 +421,7 @@ def work(run_id,resume=False):
     except TimeoutError:
         ownership.close();return 'already_running'
     try:
-        try:return _work(run_id,resume)
+        try:return _work(run_id,resume,canary=True) if canary else _work(run_id,resume)
         except PhaseStopped:
             atomic(directory/'progress.json',{'schema':'eog-nvidia-job-progress/v1','state':'stopped','counts':{}})
             return 'stopped'
@@ -378,7 +435,7 @@ def work(run_id,resume=False):
     finally:ownership.close()
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--run-id',required=True)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--run-id',required=True);parser.add_argument('--canary',action='store_true')
     modes=parser.add_mutually_exclusive_group(required=True)
     for flag in ('status','stop','work','resume'):modes.add_argument('--'+flag,action='store_true')
     args=parser.parse_args()
@@ -390,8 +447,12 @@ def main():
         atomic(directory/'stop.requested',{'requested':True});print(json.dumps({'state':'stop_requested'}));return 0
     if not LIVE_ENABLED or not child.LIVE_ENABLED:
         print(json.dumps({'status':'disabled_pending_independent_review'}));return 2
-    try:print(json.dumps({'state':work(args.run_id,resume=args.resume)}));return 0
+    try:print(json.dumps({'state':work(args.run_id,resume=args.resume,canary=True) if args.canary else work(args.run_id,resume=args.resume)}));return 0
     except Exception:
         print(json.dumps({'state':'stopped_on_error'}));return 1
 
 if __name__=='__main__':raise SystemExit(main())
+
+
+
+

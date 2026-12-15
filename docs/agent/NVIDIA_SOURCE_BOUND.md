@@ -19,3 +19,7 @@ Start-Process -FilePath $python -ArgumentList @('C:\EoG\tools\agent\nvidia_sourc
 ```
 
 `waiting_for_phase_locks` means no model work has started. An unknown/live orphan is a deliberate stop until its identity and exit are reconciled; a crash before a worker PID is durably recorded cannot be assumed safe to retry. The current job has no automatic process-restart supervisor. Keep private keys, source bodies, model output and job caches out of Git. Do not run the old `nemotron_scheduler.py` evidence path until separately repaired.
+
+## Single-record concurrent canary
+
+The reviewed canary mode processes at most one guarded source record with one worker without waiting for the entire source and candidate queue. Invoke the scheduler with --canary --work --run-id followed by a unique 32-character lowercase hexadecimal identifier. It uses the shared NVIDIA limiter and per-record budget, and may defer after bounded source-gate contention. Its output is a candidate_unverified source draft, not JAR or runtime verification. See NOTEBOOK.md for the observed result. Do not reuse a run ID for a different plan. New owner-requested limits await a coordinated transition; existing live workers retain their loaded configuration until restarted.

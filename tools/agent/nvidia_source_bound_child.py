@@ -32,6 +32,9 @@ RUN_ID=re.compile(r'^[0-9a-f]{32}$')
 class SourceAbort(Exception):
     pass
 
+class SourceBusyBeforeReservation(SourceAbort):
+    pass
+
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def canonical(value):return json.dumps(value,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode('ascii')
 
@@ -267,9 +270,16 @@ def verify_worker_lease(token,run_id,rid,receipt_sha):
     token_sha=sha(token.encode('ascii'));path=WORK/'jobs'/run_id/'leases'/(token_sha+'.json')
     coordinator.require_project_path(path);lease=builder.capture.parse(builder.read(path,4096))
     expected={'schema':'eog-nvidia-worker-lease/v1','run_id':run_id,'record_id':rid,'receipt_sha256':receipt_sha,'token_sha256':token_sha}
-    if not isinstance(lease,dict) or set(lease)!=set(expected)|{'parent_pid','parent_created'} or any(lease.get(k)!=v for k,v in expected.items()):raise SourceAbort('invalid_worker_lease')
+    if not isinstance(lease,dict):raise SourceAbort('invalid_worker_lease')
+    mode=lease.get('phase_mode')
+    if mode is not None:
+        if mode!='concurrent_canary_v1':raise SourceAbort('invalid_worker_lease')
+        expected['phase_mode']=mode
+    if set(lease)!=set(expected)|{'parent_pid','parent_created'} or any(lease.get(k)!=v for k,v in expected.items()):raise SourceAbort('invalid_worker_lease')
     if not parent_process_live(lease.get('parent_pid'),lease.get('parent_created')):raise SourceAbort('invalid_worker_lease')
-    for lock in phase_lock_paths():
+    locks=phase_lock_paths()
+    if mode=='concurrent_canary_v1':locks=locks[3:]
+    for lock in locks:
         coordinator.require_project_path(lock)
         try:
             with bridge.file_lock(lock,wait=0):pass
@@ -279,16 +289,27 @@ def verify_worker_lease(token,run_id,rid,receipt_sha):
 
 def _execute(initial,identifier,run_id,lease_token,query,keys):
     rid=initial['record_id'];receipt_sha=initial['receipt_sha256']
+    reserved=False;busy_before_reservation=False
     def guard(phase,key_index):
+        nonlocal busy_before_reservation
         if phase not in ('before_reservation','before_request','after_request') or type(key_index) is not int or key_index<0:raise SourceAbort('invalid_guard_phase')
         verify_worker_lease(lease_token,run_id,rid,receipt_sha)
-        if source_snapshot(rid,receipt_sha)!=initial:raise SourceAbort('source_or_prompt_changed')
+        try:current=source_snapshot(rid,receipt_sha)
+        except TimeoutError:
+            if not reserved:busy_before_reservation=True
+            raise
+        if current!=initial:raise SourceAbort('source_or_prompt_changed')
         verify_worker_lease(lease_token,run_id,rid,receipt_sha)
         return True
     def reserve(phase,key_index):
+        nonlocal reserved
         if phase!='reserve' or type(key_index) is not int or key_index<0:raise SourceAbort('invalid_guard_phase')
+        reserved=True
         reserve_attempt(identifier,run_id,rid,receipt_sha);return True
-    outcome=query({'id':identifier,'prompt':initial['prompt'],'max_tokens':2048},keys,attempt_guard=guard,attempt_reserve=reserve)
+    try:outcome=query({'id':identifier,'prompt':initial['prompt'],'max_tokens':2048},keys,attempt_guard=guard,attempt_reserve=reserve)
+    except bridge.GuardedAttemptAbort:
+        if busy_before_reservation and not reserved:raise SourceBusyBeforeReservation('source_gate_busy') from None
+        raise
     if not isinstance(outcome,dict) or outcome.get('ok') is not True:return {'status':'not_completed','request_id':identifier}
     if outcome.get('finish_reason')!='stop':return {'status':'not_completed','request_id':identifier,'reason':'incomplete_response'}
     content=outcome.get('content')
@@ -347,15 +368,20 @@ def run(rid,receipt_sha,*,run_id,lease_token,query=None,keys=None):
     with bridge.file_lock(run_lock,wait=30):_job_member_locked(run_id,rid,receipt_sha)
     verify_worker_lease(lease_token,run_id,rid,receipt_sha)
     bridge_contract()
-    initial=source_snapshot(rid,receipt_sha);identifier=request_id(initial)
+    try:initial=source_snapshot(rid,receipt_sha)
+    except TimeoutError:raise SourceBusyBeforeReservation('source_gate_busy') from None
+    identifier=request_id(initial)
     directory=WORK/'requests';coordinator.require_project_path(directory);directory.mkdir(parents=True,exist_ok=True)
     lock=directory/(identifier+'.lock');coordinator.require_project_path(lock)
     with bridge.file_lock(lock,wait=30):
         verify_worker_lease(lease_token,run_id,rid,receipt_sha)
-        if source_snapshot(rid,receipt_sha)!=initial:raise SourceAbort('source_or_prompt_changed')
+        try:current=source_snapshot(rid,receipt_sha)
+        except TimeoutError:raise SourceBusyBeforeReservation('source_gate_busy') from None
+        if current!=initial:raise SourceAbort('source_or_prompt_changed')
         run_lock=WORK/'runs'/(run_id+'.lock');coordinator.require_project_path(run_lock)
         with bridge.file_lock(run_lock,wait=30):_job_member_locked(run_id,rid,receipt_sha)
-        cached=cached_candidate(initial,identifier)
+        try:cached=cached_candidate(initial,identifier)
+        except TimeoutError:raise SourceBusyBeforeReservation('source_gate_busy') from None
         if cached is not None:return cached
         if query is None:query=bridge.query
         if keys is None:keys=bridge.settings()
@@ -372,8 +398,11 @@ def main():
         if len(raw)!=65 or not raw.endswith(b'\n'):raise SourceAbort('invalid_worker_lease')
         token=raw[:-1].decode('ascii')
         print(json.dumps(run(args.record_id,args.receipt_sha256,run_id=args.run_id,lease_token=token),sort_keys=True));return 0
+    except SourceBusyBeforeReservation:
+        print(json.dumps({'status':'deferred','reason':'source_busy_before_reservation'}));return 1
     except Exception:
         # Never write provider content, prompts, credentials, or exception text.
         print(json.dumps({'status':'deferred','reason':'guard_budget_or_worker_error'}));return 1
 
 if __name__=='__main__':raise SystemExit(main())
+
