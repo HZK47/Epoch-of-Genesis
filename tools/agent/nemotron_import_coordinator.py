@@ -24,6 +24,10 @@ RID=re.compile(r'^(manifest|reserve|excluded):[0-9]{6}$')
 NAME=re.compile(r'^(manifest|reserve|excluded)-([0-9]{6})\.json$')
 BATCH=4
 POLL=3
+QUARANTINE_CATEGORIES=frozenset(('rights_held','evidence_missing','evidence_io_error','hash_or_integrity_mismatch',
+    'identity_or_provenance_mismatch','unsafe_or_invalid_input','invalid_evidence','audit_contains_errors'))
+CONTROL='__quarantine_control__'
+QUARANTINE_LIMIT=3
 
 def utc(): return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 def digest(data): return hashlib.sha256(data).hexdigest()
@@ -114,11 +118,11 @@ def inspect_result(path):
     status=result.get('status')
     if status=='queue_identity_changed': raise RuntimeError('queue_identity_changed')
     if status in ('rights_held','rights_held_alias'):
-        return rid,digest(raw),False,'deferred_rights_held'
+        return rid,digest(raw),True,'deferred_rights_held'
     evidence=result.get('evidence',{})
     artifacts=evidence.get('artifacts',[]) if isinstance(evidence,dict) else []
     if not isinstance(artifacts,list): raise ValueError('invalid_artifact_list')
-    eligible=any(isinstance(x,dict) and x.get('status') in ('audited_static_only','reused_static_outer_audit') for x in artifacts)
+    eligible=any(isinstance(x,dict) and x.get('status') in ('audited_static_only','reused_static_outer_audit','rights_held') for x in artifacts)
     return rid,digest(raw),eligible,'deferred_no_eligible_static_audit'
 
 def scan(ledger):
@@ -135,6 +139,25 @@ def scan(ledger):
             if len(pending)>=BATCH: break
         else: skipped[rid]={'sha256':sha,'outcome':reason}
     return pending,skipped
+
+def quarantine_count(ledger):
+    control=ledger.get(CONTROL,{'consecutive':0})
+    if not isinstance(control,dict) or type(control.get('consecutive')) is not int or not 0<=control['consecutive']<=QUARANTINE_LIMIT:
+        raise RuntimeError('invalid_checkpoint')
+    return control['consecutive']
+
+def progress_summary(ledger):
+    quarantined=[(rid,value) for rid,value in ledger.items() if rid!=CONTROL and isinstance(value,dict) and value.get('outcome')=='quarantined_evidence']
+    last=max(quarantined,key=lambda pair:(pair[1].get('observed_at',''),pair[0]),default=None)
+    return {'quarantine_total':len(quarantined),'consecutive_quarantines':quarantine_count(ledger),
+            'last_quarantine':({'record_id':last[0],'categories':last[1].get('categories',[])} if last else None)}
+
+def quarantine_outcome(categories):
+    if not isinstance(categories,list) or not categories or len(categories)>len(QUARANTINE_CATEGORIES):
+        raise RuntimeError('audit_rights_or_integrity_error')
+    if any(not isinstance(category,str) or category not in QUARANTINE_CATEGORIES for category in categories):
+        raise RuntimeError('audit_rights_or_integrity_error')
+    return {'outcome':'quarantined_evidence','categories':sorted(set(categories)),'observed_at':utc()}
 
 def worker(mode,ids,expected=None):
     import nemotron_import as importer
@@ -257,15 +280,20 @@ def eligible_ids(batch):
     if prepared.get('status')!='prepared' or not isinstance(prepared.get('manifest'),dict): raise RuntimeError('prepare_failed')
     manifest=prepared['manifest']; baseline=manifest.get('canonical_research_sha256')
     if not isinstance(baseline,str) or not re.fullmatch(r'[0-9a-f]{64}',baseline): raise RuntimeError('missing_expected_baseline')
-    outcomes={}
+    outcomes={}; expected_digests=dict(batch)
     for skipped in manifest.get('skipped',[]):
         rid=skipped.get('record_id'); reason=skipped.get('reason'); categories=skipped.get('categories',[])
-        if rid not in ids or rid in outcomes: raise RuntimeError('invalid_snapshot_provenance')
+        if rid not in ids or rid in outcomes or skipped.get('result_sha256')!=expected_digests.get(rid):
+            raise RuntimeError('invalid_snapshot_provenance')
         if reason=='audit_already_in_canonical_findings': outcomes[rid]='already_imported'
         elif reason=='invalid_or_unavailable_evidence' and categories==['no_static_audit']:
             outcomes[rid]='deferred_no_eligible_static_audit'
+        elif reason=='invalid_or_unavailable_evidence': outcomes[rid]=quarantine_outcome(categories)
         else: raise RuntimeError('audit_rights_or_integrity_error')
-    proven={p.get('record_id') for p in manifest.get('provenance',[]) if isinstance(p,dict)}
+    provenance=manifest.get('provenance',[])
+    if not isinstance(provenance,list) or any(not isinstance(p,dict) or p.get('record_id') not in expected_digests or p.get('result_sha256')!=expected_digests[p['record_id']] for p in provenance):
+        raise RuntimeError('invalid_snapshot_provenance')
+    proven={p.get('record_id') for p in provenance}
     if not proven.issubset(set(ids)) or proven.intersection(outcomes) or len(proven)!=manifest.get('records') or proven.union(outcomes)!=set(ids):
         raise RuntimeError('invalid_snapshot_provenance')
     return sorted(proven),baseline,outcomes
@@ -279,6 +307,7 @@ def main():
             if old.get('pending_transaction'): raise RuntimeError('pending_transaction_requires_reconciliation')
         ledger=json.loads(LEDGER.read_text(encoding='utf-8')) if LEDGER.exists() else {}
         if not isinstance(ledger,dict): raise RuntimeError('invalid_checkpoint')
+        if quarantine_count(ledger)>=QUARANTINE_LIMIT: raise RuntimeError('quarantine_circuit_open')
         if STOP.exists(): atomic(PROGRESS,{'state':'stopped','updated_at':utc(),'pending_transaction':False}); return 0
         if not scheduler_active(): atomic(PROGRESS,{'state':'scheduler_not_running','updated_at':utc(),'pending_transaction':False}); return 0
         ready=call_worker('snapshot')
@@ -292,20 +321,33 @@ def main():
                 ledger.update(skipped); atomic(LEDGER,ledger)
             if batch:
                 ids,baseline,outcomes=eligible_ids(batch)
+                quarantined={rid:value for rid,value in outcomes.items() if isinstance(value,dict) and value.get('outcome')=='quarantined_evidence'}
+                consecutive=quarantine_count(ledger)+len(quarantined)
+                if consecutive>=QUARANTINE_LIMIT:
+                    for rid,sha in batch:
+                        if rid in quarantined: ledger[rid]={'sha256':sha,**quarantined[rid]}
+                    ledger[CONTROL]={'consecutive':QUARANTINE_LIMIT}; atomic(LEDGER,ledger)
+                    atomic(PROGRESS,{'state':'error','pending_transaction':False,'reason':'quarantine_circuit_open','updated_at':utc(),**progress_summary(ledger)})
+                    raise RuntimeError('quarantine_circuit_open')
                 if ids:
                     if overlay_sha()!=baseline: raise RuntimeError('overlay_changed_before_merge')
-                    # Leave this flag set if the child or any derived check fails.
-                    atomic(PROGRESS,{'state':'merging','pending_transaction':True,'baseline_sha256':baseline,'record_ids':ids,'updated_at':utc()})
+                    # Preserve the entire batch and deferred outcomes for crash reconciliation.
+                    journal={'pending_transaction':True,'baseline_sha256':baseline,'record_ids':ids,
+                             'batch':batch,'deferred_outcomes':outcomes,'updated_at':utc(),**progress_summary(ledger)}
+                    atomic(PROGRESS,{'state':'merging',**journal})
                     merged=call_worker('merge',ids,baseline)
                     if merged.get('status')!='verified_merge' or merged.get('baseline_sha256')!=baseline:
                         raise RuntimeError('merge_failed_or_baseline_mismatch')
                     after=overlay_sha()
-                    atomic(PROGRESS,{'state':'refreshing','pending_transaction':True,'baseline_sha256':baseline,'post_merge_sha256':after,'record_ids':ids,'updated_at':utc()})
+                    atomic(PROGRESS,{'state':'refreshing',**journal,'post_merge_sha256':after})
                     refresh_index(after)
                 for rid,sha in batch:
-                    ledger[rid]={'sha256':sha,'outcome':'merged_verified_static' if rid in ids else outcomes[rid]}
+                    outcome={'outcome':'merged_verified_static'} if rid in ids else outcomes[rid]
+                    if isinstance(outcome,str): outcome={'outcome':outcome}
+                    ledger[rid]={'sha256':sha,**outcome}
+                ledger[CONTROL]={'consecutive':0 if ids else consecutive}
                 atomic(LEDGER,ledger)
-                atomic(PROGRESS,{'state':'waiting' if active else 'final_scan','pending_transaction':False,'processed_results':len(ledger),'updated_at':utc()})
+                atomic(PROGRESS,{'state':'waiting' if active else 'final_scan','pending_transaction':False,'processed_results':len(ledger)-1,'updated_at':utc(),**progress_summary(ledger)})
                 continue
             if not active:
                 # A second scan after confirmed lock release is the final scan.
@@ -313,8 +355,8 @@ def main():
                 if extra: ledger.update(extra); atomic(LEDGER,ledger)
                 if final: continue
                 check_index()
-                atomic(PROGRESS,{'state':'finished','pending_transaction':False,'processed_results':len(ledger),'updated_at':utc()}); return 0
-            atomic(PROGRESS,{'state':'waiting','pending_transaction':False,'processed_results':len(ledger),'updated_at':utc()})
+                atomic(PROGRESS,{'state':'finished','pending_transaction':False,'processed_results':len(ledger)-(1 if CONTROL in ledger else 0),'updated_at':utc(),**progress_summary(ledger)}); return 0
+            atomic(PROGRESS,{'state':'waiting','pending_transaction':False,'processed_results':len(ledger)-(1 if CONTROL in ledger else 0),'updated_at':utc(),**progress_summary(ledger)})
             time.sleep(POLL)
 
 def record_error(exc):
@@ -327,7 +369,7 @@ def record_error(exc):
           'overlay_changed_before_rebuild','overlay_changed_during_rebuild','overlay_changed_during_coverage',
           'overlay_changed_after_checks','merge_failed_or_baseline_mismatch','operation_timeout_or_interrupted',
           'operation_failed','operation_output_oversized','operation_output_error','operation_invalid_json',
-          'operation_invalid_result','queue_identity_changed'}
+          'operation_invalid_result','queue_identity_changed','quarantine_circuit_open'}
     reason=str(exc) if isinstance(exc,RuntimeError) and str(exc) in safe else 'internal_error'
     old.update(state='error',pending_transaction=bool(old.get('pending_transaction')),
                category=type(exc).__name__,reason=reason,updated_at=utc())

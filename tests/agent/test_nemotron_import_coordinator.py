@@ -116,16 +116,16 @@ class CoordinatorTests(unittest.TestCase):
  def test_explicit_rights_hold_is_recorded_without_audit(self):
   c.RESULTS.mkdir(); path=c.RESULTS/'manifest-000001.json'
   path.write_text(json.dumps({'record_id':'manifest:000001','status':'rights_held'}),encoding='utf-8')
-  batch,skipped=c.scan({}); self.assertEqual(batch,[])
-  self.assertEqual(skipped['manifest:000001']['outcome'],'deferred_rights_held')
+  batch,skipped=c.scan({}); self.assertEqual(batch[0][0],'manifest:000001'); self.assertEqual(skipped,{})
  def test_changed_queue_identity_stops_before_any_import(self):
   c.RESULTS.mkdir(); path=c.RESULTS/'manifest-000001.json'
   path.write_text(json.dumps({'record_id':'manifest:000001','status':'queue_identity_changed'}),encoding='utf-8')
   with self.assertRaisesRegex(RuntimeError,'queue_identity_changed'): c.scan({})
- def test_rights_or_integrity_rejection_stops_batch(self):
-  result={'status':'prepared','manifest':{'canonical_research_sha256':'a'*64,'records':0,'provenance':[],'skipped':[{'record_id':'manifest:000001','reason':'invalid_or_unavailable_evidence','categories':['rights_held']}]}}
+ def test_rights_held_is_quarantined_with_exact_result_digest(self):
+  result={'status':'prepared','manifest':{'canonical_research_sha256':'a'*64,'records':0,'provenance':[],'skipped':[{'record_id':'manifest:000001','reason':'invalid_or_unavailable_evidence','categories':['rights_held'],'result_sha256':'x'}]}}
   with mock.patch.object(c,'call_worker',return_value=result):
-   with self.assertRaisesRegex(RuntimeError,'audit_rights_or_integrity_error'): c.eligible_ids([('manifest:000001','x')])
+   ids,_,outcomes=c.eligible_ids([('manifest:000001','x')])
+  self.assertEqual(ids,[]);self.assertEqual(outcomes['manifest:000001']['categories'],['rights_held']);self.assertEqual(outcomes['manifest:000001']['outcome'],'quarantined_evidence')
  def test_scan_is_a_bounded_child_and_does_not_pass_ledger_in_argv(self):
   with mock.patch.object(c,'bounded',return_value={'batch':[],'skipped':{}}) as call:
    self.assertEqual(c.scan_bounded(),([],{}))
@@ -150,8 +150,52 @@ class CoordinatorTests(unittest.TestCase):
   with mock.patch.object(c,'coordinator_lock',return_value=contextlib.nullcontext()),mock.patch.object(c,'scheduler_active',side_effect=[True,True,False]),mock.patch.object(c,'scan_bounded',side_effect=[([(rid,'f'*64)],{}),([],{}),([],{})]),mock.patch.object(c,'call_worker',side_effect=call),mock.patch.object(c,'check_index') as check,mock.patch.object(c,'eligible_ids',return_value=([rid],old,{})),mock.patch.object(c,'overlay_sha',side_effect=[old,new]),mock.patch.object(c,'refresh_index') as refresh:
    self.assertEqual(c.main(),0); self.assertEqual(check.call_count,2); refresh.assert_called_once_with(new)
   self.assertEqual(json.loads(c.PROGRESS.read_text())['state'],'finished'); self.assertEqual(json.loads(c.LEDGER.read_text())[rid],{'sha256':'f'*64,'outcome':'merged_verified_static'})
+ def test_mixed_valid_and_invalid_audit_prepare_separately(self):
+  good,bad='manifest:000001','manifest:000002';one,two='1'*64,'2'*64
+  manifest={'canonical_research_sha256':'a'*64,'records':1,'provenance':[{'record_id':good,'result_sha256':one}],'skipped':[{'record_id':bad,'reason':'invalid_or_unavailable_evidence','categories':['audit_contains_errors'],'result_sha256':two}]}
+  with mock.patch.object(c,'call_worker',return_value={'status':'prepared','manifest':manifest}):
+   ids,_,outcomes=c.eligible_ids([(good,one),(bad,two)])
+  self.assertEqual(ids,[good]);self.assertEqual(outcomes[bad]['categories'],['audit_contains_errors'])
+ def test_changed_valid_provenance_digest_fails_closed(self):
+  rid='manifest:000001';manifest={'canonical_research_sha256':'a'*64,'records':1,'provenance':[{'record_id':rid,'result_sha256':'b'*64}],'skipped':[]}
+  with mock.patch.object(c,'call_worker',return_value={'status':'prepared','manifest':manifest}):
+   with self.assertRaisesRegex(RuntimeError,'invalid_snapshot_provenance'):c.eligible_ids([(rid,'c'*64)])
+ def test_changed_result_digest_fails_closed(self):
+  rid='manifest:000001';manifest={'canonical_research_sha256':'a'*64,'records':0,'provenance':[],'skipped':[{'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':['rights_held'],'result_sha256':'b'*64}]}
+  with mock.patch.object(c,'call_worker',return_value={'status':'prepared','manifest':manifest}):
+   with self.assertRaisesRegex(RuntimeError,'invalid_snapshot_provenance'):c.eligible_ids([(rid,'c'*64)])
+ def test_unknown_quarantine_category_fails_closed(self):
+  with self.assertRaisesRegex(RuntimeError,'audit_rights_or_integrity_error'):c.quarantine_outcome(['SECRET_SENTINEL'])
+ def test_mixed_batch_journals_quarantine_before_merge_and_commits_only_after_checks(self):
+  good,bad='manifest:000001','manifest:000002';baseline='a'*64;after='b'*64;batch=[(good,'1'*64),(bad,'2'*64)]
+  quarantine={'outcome':'quarantined_evidence','categories':['audit_contains_errors'],'observed_at':'2026-12-15T00:00:00+00:00'}
+  def call(mode,ids=(),expected=None):
+   if mode=='snapshot':return {'status':'snapshot_ready'}
+   journal=json.loads(c.PROGRESS.read_text());self.assertEqual(journal['batch'],[list(x) for x in batch]);self.assertEqual(journal['deferred_outcomes'][bad],quarantine)
+   self.assertFalse(c.LEDGER.exists());return {'status':'verified_merge','baseline_sha256':baseline}
+  def refresh(sha):self.assertEqual(sha,after);self.assertFalse(c.LEDGER.exists())
+  with mock.patch.object(c,'coordinator_lock',return_value=contextlib.nullcontext()),mock.patch.object(c,'scheduler_active',side_effect=[True,True,False]),mock.patch.object(c,'scan_bounded',side_effect=[(batch,{}),([],{}),([],{})]),mock.patch.object(c,'call_worker',side_effect=call),mock.patch.object(c,'check_index'),mock.patch.object(c,'eligible_ids',return_value=([good],baseline,{bad:quarantine})),mock.patch.object(c,'overlay_sha',side_effect=[baseline,after]),mock.patch.object(c,'refresh_index',side_effect=refresh):
+   self.assertEqual(c.main(),0)
+  ledger=json.loads(c.LEDGER.read_text());self.assertEqual(ledger[bad]['sha256'],'2'*64);self.assertEqual(ledger[bad]['outcome'],'quarantined_evidence');self.assertEqual(ledger[c.CONTROL]['consecutive'],0)
+  self.assertEqual(json.loads(c.PROGRESS.read_text())['quarantine_total'],1)
+ def test_mixed_batch_failed_merge_preserves_journal_and_no_ledger(self):
+  good,bad='manifest:000001','manifest:000002';baseline='a'*64;batch=[(good,'1'*64),(bad,'2'*64)];quarantine={'outcome':'quarantined_evidence','categories':['rights_held'],'observed_at':'2026-12-15T00:00:00+00:00'}
+  def call(mode,ids=(),expected=None):
+   if mode=='snapshot':return {'status':'snapshot_ready'}
+   raise RuntimeError('operation_failed')
+  with mock.patch.object(c,'coordinator_lock',return_value=contextlib.nullcontext()),mock.patch.object(c,'scheduler_active',return_value=True),mock.patch.object(c,'scan_bounded',return_value=(batch,{})),mock.patch.object(c,'call_worker',side_effect=call),mock.patch.object(c,'check_index'),mock.patch.object(c,'eligible_ids',return_value=([good],baseline,{bad:quarantine})),mock.patch.object(c,'overlay_sha',return_value=baseline):
+   with self.assertRaisesRegex(RuntimeError,'operation_failed'):c.main()
+  saved=json.loads(c.PROGRESS.read_text());self.assertTrue(saved['pending_transaction']);self.assertEqual(saved['deferred_outcomes'][bad],quarantine);self.assertFalse(c.LEDGER.exists())
+ def test_three_consecutive_quarantines_open_persistent_circuit(self):
+  bad='manifest:000003';batch=[(bad,'3'*64)];quarantine={'outcome':'quarantined_evidence','categories':['audit_contains_errors'],'observed_at':'2026-12-15T00:00:00+00:00'}
+  c.atomic(c.LEDGER,{c.CONTROL:{'consecutive':2}})
+  with mock.patch.object(c,'coordinator_lock',return_value=contextlib.nullcontext()),mock.patch.object(c,'scheduler_active',return_value=True),mock.patch.object(c,'scan_bounded',return_value=(batch,{})),mock.patch.object(c,'call_worker',return_value={'status':'snapshot_ready'}) as call,mock.patch.object(c,'check_index'),mock.patch.object(c,'eligible_ids',return_value=([],'a'*64,{bad:quarantine})):
+   with self.assertRaisesRegex(RuntimeError,'quarantine_circuit_open'):c.main()
+   self.assertEqual(call.call_count,1)
+   saved=json.loads(c.LEDGER.read_text());self.assertEqual(saved[c.CONTROL]['consecutive'],3);self.assertEqual(saved[bad]['sha256'],'3'*64)
+   with self.assertRaisesRegex(RuntimeError,'quarantine_circuit_open'):c.main()
  def test_benign_no_audit_deferral_does_not_become_a_failure(self):
-  result={'status':'prepared','manifest':{'canonical_research_sha256':'a'*64,'records':0,'provenance':[],'skipped':[{'record_id':'manifest:000001','reason':'invalid_or_unavailable_evidence','categories':['no_static_audit']}]}}
+  result={'status':'prepared','manifest':{'canonical_research_sha256':'a'*64,'records':0,'provenance':[],'skipped':[{'record_id':'manifest:000001','reason':'invalid_or_unavailable_evidence','categories':['no_static_audit'],'result_sha256':'x'}]}}
   with mock.patch.object(c,'call_worker',return_value=result):
    ids,_,outcomes=c.eligible_ids([('manifest:000001','x')])
   self.assertEqual(ids,[]); self.assertEqual(outcomes['manifest:000001'],'deferred_no_eligible_static_audit')

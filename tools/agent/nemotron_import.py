@@ -316,6 +316,19 @@ def extract(item,row,policy):
             'receipt_sha256':digest(receipt_raw),'independent_audit_sha256':verification['sha256'],'receipt_scope_tags':tags,'receipt_scope_sha256':scope_sha,
             'static':values,'audit_limitations':audit.get('limitations',[])}
 
+def extract_with_transient_retry(item,row,policy,result_path,expected_result_sha):
+    """Retry only short-lived Windows sharing denials; never retry other evidence failures."""
+    for attempt in range(3):
+        try:
+            return extract(item,row,policy)
+        except PermissionError as exc:
+            if os.name!='nt' or getattr(exc,'winerror',None) not in (5,32) or attempt==2:
+                raise
+            time.sleep(0.1*(attempt+1))
+            try: current=digest(bounded_read(result_path,MAX_RESULT))
+            except OSError: raise RuntimeError('result_unavailable_during_evidence_retry') from None
+            if current!=expected_result_sha: raise RuntimeError('result_changed_during_evidence_retry')
+
 def content_attempt_id(rid,report_sha,observed):
     return 'static-import-'+digest((rid+'\n'+report_sha+'\n'+observed).encode())[:24]
 
@@ -326,6 +339,7 @@ def rejection_category(exc):
     if isinstance(exc,OSError): return 'evidence_io_error'
     if isinstance(exc,ValueError):
         message=str(exc)
+        if message=='audit reports errors or lacks an errors list': return 'audit_contains_errors'
         if message in ('report hash mismatch','artifact hash or format mismatch','artifact or report changed during import','audit report changed during import','receipt changed during import','independent audit metadata or counts mismatch'):
             return 'hash_or_integrity_mismatch'
         if message in ('audit identity mismatch','receipt mismatch','artifact lacks prior source-linked research','artifact path or size mismatch','independent audit identity mismatch'):
@@ -347,10 +361,13 @@ def prepare(ids):
         if not row: skipped.append({'record_id':rid,'reason':'research_record_missing'}); continue
         if row['status']=='failed': skipped.append({'record_id':rid,'reason':'failed_status_requires_separate_review'}); continue
         path=RESULTS/(rid.replace(':','-')+'.json')
+        result_sha=None
         try:
             if path.is_symlink() or not path.is_file() or path.stat().st_size>MAX_RESULT: raise ValueError('result unavailable')
-            raw=bounded_read(path,MAX_RESULT); result=strict_json(raw)
+            raw=bounded_read(path,MAX_RESULT); result_sha=digest(raw); result=strict_json(raw)
             if result.get('record_id')!=rid: raise ValueError('result identity mismatch')
+            if result.get('status') in ('rights_held','rights_held_alias'):
+                skipped.append({'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':['rights_held'],'result_sha256':result_sha});continue
             # Evidence is data; model_output is deliberately never inspected.
             artifacts=result.get('evidence',{}).get('artifacts',[])
             if not isinstance(artifacts,list): raise ValueError('invalid evidence shape')
@@ -369,11 +386,11 @@ def prepare(ids):
                 rejections.append('unsafe_or_invalid_input')
             else:
                 for item in eligible:
-                    try: outputs.append(extract(item,row,policy))
+                    try: outputs.append(extract_with_transient_retry(item,row,policy,path,result_sha))
                     except (OSError,ValueError,TypeError,KeyError) as exc: rejections.append(rejection_category(exc))
             if rejections or not outputs:
                 skipped.append({'record_id':rid,'reason':'invalid_or_unavailable_evidence',
-                                'categories':sorted(set(rejections)) or ['no_static_audit']})
+                                'categories':sorted(set(rejections)) or ['no_static_audit'],'result_sha256':result_sha})
                 continue
             attempts=[]; findings=[]; observed=result.get('observed_at'); seen_reports=set()
             if not isinstance(observed,str): raise ValueError('missing observed time')
@@ -402,9 +419,11 @@ def prepare(ids):
                     'report':out['report'],'report_sha256':out['report_sha256'],'receipt_sha256':out['receipt_sha256'],'independent_audit_sha256':out['independent_audit_sha256']})
             if attempts:
                 batch.append({k:row[k] for k in ('record_id','name','research_list','source_link','status')}|{'attempts':attempts,'findings':findings})
-            else: skipped.append({'record_id':rid,'reason':'audit_already_in_canonical_findings'})
+            else: skipped.append({'record_id':rid,'reason':'audit_already_in_canonical_findings','result_sha256':result_sha})
         except (OSError,ValueError,TypeError,KeyError) as exc:
-            skipped.append({'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':[rejection_category(exc)]})
+            rejection={'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':[rejection_category(exc)]}
+            if result_sha is not None: rejection['result_sha256']=result_sha
+            skipped.append(rejection)
     if digest(RESEARCH.read_bytes())!=base_sha: raise ValueError('canonical research changed during preparation')
     if any(digest(p.read_bytes())!=list_sha[p.name] for p in list_paths): raise ValueError('source list changed during preparation')
     if artifact_rights.load_current_policy()!=policy: raise ValueError('rights policy changed during preparation')

@@ -2,9 +2,30 @@
 
 The coordinator imports bounded, re-audited static JAR declarations only. It does not establish runtime compatibility, complete research, or authorize distribution. It never calls NVIDIA. Its checkpoint and ledger are under `.cache/agent/nemotron-research/import-coordinator/`. An unfinished transaction requires reconciliation; do not clear its checkpoint or force a restart.
 
+## Quarantine and investigation
+
+An evidence rejection is recorded as `quarantined_evidence` against the SHA-256 of the exact enrichment-result bytes that were scanned and parsed. The ledger records the record ID, digest, allowlisted categories and observation time. The suspect evidence is not merged. This is **not** a failed or researched mod: its canonical research status remains unchanged and the underlying question remains open. A changed result digest is eligible for a fresh review; an unchanged result is not retried merely because a rights policy changes.
+
+`progress.json` reports `quarantine_total` (current quarantined ledger entries), `consecutive_quarantines` and `last_quarantine`; `processed.json` retains each exact digest and categories. A batch can merge independently verified records while quarantining another record. Its pending journal records the batch IDs, result digests and deferred outcomes before merging; ledger outcomes are committed only after the merge and derived checks succeed. Any unfinished transaction still requires reconciliation before restart.
+
+The importer retries a transient Windows evidence-sharing denial only for `PermissionError` with Windows error 5 or 32, up to three total attempts, checking the exact result digest before each retry. It does not retry or override rights holds, invalid formats, hash mismatches or other integrity failures. Persistent evidence I/O errors remain visible quarantine categories.
+
+Three consecutive quarantines open a persistent circuit breaker in `processed.json` under `__quarantine_control__`. A successfully verified merge resets the consecutive count; benign deferrals alone do not. The circuit blocks a new run until investigated and reconciled. A result that contains an audit error, such as a strict JSON parser rejecting a commented Mixin file, remains unresolved: that parser error alone does not establish a malformed runtime file, a crash, or incompatibility.
+
+To investigate, first stop or wait for the coordinator and verify that no transaction is pending. Inspect the progress and ledger, then compare the affected result file's SHA-256 with its ledger entry:
+
+```powershell
+Set-Location C:\EoG
+Get-Content .cache\agent\nemotron-research\import-coordinator\progress.json -Raw
+Get-Content .cache\agent\nemotron-research\import-coordinator\processed.json -Raw
+Get-FileHash .cache\agent\nemotron-research\enriched-results\manifest-000099.json -Algorithm SHA256
+```
+
+Replace the example filename with the actual record. Inspect the named audit report and receipt under the current rights policy; preserve their hashes and original evidence. Correct the underlying tool or obtain a fresh, properly verified result, then review it independently. The next scan reconsiders changed result bytes; it does not silently reinterpret the old quarantine. For an open circuit, preserve a uniquely named backup of the ledger, acquire the coordinator lock, verify `pending_transaction` is false, document the investigation and resolution, and only then reset `__quarantine_control__.consecutive` to `0` while retaining all per-record quarantine entries. Recheck the current policy, result digests and checkpoint before a deliberate restart. Never clear a pending journal or delete quarantine entries to force progress; changes from non-cooperating writers are not excluded by the lock.
+
 ## Reconsidering rights deferrals
 
-Ledger entries are keyed by the enrichment result's content hash. A change to the rights policy alone does **not** reconsider an unchanged result, and it does not mean a prior deferral has been resolved. A refreshed result also triggers reconsideration. To reconsider all entries labeled `deferred_rights_held` after an authorized policy change, run the following from a fresh PowerShell in `C:\EoG`. This procedure obtains the same exclusive coordinator lock, refuses an unfinished transaction, and retains an exact uniquely named ledger backup. It does not change rights policy, the research scheduler, any other outcome, or the enrichment results. If the coordinator is running, the command fails; wait until it has stopped, then retry. A subsequent coordinator run remains subject to all current rights, snapshot, baseline, and source checks. It can only be run while the scheduler is active; otherwise it exits without importing.
+Ledger entries are keyed by the enrichment result's content hash. A change to the rights policy alone does **not** reconsider an unchanged result, and it does not mean a prior deferral has been resolved. A refreshed result also triggers reconsideration. The following command affects only legacy `deferred_rights_held` entries, not `quarantined_evidence`. To reconsider those legacy entries after an authorized policy change, run the following from a fresh PowerShell in `C:\EoG`. This procedure obtains the same exclusive coordinator lock, refuses an unfinished transaction, and retains an exact uniquely named ledger backup. It does not change rights policy, the research scheduler, any other outcome, or the enrichment results. If the coordinator is running, the command fails; wait until it has stopped, then retry. A subsequent coordinator run remains subject to all current rights, snapshot, baseline, and source checks. It can only be run while the scheduler is active; otherwise it exits without importing.
 
 ```powershell
 Set-Location C:\EoG

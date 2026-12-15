@@ -123,6 +123,16 @@ class ImportTests(unittest.TestCase):
   payload,meta=m.prepare([self.rid]); self.assertEqual(payload,b''); self.assertEqual(meta['skipped'][0]['reason'],'invalid_or_unavailable_evidence')
  def test_report_tampering_rejected(self):
   self.report.write_text('{}');payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['reason'],'invalid_or_unavailable_evidence');self.assertEqual(meta['skipped'][0]['categories'],['hash_or_integrity_mismatch'])
+ def test_explicit_result_rights_hold_is_digest_bound_and_not_imported(self):
+  self.result['status']='rights_held';self.result_path.write_text(json.dumps(self.result),encoding='utf-8')
+  expected=hashlib.sha256(self.result_path.read_bytes()).hexdigest()
+  payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['rights_held']);self.assertEqual(meta['skipped'][0]['result_sha256'],expected)
+ def test_audit_errors_remain_unresolved_and_are_digest_bound(self):
+  audit=json.loads(self.report.read_text(encoding='utf-8'));audit['errors']=[{'entry':'example.mixins.json','error':'parse error'}]
+  self.report.write_text(json.dumps(audit),encoding='utf-8');self.result['evidence']['artifacts'][0]['report_sha256']=hashlib.sha256(self.report.read_bytes()).hexdigest()
+  self.result_path.write_text(json.dumps(self.result),encoding='utf-8');expected=hashlib.sha256(self.result_path.read_bytes()).hexdigest()
+  payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['audit_contains_errors']);self.assertEqual(meta['skipped'][0]['result_sha256'],expected)
+  self.assertEqual(self.row['status'],'in_progress')
  def test_mixed_valid_and_held_artifact_rejects_whole_record(self):
   held='f'*64;self.policy['sha256'].add(held)
   bad=dict(self.result['evidence']['artifacts'][0],artifact_sha256=held)
@@ -150,6 +160,26 @@ class ImportTests(unittest.TestCase):
   self.policy['sha256'].add(self.sha);payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['rights_held'])
  def test_unlinked_artifact_rejected(self):
   self.row['findings']=[];payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['identity_or_provenance_mismatch'])
+ def test_transient_windows_evidence_sharing_error_retries_with_result_binding(self):
+  original=m.extract;error=PermissionError(13,'fixture');error.winerror=32;calls=[]
+  def flaky(*args):
+   calls.append(1)
+   if len(calls)==1:raise error
+   return original(*args)
+  with mock.patch.object(m.os,'name','nt'),mock.patch.object(m,'extract',side_effect=flaky),mock.patch.object(m.time,'sleep'):
+   payload,meta=m.prepare([self.rid])
+  self.assertTrue(payload);self.assertEqual(meta['records'],1);self.assertEqual(len(calls),2)
+ def test_transient_retry_stops_if_result_changes(self):
+  error=PermissionError(13,'fixture');error.winerror=5
+  def changed(*args):self.result_path.write_text('changed',encoding='utf-8');raise error
+  with mock.patch.object(m.os,'name','nt'),mock.patch.object(m,'extract',side_effect=changed) as call,mock.patch.object(m.time,'sleep'):
+   with self.assertRaisesRegex(RuntimeError,'result_changed_during_evidence_retry'):m.prepare([self.rid])
+  self.assertEqual(call.call_count,1)
+ def test_nonsharing_and_integrity_errors_are_never_retried(self):
+  error=PermissionError(13,'fixture');error.winerror=123
+  for exc in (error,ValueError('report hash mismatch'),m.artifact_rights.RightsHoldError('held')):
+   with self.subTest(error=type(exc).__name__),mock.patch.object(m.os,'name','nt'),mock.patch.object(m,'extract',side_effect=exc) as call,mock.patch.object(m.time,'sleep') as sleep:
+    payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(call.call_count,1);sleep.assert_not_called()
  def test_unknown_skip_exception_is_sanitized(self):
   with mock.patch.object(m,'extract',side_effect=ValueError('SECRET_PATH_SENTINEL')):
    payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['invalid_evidence']);self.assertNotIn('SECRET_PATH_SENTINEL',json.dumps(meta))
