@@ -2,3 +2,5 @@
 /docs/research/*.jsonl text eol=lf
 /docs/research/mod-index.sources.json text eol=lf
 /tools/agent/nvidia_mcp.py text eol=lf
+/tools/agent/nvidia_source_bound_child.py text eol=lf
+/tools/agent/nvidia_source_bound_scheduler.py text eol=lf

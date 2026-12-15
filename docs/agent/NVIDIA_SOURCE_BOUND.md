@@ -1,0 +1,21 @@
+# Source-bound NVIDIA research candidates
+
+`tools/agent/nvidia_source_bound_scheduler.py` processes a finite, provisional plan of distinct research records with verified original Modrinth project receipts and useful public project text. It waits for the current source and candidate queues to finish, takes the common phase locks and rejects pending JAR transactions before planning. It never marks a mod researched, promotes model output to the canonical index, launches Minecraft, or proves compatibility. Non-Modrinth and missing-evidence records remain open for separate research.
+
+Each source-backed job has a project-wide scheduler singleton and at most eight worker processes. All cooperating NVIDIA calls share eight request slots and 40 reservations per rolling minute; delayed guarded requests give a conservative bound of 48 actual starts per minute, below the owner's 75/minute limit, assuming a stable clock and no bypassing client. Ordered keys stay in the ignored project-private configuration and are not passed on command lines. Other applications can use account capacity outside this limiter.
+
+The immutable job plan bounds total sends to three per enrolled record, with a durable three-attempt record cap across jobs and receipts. The child validates the exact receipt and source, current rights, prompt hash and phase lease before sending and after waits; model responses are local unverified candidates. Source text is untrusted and may contain instructions; this workflow gives the model no tools and does not establish semantic truth. A policy change during an already-started request cannot undo bytes already sent. Each child has a 900-second process bound; the waiting finite job has no arbitrary overall deadline.
+
+From `C:\EoG`, substitute the persisted run ID from `.cache/agent/nvidia-source-bound/active-run.json`:
+
+```powershell
+$jobId = '<32-lowercase-hex-run-id>'
+$python = 'C:\EoG\.tools\venv-python-3.13.17-local\Scripts\python.exe'
+& $python tools/agent/run_bounded.py --seconds 30 -- $python tools/agent/nvidia_source_bound_scheduler.py --run-id $jobId --status
+& $python tools/agent/run_bounded.py --seconds 30 -- $python tools/agent/nvidia_source_bound_scheduler.py --run-id $jobId --stop
+# Resume in the background only after checking state and preserved claim history.
+$logDir = 'C:\EoG\.cache\agent\nvidia-source-bound'
+Start-Process -FilePath $python -ArgumentList @('C:\EoG\tools\agent\nvidia_source_bound_scheduler.py','--run-id',$jobId,'--resume') -WorkingDirectory 'C:\EoG' -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logDir ($jobId+'.resume.stdout.log')) -RedirectStandardError (Join-Path $logDir ($jobId+'.resume.stderr.log')) -PassThru
+```
+
+`waiting_for_phase_locks` means no model work has started. An unknown/live orphan is a deliberate stop until its identity and exit are reconciled; a crash before a worker PID is durably recorded cannot be assumed safe to retry. The current job has no automatic process-restart supervisor. Keep private keys, source bodies, model output and job caches out of Git. Do not run the old `nemotron_scheduler.py` evidence path until separately repaired.
