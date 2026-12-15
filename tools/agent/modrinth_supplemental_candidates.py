@@ -82,7 +82,7 @@ def scan(queue,min_mtime,call=candidates.invoke):
         rec=read(path) if path.exists() else {'item':item,'capture':lead,'attempts':[]}
         if rec.get('item')!=item or rec.get('capture')!=lead or not isinstance(rec.get('attempts'),list):raise ValueError('capture_identity_changed')
         attempts=rec['attempts']
-        if len(attempts)>=2 or (attempts and attempts[-1].get('reason')!='input_changed_during_build'):continue
+        if len(attempts)>=2 or (attempts and attempts[-1].get('reason') not in ('input_changed_during_build','too_many_scope_labels')):continue
         outcome=call(lead)
         if attempts:counts['candidate_deferred']-=1
         else:counts['candidate_attempted']+=1

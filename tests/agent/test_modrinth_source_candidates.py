@@ -90,4 +90,10 @@ class CandidateTests(unittest.TestCase):
   before=self.research.read_bytes();first=m.write_candidate(self.rid,self.pid,self.vid);second=m.write_candidate(self.rid,self.pid,self.vid)
   self.assertEqual(first,second);self.assertEqual(self.research.read_bytes(),before);self.assertEqual(first['status'],'candidate_only')
 
+ def test_long_valid_scope_list_has_exact_pointer_and_remains_bounded(self):
+  values=['snapshot-'+str(i) for i in range(352)]+['1.21.1']
+  body=dict(self.version,game_versions=values)
+  self.assertIn(('/game_versions/352','1.21.1'),m.literal_observations('version',body))
+  body['game_versions']=['x']*4096+['1.21.1']
+  with self.assertRaisesRegex(ValueError,'too_many_scope_labels'):m.literal_observations('version',body)
 if __name__=='__main__':unittest.main()

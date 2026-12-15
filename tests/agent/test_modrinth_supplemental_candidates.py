@@ -83,4 +83,15 @@ class Tests(unittest.TestCase):
         with patch.object(m.candidates,'BUILDER',script),patch.object(m.candidates,'TIMEOUT',.2):self.assertEqual(m.candidates.invoke(lead)['reason'],'worker_timeout')
 
 
+    def test_scope_limit_deferral_retries_once_without_retrying_other_reasons(self):
+        a=item();self.write_receipt(a);calls=[]
+        def call(_):
+            calls.append(1)
+            return {'status':'deferred','reason':'too_many_scope_labels'} if len(calls)==1 else {'status':'candidate_only'}
+        for _ in range(3):m.scan(q([a]),0,call)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(m.read(m.result_path(a))['attempts'][-1]['status'],'candidate_only')
+        b=item(2);self.write_receipt(b);other=[]
+        for _ in range(3):m.scan(q([b]),0,lambda _:(other.append(1) or {'status':'deferred','reason':'rights_held'}))
+        self.assertEqual(len(other),1)
 if __name__=='__main__':unittest.main()

@@ -84,7 +84,7 @@ def literal_observations(stage,body):
     out=[('/id',body['id']),('/project_id',body['project_id'])]
     for key,target in (('game_versions',capture.GAME),('loaders',capture.LOADER)):
         values=body[key]
-        if len(values)>256: raise ValueError('too_many_scope_labels')
+        if len(values)>4096: raise ValueError('too_many_scope_labels')
         out.append(('/'+key+'/'+str(values.index(target)),target))
     deps=body.get('dependencies',[])
     if not isinstance(deps,list) or len(deps)>MAX_DEPS: raise ValueError('invalid_dependencies')
