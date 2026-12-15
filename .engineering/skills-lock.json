@@ -34,7 +34,7 @@
     {
       "name": "eog-orchestrate",
       "path": "skills/eog-orchestrate/SKILL.md",
-      "sha256_lf": "892654b2c676d148d83b3ba4d70eb4ed6ccbdde169217d742c16ea9de2b93d85"
+      "sha256_lf": "0759df3cceca7f7e1f637f9891187cc168de119ea1df2949899d4591f3ad4f49"
     },
     {
       "name": "eog-pack-data",

@@ -1,17 +1,18 @@
-import contextlib,ctypes,hashlib,importlib.util,json,os,pathlib,subprocess,sys,tempfile,threading,time,unittest
+import contextlib,ctypes,hashlib,importlib.util,io,json,os,pathlib,subprocess,sys,tempfile,threading,time,unittest
 from concurrent.futures import ThreadPoolExecutor
 from unittest import mock
 
 PROJECT=pathlib.Path(os.environ.get('EOG_TEST_ROOT',str(pathlib.Path(__file__).resolve().parents[2])))
 MODULE=pathlib.Path(os.environ.get('EOG_TEST_BUG_REVIEW',str(PROJECT/'tools/agent/nvidia_bug_review.py')))
 spec=importlib.util.spec_from_file_location('bug_review_fixture',MODULE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+REAL_FILE_LOCK=m.bridge.file_lock
 
 class Tests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory(dir=PROJECT/'.tmp');self.addCleanup(self.tmp.cleanup);self.root=pathlib.Path(self.tmp.name)
   self.tools=self.root/'tools';self.tools.mkdir();self.state=self.root/'.cache/agent/nvidia-bug-review';self.state.mkdir(parents=True)
   self.bugs=self.root/'docs/agent/bug-reports.json';self.bugs.parent.mkdir(parents=True)
-  for key,value in [('ROOT',self.root),('STATE',self.state),('BUGS',self.bugs),('LOCK',self.state/'bug-list.lock'),('STOP',self.state/'stop.requested'),('PROGRESS',self.state/'progress.json')]:
+  for key,value in [('ROOT',self.root),('STATE',self.state),('BUGS',self.bugs),('LOCK',self.state/'bug-list.lock'),('STOP',self.state/'stop.requested'),('PROGRESS',self.state/'progress.json'),('CONFIG',self.state/'config.json'),('SCOPE_PENDING',self.state/'scope-pending.json')]:
    p=mock.patch.object(m,key,value);p.start();self.addCleanup(p.stop)
   p=mock.patch.object(m.bridge,'file_lock',side_effect=lambda *a,**k:contextlib.nullcontext());p.start();self.addCleanup(p.stop)
   p=mock.patch.object(m.artifact_rights,'load_current_policy',return_value={'record_ids':frozenset(),'sha256':frozenset(),'reason':'fixture'});p.start();self.addCleanup(p.stop)
@@ -88,13 +89,33 @@ class Tests(unittest.TestCase):
   with mock.patch.object(m.bridge,'BRIDGE_LIMITS_CONTRACT','eog-nvidia-actual-starts/v2',create=True),mock.patch.object(m.bridge,'BRIDGE_REASONING_CONTRACT',None,create=True),mock.patch.object(m.bridge,'agent_lease',side_effect=AssertionError('must not acquire'),create=True):
    with self.assertRaisesRegex(RuntimeError,'shared_bridge_not_ready'):m.call_role('reviewer',{'files':[]},[])
  def test_partial_role_failure_is_visible_without_promoting_findings(self):
-  self.put('tools/a.py','x=1\n');snap=m.snapshot(['tools/a.py'])
+  self.put('tools/a.py','x=1\n');snap=m.snapshot(['tools/a.py']);calls=[]
+  valid={'review_status':'complete','review_summary':'Reviewed source.','findings':[],'verified_fixed':[],'impacts':[]}
+  budgets=self.state/'request-budgets';budgets.mkdir();budget=budgets/(m.role_identity('crawler_a',snap,[])+'.json');budget.write_text('{"attempts":2}')
+  before=budget.read_bytes()
   def invoke(role,path):
-   if role=='crawler_b':raise ValueError('synthetic')
-   return {'findings':[]}
+   calls.append(role)
+   if role=='crawler_b':raise m.RoleFailure('output_truncated')
+   return valid
   with self.assertRaisesRegex(ValueError,'review_team_incomplete'):m.run_roles(snap,[],invoke=invoke)
-  roles=m.status()['partial_roles']['roles'];self.assertEqual(roles['crawler_b'],'deferred');self.assertEqual(roles['reviewer'],'completed')
+  partial=m.status()['partial_roles'];self.assertEqual(partial['roles']['crawler_b'],'deferred');self.assertEqual(partial['roles']['reviewer'],'completed');self.assertEqual(partial['reasons']['crawler_b'],'output_truncated')
+  calls.clear();result=m.run_roles(snap,[],invoke=lambda role,path:(calls.append(role) or valid))
+  self.assertEqual(calls,['crawler_b']);self.assertEqual(set(result),set(m.ROLES));self.assertEqual(budget.read_bytes(),before)
+  self.assertEqual(m.status()['partial_roles']['roles']['reviewer'],'cached')
   self.assertFalse(self.bugs.exists())
+ def test_tampered_cached_role_is_deferred_without_calls(self):
+  self.put('tools/a.py','x=1\n');snap=m.snapshot(['tools/a.py']);calls=[]
+  valid={'review_status':'complete','review_summary':'Reviewed source.','findings':[],'verified_fixed':[],'impacts':[]}
+  m.run_roles(snap,[],invoke=lambda role,path:valid)
+  path=self.state/'role-results'/(m.role_identity('reviewer',snap,[])+'.json');path.write_text('{}')
+  (self.state/'role-results'/(m.role_identity('crawler_a',snap,[])+'.json')).unlink()
+  with self.assertRaisesRegex(ValueError,'review_team_incomplete'):m.run_roles(snap,[],invoke=lambda role,path:calls.append(role))
+  self.assertFalse(calls);self.assertEqual(m.status()['partial_roles']['reasons']['reviewer'],'cache_invalid')
+  self.assertEqual(m.status()['partial_roles']['roles']['crawler_a'],'not_started')
+ def test_role_failure_reports_sanitized_category(self):
+  with mock.patch.object(m,'role_worker',side_effect=m.RoleFailure('output_truncated')),mock.patch.object(sys,'argv',['test','--role','reviewer','--role-input','ignored']),contextlib.redirect_stdout(io.StringIO()) as output:
+   with self.assertRaises(SystemExit):m.role_main()
+  self.assertEqual(json.loads(output.getvalue()),{'status':'role_failed','reason':'output_truncated'})
  def test_empty_or_incomplete_model_output_is_not_a_completed_review(self):
   self.put('tools/a.py','x=1\n');snap=m.snapshot(['tools/a.py'])
   for payload in ('{}','{"review_status":"complete","review_summary":"","findings":[],"verified_fixed":[],"impacts":[]}'):
@@ -106,7 +127,7 @@ class Tests(unittest.TestCase):
    seen[task['id']]=task
    return {'ok':True,'finish_reason':'length','content':'{}'}
   for role in m.ROLES:
-   with self.assertRaisesRegex(ValueError,'model_role_incomplete'):m.query_role(role,snap,[],query=query,keys=[])
+   with self.assertRaisesRegex(m.RoleFailure,'output_truncated'):m.query_role(role,snap,[],query=query,keys=[])
   for role in ('crawler_a','crawler_b'):
    self.assertEqual((seen[role]['reasoning_effort'],seen[role]['max_tokens']),('none',2048))
   for role in ('risk_assessor','reviewer'):
@@ -205,7 +226,103 @@ class Tests(unittest.TestCase):
   with mock.patch.object(m,'start',return_value={'state':'running'}) as start:
    self.assertEqual(module.handle({'action':'start','files':['tools/a.py']}),{'state':'running'});start.assert_called_once()
   with mock.patch.object(m,'advisories',return_value={'items':[]}):self.assertEqual(module.handle({'action':'advisories'}),{'items':[]})
+  with mock.patch.object(m,'set_files',return_value={'state':'configuration_updated'}) as set_files:
+   self.assertEqual(module.handle({'action':'set_files','files':['tools/a.py']}),{'state':'configuration_updated'});set_files.assert_called_once_with(['tools/a.py'])
   with self.assertRaisesRegex(ValueError,'invalid_arguments'):module.handle({'action':'status','extra':'bad'})
+ def test_set_files_requires_stop_and_preserves_config_history_and_progress(self):
+  self.put('tools/a.py','x=1\n');self.put('tools/b.py','x=2\n');m.ensure_board()
+  old=m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py']})+b'\n';m.CONFIG.write_bytes(old)
+  m.PROGRESS.write_text('{"state":"stopped","completed":true}')
+  with self.assertRaisesRegex(ValueError,'stop_required'):m.set_files(['tools/b.py'])
+  m.STOP.write_text('{}');before=m.PROGRESS.read_bytes()
+  with self.assertRaises(ValueError):m.set_files(['../outside.py'])
+  self.assertEqual(m.CONFIG.read_bytes(),old)
+  result=m.set_files(['tools/b.py']);self.assertEqual(result['state'],'configuration_updated')
+  self.assertEqual(json.loads(m.CONFIG.read_text())['files'],['tools/b.py'])
+  self.assertEqual((self.state/'config-history'/(m.sha(old)+'.json')).read_bytes(),old)
+  self.assertEqual(m.PROGRESS.read_bytes(),before);self.assertTrue(m.STOP.exists())
+  self.assertEqual(m.status()['state'],'scope_changed_pending_resume');self.assertFalse(m.status()['completed'])
+  self.assertEqual(m.status()['previous_state'],'stopped')
+  with self.assertRaisesRegex(ValueError,'scope_pending_reconciliation'):m.set_files(['tools/a.py'])
+  self.assertEqual(json.loads(m.CONFIG.read_text())['files'],['tools/b.py']);self.assertFalse(m.status()['completed'])
+ def test_scope_pending_is_cleared_only_after_new_scope_review(self):
+  self.put('tools/a.py','x=1\n');self.put('tools/b.py','x=2\n');m.ensure_board();m.STOP.write_text('{}')
+  m.CONFIG.write_bytes(m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py']})+b'\n')
+  m.PROGRESS.write_text('{"state":"watching","completed":true,"snapshot_sha256":"old"}')
+  m.set_files(['tools/b.py']);m.STOP.unlink()
+  self.assertEqual(m.status()['state'],'scope_changed_review_pending');self.assertFalse(m.status()['completed'])
+  with mock.patch.object(m,'run_roles',return_value=self.outputs()),mock.patch.object(m,'pause',side_effect=lambda n:m.STOP.write_text('{}') if n!=m.DEBOUNCE_SECONDS else None):m.monitor(['tools/b.py'])
+  self.assertFalse(m.SCOPE_PENDING.exists());self.assertTrue(m.status()['completed'])
+ def test_scope_recovers_only_hash_verified_completion_after_crash(self):
+  self.put('tools/a.py','x=1\n');self.put('tools/b.py','x=2\n');m.ensure_board();m.STOP.write_text('{}')
+  m.CONFIG.write_bytes(m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py']})+b'\n')
+  m.PROGRESS.write_text('{"state":"watching","completed":true,"snapshot_sha256":"old"}')
+  m.set_files(['tools/b.py']);m.STOP.unlink()
+  with mock.patch.object(m,'run_roles',return_value=self.outputs()),mock.patch.object(m,'pause',return_value=None),mock.patch.object(m,'finish_pending_scope',side_effect=KeyboardInterrupt):
+   with self.assertRaises(KeyboardInterrupt):m.monitor(['tools/b.py'])
+  progress=json.loads(m.PROGRESS.read_text());self.assertTrue(progress['completed']);self.assertTrue(m.SCOPE_PENDING.exists())
+  report=self.root/progress['report'];original=report.read_bytes();report.write_bytes(b'{}')
+  with mock.patch.object(m,'run_roles',side_effect=AssertionError('unexpected model call')):
+   with self.assertRaisesRegex(ValueError,'scope_pending_reconciliation'):m.monitor(['tools/b.py'])
+  self.assertTrue(m.SCOPE_PENDING.exists());report.write_bytes(original)
+  advisory=self.root/progress['advisories'];advisory_data=advisory.read_bytes()
+  advisory.unlink()
+  with self.assertRaisesRegex(ValueError,'scope_pending_reconciliation'):m.monitor(['tools/b.py'])
+  advisory.write_bytes(b'{}')
+  with self.assertRaisesRegex(ValueError,'scope_pending_reconciliation'):m.monitor(['tools/b.py'])
+  wrong=json.loads(advisory_data);wrong['snapshot_sha256']='wrong';wrong_data=m.canonical(wrong)+b'\n'
+  wrong_path=advisory.parent/(m.sha(wrong_data)+'.json');wrong_path.write_bytes(wrong_data)
+  edited=dict(progress,advisories=wrong_path.relative_to(self.root).as_posix());m.PROGRESS.write_bytes(m.canonical(edited)+b'\n')
+  with self.assertRaisesRegex(ValueError,'scope_pending_reconciliation'):m.monitor(['tools/b.py'])
+  m.PROGRESS.write_bytes(m.canonical(progress)+b'\n');advisory.write_bytes(advisory_data)
+  with mock.patch.object(m,'run_roles',side_effect=AssertionError('unexpected model call')),mock.patch.object(m,'pause',side_effect=lambda _:m.STOP.write_text('{}')):m.monitor(['tools/b.py'])
+  self.assertFalse(m.SCOPE_PENDING.exists());self.assertTrue(m.status()['completed'])
+ def test_set_files_rejects_unknown_config_fields_and_unfinished_transition(self):
+  self.put('tools/a.py','x=1\n');self.put('tools/b.py','x=2\n');m.ensure_board();m.STOP.write_text('{}')
+  existing=m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py'],'user_option':'preserve'})+b'\n';m.CONFIG.write_bytes(existing)
+  with self.assertRaisesRegex(ValueError,'invalid_config'):m.set_files(['tools/b.py'])
+  self.assertEqual(m.CONFIG.read_bytes(),existing)
+  m.CONFIG.write_bytes(m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py']})+b'\n')
+  m.SCOPE_PENDING.write_bytes(m.canonical({'schema':'eog-bug-review-scope-pending/v1','target_config_sha256':'a'*64})+b'\n')
+  self.assertEqual(m.status()['state'],'scope_changed_configuration_mismatch');self.assertFalse(m.status()['completed'])
+  with mock.patch.object(m.bridge,'BRIDGE_LIMITS_CONTRACT','eog-nvidia-actual-starts/v2',create=True),mock.patch.object(m.bridge,'agent_lease',create=True):
+   with self.assertRaisesRegex(ValueError,'scope_pending_reconciliation'):m.start(None,resume=True)
+  self.assertTrue(m.STOP.exists())
+ def test_set_files_refuses_locked_worker_and_changed_config(self):
+  self.put('tools/a.py','x=1\n');self.put('tools/b.py','x=2\n');m.ensure_board();m.STOP.write_text('{}')
+  old=m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py']})+b'\n';m.CONFIG.write_bytes(old)
+  @contextlib.contextmanager
+  def busy(path,**kwargs):
+   if pathlib.Path(path).name=='worker.lock':raise TimeoutError('busy')
+   yield
+  with mock.patch.object(m.bridge,'file_lock',side_effect=busy):
+   with self.assertRaises(TimeoutError):m.set_files(['tools/b.py'])
+  self.assertEqual(m.CONFIG.read_bytes(),old)
+  original=m.raw;calls=[]
+  def changed(path,limit):
+   if path==m.CONFIG:
+    calls.append(1)
+    if len(calls)>1:return b'{"externally_changed":true}'
+   return original(path,limit)
+  with mock.patch.object(m,'raw',side_effect=changed):
+   with self.assertRaisesRegex(ValueError,'configuration_changed'):m.set_files(['tools/b.py'])
+  self.assertEqual(m.CONFIG.read_bytes(),old)
+ @unittest.skipUnless(os.name=='nt','Windows interprocess byte lock')
+ def test_set_files_refuses_real_running_worker_lock(self):
+  self.put('tools/a.py','x=1\n');self.put('tools/b.py','x=2\n');m.ensure_board();m.STOP.write_text('{}')
+  old=m.canonical({'schema':'eog-bug-review-config/v1','files':['tools/a.py']})+b'\n';m.CONFIG.write_bytes(old)
+  lock=self.state/'worker.lock';ready=self.state/'lock-ready'
+  code="import msvcrt,pathlib,sys,time; f=open(sys.argv[1],'a+b'); f.write(b'0'); f.flush(); f.seek(0); msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1); pathlib.Path(sys.argv[2]).write_text('ready'); time.sleep(20)"
+  proc=subprocess.Popen([sys._base_executable,'-I','-S','-c',code,str(lock),str(ready)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  try:
+   deadline=time.monotonic()+5
+   while not ready.exists() and proc.poll() is None and time.monotonic()<deadline:time.sleep(.05)
+   self.assertTrue(ready.exists())
+   with mock.patch.object(m.bridge,'file_lock',side_effect=REAL_FILE_LOCK):
+    with self.assertRaises(TimeoutError):m.set_files(['tools/b.py'])
+   self.assertEqual(m.CONFIG.read_bytes(),old)
+  finally:
+   proc.terminate();proc.wait(timeout=5)
  @unittest.skipUnless(os.name=='nt','Windows job objects')
  def test_role_process_dies_with_crashed_parent(self):
   guard=MODULE.parent/'nvidia_review_process.py';target=self.root/'target.py';ready=self.root/'pids';parent=self.root/'parent.py'

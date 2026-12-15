@@ -13,7 +13,7 @@ import nvidia_mcp as bridge,opencode_agent,snapshot_jar_audit,run_bounded,artifa
 from nemotron_import_coordinator import require_project_path
 
 STATE=ROOT/'.cache/agent/nvidia-bug-review';BUGS=ROOT/'docs/agent/bug-reports.json'
-CONFIG=STATE/'config.json';PROGRESS=STATE/'progress.json';STOP=STATE/'stop.requested';LOCK=STATE/'bug-list.lock'
+CONFIG=STATE/'config.json';PROGRESS=STATE/'progress.json';STOP=STATE/'stop.requested';LOCK=STATE/'bug-list.lock';SCOPE_PENDING=STATE/'scope-pending.json'
 MODEL='nvidia/nemotron-3-ultra-550b-a55b';ROLES=('crawler_a','crawler_b','risk_assessor','reviewer')
 MAX_FILES=20;MAX_FILE=100000;MAX_TOTAL=120000;MAX_MODEL_INPUT=35000;MAX_OUTPUT=131072;ROLE_SECONDS=360;POLL_SECONDS=30
 DEBOUNCE_SECONDS=10
@@ -208,6 +208,19 @@ def role_prompt(role,snap,board):
  if len(prompt)>MAX_MODEL_INPUT or has_sensitive(task):raise ValueError('model_input_limit_or_sensitive')
  return prompt
 
+ROLE_FAILURES=frozenset(('provider_unavailable','output_truncated','output_incomplete','output_invalid',
+ 'guard_or_budget','source_changed','role_timeout','role_stopped','role_output_limit','role_failed','cache_invalid'))
+class RoleFailure(Exception):
+ def __init__(self,reason):self.reason=reason if reason in ROLE_FAILURES else 'role_failed';super().__init__(self.reason)
+def validate_role_output(value):
+ if (not isinstance(value,dict) or value.get('review_status')!='complete' or
+     not isinstance(value.get('review_summary'),str) or not 1<=len(value['review_summary'].strip())<=2000 or
+     any(not isinstance(value.get(key),list) or len(value[key])>100 for key in ('findings','verified_fixed','impacts')) or has_sensitive(value)):
+  raise ValueError('model_output_invalid')
+ return value
+def role_identity(role,snap,board):
+ return sha(canonical([role,snap,board,role_prompt(role,snap,board),ROLE_SETTINGS[role],model_contract()]))
+
 def call_role(role,snap,board,query=None,keys=None):
  if (bridge.MODEL!=MODEL or getattr(bridge,'BRIDGE_LIMITS_CONTRACT',None)!='eog-nvidia-actual-starts/v2' or getattr(bridge,'BRIDGE_REASONING_CONTRACT',None)!='eog-nvidia-task-reasoning/v1' or
      not callable(getattr(bridge,'agent_lease',None))):raise RuntimeError('shared_bridge_not_ready')
@@ -216,7 +229,7 @@ def call_role(role,snap,board,query=None,keys=None):
 
 def query_role(role,snap,board,query=None,keys=None):
  prompt=role_prompt(role,snap,board)
- budget_id=sha(canonical([role,snap,board,prompt,ROLE_SETTINGS[role],model_contract()]));budget=safe(STATE/'request-budgets'/(budget_id+'.json'))
+ budget_id=role_identity(role,snap,board);budget=safe(STATE/'request-budgets'/(budget_id+'.json'))
  def guard(phase,key_index):
   if not snapshot_still_current(snap):raise ValueError('snapshot_or_rights_changed')
   with bridge.file_lock(safe(LOCK),wait=30):current,_=read_board()
@@ -230,15 +243,14 @@ def query_role(role,snap,board,query=None,keys=None):
    value['attempts']+=1;atomic(budget,canonical(value)+b'\n')
   return True
  result=(query or bridge.query)({'id':role,'prompt':prompt,**ROLE_SETTINGS[role]},keys if keys is not None else bridge.settings(),attempt_guard=guard,attempt_reserve=reserve)
- if not isinstance(result,dict) or result.get('ok') is not True or result.get('finish_reason')!='stop':raise ValueError('model_role_incomplete')
+ if not isinstance(result,dict) or result.get('ok') is not True:raise RoleFailure('provider_unavailable')
+ if result.get('finish_reason')=='length':raise RoleFailure('output_truncated')
+ if result.get('finish_reason')!='stop':raise RoleFailure('output_incomplete')
  content=result.get('content')
  if not isinstance(content,str) or len(content.encode('utf8'))>MAX_OUTPUT:raise ValueError('model_output_invalid')
- value=json.loads(content)
- if (not isinstance(value,dict) or value.get('review_status')!='complete' or
-     not isinstance(value.get('review_summary'),str) or not 1<=len(value['review_summary'].strip())<=2000 or
-     any(not isinstance(value.get(key),list) or len(value[key])>100 for key in ('findings','verified_fixed','impacts'))):
-  raise ValueError('model_output_invalid')
- return value
+ try:value=json.loads(content)
+ except (ValueError,TypeError):raise ValueError('model_output_invalid') from None
+ return validate_role_output(value)
 
 def mark_patched(identifier):
  with bridge.file_lock(safe(LOCK),wait=30):
@@ -309,9 +321,16 @@ def launch_role(role,input_path):
  reader=threading.Thread(target=collect,daemon=True);reader.start();deadline=time.monotonic()+ROLE_SECONDS
  try:
   while proc.poll() is None and not STOP.exists() and not overflow.is_set() and not error.is_set() and time.monotonic()<deadline:time.sleep(.1)
-  if proc.poll() is None:run_bounded.stop_tree(proc);raise ValueError('role_stopped_or_timed_out')
+  if proc.poll() is None:
+   reason='role_stopped' if STOP.exists() else 'role_output_limit' if overflow.is_set() else 'role_timeout' if time.monotonic()>=deadline else 'role_failed'
+   run_bounded.stop_tree(proc);raise RoleFailure(reason)
   reader.join(timeout=5)
-  if reader.is_alive() or overflow.is_set() or error.is_set() or proc.returncode:raise ValueError('role_failed')
+  if reader.is_alive() or overflow.is_set():raise RoleFailure('role_output_limit')
+  if error.is_set():raise RoleFailure('role_failed')
+  if proc.returncode:
+   try:failure=json.loads(bytes(data))
+   except (ValueError,UnicodeError):failure={}
+   raise RoleFailure(failure.get('reason','role_failed') if isinstance(failure,dict) else 'role_failed')
   result=json.loads(bytes(data))
   if not isinstance(result,dict) or has_sensitive(result):raise ValueError('role_output_invalid')
   return result
@@ -321,20 +340,58 @@ def launch_role(role,input_path):
    reader.join(timeout=5)
   finally:job.close()
 
+def check_cached_context(snap,board):
+ if not snapshot_still_current(snap):raise RoleFailure('source_changed')
+ with bridge.file_lock(safe(LOCK),wait=30):current,_=read_board()
+ if current!=board:raise RoleFailure('source_changed')
+
+def read_role_cache(role,snap,board):
+ identity=role_identity(role,snap,board);path=safe(STATE/'role-results'/(identity+'.json'))
+ if not path.exists():return None
+ check_cached_context(snap,board)
+ try:
+  entry=json.loads(raw(path,MAX_OUTPUT+8192))
+  if (not isinstance(entry,dict) or set(entry)!={'schema','role','identity','output_sha256','output'} or
+      entry['schema']!='eog-bug-review-role-result/v1' or entry['role']!=role or entry['identity']!=identity or
+      sha(canonical(entry['output']))!=entry['output_sha256']):raise ValueError('bad_cache')
+  return validate_role_output(entry['output'])
+ except (OSError,ValueError,TypeError,KeyError):raise RoleFailure('cache_invalid') from None
+
+def write_role_cache(role,snap,board,value):
+ check_cached_context(snap,board);validate_role_output(value)
+ identity=role_identity(role,snap,board);path=safe(STATE/'role-results'/(identity+'.json'))
+ entry={'schema':'eog-bug-review-role-result/v1','role':role,'identity':identity,'output_sha256':sha(canonical(value)),'output':value}
+ data=canonical(entry)+b'\n'
+ if path.exists():
+  if raw(path,MAX_OUTPUT+8192)!=data:raise RoleFailure('cache_invalid')
+ else:atomic(path,data)
+
 def run_roles(snap,board,invoke=launch_role):
  payload=canonical({'snapshot':snap,'board':board})+b'\n';digest=sha(payload);path=safe(STATE/'rounds'/(digest+'.json'))
  if path.exists():
   if raw(path,4*1024*1024)!=payload:raise ValueError('round_input_changed')
  else:atomic(path,payload)
- roles={role:'pending' for role in ROLES};partial=safe(STATE/'partial-status.json')
- def checkpoint():atomic(partial,canonical({'input_sha256':digest,'roles':roles,'scope':'Role completion only; partial outputs are not confirmed findings.'})+b'\n')
- checkpoint();results={};failed=False
+ roles={role:'pending' for role in ROLES};reasons={};partial=safe(STATE/'partial-status.json')
+ def checkpoint():atomic(partial,canonical({'input_sha256':digest,'roles':roles,'reasons':reasons,'scope':'Role completion only; partial outputs are not confirmed findings.'})+b'\n')
+ checkpoint();results={};failed=False;needed=[]
+ for role in ROLES:
+  try:
+   value=read_role_cache(role,snap,board)
+   if value is None:needed.append(role)
+   else:roles[role]='cached';results[role]=value
+  except RoleFailure as exc:roles[role]='deferred';reasons[role]=exc.reason;failed=True
+ checkpoint()
+ if failed:
+  for role in needed:roles[role]='not_started'
+  checkpoint();raise ValueError('review_team_incomplete')
  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-  futures={pool.submit(invoke,role,path):role for role in ROLES}
+  futures={pool.submit(invoke,role,path):role for role in needed}
   for future in concurrent.futures.as_completed(futures):
    role=futures[future]
-   try:results[role]=future.result();roles[role]='completed'
-   except Exception:roles[role]='deferred';failed=True
+   try:
+    value=future.result();write_role_cache(role,snap,board,value);results[role]=value;roles[role]='completed'
+   except Exception as exc:
+    roles[role]='deferred';reasons[role]=exc.reason if isinstance(exc,RoleFailure) else 'role_failed';failed=True
    checkpoint()
  if failed:raise ValueError('review_team_incomplete')
  return results
@@ -390,13 +447,49 @@ def advisories():
  if not isinstance(value,dict) or value.get('schema')!='eog-bug-review-advisories/v1' or not isinstance(value.get('items'),list):raise ValueError('invalid_advisories')
  return value
 
+def finish_pending_scope(progress,files):
+ """Clear only with a durable, hash-verified completion for this exact scope."""
+ pending=json.loads(raw(SCOPE_PENDING,4096));config=raw(CONFIG,65536)
+ if (not isinstance(pending,dict) or set(pending)!={'schema','target_config_sha256'} or
+     pending.get('schema')!='eog-bug-review-scope-pending/v1' or sha(config)!=pending.get('target_config_sha256') or
+     json.loads(config).get('files')!=files or progress.get('completed') is not True or
+     progress.get('report_config_sha256')!=pending['target_config_sha256']):raise ValueError('scope_pending_reconciliation')
+ name=progress.get('report')
+ if not isinstance(name,str):raise ValueError('scope_pending_reconciliation')
+ report_path=safe(ROOT/name);report_dir=safe(STATE/'reports')
+ if report_path.parent!=report_dir or report_path.suffix!='.json':raise ValueError('scope_pending_reconciliation')
+ data=raw(report_path,1024*1024)
+ if report_path.name!=sha(data)+'.json':raise ValueError('scope_pending_reconciliation')
+ report=json.loads(data)
+ if (not isinstance(report,dict) or report.get('schema')!='eog-bug-review-round/v1' or
+     report.get('scope_config_sha256')!=pending['target_config_sha256'] or
+     report.get('snapshot_sha256')!=progress.get('snapshot_sha256') or
+     progress.get('report_snapshot_sha256')!=progress.get('snapshot_sha256') or
+     report.get('roles')!=list(ROLES) or not isinstance(report.get('result'),dict) or
+     report['result'].get('status')!='reviewed'):raise ValueError('scope_pending_reconciliation')
+ name=progress.get('advisories')
+ if not isinstance(name,str):raise ValueError('scope_pending_reconciliation')
+ advisory_path=safe(ROOT/name);advisory_dir=safe(STATE/'advisories')
+ if advisory_path.parent!=advisory_dir or advisory_path.suffix!='.json':raise ValueError('scope_pending_reconciliation')
+ try:data=raw(advisory_path,1024*1024)
+ except OSError:raise ValueError('scope_pending_reconciliation') from None
+ if advisory_path.name!=sha(data)+'.json':raise ValueError('scope_pending_reconciliation')
+ advisory=json.loads(data)
+ if (not isinstance(advisory,dict) or advisory.get('schema')!='eog-bug-review-advisories/v1' or
+     advisory.get('snapshot_sha256')!=progress.get('snapshot_sha256') or
+     not isinstance(advisory.get('items'),list)):raise ValueError('scope_pending_reconciliation')
+ SCOPE_PENDING.unlink()
+
 def monitor(files):
  """Poll an explicit file set; retries for each exact snapshot are bounded."""
  if not isinstance(files,list) or not 1<=len(files)<=MAX_FILES:raise ValueError('invalid_file_list')
  old=json.loads(raw(PROGRESS,65536)) if PROGRESS.exists() else {}
  last=old.get('snapshot_sha256');attempts=old.get('attempts',0);done=old.get('completed',False)
- retained={key:old[key] for key in ('report','advisories','report_snapshot_sha256') if key in old}
+ retained={key:old[key] for key in ('report','advisories','report_snapshot_sha256','report_config_sha256') if key in old}
  if not isinstance(attempts,int) or not 0<=attempts<=3:raise ValueError('invalid_checkpoint')
+ if done and SCOPE_PENDING.exists():
+  pending=json.loads(raw(SCOPE_PENDING,4096))
+  if isinstance(pending,dict) and old.get('report_config_sha256')==pending.get('target_config_sha256'):finish_pending_scope(old,files)
  while not STOP.exists():
   try:
    snap=snapshot(files)
@@ -420,7 +513,8 @@ def monitor(files):
    outputs=run_roles(snap,board)
    if STOP.exists():break
    result=process_round(snap,outputs,board_hash)
-   report={'schema':'eog-bug-review-round/v1','snapshot_sha256':last,'result':result,'impact_map':impact_map(snap),
+   config_sha=sha(raw(CONFIG,65536)) if CONFIG.exists() else None
+   report={'schema':'eog-bug-review-round/v1','snapshot_sha256':last,'scope_config_sha256':config_sha,'result':result,'impact_map':impact_map(snap),
            'risk_assessment':validated_risk(outputs['risk_assessor'],snap),'roles':list(ROLES),
            'scope':'Only deterministic syntax findings are confirmed; other issues and dynamic links remain unverified.'}
    data=canonical(report)+b'\n';path=safe(STATE/'reports'/(sha(data)+'.json'))
@@ -429,12 +523,40 @@ def monitor(files):
     'scope':'Unverified hypotheses for Claude; not confirmed bugs or proof of behavior.'}
    data=canonical(advisory)+b'\n';advisory_path=safe(STATE/'advisories'/(sha(data)+'.json'))
    if not advisory_path.exists():atomic(advisory_path,data)
-   retained={'report':path.relative_to(ROOT).as_posix(),'advisories':advisory_path.relative_to(ROOT).as_posix(),'report_snapshot_sha256':last}
-   atomic(PROGRESS,canonical({'state':'watching','snapshot_sha256':last,'attempts':attempts,'completed':True,**retained})+b'\n')
+   retained={'report':path.relative_to(ROOT).as_posix(),'advisories':advisory_path.relative_to(ROOT).as_posix(),'report_snapshot_sha256':last,'report_config_sha256':config_sha}
+   completed={'state':'watching','snapshot_sha256':last,'attempts':attempts,'completed':True,**retained}
+   atomic(PROGRESS,canonical(completed)+b'\n')
+   if SCOPE_PENDING.exists():
+    finish_pending_scope(completed,files)
    done=True
   except (OSError,ValueError,RuntimeError,TimeoutError,KeyError,TypeError):
    atomic(PROGRESS,canonical({'state':'round_deferred','snapshot_sha256':last,'attempts':attempts,'completed':False,**retained})+b'\n');pause(POLL_SECONDS)
  atomic(PROGRESS,canonical({'state':'stopped','snapshot_sha256':last,'attempts':attempts,'completed':done,**retained})+b'\n')
+
+def set_files(files):
+ """Change the explicit scope only while stopped; preserve old config and checkpoints."""
+ safe(STATE);STATE.mkdir(parents=True,exist_ok=True);safe(STATE)
+ with bridge.file_lock(safe(STATE/'control.lock'),wait=0):
+  with bridge.file_lock(safe(STATE/'worker.lock'),wait=0):
+   if not STOP.exists():raise ValueError('stop_required')
+   if SCOPE_PENDING.exists():raise ValueError('scope_pending_reconciliation')
+   if not CONFIG.exists():raise ValueError('missing_config')
+   original=raw(CONFIG,65536);existing=json.loads(original)
+   if not isinstance(existing,dict) or set(existing)!={'schema','files'} or existing.get('schema')!='eog-bug-review-config/v1' or not isinstance(existing.get('files'),list):raise ValueError('invalid_config')
+   initial=snapshot(files)
+   with bridge.file_lock(safe(LOCK),wait=30):board,_=read_board()
+   for role in ROLES:role_prompt(role,initial,board)
+   replacement=canonical({'schema':'eog-bug-review-config/v1','files':files})+b'\n'
+   if replacement==original:return {'state':'configuration_unchanged','next_action':'resume'}
+   history=safe(STATE/'config-history'/(sha(original)+'.json'))
+   if history.exists():
+    if raw(history,65536)!=original:raise ValueError('config_history_changed')
+   else:atomic(history,original)
+   if raw(CONFIG,65536)!=original:raise ValueError('configuration_changed')
+   atomic(SCOPE_PENDING,canonical({'schema':'eog-bug-review-scope-pending/v1','target_config_sha256':sha(replacement)})+b'\n')
+   if raw(CONFIG,65536)!=original:raise ValueError('configuration_changed')
+   atomic(CONFIG,replacement)
+   return {'state':'configuration_updated','previous_config_sha256':sha(original),'next_action':'resume'}
 
 def start(files,resume=False):
  safe(STATE);STATE.mkdir(parents=True,exist_ok=True);safe(STATE)
@@ -445,6 +567,11 @@ def start(files,resume=False):
    if resume:
     if not CONFIG.exists():raise ValueError('missing_config')
     config=json.loads(raw(CONFIG,65536));files=config.get('files')
+    if SCOPE_PENDING.exists():
+     pending=json.loads(raw(SCOPE_PENDING,4096))
+     if (not isinstance(pending,dict) or set(pending)!={'schema','target_config_sha256'} or
+         pending.get('schema')!='eog-bug-review-scope-pending/v1' or
+         pending.get('target_config_sha256')!=sha(raw(CONFIG,65536))):raise ValueError('scope_pending_reconciliation')
    else:
     initial=snapshot(files)
     if CONFIG.exists() and json.loads(raw(CONFIG,65536)).get('files')!=files:raise ValueError('configuration_exists')
@@ -478,6 +605,13 @@ def start(files,resume=False):
 def status():
  result=json.loads(raw(PROGRESS,65536)) if PROGRESS.exists() else {'state':'not_started'}
  if not isinstance(result,dict):raise ValueError('invalid_checkpoint')
+ if SCOPE_PENDING.exists():
+  pending=json.loads(raw(SCOPE_PENDING,4096))
+  if (not isinstance(pending,dict) or set(pending)!={'schema','target_config_sha256'} or
+      pending.get('schema')!='eog-bug-review-scope-pending/v1' or
+      not re.fullmatch(r'[a-f0-9]{64}',str(pending.get('target_config_sha256','')))):raise ValueError('invalid_scope_pending')
+  matches=CONFIG.exists() and sha(raw(CONFIG,65536))==pending['target_config_sha256']
+  result['previous_state']=result.get('state');result['state']=('scope_changed_configuration_mismatch' if not matches else 'scope_changed_pending_resume' if STOP.exists() else 'scope_changed_review_pending');result['completed']=False
  partial=STATE/'partial-status.json'
  if partial.exists():result['partial_roles']=json.loads(raw(partial,65536))
  runtime=STATE/'runtime.json'
@@ -489,13 +623,14 @@ def status():
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True)
- for option in ('start','status','stop','resume','work','self-test'):g.add_argument('--'+option,action='store_true')
+ for option in ('start','status','stop','resume','set-files','work','self-test'):g.add_argument('--'+option,action='store_true')
  p.add_argument('--files',nargs='*');p.add_argument('--launch-token')
  # Role mode is dispatched before this parser; it is private subprocess input.
  a=p.parse_args();safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
  if a.self_test:print(json.dumps({'model':MODEL,'roles':list(ROLES),'status':'staged'}));return
  if a.status:print(json.dumps(status()));return
  if a.stop:atomic(STOP,b'{"requested":true}\n');print('{"state":"stop_requested"}');return
+ if a.set_files:print(json.dumps(set_files(a.files)));return
  if a.start or a.resume:print(json.dumps(start(a.files,resume=a.resume)));return
  if not isinstance(a.launch_token,str) or not re.fullmatch(r'[a-f0-9]{32}',a.launch_token):raise ValueError('invalid_launch_token')
  with bridge.file_lock(safe(STATE/'worker.lock'),wait=0):
@@ -506,7 +641,9 @@ def main():
 def role_main():
  p=argparse.ArgumentParser();p.add_argument('--role',required=True,choices=ROLES);p.add_argument('--role-input',required=True);a=p.parse_args()
  try:print(json.dumps(role_worker(a.role,Path(a.role_input)),ensure_ascii=True,separators=(',',':')))
- except Exception:print('{"status":"role_failed"}');raise SystemExit(1)
+ except Exception as exc:
+  reason=exc.reason if isinstance(exc,RoleFailure) else 'guard_or_budget' if isinstance(exc,bridge.GuardedAttemptAbort) else 'output_invalid' if isinstance(exc,(ValueError,UnicodeError)) else 'role_failed'
+  print(json.dumps({'status':'role_failed','reason':reason}));raise SystemExit(1)
 if __name__=='__main__':
  if '--role' in sys.argv:role_main()
  else:main()
