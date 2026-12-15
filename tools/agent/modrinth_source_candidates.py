@@ -4,13 +4,15 @@ This tool never calls a network service, a model, or the canonical merge command
 Run using run_bounded.py. Output is a project-local candidate, not research completion.
 """
 from __future__ import annotations
-import argparse, hashlib, json, re, sys
+import argparse, contextlib, hashlib, json, re, sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/agent'))
 import mod_index
 import modrinth_source_capture as capture
+import nemotron_rights_prefilter as rights
+import nemotron_rights_state_gate as state_gate
 from nemotron_import_coordinator import require_project_path
 
 RESEARCH=ROOT/'docs/research/research-findings.jsonl'
@@ -103,7 +105,57 @@ def literal_observations(stage,body):
             out.append(('/dependencies/'+str(i)+'/'+key,value))
     return out
 
+
+@contextlib.contextmanager
+def guarded_record(rid):
+    # Publisher and reader use the same short state gate. Research lock, if
+    # already owned by a caller, must precede this gate; publisher takes no
+    # research/scheduler lock under it.
+    with state_gate.hold(wait=30):
+        with rights.guarded_metadata(ROOT) as snapshot:
+            status=snapshot['statuses'].get(rid)
+            if status=='held': raise ValueError('rights_held')
+            if status!='allowed': raise ValueError('rights_identity_unverified')
+            keys=set(snapshot['project_candidates'].get(rid,[]))
+            if len(keys)!=1: raise ValueError('candidate_project_ambiguous')
+            key=next(iter(keys))
+            if not key.startswith('modrinth:') or key in snapshot['held_keys']: raise ValueError('rights_held')
+            rights.check_unchanged(ROOT,snapshot,rid)
+            yield key
+            rights.check_unchanged(ROOT,snapshot,rid)
+
+@contextlib.contextmanager
+def guarded_candidate(rid,pid):
+    with guarded_record(rid) as key:
+        if key!='modrinth:'+pid.lower(): raise ValueError('candidate_project_ambiguous')
+        yield key
+
+def verify_version_binding(state,identity,rid,pid,vid):
+    # Do not read the version receipt or version response until an immutable
+    # separately captured project-version index proves this exact binding.
+    item=state.get('stages',{}).get('version_index')
+    if not isinstance(item,dict): raise ValueError('candidate_version_unattested')
+    digest=item.get('sha256'); receipt_sha=item.get('receipt_sha256')
+    if not isinstance(digest,str) or not capture.SHA.fullmatch(digest) or not isinstance(receipt_sha,str) or not capture.SHA.fullmatch(receipt_sha): raise ValueError('invalid_receipt')
+    receipt_raw=read(capture.CACHE/'receipts'/receipt_sha[:2]/(receipt_sha+'.json'),16384)
+    receipt=capture.parse(receipt_raw)
+    if sha(receipt_raw)!=receipt_sha or not isinstance(receipt,dict) or receipt!={k:v for k,v in item.items() if k!='receipt_sha256'}: raise ValueError('invalid_receipt')
+    url='https://api.modrinth.com/v2/project/'+pid+'/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22neoforge%22%5D'
+    expected={'record_id':rid,'project_id':pid,'version_id':vid,'source_link':identity['source_link'],
+              'policy_sha256':identity['policy'],'source_url':url,'lead_key':'modrinth:project_versions:'+pid,
+              'scope':'version_index','game_version':capture.GAME,'loader':capture.LOADER}
+    if any(receipt.get(k)!=v for k,v in expected.items()): raise ValueError('receipt_identity_mismatch')
+    mod_index._utc(receipt.get('observed_at'))
+    raw=read(capture.CACHE/'objects'/digest[:2]/(digest+'.json'),capture.LIMIT)
+    if sha(raw)!=digest or type(receipt.get('size_bytes')) is not int or receipt['size_bytes']!=len(raw): raise ValueError('capture_hash_mismatch')
+    capture.validate_version_index(raw,pid,vid)
+
 def build(rid,pid,vid):
+    if not capture.RID.fullmatch(rid) or not capture.ID.fullmatch(pid) or not capture.ID.fullmatch(vid): raise ValueError('invalid_id')
+    with guarded_candidate(rid,pid):
+        return _build_guarded(rid,pid,vid)
+
+def _build_guarded(rid,pid,vid):
     if not capture.RID.fullmatch(rid) or not capture.ID.fullmatch(pid) or not capture.ID.fullmatch(vid): raise ValueError('invalid_id')
     identity=capture.identity(rid,pid)
     list_hashes=source_list_hashes()
@@ -118,6 +170,7 @@ def build(rid,pid,vid):
     candidate['attempts']=[]; candidate['findings']=[]
     for stage in ('project','version'):
         if capture.identity(rid,pid)!=identity: raise ValueError('capture_identity_changed')
+        if stage=='version': verify_version_binding(state,identity,rid,pid,vid)
         receipt,receipt_sha,body=verified_stage(stage,state,identity,rid,pid,vid)
         aid='modrinth-capture-'+sha((stage+'\n'+receipt_sha).encode())[:24]
         candidate['attempts'].append({'attempt_id':aid,'method':'retained_modrinth_api_capture',
@@ -146,16 +199,18 @@ def write_candidate(rid,pid,vid):
     if subject is None: raise ValueError('record_identity_unavailable')
     mod_index.validate_research(capture.parse(payload),subject)
     if capture.identity(rid,pid)!=identity or sha(read(RESEARCH,MAX_RESEARCH))!=baseline or source_list_hashes()!=lists: raise ValueError('input_changed_during_build')
-    require_project_path(target); capture.immutable(target,payload)
-    manifest={'schema':'eog-modrinth-source-candidate/v1','record_id':rid,'project_id':pid,'version_id':vid,
+    with guarded_candidate(rid,pid):
+        if capture.identity(rid,pid)!=identity or sha(read(RESEARCH,MAX_RESEARCH))!=baseline or source_list_hashes()!=lists: raise ValueError('input_changed_during_build')
+        require_project_path(target); capture.immutable(target,payload)
+        manifest={'schema':'eog-modrinth-source-candidate/v1','record_id':rid,'project_id':pid,'version_id':vid,
               'candidate_sha256':digest,'research_baseline_sha256':baseline,'source_list_sha256':lists,
               'rights_policy_sha256':identity['policy'],'scope':'Unmerged candidate; source declarations only.'}
-    raw=(json.dumps(manifest,sort_keys=True,ensure_ascii=True,separators=(',',':'))+'\n').encode('ascii')
-    manifest_sha=sha(raw); sidecar=OUTPUT/(rid.replace(':','-')+'--'+digest+'--'+manifest_sha+'.json')
-    require_project_path(sidecar); capture.immutable(sidecar,raw)
-    return {'status':'candidate_only','record_id':rid,'research_baseline_sha256':baseline,
-            'candidate_sha256':digest,'candidate':target.relative_to(ROOT).as_posix(),
-            'manifest_sha256':manifest_sha,'manifest':sidecar.relative_to(ROOT).as_posix()}
+        raw=(json.dumps(manifest,sort_keys=True,ensure_ascii=True,separators=(',',':'))+'\n').encode('ascii')
+        manifest_sha=sha(raw); sidecar=OUTPUT/(rid.replace(':','-')+'--'+digest+'--'+manifest_sha+'.json')
+        require_project_path(sidecar); capture.immutable(sidecar,raw)
+        return {'status':'candidate_only','record_id':rid,'research_baseline_sha256':baseline,
+                'candidate_sha256':digest,'candidate':target.relative_to(ROOT).as_posix(),
+                'manifest_sha256':manifest_sha,'manifest':sidecar.relative_to(ROOT).as_posix()}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

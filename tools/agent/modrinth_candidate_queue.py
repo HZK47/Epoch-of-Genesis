@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/agent'))
 import modrinth_capture_queue as capture_queue
 import nvidia_mcp, run_bounded
+import nemotron_rights_prefilter as rights
+import nemotron_rights_state_gate as state_gate
 from nemotron_import_coordinator import require_project_path
 
 STATE = ROOT / '.cache/agent/modrinth-candidate-queue'
@@ -93,51 +95,135 @@ def invoke(item):
 def result_path(item): return STATE / 'results' / (item['record_id'].replace(':','-') + '.json')
 
 
-def scan(queue, call=invoke, min_mtime_ns=0):
-    """One finite pass; return early on stop. Only independently built results count."""
+def permitted(snapshot,item):
+    rid=item['record_id'];key='modrinth:'+item['project_id'].lower()
+    return (snapshot['statuses'].get(rid)=='allowed' and key not in snapshot['held_keys'] and
+            set(snapshot['project_candidates'].get(rid,[]))=={key})
+
+
+def work_state(record):
+    journal=record.get('guarded_work')
+    if journal is None:return None
+    if not isinstance(journal,dict) or journal.get('schema')!='eog-guarded-candidate-work/v1':raise ValueError('invalid_guarded_work')
+    builds=journal.get('builds');refresh=journal.get('refresh')
+    if not isinstance(builds,list) or len(builds)>3 or (refresh is not None and not isinstance(refresh,dict)):raise ValueError('invalid_guarded_work')
+    for entry in builds:
+        if not isinstance(entry,dict) or entry.get('status') not in ('started','done') or entry.get('phase') not in ('initial','post_refresh'):raise ValueError('invalid_guarded_work')
+        if entry['status']=='done' and (not isinstance(entry.get('outcome'),dict) or entry['outcome'].get('status') not in ('candidate_only','deferred')):raise ValueError('invalid_guarded_work')
+    phases=[x['phase'] for x in builds]
+    if phases.count('initial')>2 or phases.count('post_refresh')>1 or phases!=sorted(phases,key=lambda x:x!='initial'):raise ValueError('invalid_guarded_work')
+    if refresh is not None and (refresh.get('status') not in ('started','done') or not builds or builds[0]['phase']!='initial'):raise ValueError('invalid_guarded_work')
+    initial=[x for x in builds if x['phase']=='initial']
+    if refresh is not None and (not initial or initial[-1]['status']!='done' or initial[-1]['outcome'].get('status')!='deferred' or initial[-1]['outcome'].get('reason')!='candidate_version_unattested'):raise ValueError('invalid_guarded_work')
+    if refresh is not None and refresh['status']=='done' and (not isinstance(refresh.get('outcome'),dict) or refresh['outcome'].get('status') not in ('captured','deferred')):raise ValueError('invalid_guarded_work')
+    if 'post_refresh' in phases and (refresh is None or (refresh['status']=='done' and refresh['outcome']['status']!='captured')):raise ValueError('invalid_guarded_work')
+    if not builds:return None
+    last=builds[-1]
+    return last['outcome']['status'] if last['status']=='done' else 'deferred'
+
+
+def snapshot_jobs(queue,min_mtime_ns=0):
+    """Read only currently allowed receipt bytes under the publication gate.
+
+    Publisher writes its compact result atomically outside this gate; each
+    parsed receipt must bind the complete queue item and current queue epoch.
+    No process, provider call, or overlay write runs under the gate.
+    """
+    counts={'total':len(queue['items']),'source_captured':0,'attempted':0,'candidate_only':0,'deferred':0,'rights_unverified':0}
+    captured=set(); records={}
+    with state_gate.hold(wait=30):
+        with rights.guarded_metadata(ROOT) as gate:
+            rights.check_unchanged(ROOT,gate)
+            for item in queue['items']:
+                if item['deferred_reason']:continue
+                if not permitted(gate,item):counts['rights_unverified']+=1;continue
+                source=CAPTURE_STATE/'results'/(item['record_id'].replace(':','-')+'.json')
+                if source.exists() and safe(source).stat().st_mtime_ns>=min_mtime_ns and is_captured(read(source),item):
+                    counts['source_captured']+=1;captured.add(item['record_id'])
+                target=result_path(item)
+                if target.exists():
+                    record=read(target)
+                    if record.get('item')!=item or not isinstance(record.get('attempts'),list):raise ValueError('result_identity_changed')
+                    if len(record['attempts'])>2:raise ValueError('invalid_result')
+                    key=work_state(record)
+                    if key:
+                        counts['attempted']+=1;counts[key]+=1
+                    records[item['record_id']]=record
+            rights.check_unchanged(ROOT,gate)
+    return counts,captured,records
+
+
+def guarded_store(item,record,min_mtime_ns=0):
+    """Recheck exact capture and rights before publishing a result or budget."""
+    with state_gate.hold(wait=30):
+        with rights.guarded_metadata(ROOT) as gate:
+            if not permitted(gate,item):return False
+            rights.check_unchanged(ROOT,gate,item['record_id'])
+            source=CAPTURE_STATE/'results'/(item['record_id'].replace(':','-')+'.json')
+            if not source.exists() or safe(source).stat().st_mtime_ns<min_mtime_ns or not is_captured(read(source),item):return False
+            target=result_path(item)
+            if target.exists():
+                old=read(target)
+                if old.get('item')!=item or not isinstance(old.get('attempts'),list):raise ValueError('result_identity_changed')
+            rights.check_unchanged(ROOT,gate,item['record_id'])
+            atomic(target,record)
+    return True
+
+
+def scan(queue,call=invoke,min_mtime_ns=0,refresh=capture_queue.invoke):
+    """Finite pass; persist each local/network invocation before it starts."""
     capture_queue.validate_queue(queue)
-    counts, captured = tally(queue, min_mtime_ns)
+    counts,captured,records=snapshot_jobs(queue,min_mtime_ns)
     for item in queue['items']:
-        if (STATE / 'stop.requested').exists(): return 'stopped'
-        if item['deferred_reason']: continue
-        source = CAPTURE_STATE / 'results' / (item['record_id'].replace(':','-') + '.json')
-        if not source.exists(): continue
-        safe(source)
-        if source.stat().st_mtime_ns < min_mtime_ns: continue
-        if not is_captured(read(source), item): continue
-        if item['record_id'] not in captured:
-            counts['source_captured'] += 1; captured.add(item['record_id'])
-        target = result_path(item)
-        record = read(target) if target.exists() else {'item': item, 'attempts': []}
-        if record.get('item') != item or not isinstance(record.get('attempts'), list): raise ValueError('result_identity_changed')
-        attempts = record['attempts']
-        if len(attempts) >= 2 or (attempts and attempts[-1].get('reason') != 'input_changed_during_build'): continue
-        outcome = call(item)
-        if attempts: counts[attempts[-1]['status']] -= 1
-        else: counts['attempted'] += 1
-        attempts.append({'observed_at': capture_queue.utc(), **outcome})
-        atomic(target, record)
-        counts[outcome['status']] += 1
-        write_progress(counts, 'running', item['record_id'], outcome.get('reason'))
+        if (STATE/'stop.requested').exists():return 'stopped'
+        rid=item['record_id']
+        if item['deferred_reason'] or rid not in captured:continue
+        record=records.get(rid,{'item':item,'attempts':[]})
+        prior=work_state(record)
+        journal=record.setdefault('guarded_work',{'schema':'eog-guarded-candidate-work/v1','builds':[],'refresh':None})
+        builds=journal['builds'];initial=[b for b in builds if b['phase']=='initial'];post=[b for b in builds if b['phase']=='post_refresh']
+        if post:continue
+        phase='initial'
+        if initial:
+            last=initial[-1]
+            if last['status']=='started':
+                if len(initial)>=2:continue
+            else:
+                first=last['outcome'];reason=first.get('reason')
+                if first.get('status')!='deferred':continue
+                if reason=='input_changed_during_build':
+                    if len(initial)>=2:continue
+                elif reason=='candidate_version_unattested':
+                    refresh_state=journal['refresh']
+                    if refresh_state is None:
+                        journal['refresh']={'status':'started','observed_at':capture_queue.utc()}
+                        if not guarded_store(item,record,min_mtime_ns):continue
+                        if (STATE/'stop.requested').exists():return 'stopped'
+                        refreshed=refresh(item)
+                        journal['refresh']={'status':'done','observed_at':capture_queue.utc(),'outcome':refreshed}
+                        if not guarded_store(item,record,min_mtime_ns):continue
+                        refresh_state=journal['refresh']
+                    # Never repeat an interrupted refresh. One separately
+                    # bounded builder may detect an already committed index.
+                    if refresh_state['status']=='done' and refresh_state.get('outcome',{}).get('status')!='captured':continue
+                    phase='post_refresh'
+                else:continue
+        builds.append({'status':'started','phase':phase,'observed_at':capture_queue.utc()})
+        if not guarded_store(item,record,min_mtime_ns):continue
+        if (STATE/'stop.requested').exists():return 'stopped'
+        outcome=call(item)
+        builds[-1]={'status':'done','phase':phase,'observed_at':capture_queue.utc(),'outcome':outcome}
+        if not guarded_store(item,record,min_mtime_ns):continue
+        if prior:counts[prior]-=1
+        else:counts['attempted']+=1
+        counts[outcome['status']]+=1
+        write_progress(counts,'running',rid,outcome.get('reason'))
     return 'scanned'
 
 
-def tally(queue, min_mtime_ns=0):
-    counts = {'total': len(queue['items']), 'source_captured': 0, 'attempted': 0, 'candidate_only': 0, 'deferred': 0}
-    captured = set()
-    for item in queue['items']:
-        if item['deferred_reason']: continue
-        source = CAPTURE_STATE / 'results' / (item['record_id'].replace(':','-') + '.json')
-        if source.exists() and safe(source).stat().st_mtime_ns >= min_mtime_ns and is_captured(read(source), item): counts['source_captured'] += 1; captured.add(item['record_id'])
-        result = result_path(item)
-        if result.exists():
-            record = read(result)
-            if record.get('item') != item or not isinstance(record.get('attempts'), list): raise ValueError('result_identity_changed')
-            if record['attempts']:
-                status_key = record['attempts'][-1].get('status')
-                if status_key not in ('candidate_only','deferred') or len(record['attempts']) > 2: raise ValueError('invalid_result')
-                counts['attempted'] += 1; counts[status_key] += 1
-    return counts, captured
+def tally(queue,min_mtime_ns=0):
+    counts,captured,_=snapshot_jobs(queue,min_mtime_ns)
+    return counts,captured
 
 
 def write_progress(counts, status, rid=None, reason=None):
@@ -160,7 +246,7 @@ def queue_binding(expected):
     return {'schema':'eog-capture-binding/v1', 'queue_sha256':hashlib.sha256(raw).hexdigest(), 'queue_mtime_ns':after.st_mtime_ns}
 
 
-def work(queue, call=invoke):
+def work(queue, call=invoke, refresh=capture_queue.invoke):
     capture_queue.validate_queue(queue)
     binding = queue_binding(queue); binding_path = STATE / 'binding.json'
     if binding_path.exists():
@@ -182,13 +268,13 @@ def work(queue, call=invoke):
                 # Hold the actual capture lock during the final scan, preventing
                 # another capture worker from racing its completion boundary.
                 with nvidia_mcp.file_lock(lock, wait=0):
-                    for _ in range(2):
+                    for _ in range(3):
                         if queue_binding(queue) != binding: raise ValueError('capture_queue_changed')
-                        if scan(queue, call, min_mtime) == 'stopped': update_progress(queue, 'stopped', min_mtime_ns=min_mtime); return 'stopped'
+                        if scan(queue, call, min_mtime, refresh) == 'stopped': update_progress(queue, 'stopped', min_mtime_ns=min_mtime); return 'stopped'
                     if queue_binding(queue) != binding: raise ValueError('capture_queue_changed')
                     update_progress(queue, 'capture_exited_final_scan_complete', min_mtime_ns=min_mtime); return 'capture_exited_final_scan_complete'
             except TimeoutError:
-                if scan(queue, call, min_mtime) == 'stopped': update_progress(queue, 'stopped', min_mtime_ns=min_mtime); return 'stopped'
+                if scan(queue, call, min_mtime, refresh) == 'stopped': update_progress(queue, 'stopped', min_mtime_ns=min_mtime); return 'stopped'
         time.sleep(POLL_SECONDS)
 
 

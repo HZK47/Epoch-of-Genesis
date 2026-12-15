@@ -2,8 +2,8 @@ import importlib.util, json, os, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location('modrinth_capture_queue', ROOT / 'tools/agent/modrinth_capture_queue.py')
+ROOT = Path(os.environ.get('EOG_TEST_PROJECT_ROOT',str(Path(__file__).resolve().parents[2])))
+spec = importlib.util.spec_from_file_location('modrinth_capture_queue', ROOT / os.environ.get('EOG_TEST_TOOLS','tools/agent') / os.environ.get('EOG_TEST_CAPTURE_QUEUE','modrinth_capture_queue.py'))
 queue = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(queue)
 
@@ -137,6 +137,23 @@ class QueueTests(unittest.TestCase):
             calls.append(1); return {'status':'deferred','reason':'rights_inputs_changed'}
         with patch.object(queue.scheduler,'read_rows',return_value=rows):
             self.assertEqual(queue.work(q,call),'circuit_breaker')
+        self.assertEqual(len(calls),3)
+
+    def test_common_server_errors_are_retried_once_then_preserved(self):
+        for code in (500,502,503,504):
+            with self.subTest(code=code):
+                value=queue.candidate(row(code),saved(code)); q={'schema':'eog-modrinth-source-queue/v1','items':[value]}; calls=[]
+                def call(_):calls.append(1);return {'status':'deferred','reason':'provider_http_'+str(code)}
+                with patch.object(queue.scheduler,'read_rows',return_value=[row(code)]):
+                    self.assertEqual(queue.work(q,call),'queue_exhausted')
+                    self.assertEqual(queue.work(q,call),'queue_exhausted')
+                self.assertEqual(len(calls),2)
+                self.assertEqual([a['reason'] for a in queue.read_json(queue.result_path(value),queue.MAX_OUTPUT)['attempts']],['provider_http_'+str(code)]*2)
+
+    def test_repeated_server_errors_trigger_circuit(self):
+        rows=[row(i) for i in range(1,6)];q={'schema':'eog-modrinth-source-queue/v1','items':[queue.candidate(r,saved(i)) for i,r in enumerate(rows,1)]};calls=[]
+        def call(_):calls.append(1);return {'status':'deferred','reason':'provider_http_503'}
+        with patch.object(queue.scheduler,'read_rows',return_value=rows):self.assertEqual(queue.work(q,call),'circuit_breaker')
         self.assertEqual(len(calls),3)
 
 if __name__ == '__main__': unittest.main()
