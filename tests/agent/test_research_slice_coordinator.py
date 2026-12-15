@@ -27,6 +27,7 @@ class Tests(unittest.TestCase):
    patch=mock.patch.object(m,name,side_effect=side);patch.start();self.addCleanup(patch.stop)
  def state0(self):return m.prepare(['capture','candidate','supervisor'])
  def stopped_checkpoints(self):
+  (self.candidate/'binding.json').write_text(json.dumps({'schema':'eog-capture-binding/v1','queue_sha256':m.digest(self.sourceq),'queue_mtime_ns':self.sourceq.stat().st_mtime_ns}))
   (self.source/'progress.json').write_text('{"status":"stopped"}')
   (self.candidate/'progress.json').write_text('{"status":"stopped"}')
  def static_progress(self,state,status,index=None):

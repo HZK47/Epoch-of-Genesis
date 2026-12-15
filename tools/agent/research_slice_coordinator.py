@@ -62,7 +62,8 @@ def save(state):
 def load():
  value=strict_json(read(JOURNAL,65536))
  expected={'schema','token','source_sha256','static_sha256','roles','phase','deadline','processes','launching','static_done','research_done','static_before','static_before_index','static_retry','blocked_reason','round'}
- if not isinstance(value,dict) or set(value) not in (expected,expected|{'drain_started'}) or value.get('schema')!=SCHEMA:raise ValueError('invalid_journal')
+ if not isinstance(value,dict) or set(value) not in (expected,expected|{'drain_started'},expected|{'drain_started','producers_drained'}) or value.get('schema')!=SCHEMA:raise ValueError('invalid_journal')
+ if 'producers_drained' in value and (value.get('phase')!='draining' or value['producers_drained'] is not True):raise ValueError('invalid_drained_state')
  if 'drain_started' in value and (value.get('phase')!='draining' or not isinstance(value['drain_started'],(int,float)) or isinstance(value['drain_started'],bool) or not math.isfinite(value['drain_started']) or not 0<=value['drain_started']<=value['deadline']):raise ValueError('invalid_drain_origin')
  if not isinstance(value['token'],str) or not re.fullmatch(r'[a-f0-9]{32}',value['token']):raise ValueError('invalid_journal_token')
  if not isinstance(value['roles'],list) or not value['roles'] or len(set(value['roles']))!=len(value['roles']) or any(x not in ROLE_ORDER for x in value['roles']) or 'candidate' not in value['roles'] or not ({'capture','supervisor'} & set(value['roles'])):raise ValueError('invalid_roles')
@@ -268,11 +269,16 @@ def source_complete(state):
  if not path.exists() or path.stat().st_mtime_ns<SOURCE_QUEUE.stat().st_mtime_ns:return False
  return strict_json(read(path,65536)).get('status')=='queue_exhausted'
 
-def candidate_complete(state):
- progress=CANDIDATE/'progress.json';binding=CANDIDATE/'binding.json'
- if not progress.exists() or not binding.exists() or progress.stat().st_mtime_ns<SOURCE_QUEUE.stat().st_mtime_ns:return False
+def candidate_binding_current(state):
+ binding=CANDIDATE/'binding.json'
+ if not binding.exists():return False
  value=strict_json(read(binding,65536))
  if value!={'schema':'eog-capture-binding/v1','queue_sha256':state['source_sha256'],'queue_mtime_ns':SOURCE_QUEUE.stat().st_mtime_ns}:raise ValueError('candidate_binding_changed')
+ return True
+
+def candidate_complete(state):
+ progress=CANDIDATE/'progress.json'
+ if not progress.exists() or progress.stat().st_mtime_ns<SOURCE_QUEUE.stat().st_mtime_ns or not candidate_binding_current(state):return False
  return strict_json(read(progress,65536)).get('status')=='capture_exited_final_scan_complete'
 def static_position(state):
  queue=strict_json(read(STATIC_QUEUE,16*1024*1024))
@@ -342,12 +348,25 @@ def step(state,now=None):
   drain_started=state.get('drain_started',state['deadline']-DRAIN_SECONDS)
   if now<drain_started-60:raise ValueError('clock_regressed')
   for path in PAUSES.values():set_pause(path,state['token'])
-  if now>state['deadline']:raise ValueError('producer_drain_timeout')
-  if any(not process_dead(v) for k,v in state['processes'].items() if k!='static'):return 'draining'
-  if not no_matching_processes() or not free_locks() or not static_child_clear():return 'draining'
-  if ('capture' in state['processes'] or 'supervisor' in state['processes']) and not checkpoint(SOURCE/'progress.json',('queue_exhausted',),drain_started):raise ValueError('capture_checkpoint_unverified')
-  if 'candidate' in state['processes'] and not checkpoint(CANDIDATE/'progress.json',('capture_exited_final_scan_complete',),drain_started):raise ValueError('candidate_checkpoint_unverified')
-  state.pop('drain_started',None);state['phase']='static_start';save(state);return 'drained'
+  confirmed=state.get('producers_drained',False)
+  if not confirmed and now>state['deadline']:raise ValueError('producer_drain_timeout')
+  if any(not process_dead(v) for k,v in state['processes'].items() if k!='static'):
+   if confirmed:raise ValueError('drained_producer_identity_unverified')
+   return 'draining'
+  capture_path=SOURCE/'progress.json';candidate_path=CANDIDATE/'progress.json'
+  capture_ok=('capture' not in state['processes'] and 'supervisor' not in state['processes']) or (capture_path.exists() and (checkpoint(capture_path,(),drain_started) or source_complete(state)))
+  candidate_ok='candidate' not in state['processes'] or (candidate_path.exists() and candidate_binding_current(state) and (checkpoint(candidate_path,(),drain_started) or candidate_complete(state)))
+  if not capture_ok or not candidate_ok:
+   # A producer's recorded parent may have exited while its child still writes
+   # the stopped checkpoint. Do not mistake that transient for drained work.
+   if not confirmed and not no_matching_processes():return 'draining'
+   raise ValueError('capture_checkpoint_unverified' if not capture_ok else 'candidate_checkpoint_unverified')
+  if not confirmed:
+   # Durable producer completion has its own deadline. Admission to the shared
+   # static phase can wait longer; every poll rechecks identities and freshness.
+   state['drain_started']=drain_started;state['producers_drained']=True;save(state)
+  if not no_matching_processes() or not free_locks() or not static_child_clear():return 'waiting_for_phase_admission'
+  state.pop('drain_started',None);state.pop('producers_drained',None);state['phase']='static_start';save(state);return 'drained'
  if phase=='static_start':
   if OWNER['static'].exists():raise ValueError('static_owner_stop_present')
   if not no_matching_processes() or not free_locks() or not static_child_clear():return 'waiting_for_quiescence'
