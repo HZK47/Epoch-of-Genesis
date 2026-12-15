@@ -1,6 +1,6 @@
 """Compact, read-only per-mod research lookup; JSONL stays local."""
 from __future__ import annotations
-import argparse,csv,hashlib,json,os,re,sys,time
+import argparse,csv,hashlib,io,json,os,re,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'tools/agent'))
 import nemotron_import as importer
@@ -8,7 +8,8 @@ from nemotron_import_coordinator import require_project_path
 INDEX=ROOT/'docs/research/mod-index.jsonl';OWNER_BASE=ROOT/'docs/spec/csv';OWNER_LISTS=(('manifest','mod_manifest.csv'),('excluded','mods_excluded.csv'),('reserve','mods_reserve.csv'));MAX_OWNER_FILE=16*1024*1024
 RID=re.compile(r'^(?:manifest|reserve|excluded):[0-9]{6}$')
 MAX_ROW=8*1024*1024;MAX_OUTPUT=16000;MAX_PAGE=12;MAX_OFFSET=10000
-SECTIONS=('summary','dependencies','compatibility','evidence','static','findings')
+MAX_RESEARCH_FILE=128*1024*1024;MAX_RESEARCH_RECORDS=10000
+SECTIONS=('summary','dependencies','compatibility','evidence','static','findings','current-findings')
 def limited(value,n=300):
  if value is None:return None
  s=str(value);return s if len(s)<=n else s[:n-1]+'…'
@@ -130,6 +131,58 @@ def indexed_record(rid):
  freshness='inputs_current' if expected_inputs==inputs_before==inputs_after else 'inputs_changed'
  return row,freshness
 
+def file_stamp(st):return (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)
+
+def current_owner_identity(rid):
+ """Return the exact owner identity and a stable snapshot of its source list."""
+ group,number=rid.split(':');path=OWNER_BASE/dict(OWNER_LISTS)[group];require_project_path(path)
+ with path.open('rb',buffering=0) as f:
+  before=os.fstat(f.fileno())
+  if before.st_size>MAX_OWNER_FILE:raise ValueError('owner_list_too_large')
+  raw=f.read(MAX_OWNER_FILE+1);after=os.fstat(f.fileno());live=path.stat()
+  if file_stamp(before)!=file_stamp(after) or file_stamp(after)!=file_stamp(live):raise ValueError('owner_list_changed')
+ if len(raw)>MAX_OWNER_FILE:raise ValueError('owner_list_too_large')
+ csv.field_size_limit(1024*1024);reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig'),newline=''))
+ if not reader.fieldnames or len(reader.fieldnames)!=len(set(reader.fieldnames)) or 'Mod' not in reader.fieldnames or 'Link' not in reader.fieldnames:raise ValueError('invalid_owner_list')
+ identity=None
+ for i,row in enumerate(reader,1):
+  if i>999999 or None in row or any(v is None for v in row.values()):raise ValueError('invalid_owner_row')
+  if i==int(number):identity=(rid,row['Mod'],group,row['Link'])
+ if identity is None or not identity[1]:raise ValueError('owner_identity_unavailable')
+ return identity,(file_stamp(after),hashlib.sha256(raw).hexdigest())
+
+def current_research_record(rid):
+ """Scan the bounded local overlay, return only one guarded, identity-bound row."""
+ identity,owner_before=current_owner_identity(rid)
+ path=ROOT/'docs/research/research-findings.jsonl';require_project_path(path);seen=set();found=None
+ with path.open('rb',buffering=1024*1024) as f:
+  before=os.fstat(f.fileno())
+  if before.st_size>MAX_RESEARCH_FILE:raise ValueError('research_file_too_large')
+  total=0
+  while True:
+   line=f.readline(MAX_ROW+1)
+   if not line:break
+   total+=len(line)
+   if len(line)>MAX_ROW or total>MAX_RESEARCH_FILE:raise ValueError('research_row_too_large')
+   if not line.strip():raise ValueError('invalid_research_row')
+   row=importer.strict_json(line)
+   if not isinstance(row,dict) or not isinstance(row.get('record_id'),str) or not RID.fullmatch(row['record_id']):raise ValueError('invalid_research_row')
+   key=row['record_id']
+   if key in seen:raise ValueError('duplicate_research_record')
+   seen.add(key)
+   if len(seen)>MAX_RESEARCH_RECORDS:raise ValueError('too_many_research_records')
+   if key==rid:found=row
+  after=os.fstat(f.fileno());live=path.stat()
+  if file_stamp(before)!=file_stamp(after) or file_stamp(after)!=file_stamp(live):raise ValueError('research_file_changed')
+ owner_after=current_owner_identity(rid)
+ if owner_after!=(identity,owner_before):raise ValueError('owner_list_changed')
+ require_project_path(path)
+ if file_stamp(path.stat())!=file_stamp(after):raise ValueError('research_file_changed')
+ if found is None:return None
+ if (found.get('record_id'),found.get('name'),found.get('research_list'),found.get('source_link'))!=identity:raise ValueError('research_identity_mismatch')
+ if not isinstance(found.get('findings'),list):raise ValueError('invalid_research_findings')
+ return found
+
 def detail(rid,section,offset,limit):
  if not RID.fullmatch(rid):raise ValueError('record_id_required')
  if section=='static':
@@ -140,6 +193,14 @@ def detail(rid,section,offset,limit):
    items.append({'artifact_sha256':value.get('artifact_sha256'),'artifact_source_url':limited(value.get('artifact_source_url'),300),'report_sha256':value.get('report_sha256'),'report_project_path':limited(value.get('report_project_path'),300),'class_scan':{'scanned':scan.get('scanned'),'skipped_due_to_limits':scan.get('skipped_due_to_limits')}})
   return {'record_id':rid,'section':'static','items':items,'offset':offset,'next_offset':next_offset,'state':'available' if items else 'unknown_or_no_more_items','scope':'Historical rights-guarded static candidates; JAR bytes not rechecked; compatibility and identity remain unverified.'}
  with importer._guard_evidence_read(rid):
+  if section=='current-findings':
+   row=current_research_record(rid)
+   if row is None:return {'record_id':rid,'section':section,'items':[],'offset':offset,'next_offset':None,'state':'record_not_present','scope':'Current guarded overlay snapshot; absence is unknown, not proof of compatibility.'}
+   values,next_offset=page(row['findings'],offset,limit);items=[]
+   for value in values:
+    if not isinstance(value,dict):raise ValueError('invalid_finding')
+    items.append({k:limited(value.get(k),360 if k in ('summary','scope') else 300) for k in ('field','summary','source_url','scope','observed_at','attempt_id')})
+   return {'record_id':rid,'section':section,'items':items,'offset':offset,'next_offset':next_offset,'state':'available' if items else 'unknown_or_no_more_items','scope':'Current rights-guarded overlay snapshot; source-attributed claims remain untrusted and compatibility unverified.'}
   if section=='findings':
    row,freshness=indexed_record(rid);fresh=row.get('fresh_research') or {};values,next_offset=page(fresh.get('findings',[]),offset,limit);items=[]
    for value in values:
