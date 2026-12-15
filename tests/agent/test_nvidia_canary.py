@@ -1,4 +1,4 @@
-import contextlib, importlib.util, json, os, pathlib, subprocess, sys, tempfile, unittest
+import contextlib, importlib.util, json, os, pathlib, subprocess, sys, tempfile, threading, unittest
 from unittest import mock
 ROOT=pathlib.Path(os.environ.get('EOG_TEST_ROOT',str(pathlib.Path(__file__).resolve().parents[2])))
 DIR=pathlib.Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
@@ -107,6 +107,91 @@ output.write_text(json.dumps({'acquired':acquired,'busy':busy}))
   finally:
    for _,proc,_ in processes:
     if proc.poll() is None:proc.kill();proc.wait(timeout=5)
+ def test_batch_discovers_only_after_cursor_and_respects_limit(self):
+  cache=self.root/'cache';state=cache/'state';state.mkdir(parents=True);snapshot={'statuses':{},'project_candidates':{},'held_keys':[]}
+  for i in range(1,7):
+   rid='manifest:%06d'%i;snapshot['statuses'][rid]='allowed';snapshot['project_candidates'][rid]=['modrinth:abcd1234']
+   (state/('manifest-%06d--AbCd1234--Vrsn1234.json'%i)).write_text(json.dumps({'stages':{'project':{'receipt_sha256':'a'*64}}}))
+  with mock.patch.object(child.builder.capture,'CACHE',cache),mock.patch.object(child,'source_admission',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(scheduler.state_gate,'hold',side_effect=lambda **kw:contextlib.nullcontext()),mock.patch.object(scheduler.rights,'guarded_metadata',side_effect=lambda root:contextlib.nullcontext(snapshot)),mock.patch.object(scheduler.rights,'check_unchanged'),mock.patch.object(child,'_load_guarded',return_value={'has_useful_text':True}):
+   tasks,_=scheduler.build_plan(limit=2,after='manifest:000002')
+   self.assertEqual([x['record_id'] for x in tasks],['manifest:000003','manifest:000004'])
+   tasks,_=scheduler.build_plan(limit=1,after='')
+   self.assertEqual(tasks,[self.item])
+ def test_batch_runs_multiple_workers_with_cursor_checkpoint(self):
+  worker=self.root/'batch_worker.py';worker.write_text('import sys,json,time\nsys.stdin.buffer.read(65)\ntime.sleep(.2)\nprint(json.dumps({"status":"candidate_unverified"}))\n')
+  items=[{'record_id':'manifest:%06d'%i,'receipt_sha256':'a'*64} for i in range(1,4)]
+  patches=[mock.patch.object(scheduler,'CHILD',worker),mock.patch.object(scheduler,'canary_phase',side_effect=lambda *a:contextlib.nullcontext()),mock.patch.object(scheduler,'global_orphan_exists',return_value=False),mock.patch.object(scheduler,'prepare_job',return_value=(items,'d'*64)),mock.patch.object(scheduler,'worker_command',return_value=[sys.executable,str(worker)]),mock.patch.object(scheduler,'worker_environment',return_value=os.environ.copy()),mock.patch.object(scheduler,'validate_cached',return_value={'request_id':'q','candidate_sha256':'z','candidate':'x'})]
+  for p in patches:self.stack.enter_context(p)
+  self.assertEqual(scheduler.work(self.runid,batch=('',3)),'queue_processed')
+  job=self.work/'jobs'/self.runid;progress=json.loads((job/'progress.json').read_bytes());checkpoint=json.loads((job/'checkpoint.json').read_bytes());mode=json.loads((job/'canary-mode.json').read_bytes())
+  self.assertEqual(progress['next_after'],'manifest:000003');self.assertEqual(progress['counts']['candidate_unverified'],3);self.assertEqual(len(checkpoint['records']),3);self.assertEqual(mode['mode'],'concurrent_batch_v1')
+  self.assertEqual(scheduler.work(self.runid,resume=True,batch=('',3)),'queue_processed')
+ def test_changed_batch_resume_keeps_stop_and_rejects_bad_limits(self):
+  job=self.work/'jobs'/self.runid;job.mkdir(parents=True);(job/'stop.requested').write_text('{}');(job/'canary-mode.json').write_text(json.dumps({'schema':'eog-nvidia-batch/v1','mode':'concurrent_batch_v1','run_id':self.runid,'after':'','limit':3}))
+  with self.assertRaisesRegex(ValueError,'invalid_batch_mode'):scheduler.work(self.runid,resume=True,batch=('',4))
+  self.assertTrue((job/'stop.requested').exists())
+  for batch in (('',0),('',17),('invalid',2)):
+   with self.assertRaisesRegex(ValueError,'invalid_batch_mode'):scheduler.work(self.runid,batch=batch)
+ def test_batch_scan_caps_and_reports_cursor_for_all_deferred(self):
+  cache=self.root/'cache';state=cache/'state';state.mkdir(parents=True);snapshot={'statuses':{},'project_candidates':{},'held_keys':[]}
+  for i in range(1,151):
+   rid='manifest:%06d'%i;snapshot['statuses'][rid]='held';snapshot['project_candidates'][rid]=['modrinth:abcd1234']
+   (state/('manifest-%06d--AbCd1234--Vrsn1234.json'%i)).write_text('{}')
+  with mock.patch.object(child.builder.capture,'CACHE',cache),mock.patch.object(child,'source_admission',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(scheduler.state_gate,'hold',side_effect=lambda **kw:contextlib.nullcontext()),mock.patch.object(scheduler.rights,'guarded_metadata',side_effect=lambda root:contextlib.nullcontext(snapshot)),mock.patch.object(scheduler.rights,'check_unchanged'),mock.patch.object(child,'_load_guarded',side_effect=AssertionError('held source read')):
+   tasks,scan=scheduler.build_plan(limit=16,after='',scan_cap=128)
+   self.assertEqual(tasks,[]);self.assertEqual(scan['last_checked'],'manifest:000128');self.assertEqual(scan['deferred'],128)
+   tasks,scan=scheduler.build_plan(limit=16,after='manifest:000128',scan_cap=128)
+   self.assertEqual(scan['last_checked'],'manifest:000150');self.assertEqual(scan['deferred'],22)
+   tasks,scan=scheduler.build_plan(limit=16,after='manifest:000150',scan_cap=128);self.assertEqual(scan['last_checked'],'')
+ def test_empty_batch_scan_returns_persisted_cursor(self):
+  with mock.patch.object(scheduler,'canary_phase',side_effect=lambda *a:contextlib.nullcontext()),mock.patch.object(scheduler,'global_orphan_exists',return_value=False),mock.patch.object(scheduler,'prepare_job',side_effect=scheduler.BatchScanComplete('manifest:000128')):
+   self.assertEqual(scheduler.work(self.runid,batch=('',16)),'batch_scan_complete')
+  status=json.loads((self.work/'jobs'/self.runid/'progress.json').read_bytes());self.assertEqual(status['next_after'],'manifest:000128')
+  self.assertFalse((self.work/'attempts').exists())
+ def test_batch_phase_lock_wait_expires_without_acquiring(self):
+  with mock.patch.object(bridge,'file_lock',side_effect=AssertionError('lock acquisition forbidden')):
+   with self.assertRaises(scheduler.BatchPhaseExpired):
+    with scheduler.canary_phase(self.root/'stop',self.root/'status',deadline=0):pass
+ def test_batch_deadline_drains_active_child_and_resumes_pending(self):
+  marker=self.root/'running';worker=self.root/'drain_worker.py'
+  worker.write_text('import sys,json,time,pathlib\nsys.stdin.buffer.read(65)\npathlib.Path('+repr(str(marker))+').write_text("running")\ntime.sleep(.5)\nprint(json.dumps({"status":"candidate_unverified"}))\n')
+  items=[{'record_id':'manifest:%06d'%i,'receipt_sha256':'a'*64} for i in range(1,4)]
+  patches=[mock.patch.object(scheduler,'CHILD',worker),mock.patch.object(scheduler,'MAX_WORKERS',1),mock.patch.object(scheduler,'canary_phase',side_effect=lambda *a:contextlib.nullcontext()),mock.patch.object(scheduler,'global_orphan_exists',return_value=False),mock.patch.object(scheduler,'prepare_job',return_value=(items,'d'*64)),mock.patch.object(scheduler,'worker_command',return_value=[sys.executable,str(worker)]),mock.patch.object(scheduler,'worker_environment',return_value=os.environ.copy()),mock.patch.object(scheduler,'validate_cached',return_value={'request_id':'q','candidate_sha256':'z','candidate':'x'})]
+  for p in patches:self.stack.enter_context(p)
+  seen_deadlines=[]
+  def expired(deadline):
+   seen_deadlines.append(deadline);return marker.exists()
+  with mock.patch.object(scheduler,'batch_expired',side_effect=expired):
+   self.assertEqual(scheduler.work(self.runid,batch=('',3)),'batch_slice_expired')
+  self.assertGreater(len(seen_deadlines),2);self.assertEqual(len(set(seen_deadlines)),1)
+  job=self.work/'jobs'/self.runid;checkpoint=json.loads((job/'checkpoint.json').read_bytes());rows=list(checkpoint['records'].values())
+  self.assertEqual(sum(r['status']=='candidate_unverified' for r in rows),1);self.assertEqual(sum(r['status']=='pending' for r in rows),2)
+  self.assertFalse((job/'stop.requested').exists())
+  self.assertEqual(scheduler.work(self.runid,batch=('',3)),'queue_processed')
+  checkpoint=json.loads((job/'checkpoint.json').read_bytes());self.assertEqual([v['launches'] for v in checkpoint['records'].values()],[1,1,1])
+ def test_stop_during_resume_control_is_not_erased(self):
+  job=self.work/'jobs'/self.runid;job.mkdir(parents=True);(job/'stop.requested').write_text('{}')
+  (job/'canary-mode.json').write_text(json.dumps({'schema':'eog-nvidia-batch/v1','mode':'concurrent_batch_v1','run_id':self.runid,'after':'','limit':3}))
+  entered=threading.Event();release=threading.Event();stopped=threading.Event();errors=[];results=[];real_read=child.builder.read
+  def read(path,*args):
+   if pathlib.Path(path).name=='canary-mode.json':entered.set();self.assertTrue(release.wait(5))
+   return real_read(path,*args)
+  @contextlib.contextmanager
+  def phase(stop,status,*args):
+   self.assertTrue(stopped.wait(5))
+   if stop.exists():raise scheduler.PhaseStopped()
+   yield
+  def resume():
+   try:results.append(scheduler.work(self.runid,resume=True,batch=('',3)))
+   except BaseException as e:errors.append(e)
+  def stop():
+   try:scheduler.request_stop(self.runid)
+   except BaseException as e:errors.append(e)
+   finally:stopped.set()
+  with mock.patch.object(child.builder,'read',side_effect=read),mock.patch.object(scheduler,'canary_phase',side_effect=phase):
+   a=threading.Thread(target=resume);a.start();self.assertTrue(entered.wait(5))
+   b=threading.Thread(target=stop);b.start();self.assertFalse(stopped.wait(.2));release.set();a.join(8);b.join(8)
+  self.assertFalse(a.is_alive());self.assertFalse(b.is_alive());self.assertEqual(errors,[]);self.assertEqual(results,['stopped']);self.assertTrue((job/'stop.requested').exists())
 if __name__=='__main__':unittest.main(verbosity=2)
 
 

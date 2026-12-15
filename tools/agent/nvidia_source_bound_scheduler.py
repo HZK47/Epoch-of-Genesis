@@ -26,11 +26,17 @@ MAX_WORKERS=8
 MAX_LAUNCHES=4
 MAX_OUTPUT=65536
 TIMEOUT_SECONDS=900
+BATCH_SLICE_SECONDS=1800
 STATE_NAME=re.compile(r'^((?:manifest|reserve|excluded)-[0-9]{6})--([A-Za-z0-9]{8})--([A-Za-z0-9]{8})\.json$')
 
 class PlanStopped(Exception):pass
 class PhaseStopped(Exception):pass
 class PhaseIncomplete(Exception):pass
+class BatchPhaseExpired(Exception):pass
+
+def batch_expired(deadline):return deadline is not None and time.monotonic()>=deadline
+class BatchScanComplete(Exception):
+    def __init__(self,next_after):self.next_after=next_after
 def safe(path):coordinator.require_project_path(path);return path
 def parse(raw):return child.builder.capture.parse(raw)
 
@@ -45,11 +51,11 @@ def atomic(path,value):
             last=exc
     raise last
 
-def build_plan(stop=lambda:False,report=lambda value:None,limit=None):
+def build_plan(stop=lambda:False,report=lambda value:None,limit=None,after=None,scan_cap=None):
     """Select one verified useful original-project receipt per record, no calls."""
     directory=safe(child.builder.capture.CACHE/'state');groups={};count=0
     if not directory.exists():
-        report({'phase':'discovery','checked':0,'total':0,'eligible':0,'deferred':0});return [],{'eligible':0,'deferred':0}
+        report({'phase':'discovery','checked':0,'total':0,'eligible':0,'deferred':0});return [],({'eligible':0,'deferred':0,'last_checked':''} if scan_cap is not None else {'eligible':0,'deferred':0})
     with os.scandir(directory) as entries:
         for entry in entries:
             if stop():raise PlanStopped()
@@ -60,14 +66,15 @@ def build_plan(stop=lambda:False,report=lambda value:None,limit=None):
             groups.setdefault(rid,[]).append((entry.name,match.group(2)))
             count+=1
             if count>30000:raise ValueError('too_many_source_states')
-    tasks=[];deferred=0;checked=0;record_ids=sorted(groups)
+    tasks=[];deferred=0;checked=0;last_checked='';record_ids=sorted(rid for rid in groups if after is None or rid>after)
     report({'phase':'discovery','checked':0,'total':len(record_ids),'eligible':0,'deferred':0})
     for offset in range(0,len(record_ids),4):
         if stop():raise PlanStopped()
         with child.source_admission(),state_gate.hold(wait=30),rights.guarded_metadata(ROOT) as snapshot:
             rights.check_unchanged(ROOT,snapshot)
             for rid in record_ids[offset:offset+4]:
-                checked+=1
+                if scan_cap is not None and checked>=scan_cap:break
+                checked+=1;last_checked=rid
                 if stop():raise PlanStopped()
                 projects=set(snapshot['project_candidates'].get(rid,[]))
                 if (len(groups[rid])>64 or snapshot['statuses'].get(rid)!='allowed' or len(projects)!=1):
@@ -93,8 +100,8 @@ def build_plan(stop=lambda:False,report=lambda value:None,limit=None):
                 except (OSError,ValueError,TypeError,KeyError,child.SourceAbort):deferred+=1
             rights.check_unchanged(ROOT,snapshot)
         report({'phase':'discovery','checked':checked,'total':len(record_ids),'eligible':len(tasks),'deferred':deferred})
-        if limit is not None and len(tasks)>=limit:break
-    return child.validate_tasks(tasks) if tasks else [],{'eligible':len(tasks),'deferred':deferred}
+        if (limit is not None and len(tasks)>=limit) or (scan_cap is not None and checked>=scan_cap):break
+    return child.validate_tasks(tasks) if tasks else [],({'eligible':len(tasks),'deferred':deferred,'last_checked':last_checked} if scan_cap is not None else {'eligible':len(tasks),'deferred':deferred})
 
 def load_job(run_id):
     if not isinstance(run_id,str) or not child.RUN_ID.fullmatch(run_id):raise ValueError('invalid_job')
@@ -111,7 +118,7 @@ def load_job(run_id):
         if len(tasks)!=run.get('eligible_count') or run.get('max_attempts')!=child.MAX_ATTEMPTS*len(tasks):raise ValueError('invalid_job')
         return tasks,run['plan_sha256']
 
-def prepare_job(run_id,stop,report=lambda value:None,canary=False):
+def prepare_job(run_id,stop,report=lambda value:None,canary=False,batch=None):
     """Create one immutable source-backed plan, or resume its partial creation."""
     directory=child.WORK/'runs';run_path=safe(directory/(run_id+'.json'));plan_path=safe(directory/(run_id+'.plan.json'));ready_path=safe(directory/(run_id+'.ready.json'))
     if run_path.exists() and ready_path.exists():return load_job(run_id)
@@ -119,8 +126,10 @@ def prepare_job(run_id,stop,report=lambda value:None,canary=False):
         plan=parse(child.builder.read(plan_path,2*1024*1024))
         if not isinstance(plan,dict) or plan.get('schema')!='eog-nvidia-job-plan/v1' or plan.get('run_id')!=run_id or plan.get('scope')!=child.PLAN_SCOPE:raise ValueError('invalid_job')
         tasks=child.validate_tasks(plan.get('tasks'))
-    else:tasks,_=build_plan(stop,report,limit=1) if canary else build_plan(stop,report)
+    else:tasks,scan=build_plan(stop,report,limit=batch[1],after=batch[0],scan_cap=128) if batch is not None else build_plan(stop,report,limit=1) if canary else build_plan(stop,report)
+    if not tasks and batch is not None and 'scan' in locals():raise BatchScanComplete(scan['last_checked'])
     if not tasks:raise ValueError('no_useful_source_evidence')
+    if batch is not None and not 1<=len(tasks)<=batch[1]:raise ValueError('invalid_canary_plan')
     if canary and len(tasks)!=1:raise ValueError('invalid_canary_plan')
     if stop():raise PlanStopped()
     try:child.initialize_run(run_id,tasks,stop=stop,report=report)
@@ -182,11 +191,12 @@ def source_phase(stop,status,sleep=time.sleep):
         sleep(2)
 
 @contextlib.contextmanager
-def canary_phase(stop,status,sleep=time.sleep):
-    """Single worker may share source producers, but excludes other deferred phases."""
+def canary_phase(stop,status,sleep=time.sleep,deadline=None):
+    """Concurrent mode shares producers but excludes other deferred phases."""
     paths=(coordinator.COORD/'coordinator.lock',coordinator.SCHEDULER_LOCK,STATE/'global-scheduler.lock')
     while True:
         if stop.exists():raise PhaseStopped()
+        if batch_expired(deadline):raise BatchPhaseExpired()
         stack=contextlib.ExitStack()
         try:
             for path in paths:
@@ -314,19 +324,27 @@ def validate_cached(task,result):
         if result.get(key)!=expected.get(key):raise ValueError('invalid_worker_result')
     return {key:expected[key] for key in ('request_id','candidate_sha256','candidate')}
 
-def _work(run_id,resume=False,canary=False):
+def _work(run_id,resume=False,canary=False,batch=None):
     if not LIVE_ENABLED or not child.LIVE_ENABLED:raise RuntimeError('disabled_pending_independent_review')
     if not isinstance(run_id,str) or not child.RUN_ID.fullmatch(run_id):raise ValueError('invalid_job')
+    if batch is not None and (canary or not isinstance(batch,tuple) or len(batch)!=2 or not isinstance(batch[0],str) or (batch[0] and not child.builder.capture.RID.fullmatch(batch[0])) or type(batch[1]) is not int or not 1<=batch[1]<=16):raise ValueError('invalid_batch_mode')
+    concurrent=canary or batch is not None
+    slice_deadline=time.monotonic()+BATCH_SLICE_SECONDS if batch is not None else None
     safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
     jobdir=safe(STATE/run_id);jobdir.mkdir(parents=True,exist_ok=True)
     stop=jobdir/'stop.requested';checkpoint=jobdir/'checkpoint.json';status=jobdir/'progress.json'
     active={};circuit=0
     if resume:
-        with bridge.file_lock(safe(jobdir/'job.lock'),wait=0):stop.unlink(missing_ok=True)
-    with (canary_phase(stop,status) if canary else source_phase(stop,status)),bridge.file_lock(safe(jobdir/'job.lock'),wait=0):
+        with bridge.file_lock(safe(jobdir/'control.lock'),wait=30):
+            with bridge.file_lock(safe(jobdir/'job.lock'),wait=0):
+                if batch is not None:
+                    expected={'schema':'eog-nvidia-batch/v1','mode':'concurrent_batch_v1','run_id':run_id,'after':batch[0],'limit':batch[1]}
+                    if parse(child.builder.read(safe(jobdir/'canary-mode.json'),4096))!=expected:raise ValueError('invalid_batch_mode')
+                stop.unlink(missing_ok=True)
+    with (canary_phase(stop,status,time.sleep,slice_deadline) if batch is not None else canary_phase(stop,status) if canary else source_phase(stop,status)),bridge.file_lock(safe(jobdir/'job.lock'),wait=0):
         mode_path=safe(jobdir/'canary-mode.json')
-        if canary:
-            expected_mode={'schema':'eog-nvidia-canary/v1','mode':'concurrent_canary_v1','run_id':run_id}
+        if concurrent:
+            expected_mode={'schema':'eog-nvidia-canary/v1','mode':'concurrent_canary_v1','run_id':run_id} if canary else {'schema':'eog-nvidia-batch/v1','mode':'concurrent_batch_v1','run_id':run_id,'after':batch[0],'limit':batch[1]}
             if mode_path.exists():
                 if parse(child.builder.read(mode_path,4096))!=expected_mode:raise ValueError('invalid_canary_mode')
             else:
@@ -338,13 +356,18 @@ def _work(run_id,resume=False,canary=False):
         def report_planning(value):
             atomic(status,dict(schema='eog-nvidia-job-progress/v1',state='planning',**value))
         report_planning({'phase':'discovery','checked':0,'total':0,'eligible':0,'deferred':0})
-        try:tasks,plan_sha=prepare_job(run_id,stop.exists,report_planning,canary=True) if canary else prepare_job(run_id,stop.exists,report_planning)
+        batch_stop=lambda:stop.exists() or batch_expired(slice_deadline)
+        try:tasks,plan_sha=prepare_job(run_id,batch_stop,report_planning,batch=batch) if batch is not None else prepare_job(run_id,stop.exists,report_planning,canary=True) if canary else prepare_job(run_id,stop.exists,report_planning)
         except PlanStopped:
-            atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'stopped','counts':{}});return 'stopped'
+            state='batch_slice_expired' if batch is not None and not stop.exists() and batch_expired(slice_deadline) else 'stopped'
+            atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':state,'counts':{}});return state
+        except BatchScanComplete as done:
+            atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'batch_scan_complete','counts':{},'next_after':done.next_after});return 'batch_scan_complete'
         except TimeoutError:
-            if not canary:raise
+            if not concurrent:raise
             atomic(status,{'schema':'eog-nvidia-job-progress/v1','state':'source_busy_deferred','stage':'planning','counts':{}});return 'source_busy_deferred'
         if canary and len(tasks)!=1:raise ValueError('invalid_canary_plan')
+        if batch is not None and (not 1<=len(tasks)<=batch[1] or any(item['record_id']<=batch[0] for item in tasks)):raise ValueError('invalid_batch_plan')
         if checkpoint.exists():
             ledger=parse(child.builder.read(checkpoint,4*1024*1024))
             if not isinstance(ledger,dict) or ledger.get('schema')!='eog-nvidia-job-checkpoint/v1' or ledger.get('run_id')!=run_id or ledger.get('plan_sha256')!=plan_sha:raise ValueError('invalid_checkpoint')
@@ -372,28 +395,30 @@ def _work(run_id,resume=False,canary=False):
                 while pending or active:
                     if stop.exists():
                         progress(status,'stopped',records);return 'stopped'
-                    while pending and len(active)<(1 if canary else MAX_WORKERS):
+                    if batch is not None and batch_expired(slice_deadline) and not active:
+                        progress(status,'batch_slice_expired',records);return 'batch_slice_expired'
+                    while pending and len(active)<(1 if canary else MAX_WORKERS) and not (batch is not None and batch_expired(slice_deadline)):
                         item=pending.pop(0);rid=item['record_id'];row=records[rid]
                         if row['launches']>=MAX_LAUNCHES:row.update(status='deferred',reason='launch_budget_exhausted');save();continue
                         row.update(status='started',launches=row['launches']+1);save()
                         fd,name=tempfile.mkstemp(prefix='.worker-',suffix='.out',dir=jobdir);out=os.fdopen(fd,'wb')
                         args=worker_command(item,run_id)
                         flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
-                        token,lease_path=create_worker_lease(run_id,item,canary=True) if canary else create_worker_lease(run_id,item)
+                        token,lease_path=create_worker_lease(run_id,item,canary=True) if concurrent else create_worker_lease(run_id,item)
                         try:proc=subprocess.Popen(args,cwd=ROOT,env=worker_environment(),stdin=subprocess.PIPE,stdout=out,stderr=subprocess.DEVNULL,creationflags=flags)
                         except BaseException:out.close();Path(name).unlink(missing_ok=True);lease_path.unlink(missing_ok=True);raise
                         active[rid]=(proc,out,Path(name),time.monotonic()+TIMEOUT_SECONDS,item,lease_path)
                         row['pid'],row['process_created']=process_identity(proc);save()
                         proc.stdin.write(token.encode('ascii')+b'\n');proc.stdin.close();token=None
-                    for rid,(proc,out,path,deadline,item,lease_path) in list(active.items()):
-                        if path.stat().st_size>MAX_OUTPUT or time.monotonic()>=deadline:
+                    for rid,(proc,out,path,worker_deadline,item,lease_path) in list(active.items()):
+                        if path.stat().st_size>MAX_OUTPUT or time.monotonic()>=worker_deadline:
                             coordinator.run_bounded.stop_tree(proc)
                         if proc.poll() is None:continue
                         out.close();raw=path.read_bytes() if path.stat().st_size<=MAX_OUTPUT else b'';path.unlink(missing_ok=True);lease_path.unlink(missing_ok=True);del active[rid]
                         row=records[rid];row.pop('pid',None);row.pop('process_created',None)
                         try:
                             result=parse(raw)
-                            if canary and result=={'status':'deferred','reason':'source_busy_before_reservation'}:
+                            if concurrent and result=={'status':'deferred','reason':'source_busy_before_reservation'}:
                                 busy=row.get('source_busy_count',0)
                                 if type(busy) is not int or not 0<=busy<3:raise ValueError('invalid_checkpoint')
                                 row['source_busy_count']=busy+1;row['launches']-=1
@@ -405,7 +430,9 @@ def _work(run_id,resume=False,canary=False):
                                         time.sleep(1)
                                     pending.append(item);continue
                                 row.update(status='deferred',reason='source_busy_before_reservation');save()
-                                progress(status,'source_busy_deferred',records,source_busy_count=row['source_busy_count']);return 'source_busy_deferred'
+                                if batch is None:
+                                    progress(status,'source_busy_deferred',records,source_busy_count=row['source_busy_count']);return 'source_busy_deferred'
+                                progress(status,'working',records,source_busy_count=row['source_busy_count']);continue
                             if proc.returncode or not isinstance(result,dict) or result.get('status')!='candidate_unverified':raise ValueError('worker_failed')
                             row.update(status='candidate_unverified',**validate_cached(item,result));row.pop('reason',None);circuit=0
                         except (OSError,ValueError,TypeError,KeyError,child.SourceAbort):
@@ -413,7 +440,9 @@ def _work(run_id,resume=False,canary=False):
                         save();progress(status,'working',records,consecutive_errors=circuit)
                         if circuit>=3:progress(status,'circuit_breaker',records,consecutive_errors=circuit);return 'circuit_breaker'
                     if pending or active:time.sleep(.1)
-            progress(status,'queue_processed',records);return 'queue_processed'
+            if batch is not None:progress(status,'queue_processed',records,next_after=tasks[-1]['record_id'])
+            else:progress(status,'queue_processed',records)
+            return 'queue_processed'
         finally:
             for proc,out,path,_,_,lease_path in active.values():
                 if proc.poll() is None:coordinator.run_bounded.stop_tree(proc)
@@ -425,7 +454,7 @@ SAFE_BLOCK_REASONS=frozenset(('jar_pending_reconciliation','invalid_jar_checkpoi
     'plan_verification_timeout','invalid_job','invalid_checkpoint','invalid_python_environment','too_many_source_states',
     'unsafe_capture_state','too_many_jobs','unsafe_job_directory'))
 
-def work(run_id,resume=False,canary=False):
+def work(run_id,resume=False,canary=False,batch=None):
     if not isinstance(run_id,str) or not child.RUN_ID.fullmatch(run_id):raise ValueError('invalid_job')
     directory=safe(STATE/run_id);directory.mkdir(parents=True,exist_ok=True)
     # This private per-run entry lock is never acquired by source/README
@@ -435,7 +464,9 @@ def work(run_id,resume=False,canary=False):
     except TimeoutError:
         ownership.close();return 'already_running'
     try:
-        try:return _work(run_id,resume,canary=True) if canary else _work(run_id,resume)
+        try:return _work(run_id,resume,batch=batch) if batch is not None else _work(run_id,resume,canary=True) if canary else _work(run_id,resume)
+        except BatchPhaseExpired:
+            atomic(directory/'progress.json',{'schema':'eog-nvidia-job-progress/v1','state':'batch_slice_expired','counts':{}});return 'batch_slice_expired'
         except PhaseStopped:
             atomic(directory/'progress.json',{'schema':'eog-nvidia-job-progress/v1','state':'stopped','counts':{}})
             return 'stopped'
@@ -448,8 +479,15 @@ def work(run_id,resume=False,canary=False):
             raise
     finally:ownership.close()
 
+def request_stop(run_id):
+    if not isinstance(run_id,str) or not child.RUN_ID.fullmatch(run_id):raise ValueError('invalid_job')
+    directory=safe(STATE/run_id);directory.mkdir(parents=True,exist_ok=True)
+    with bridge.file_lock(safe(directory/'control.lock'),wait=30):
+        atomic(directory/'stop.requested',{'requested':True})
+
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--run-id',required=True);parser.add_argument('--canary',action='store_true')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--run-id',required=True);parser.add_argument('--canary',action='store_true');parser.add_argument('--batch-after');parser.add_argument('--batch-limit',type=int)
     modes=parser.add_mutually_exclusive_group(required=True)
     for flag in ('status','stop','work','resume'):modes.add_argument('--'+flag,action='store_true')
     args=parser.parse_args()
@@ -458,10 +496,13 @@ def main():
     if args.status:
         path=directory/'progress.json';print(json.dumps(parse(child.builder.read(path,65536)) if path.exists() else {'state':'not_started'}));return 0
     if args.stop:
-        atomic(directory/'stop.requested',{'requested':True});print(json.dumps({'state':'stop_requested'}));return 0
+        request_stop(args.run_id);print(json.dumps({'state':'stop_requested'}));return 0
     if not LIVE_ENABLED or not child.LIVE_ENABLED:
         print(json.dumps({'status':'disabled_pending_independent_review'}));return 2
-    try:print(json.dumps({'state':work(args.run_id,resume=args.resume,canary=True) if args.canary else work(args.run_id,resume=args.resume)}));return 0
+    if args.canary and (args.batch_after is not None or args.batch_limit is not None):parser.error('canary and batch are exclusive')
+    if (args.batch_after is None)!=(args.batch_limit is None):parser.error('batch-after and batch-limit must be used together')
+    batch=(args.batch_after,args.batch_limit) if args.batch_after is not None else None
+    try:print(json.dumps({'state':work(args.run_id,resume=args.resume,batch=batch) if batch is not None else work(args.run_id,resume=args.resume,canary=True) if args.canary else work(args.run_id,resume=args.resume)}));return 0
     except Exception:
         print(json.dumps({'state':'stopped_on_error'}));return 1
 
