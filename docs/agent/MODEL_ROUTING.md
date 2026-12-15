@@ -2,6 +2,8 @@
 
 The owner prefers NVIDIA Nemotron 3 Ultra as the default for delegated analysis, and Claude Haiku only when integration with Claude Code is crucial. Use the NVIDIA MCP tools where the task fits their documented capabilities. The main Claude session remains the coordinator, verifies evidence, uses its tools, and selects an appropriate fallback if NVIDIA fails. This routing expresses the owner's cost preference; it is not a claim that either provider is free or universally superior. Check actual account pricing and limits.
 
+The configured model ID is `nvidia/nemotron-3-ultra-550b-a55b`. For bounded routine scans use `none` reasoning where appropriate; reserve medium reasoning for the review team's risk assessor and reviewer and escalate difficult work as needed. The four-role review team uses four of 16 cooperating local agent leases. The v2 bridge locally caps starts at 80 per rolling minute overall and 40 per key, not necessarily the provider's quota. Ordered key preference, 429 cooldown and caveats about old or external clients are in [NVIDIA delegation](NVIDIA_DELEGATION.md).
+
 ## What can be concluded (14 December 2026)
 
 - [Anthropic's current model catalog](https://platform.claude.com/docs/en/models/overview) lists `claude-haiku-5-5`, `claude-sonnet-5-5` and `claude-opus-5-5` as the latest models in those families. The project's settings and six agent definitions use exactly these versions; no older Claude version was found in those files. The catalog also lists `claude-fable-5-2` for more demanding reasoning. Account entitlement and actual invocation have not been verified.

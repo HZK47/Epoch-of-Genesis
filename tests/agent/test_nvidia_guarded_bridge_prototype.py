@@ -2,25 +2,16 @@ import hashlib, importlib.util, json, os, subprocess, sys, tempfile, time, unitt
 from pathlib import Path
 from unittest import mock
 
-ROOT=Path('C:/EoG');SCRIPT=ROOT/'tools/agent/nvidia_guarded_bridge_prototype.py'
+ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2])));SCRIPT=ROOT/'tools/agent/nvidia_guarded_bridge_prototype.py'
+BRIDGE_DIR=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
+sys.path.insert(0,str(BRIDGE_DIR))
+spec=importlib.util.spec_from_file_location('nvidia_mcp',BRIDGE_DIR/'nvidia_mcp.py');bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge
 spec=importlib.util.spec_from_file_location('nvidia_guarded_bridge_prototype',SCRIPT)
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class OfflineBridgeTests(unittest.TestCase):
- def test_real_bridge_gates_and_ordered_failover_use_only_fake_transport(self):
-  for scenario,expected in [('success',('ok',1,2,1)),('failover',('ok',2,4,2)),
-       ('change_after_slot_wait',('guard_rejected',0,1,1)),('change_after_rate_wait',('guard_rejected',0,1,1)),('change_on_http_error',('guard_rejected',1,2,1)),
-       ('change_during_body',('guard_rejected',1,2,1)),('guard_exception',('guard_rejected',0,1,1))]:
-   with self.subTest(scenario=scenario),tempfile.TemporaryDirectory(dir=ROOT/'.tmp') as temp:
-    state=Path(temp)/'limits'
-    proc=subprocess.run([sys.executable,str(SCRIPT),'--offline-fixture',scenario,'--state-dir',str(state)],capture_output=True,timeout=30)
-    self.assertEqual(proc.returncode,0,proc.stderr.decode(errors='replace'));out=json.loads(proc.stdout)
-    self.assertEqual((out['status'],out['opens'],out['guard_checks'],out['rate_reservations']),expected)
-    self.assertTrue(out['synthetic_only']);self.assertTrue(out['live_network_disabled'])
-    self.assertEqual(out['open_reservations'],list(range(1,expected[1]+1)))
-    self.assertTrue(out['guard_reservations']);self.assertTrue(all(x>=1 for x in out['guard_reservations']))
-    if scenario=='failover':self.assertEqual(out['guard_reservations'],[1,1,2,2])
-    self.assertTrue((state/'slot-0.lock').is_file());self.assertEqual(len(json.loads((state/'requests.json').read_text())),expected[3])
+ def test_historical_prototype_fails_closed_against_updated_bridge(self):
+  with self.assertRaisesRegex(ValueError,'bridge_contract_changed'):m.bridge_contract()
  def test_fixture_rejects_paths_outside_project_tmp(self):
   proc=subprocess.run([sys.executable,str(SCRIPT),'--offline-fixture','success','--state-dir',str(ROOT/'docs')],capture_output=True,timeout=30)
   self.assertNotEqual(proc.returncode,0);self.assertEqual(json.loads(proc.stdout)['status'],'fixture_error')
@@ -45,19 +36,19 @@ class OfflineBridgeTests(unittest.TestCase):
   with tempfile.TemporaryDirectory(dir=ROOT/'.tmp') as temp:
    base=Path(temp);state=base/'limits';release=base/'release';children=[]
    try:
-    for i in range(8):
-     ready=base/('ready-'+str(i));children.append(subprocess.Popen([sys.executable,'-c',code,str(ROOT/'tools/agent'),str(state),str(ready),str(release)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW))
+    for i in range(16):
+     ready=base/('ready-'+str(i));children.append(subprocess.Popen([sys.executable,'-c',code,str(BRIDGE_DIR),str(state),str(ready),str(release)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW))
     deadline=time.monotonic()+12
-    while not all((base/('ready-'+str(i))).is_file() for i in range(8)) and time.monotonic()<deadline:time.sleep(.05)
-    self.assertTrue(all((base/('ready-'+str(i))).is_file() for i in range(8)))
-    ninth=base/'ready-8';extra=subprocess.Popen([sys.executable,'-c',code,str(ROOT/'tools/agent'),str(state),str(ninth),str(release)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW);children.append(extra)
+    while not all((base/('ready-'+str(i))).is_file() for i in range(16)) and time.monotonic()<deadline:time.sleep(.05)
+    self.assertTrue(all((base/('ready-'+str(i))).is_file() for i in range(16)))
+    ninth=base/'ready-16';extra=subprocess.Popen([sys.executable,'-c',code,str(BRIDGE_DIR),str(state),str(ninth),str(release)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW);children.append(extra)
     deadline=time.monotonic()+8
     while not ninth.with_suffix('.attempt').exists() and time.monotonic()<deadline:time.sleep(.05)
     self.assertTrue(ninth.with_suffix('.attempt').exists())
     deadline=time.monotonic()+.5
     while not ninth.exists() and extra.poll() is None and time.monotonic()<deadline:time.sleep(.02)
     self.assertIsNone(extra.poll());self.assertFalse(ninth.exists())
-    self.assertEqual(len(list(state.glob('slot-*.lock'))),8)
+    self.assertEqual(len(list(state.glob('slot-*.lock'))),16)
    finally:
     release.write_text('release')
     for child in children:
@@ -65,21 +56,13 @@ class OfflineBridgeTests(unittest.TestCase):
      except subprocess.TimeoutExpired:child.kill();child.wait(timeout=5)
  @unittest.skipUnless(os.name=='nt','Windows byte locks')
  def test_real_rolling_rate_gate_is_shared_between_processes(self):
-  batch='\n'.join(['import pathlib,sys','sys.path.insert(0,sys.argv[1])','import nvidia_mcp as b','b.STATE=pathlib.Path(sys.argv[2])','[b.reserve_request() for _ in range(8)]'])
-  extra='\n'.join(['import pathlib,sys','sys.path.insert(0,sys.argv[1])','import nvidia_mcp as b','b.STATE=pathlib.Path(sys.argv[2])','pathlib.Path(sys.argv[3]).write_text("attempt")','b.reserve_request()','pathlib.Path(sys.argv[4]).write_text("reserved")'])
+  code="import pathlib,sys;sys.path.insert(0,sys.argv[1]);import nvidia_meter as m;m.ROOT=pathlib.Path(sys.argv[2]);m.STATE=m.ROOT/'limits';[m.send(sys.argv[3],lambda:None,lambda:None,wait=10) for _ in range(10)]"
   with tempfile.TemporaryDirectory(dir=ROOT/'.tmp') as temp:
-   base=Path(temp);state=base/'limits';children=[]
+   base=Path(temp);children=[]
    try:
-    for _ in range(5):children.append(subprocess.Popen([sys.executable,'-c',batch,str(ROOT/'tools/agent'),str(state)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW))
-    for child in children:self.assertEqual(child.wait(timeout=20),0)
-    self.assertEqual(len(json.loads((state/'requests.json').read_text())),40)
-    attempt=base/'attempt';reserved=base/'reserved'
-    child=subprocess.Popen([sys.executable,'-c',extra,str(ROOT/'tools/agent'),str(state),str(attempt),str(reserved)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW);children.append(child)
-    deadline=time.monotonic()+8
-    while not attempt.exists() and time.monotonic()<deadline:time.sleep(.05)
-    self.assertTrue(attempt.exists());deadline=time.monotonic()+.5
-    while not reserved.exists() and child.poll() is None and time.monotonic()<deadline:time.sleep(.02)
-    self.assertIsNone(child.poll());self.assertFalse(reserved.exists())
+    for i in range(8):children.append(subprocess.Popen([sys.executable,'-c',code,str(BRIDGE_DIR),str(base),'synthetic-a' if i<4 else 'synthetic-b'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW))
+    for child in children:self.assertEqual(child.wait(timeout=25),0)
+    state=json.loads((base/'limits/actual-starts-v2.json').read_bytes());self.assertEqual(len(state['events']),80)
    finally:
     for child in children:
      if child.poll() is None:child.kill();child.wait(timeout=5)

@@ -18,7 +18,7 @@ import nemotron_import_coordinator as coordinator
 SCHEMA='eog-nvidia-source-candidate/v1'
 PROMPT_VERSION='eog-provider-literal-review/v1'
 PLAN_SCOPE='Provisional source candidates; every request revalidates current rights and exact source bytes.'
-BRIDGE_SHA256='257ceb7784a610f9779af638a914b134689c60258a1855263e04289d9851fd5f'
+BRIDGE_SHA256='0b96fa0af7d9da03bca19d2cace7c8029cc438488111ea2accf8bb147f1477be'
 MAX_SOURCE=16*1024
 MAX_RESULT=1024*1024
 MAX_ATTEMPTS=3
@@ -361,6 +361,9 @@ def cached_candidate(initial,identifier):
         return dict(wanted,status='candidate_unverified')
 
 def run(rid,receipt_sha,*,run_id,lease_token,query=None,keys=None):
+    with bridge.agent_lease():return _run(rid,receipt_sha,run_id=run_id,lease_token=lease_token,query=query,keys=keys)
+
+def _run(rid,receipt_sha,*,run_id,lease_token,query=None,keys=None):
     """Internal entry point requiring the reviewed guard and job budget."""
     if not isinstance(run_id,str) or not RUN_ID.fullmatch(run_id):raise SourceAbort('invalid_run_budget')
     verify_worker_lease(lease_token,run_id,rid,receipt_sha)
@@ -405,4 +408,13 @@ def main():
         print(json.dumps({'status':'deferred','reason':'guard_budget_or_worker_error'}));return 1
 
 if __name__=='__main__':raise SystemExit(main())
+
+
+
+
+
+
+
+
+
 

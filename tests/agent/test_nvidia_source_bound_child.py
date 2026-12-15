@@ -7,7 +7,8 @@ ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2]
 NVIDIA_DIR=Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
 BRIDGE_DIR=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
 bridge_path=BRIDGE_DIR/'nvidia_mcp.py'
-assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='257ceb7784a610f9779af638a914b134689c60258a1855263e04289d9851fd5f'
+sys.path.insert(0,str(BRIDGE_DIR))
+assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='0b96fa0af7d9da03bca19d2cace7c8029cc438488111ea2accf8bb147f1477be'
 spec=importlib.util.spec_from_file_location('staged_nvidia_bridge',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
 sys.modules['nvidia_mcp']=bridge
 spec=importlib.util.spec_from_file_location('source_bound_child',NVIDIA_DIR/'nvidia_source_bound_child.py')
@@ -30,7 +31,7 @@ class SourceBoundTests(unittest.TestCase):
    self.assertEqual((name,rid,pid,vid),('project',self.rid,self.pid,self.vid));return self.receipt,self.receipt_sha,self.body
   self.state_path=state;self.source_fixture={'has_useful_text':True,'state_name':state.name,'state_sha256':m.sha(state.read_bytes())}
   self.gate={'binding':{'policy_sha256':'1'*64,'statuses_sha256':'2'*64},'statuses':{self.rid:'allowed'},'project_candidates':{self.rid:['modrinth:'+self.pid.lower()]},'held_keys':[],'capture_state_versions':{state.name:(1,2,3,4)}}
-  patches=[mock.patch.object(m,'verify_worker_lease',return_value=True),mock.patch.object(m.builder.state_gate,'hold',side_effect=lambda **kw:contextlib.nullcontext()),mock.patch.object(m.builder.rights,'guarded_metadata',side_effect=lambda root:contextlib.nullcontext(self.gate)),mock.patch.object(m.builder.rights,'check_unchanged'),mock.patch.object(m,'ROOT',self.root),mock.patch.object(m,'WORK',self.work),mock.patch.object(m.builder.capture,'CACHE',self.cache),
+  patches=[mock.patch.object(bridge.meter,'ROOT',self.root),mock.patch.object(bridge.meter,'STATE',self.root/'meter'),mock.patch.object(m,'verify_worker_lease',return_value=True),mock.patch.object(m.builder.state_gate,'hold',side_effect=lambda **kw:contextlib.nullcontext()),mock.patch.object(m.builder.rights,'guarded_metadata',side_effect=lambda root:contextlib.nullcontext(self.gate)),mock.patch.object(m.builder.rights,'check_unchanged'),mock.patch.object(m,'ROOT',self.root),mock.patch.object(m,'WORK',self.work),mock.patch.object(m.builder.capture,'CACHE',self.cache),
    mock.patch.object(m.builder.capture,'identity',return_value=self.identity),mock.patch.object(m.builder,'verified_stage',side_effect=stage),
    mock.patch.object(m.builder,'guarded_record',side_effect=lambda rid:contextlib.nullcontext('modrinth:'+self.pid.lower()),create=True),
    mock.patch.object(bridge,'file_lock',side_effect=lambda path,wait:contextlib.nullcontext())]
@@ -171,7 +172,7 @@ class SourceBoundTests(unittest.TestCase):
   script=self.root/'budget_worker.py'
   script.write_text('''import importlib.util,sys
 from pathlib import Path
-bridge_path=Path(sys.argv[1]);child_path=Path(sys.argv[2]);root=Path(sys.argv[3]);runid=sys.argv[4];requestid=sys.argv[5]
+bridge_path=Path(sys.argv[1]);child_path=Path(sys.argv[2]);root=Path(sys.argv[3]);runid=sys.argv[4];requestid=sys.argv[5];sys.path.insert(0,str(bridge_path.parent))
 spec=importlib.util.spec_from_file_location('nvidia_mcp',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge;bridge.STATE=root/'limiter'
 spec=importlib.util.spec_from_file_location('child',child_path);child=importlib.util.module_from_spec(spec);spec.loader.exec_module(child);child.ROOT=root;child.WORK=root/'work'
 try:child.reserve_attempt(requestid,runid,'manifest:000001',sys.argv[6]);print('reserved')
@@ -225,30 +226,34 @@ except Exception:print('denied')
   self.assertFalse(self.work.joinpath('candidates').exists())
  def test_real_staged_bridge_ordered_failover_consumes_budget(self):
   calls=[]
-  class FakeOpener:
-   def open(inner,request,timeout):
+  def fake_open(request,key,before_send,timeout=90):
+   def send():
     calls.append(request.get_header('Authorization'))
     if len(calls)==1:raise HTTPError(bridge.URL,503,'fixture',{},None)
     return io.BytesIO(json.dumps({'choices':[{'message':{'content':'unverified draft'},'finish_reason':'stop'}]}).encode())
-  with mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'reserve_request'),mock.patch.object(bridge.urllib.request,'build_opener',return_value=FakeOpener()),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
+   return bridge.meter.send(key,before_send,send,wait=10)
+  with mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'metered_open',side_effect=fake_open),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
    result=m.run(self.rid,self.receipt_sha,run_id=self.runid,lease_token='0'*64,query=bridge.query,keys=['dummy1','dummy2'])
-  self.assertEqual(calls,['Bearer dummy1','Bearer dummy2'])
+  self.assertTrue(result['status']=='candidate_unverified');self.assertEqual(calls,['Bearer dummy1','Bearer dummy2'])
   budget=json.loads((self.work/'attempts'/(m.sha(('eog-nvidia-record-budget/v1\n'+self.rid).encode('ascii'))+'.json')).read_bytes());self.assertEqual(budget['attempts'],2)
  def test_change_during_failed_attempt_aborts_before_next_key(self):
   calls=[]
-  class FakeOpener:
-   def open(inner,request,timeout):
+  def fake_open(request,key,before_send,timeout=90):
+   def send():
     calls.append(1);self.body['description']='changed after send'
     raise HTTPError(bridge.URL,503,'fixture',{},None)
-  with mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'reserve_request'),mock.patch.object(bridge.urllib.request,'build_opener',return_value=FakeOpener()),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
+   return bridge.meter.send(key,before_send,send,wait=10)
+  with mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'metered_open',side_effect=fake_open),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
    with self.assertRaises(bridge.GuardedAttemptAbort):m.run(self.rid,self.receipt_sha,run_id=self.runid,lease_token='0'*64,query=bridge.query,keys=['dummy1','dummy2'])
   self.assertEqual(calls,[1]);self.assertFalse((self.work/'candidates').exists())
  def test_change_during_rate_wait_aborts_before_budget_or_transport(self):
-  def wait():self.body['description']='changed while waiting'
-  opener=mock.Mock();opener.open.side_effect=AssertionError('transport must not open')
-  with mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'reserve_request',side_effect=wait),mock.patch.object(bridge.urllib.request,'build_opener',return_value=opener),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
+  sent=[]
+  def fake_open(request,key,before_send,timeout=90):
+   self.body['description']='changed while waiting'
+   return bridge.meter.send(key,before_send,lambda:sent.append(1),wait=10)
+  with mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'metered_open',side_effect=fake_open),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
    with self.assertRaises(bridge.GuardedAttemptAbort):m.run(self.rid,self.receipt_sha,run_id=self.runid,lease_token='0'*64,query=bridge.query,keys=['dummy'])
-  opener.open.assert_not_called();self.assertFalse((self.work/'attempts').exists())
+  self.assertFalse(sent);self.assertFalse((self.work/'attempts').exists())
  def test_direct_child_without_lease_never_reads_source_or_keys(self):
   args=['child','--record-id',self.rid,'--receipt-sha256',self.receipt_sha,'--run-id',self.runid]
   fake_stdin=io.TextIOWrapper(io.BytesIO(b''),encoding='utf8')
@@ -260,16 +265,28 @@ except Exception:print('denied')
   with mock.patch.object(m,'LIVE_ENABLED',True),mock.patch.object(m,'verify_worker_lease',side_effect=REAL_VERIFY_WORKER_LEASE),mock.patch.object(sys,'argv',args),mock.patch.object(sys,'stdin',fake_stdin),mock.patch.object(m,'source_snapshot',side_effect=AssertionError('unauthorized source read')),mock.patch.object(bridge,'settings',side_effect=AssertionError('unauthorized key read')):
    self.assertEqual(m.main(),1)
  def test_lease_revoked_during_limiter_wait_never_reserves_or_sends(self):
-  live={'value':True};opener=mock.Mock();opener.open.side_effect=AssertionError('transport must not open')
+  live={'value':True};sent=[]
   def check(*args):
    if not live['value']:raise m.SourceAbort('invalid_worker_lease')
    return True
-  def wait():live['value']=False
-  with mock.patch.object(m,'verify_worker_lease',side_effect=check),mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'reserve_request',side_effect=wait),mock.patch.object(bridge.urllib.request,'build_opener',return_value=opener),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
+  def fake_open(request,key,before_send,timeout=90):
+   live['value']=False
+   return bridge.meter.send(key,before_send,lambda:sent.append(1),wait=10)
+  with mock.patch.object(m,'verify_worker_lease',side_effect=check),mock.patch.object(bridge,'request_slot',side_effect=lambda:contextlib.nullcontext()),mock.patch.object(bridge,'metered_open',side_effect=fake_open),mock.patch('socket.socket',side_effect=AssertionError('network forbidden')):
    with self.assertRaises(bridge.GuardedAttemptAbort):m.run(self.rid,self.receipt_sha,run_id=self.runid,lease_token='0'*64,query=bridge.query,keys=['dummy'])
-  opener.open.assert_not_called();self.assertFalse((self.work/'attempts').exists())
+  self.assertFalse(sent);self.assertFalse((self.work/'attempts').exists())
  def test_cli_is_disabled_and_does_not_read_keys(self):
   with mock.patch.object(m,'LIVE_ENABLED',False),mock.patch.object(sys,'argv',['child','--record-id',self.rid,'--receipt-sha256',self.receipt_sha,'--run-id',self.runid]),mock.patch.object(bridge,'settings',side_effect=AssertionError('read keys')):
    self.assertEqual(m.main(),2)
 
 if __name__=='__main__':unittest.main()
+
+
+
+
+
+
+
+
+
+

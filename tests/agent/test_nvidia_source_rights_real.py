@@ -8,7 +8,8 @@ BRIDGE_DIR=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
 BUILDER=Path(os.environ.get('EOG_TEST_BUILDER',str(ROOT/'tools/agent/modrinth_source_candidates.py')))
 import test_nemotron_terminal_receipt as fixtures
 bridge_path=BRIDGE_DIR/'nvidia_mcp.py'
-assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='257ceb7784a610f9779af638a914b134689c60258a1855263e04289d9851fd5f'
+sys.path.insert(0,str(BRIDGE_DIR))
+assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='0b96fa0af7d9da03bca19d2cace7c8029cc438488111ea2accf8bb147f1477be'
 spec=importlib.util.spec_from_file_location('nvidia_mcp',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge
 spec=importlib.util.spec_from_file_location('source_bound_real_child',NVIDIA_DIR/'nvidia_source_bound_child.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 spec=importlib.util.spec_from_file_location('source_bound_real_builder',BUILDER);builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
@@ -18,7 +19,7 @@ class RealRightsFixture(unittest.TestCase):
   self.fx=fixtures.Tests('runTest');self.fx.setUp();self.addCleanup(self.fx.doCleanups);self.root=self.fx.root
   self.cache=self.root/'.cache/mod-research/source-captures/modrinth';self.rid='manifest:000001';self.pid='Good1234';self.vid='Vrsn1234'
   self.identity={'record_id':self.rid,'name':'Mod 1','research_list':'manifest','source_link':'https://modrinth.com/mod/good-mod','source_slug':'good-mod','policy':'b'*64}
-  patches=[mock.patch.object(bridge,'STATE',self.root/'limiter'),mock.patch.object(m,'ROOT',self.root),mock.patch.object(m,'WORK',self.root/'out'),mock.patch.object(m,'builder',builder),
+  patches=[mock.patch.object(bridge.meter,'ROOT',self.root),mock.patch.object(bridge.meter,'STATE',self.root/'meter'),mock.patch.object(bridge,'STATE',self.root/'limiter'),mock.patch.object(m,'ROOT',self.root),mock.patch.object(m,'WORK',self.root/'out'),mock.patch.object(m,'builder',builder),
    mock.patch.object(builder,'ROOT',self.root),mock.patch.object(builder.capture,'CACHE',self.cache),mock.patch.object(builder.capture,'identity',return_value=self.identity)]
   for p in patches:p.start();self.addCleanup(p.stop)
   body={'id':self.pid,'slug':'good-mod','description':'public fixture explaining useful compatibility details for review'};raw=m.canonical(body);content_sha=m.sha(raw)
@@ -89,3 +90,6 @@ class RealRightsFixture(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'rights_held'):m.source_snapshot(self.rid,self.receipt_sha)
 
 if __name__=='__main__':unittest.main()
+
+
+

@@ -68,7 +68,7 @@ def read_permissions(job, staged):
     return rules
 
 
-def make_handler(bridge, keys, token):
+def make_handler(bridge, keys, token, lease):
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_args):
             pass
@@ -82,6 +82,14 @@ def make_handler(bridge, keys, token):
             self.wfile.write(body)
 
         def do_POST(self):
+            borrowed=lease.borrow()
+            try:borrowed.__enter__()
+            except RuntimeError:
+                return self.failure(503, 'NVIDIA_AGENT_LEASE_CLOSED', 'The OpenCode worker has stopped.')
+            try:return self._do_POST()
+            finally:borrowed.__exit__(None,None,None)
+
+        def _do_POST(self):
             if not hmac.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + token):
                 return self.failure(401, 'unauthorized', 'Unauthorized local client.')
             if self.path != '/v1/chat/completions':
@@ -100,13 +108,11 @@ def make_handler(bridge, keys, token):
                 body = json.dumps(request_json).encode('utf-8')
             except (ValueError, TypeError, AttributeError):
                 return self.failure(400, 'bad_request', 'Invalid request or model.')
-            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), bridge.NoRedirect())
             for key in keys:
                 request = urllib.request.Request(bridge.URL, data=body, headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Accept': 'text/event-stream, application/json'}, method='POST')
                 try:
                     with bridge.request_slot():
-                        bridge.reserve_request()
-                        with opener.open(request, timeout=90) as response:
+                        with bridge.metered_open(request,key,timeout=90) as response:
                             content_type = response.headers.get('Content-Type', 'application/json')
                             is_stream = 'text/event-stream' in content_type.lower()
                             if not is_stream:
@@ -163,6 +169,13 @@ def make_handler(bridge, keys, token):
                                 # The response has started; do not retry another key or claim success.
                                 self.server.stream_interrupted = True
                             return
+                except bridge.meter.KeyUnavailable:
+                    continue
+                except bridge.meter.LimitUnavailable:
+                    self.failure(503, 'NVIDIA_RATE_UNAVAILABLE', 'The shared NVIDIA rate limiter is unavailable.');return
+                except urllib.error.HTTPError as exc:
+                    if exc.code==429:bridge.meter.defer_key(key,exc.headers.get('Retry-After') if exc.headers else None)
+                    continue
                 except (urllib.error.URLError, OSError, TimeoutError):
                     continue
             self.server.all_keys_failed = True
@@ -221,6 +234,10 @@ def bounded_output(proc, timeout):
 
 
 def run(bridge, prompt, files):
+    # The bridge invokes this only inside its bounded kill-on-close role job.
+    with bridge.agent_lease() as lease:return _run(bridge,prompt,files,lease)
+
+def _run(bridge, prompt, files, lease):
     if not isinstance(prompt, str) or not 1 <= len(prompt) <= 40000:
         raise ValueError('Provide a prompt of 1 to 40000 characters.')
     keys = bridge.settings()
@@ -252,7 +269,7 @@ def run(bridge, prompt, files):
         if commit.returncode:
             raise ValueError('Could not initialize isolated OpenCode project history.')
         token = secrets.token_urlsafe(32)
-        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), make_handler(bridge, keys, token))
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), make_handler(bridge, keys, token, lease))
         server.daemon_threads = True
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -285,3 +302,5 @@ def run(bridge, prompt, files):
         finally:
             server.shutdown()
             server.server_close()
+
+

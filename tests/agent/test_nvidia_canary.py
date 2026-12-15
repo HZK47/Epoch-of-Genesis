@@ -2,10 +2,11 @@ import contextlib, importlib.util, json, os, pathlib, subprocess, sys, tempfile,
 from unittest import mock
 ROOT=pathlib.Path(os.environ.get('EOG_TEST_ROOT',str(pathlib.Path(__file__).resolve().parents[2])))
 DIR=pathlib.Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
-sys.path.insert(0,str(ROOT/'tools/agent'))
+sys.path.insert(0,str(DIR))
+sys.path.insert(1,str(ROOT/'tools/agent'))
 def load(name,path):
  spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);sys.modules[name]=mod;return mod
-bridge=load('nvidia_mcp',ROOT/'tools/agent/nvidia_mcp.py');child=load('nvidia_source_bound_child',DIR/'nvidia_source_bound_child.py');scheduler=load('nvidia_canary_scheduler',DIR/'nvidia_source_bound_scheduler.py')
+bridge=load('nvidia_mcp',DIR/'nvidia_mcp.py');child=load('nvidia_source_bound_child',DIR/'nvidia_source_bound_child.py');scheduler=load('nvidia_canary_scheduler',DIR/'nvidia_source_bound_scheduler.py')
 
 class CanaryTests(unittest.TestCase):
  def setUp(self):
@@ -13,7 +14,7 @@ class CanaryTests(unittest.TestCase):
   self.work=self.root/'work';self.runid='d'*32;self.rid='manifest:000001';self.receipt='a'*64
   self.item={'record_id':self.rid,'receipt_sha256':self.receipt}
   self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
-  for obj,name,value in ((scheduler,'ROOT',self.root),(scheduler,'STATE',self.work/'jobs'),(child,'WORK',self.work),(scheduler.coordinator,'COORD',self.root/'jar'),(scheduler.coordinator,'SCHEDULER_LOCK',self.root/'legacy.lock')):
+  for obj,name,value in ((bridge.meter,'ROOT',self.root),(bridge.meter,'STATE',self.root/'meter'),(scheduler,'ROOT',self.root),(scheduler,'STATE',self.work/'jobs'),(child,'WORK',self.work),(scheduler.coordinator,'COORD',self.root/'jar'),(scheduler.coordinator,'SCHEDULER_LOCK',self.root/'legacy.lock')):
    self.stack.enter_context(mock.patch.object(obj,name,value))
  def test_canary_phase_never_takes_source_or_candidate_locks(self):
   acquired=[]
@@ -81,7 +82,7 @@ class CanaryTests(unittest.TestCase):
  def test_one_canary_two_producers_contention_is_bounded(self):
   script=self.root/'contention.py';lock=self.root/'rights.lock'
   script.write_text("""import importlib.util,json,pathlib,sys,time
-spec=importlib.util.spec_from_file_location('nvidia_mcp',sys.argv[1]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+sys.path.insert(0,str(pathlib.Path(sys.argv[1]).parent));spec=importlib.util.spec_from_file_location('nvidia_mcp',sys.argv[1]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 lock=pathlib.Path(sys.argv[2]);output=pathlib.Path(sys.argv[3]);mode=sys.argv[4];acquired=0;busy=0
 if mode=='source':
  for _ in range(6):
@@ -107,6 +108,7 @@ output.write_text(json.dumps({'acquired':acquired,'busy':busy}))
    for _,proc,_ in processes:
     if proc.poll() is None:proc.kill();proc.wait(timeout=5)
 if __name__=='__main__':unittest.main(verbosity=2)
+
 
 
 

@@ -5,7 +5,8 @@ from unittest import mock
 ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2])))
 directory=Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
 bridge_path=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))/'nvidia_mcp.py'
-assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='257ceb7784a610f9779af638a914b134689c60258a1855263e04289d9851fd5f'
+sys.path.insert(0,str(bridge_path.parent))
+assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='0b96fa0af7d9da03bca19d2cace7c8029cc438488111ea2accf8bb147f1477be'
 spec=importlib.util.spec_from_file_location('nvidia_mcp',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge
 REAL_FILE_LOCK=bridge.file_lock
 spec=importlib.util.spec_from_file_location('nvidia_source_bound_child',directory/'nvidia_source_bound_child.py');child=importlib.util.module_from_spec(spec);spec.loader.exec_module(child);sys.modules['nvidia_source_bound_child']=child
@@ -75,7 +76,7 @@ class SchedulerTests(unittest.TestCase):
 from pathlib import Path
 from unittest import mock
 base=Path(sys.argv[1]);worker=Path(sys.argv[2]);root=Path(sys.argv[3]);runid=sys.argv[4];tasks=json.loads(sys.argv[5])
-bp=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(base)))/'nvidia_mcp.py';spec=importlib.util.spec_from_file_location('nvidia_mcp',bp);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge
+bp=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(base)))/'nvidia_mcp.py';sys.path.insert(0,str(bp.parent));spec=importlib.util.spec_from_file_location('nvidia_mcp',bp);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge
 REAL_FILE_LOCK=bridge.file_lock
 spec=importlib.util.spec_from_file_location('nvidia_source_bound_child',base/'nvidia_source_bound_child.py');child=importlib.util.module_from_spec(spec);spec.loader.exec_module(child);sys.modules['nvidia_source_bound_child']=child
 spec=importlib.util.spec_from_file_location('scheduler',base/'nvidia_source_bound_scheduler.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -110,6 +111,7 @@ m.work(runid)
   self.work.joinpath('jobs').mkdir(parents=True);ready=self.root/'lock-ready';script=self.root/'lock_worker.py'
   script.write_text("""import importlib.util,sys,time
 from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[1]).parent))
 spec=importlib.util.spec_from_file_location('bridge',sys.argv[1]);b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b);b.STATE=Path(sys.argv[2])
 with b.file_lock(Path(sys.argv[3]),wait=0):
  Path(sys.argv[4]).write_text('ready');time.sleep(5)
@@ -138,6 +140,7 @@ with b.file_lock(Path(sys.argv[3]),wait=0):
   ready=self.root/'entry-ready';limiter=self.root/'limiter';script=self.root/'entry_holder.py'
   script.write_text("""import importlib.util,sys,time
 from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[1]).parent))
 spec=importlib.util.spec_from_file_location('bridge',sys.argv[1]);b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b);b.STATE=Path(sys.argv[2])
 with b.file_lock(Path(sys.argv[3]),wait=0):Path(sys.argv[4]).write_text('ready');time.sleep(5)
 """)
@@ -178,6 +181,7 @@ with b.file_lock(Path(sys.argv[3]),wait=0):Path(sys.argv[4]).write_text('ready')
   source=self.root/'.cache/agent/modrinth-source-queue';source.mkdir(parents=True);lockpath=source/'supervisor.lock';ready=self.root/'phase-ready';limiter=self.root/'limiter'
   script=self.root/'phase_holder.py';script.write_text("""import importlib.util,sys,time
 from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[1]).parent))
 spec=importlib.util.spec_from_file_location('bridge',sys.argv[1]);b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b);b.STATE=Path(sys.argv[2])
 with b.file_lock(Path(sys.argv[3]),wait=0):Path(sys.argv[4]).write_text('ready');time.sleep(5)
 """)
@@ -256,7 +260,7 @@ with b.file_lock(Path(sys.argv[3]),wait=0):Path(sys.argv[4]).write_text('ready')
   script=self.root/'admission_worker.py'
   script.write_text("""import contextlib,importlib.util,json,sys,time
 from pathlib import Path
-root=Path(sys.argv[1]);name=sys.argv[2];mode=sys.argv[3];bridge_path=Path(sys.argv[4]);child_path=Path(sys.argv[5])
+root=Path(sys.argv[1]);name=sys.argv[2];mode=sys.argv[3];bridge_path=Path(sys.argv[4]);child_path=Path(sys.argv[5]);sys.path.insert(0,str(bridge_path.parent))
 spec=importlib.util.spec_from_file_location('nvidia_mcp',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge;bridge.STATE=root/'limiter'
 spec=importlib.util.spec_from_file_location('child',child_path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.ROOT=root;m.WORK=root/'work'
 gate=m.builder.state_gate;gate.PATH=root/'shared-state.lock';requested=time.monotonic();admission_start=None;admission_end=None
@@ -316,3 +320,7 @@ with (m.source_admission() if mode=='nvidia' else contextlib.nullcontext()):
   self.assertEqual(tasks,[{'record_id':'manifest:000001','receipt_sha256':'a'*64}]);self.assertEqual(counts,{'eligible':1,'deferred':2})
 
 if __name__=='__main__':unittest.main()
+
+
+
+

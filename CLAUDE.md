@@ -8,3 +8,7 @@ The imported root policy is canonical. If the import is unavailable, read `AGENT
 ## NVIDIA delegation preference
 
 For suitable independent analysis, prefer the project MCP server eog-nvidia and its delegate_nvidia tool, using Nemotron Ultra; provide only necessary context and verify all results. For bounded read-only, file-aware tasks, use delegate_opencode with explicitly selected project files; staged-file reading has been verified. Fall back to your own tools if it fails. Use Haiku only when its Claude Code integration is crucial. If NVIDIA_ALL_KEYS_FAILED occurs, choose the best available next action and report the failure. Never send credentials in prompts. Respect owner instructions and do not resume stopped research without a new request. See docs/agent/NVIDIA_DELEGATION.md and docs/agent/MODEL_ROUTING.md.
+
+## Change impact and modularity
+
+Before changing a shared function or data contract, trace its callers, imports, event or mixin hooks, configuration, persisted data and relevant tests. Keep a concise impact map with file and line references; mark dynamic or unlisted dependencies unknown. Verify affected integrations and preserve clear module boundaries. Use nvidia_bug_review_team for selected files; treat advisories as unverified and mark fixes through its tool so the reviewer can recheck them.

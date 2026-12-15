@@ -5,9 +5,10 @@ from unittest import mock
 ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2])))
 stage=Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
 fixture_dir=Path(os.environ.get('EOG_TEST_FIXTURE_DIR',str(ROOT/'tests/agent')))
+sys.path.insert(0,str(stage))
 bridge_dir=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
-assert hashlib.sha256((stage/'nvidia_source_bound_child.py').read_bytes()).hexdigest()=='0b29652a61cd3a4d7daf4bf2c939d15003fbf4c90dc4af4de5e623f0223821d8'
-assert hashlib.sha256((stage/'nvidia_source_bound_scheduler.py').read_bytes()).hexdigest()=='53538fb14ef737e2c16fe6d2a2412e3aede24d1e704c60f05c1c00ece29bb21f'
+assert hashlib.sha256((stage/'nvidia_source_bound_child.py').read_bytes()).hexdigest()=='57729b1a383f0afc0a1e46e90554112b85c3d2faeec7554048ee8a7ac313b5f0'
+assert hashlib.sha256((stage/'nvidia_source_bound_scheduler.py').read_bytes()).hexdigest()=='b9af227aebed65342921338b2cdc07ce60d02e5e51897899f9d0f13ac1f14cda'
 spec=importlib.util.spec_from_file_location('source_fixtures',fixture_dir/'test_nvidia_source_bound_child.py');fixtures=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixtures)
 child=fixtures.m;bridge=fixtures.bridge;REAL_FILE_LOCK=bridge.file_lock
 sys.modules['nvidia_source_bound_child']=child
@@ -22,12 +23,13 @@ from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError
 root=Path('''+repr(str(fx.root))+''');cache=root/'source';work=root/'work'
-spec=importlib.util.spec_from_file_location('nvidia_mcp',Path('''+repr(str(bridge_dir/'nvidia_mcp.py'))+'''));bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge;bridge.STATE=root/'limiter'
+sys.path.insert(0,str(Path('''+repr(str(stage))+''')))
+spec=importlib.util.spec_from_file_location('nvidia_mcp',Path('''+repr(str(bridge_dir/'nvidia_mcp.py'))+'''));bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge;bridge.STATE=root/'limiter';bridge.meter.ROOT=root;bridge.meter.STATE=root/'limiter'
 spec=importlib.util.spec_from_file_location('child',Path('''+repr(str(stage/'nvidia_source_bound_child.py'))+'''));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.ROOT=root;m.WORK=work;m.builder.capture.CACHE=cache
 parser=argparse.ArgumentParser();parser.add_argument('--record-id');parser.add_argument('--receipt-sha256');parser.add_argument('--run-id');args=parser.parse_args();token=sys.stdin.buffer.read(65).decode('ascii').strip()
 m.coordinator.COORD=root/'jar';m.coordinator.SCHEDULER_LOCK=root/'limits/research-scheduler.lock'
 identity=json.loads('''+repr(json.dumps(fx.identity))+''');receipt=json.loads('''+repr(json.dumps(fx.receipt))+''');body=json.loads('''+repr(json.dumps(fx.body))+''');rsha='''+repr(fx.receipt_sha)+'''
-mode=(root/'scenario.txt').read_text();original_reserve=bridge.reserve_request
+mode=(root/'scenario.txt').read_text()
 class Transport:
  def open(self,request,timeout):
   with bridge.file_lock(work/'source-guard-admission.lock',wait=0):pass
@@ -39,16 +41,18 @@ class Transport:
   if mode=='failover' and len(prior)==1:raise HTTPError(bridge.URL,503,'fixture',{},None)
   return io.BytesIO(json.dumps({'choices':[{'message':{'content':'offline fixture draft'},'finish_reason':'stop'}]}).encode())
 def stage(name,state,ident,rid,pid,vid):return receipt,rsha,body
-def reserve():
- original_reserve()
+def before_transport_wait():
  if mode=='stale_wait':(cache/'receipts'/rsha[:2]/(rsha+'.json')).write_bytes(b'corrupt')
  if mode=='held_wait':(root/'held').write_text('yes')
 @contextlib.contextmanager
 def guarded(rid):
  if (root/'held').exists():raise ValueError('rights_held')
  yield 'modrinth:abcd1234'
+def fake_metered_open(request,key,before_send,timeout=90):
+ before_transport_wait()
+ return bridge.meter.send(key,before_send,lambda:Transport().open(request,timeout),wait=10)
 socket.socket=lambda *a,**kw:(_ for _ in ()).throw(AssertionError('network forbidden'))
-with mock.patch.object(m.builder.capture,'identity',return_value=identity),mock.patch.object(m.builder,'verified_stage',side_effect=stage),mock.patch.object(m.builder,'guarded_record',side_effect=guarded,create=True),mock.patch.object(bridge,'reserve_request',side_effect=reserve),mock.patch.object(bridge.urllib.request,'build_opener',return_value=Transport()):
+with mock.patch.object(m.builder.capture,'identity',return_value=identity),mock.patch.object(m.builder,'verified_stage',side_effect=stage),mock.patch.object(m.builder,'guarded_record',side_effect=guarded,create=True),mock.patch.object(bridge,'metered_open',side_effect=fake_metered_open):
  try:print(json.dumps(m.run(args.record_id,args.receipt_sha256,run_id=args.run_id,lease_token=token,keys=['synthetic1','synthetic2'])))
  except Exception as exc:
   path=work/'jobs'/args.run_id/'leases'/(m.sha(token.encode('ascii'))+'.json');data=json.loads(path.read_bytes()) if path.exists() else {}
@@ -83,3 +87,17 @@ with mock.patch.object(m.builder.capture,'identity',return_value=identity),mock.
  def test_lease_revoked_after_first_failure_prevents_failover(self):self.exercise('lease_revoked')
 
 if __name__=='__main__':unittest.main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,12 +1,15 @@
-import contextlib, importlib.util, json, socket, sys, unittest
+import contextlib, importlib.util, json, os, socket, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError
-ROOT=Path(__file__).resolve().parents[2]
-spec=importlib.util.spec_from_file_location('staged_nvidia_bridge',ROOT/'tools/agent/nvidia_mcp.py')
+ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2])))
+DIR=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
+sys.path.insert(0,str(DIR))
+spec=importlib.util.spec_from_file_location('staged_nvidia_bridge',DIR/'nvidia_mcp.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class BridgeGuardTests(unittest.TestCase):
  def setUp(self):
+  self.temp=tempfile.TemporaryDirectory(dir=ROOT/'.tmp');self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
   self.events=[];self.opens=[];self.state={'allowed':True,'budget':4,'failover':False,'change_on_body':False,'change_on_error':False,'change_before_request':False}
   class Response:
    def __init__(s,owner):s.owner=owner
@@ -27,7 +30,10 @@ class BridgeGuardTests(unittest.TestCase):
   @contextlib.contextmanager
   def slot():self.events.append(('slot',));yield
   def rate():self.events.append(('rate',))
-  self.patchers=[mock.patch.object(m.urllib.request,'build_opener',return_value=Opener(self)),mock.patch.object(m,'request_slot',slot),mock.patch.object(m,'reserve_request',rate),mock.patch.object(socket,'socket',side_effect=AssertionError('network forbidden'))]
+  self.rate=rate
+  def metered(request,key,before_send,timeout=90):
+   self.rate();return m.meter.send(key,before_send,lambda:Opener(self).open(request,timeout),wait=10)
+  self.patchers=[mock.patch.object(m.meter,'ROOT',self.root),mock.patch.object(m.meter,'STATE',self.root/'meter'),mock.patch.object(m,'metered_open',side_effect=metered),mock.patch.object(m,'request_slot',slot),mock.patch.object(socket,'socket',side_effect=AssertionError('network forbidden'))]
   for p in self.patchers:p.start();self.addCleanup(p.stop)
  def guard(self,phase,index):
   self.events.append((phase,index))
@@ -64,7 +70,7 @@ class BridgeGuardTests(unittest.TestCase):
   with self.assertRaises(ValueError):self.query(attempt_guard=self.guard)
   self.assertFalse(self.opens)
  def test_legacy_query_unchanged_and_limit_constants_preserved(self):
-  self.assertTrue(self.query()['ok']);self.assertFalse(any(e[0]=='reserve' for e in self.events));self.assertEqual((m.MAX_TASKS,m.MAX_RPM),(8,40))
+  self.assertTrue(self.query()['ok']);self.assertFalse(any(e[0]=='reserve' for e in self.events));self.assertEqual((m.MAX_TASKS,m.MAX_RPM),(16,80))
  def test_policy_change_during_slot_wait_prevents_send_and_budget(self):
   @contextlib.contextmanager
   def delayed_slot():
@@ -75,7 +81,7 @@ class BridgeGuardTests(unittest.TestCase):
   self.assertEqual(self.opens,[]);self.assertEqual(self.state['budget'],4)
  def test_policy_change_during_rate_wait_prevents_send_and_budget(self):
   def delayed_rate():self.state['allowed']=False
-  with mock.patch.object(m,'reserve_request',delayed_rate):
+  with mock.patch.object(self,'rate',side_effect=delayed_rate):
    with self.assertRaises(m.GuardedAttemptAbort):self.query(attempt_guard=self.guard,attempt_reserve=self.budget)
   self.assertEqual(self.opens,[]);self.assertEqual(self.state['budget'],4)
  def test_policy_change_during_second_key_rate_wait_prevents_failover(self):
@@ -83,7 +89,7 @@ class BridgeGuardTests(unittest.TestCase):
   def rate():
    rates.append(1)
    if len(rates)==2:self.state['allowed']=False
-  with mock.patch.object(m,'reserve_request',rate):
+  with mock.patch.object(self,'rate',side_effect=rate):
    with self.assertRaises(m.GuardedAttemptAbort):self.query(attempt_guard=self.guard,attempt_reserve=self.budget)
   self.assertEqual(len(self.opens),1);self.assertEqual(self.state['budget'],3)
 if __name__=='__main__':unittest.main()
