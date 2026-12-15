@@ -4,3 +4,4 @@
 /tools/agent/nvidia_mcp.py text eol=lf
 /tools/agent/nvidia_source_bound_child.py -text
 /tools/agent/nvidia_source_bound_scheduler.py -text
+/docs/agent/journal/NOTEBOOK-archive-2026-12-15-a11b3b27f606.md -text
