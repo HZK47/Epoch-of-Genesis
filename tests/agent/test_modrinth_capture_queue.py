@@ -179,4 +179,20 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(queue.read_json(queue.result_path(value),queue.MAX_OUTPUT),old)
 
 
+    def test_one_generic_capture_error_may_be_retried_without_cause_claim(self):
+        value=queue.candidate(row(),saved());q={'schema':'eog-modrinth-source-queue/v1','items':[value]};calls=[]
+        old={'item':value,'attempts':[{'status':'deferred','reason':'capture_error','observed_at':'old'}]};queue.atomic(queue.result_path(value),old)
+        def call(_):calls.append(1);return {'status':'index_only','reason':None,'scope':'provider_project_version_list_only'}
+        with patch.object(queue.scheduler,'read_rows',return_value=[row()]):
+            self.assertEqual(queue.work(q,call),'queue_exhausted');self.assertEqual(queue.work(q,call),'queue_exhausted')
+        result=queue.read_json(queue.result_path(value),queue.MAX_OUTPUT)
+        self.assertEqual(result['attempts'][0],old['attempts'][0]);self.assertEqual(result['attempts'][1]['status'],'index_only');self.assertEqual(len(calls),1)
+
+    def test_three_consecutive_generic_errors_stop_circuit(self):
+        rows=[row(i) for i in range(1,6)];q={'schema':'eog-modrinth-source-queue/v1','items':[queue.candidate(r,saved(i)) for i,r in enumerate(rows,1)]};calls=[]
+        def call(_):calls.append(1);return {'status':'deferred','reason':'capture_error'}
+        with patch.object(queue.scheduler,'read_rows',return_value=rows):self.assertEqual(queue.work(q,call),'circuit_breaker')
+        self.assertEqual(len(calls),3)
+
+
 if __name__ == '__main__': unittest.main()

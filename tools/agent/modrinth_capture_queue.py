@@ -25,7 +25,7 @@ RID = re.compile(r'^(?:manifest|reserve|excluded):[0-9]{6}$')
 MAX_SAVED = 4 * 1024 * 1024
 MAX_OUTPUT = 65536
 TIMEOUT = 240
-RETRYABLE = {'provider_unavailable', 'provider_rate_limited', 'worker_timeout', 'rights_inputs_changed', 'provider_http_500', 'provider_http_502', 'provider_http_503', 'provider_http_504'}
+RETRYABLE = {'provider_unavailable', 'provider_rate_limited', 'worker_timeout', 'rights_inputs_changed', 'provider_http_500', 'provider_http_502', 'provider_http_503', 'provider_http_504', 'capture_error'}
 CIRCUIT = RETRYABLE | {'provider_blocked'}
 
 
