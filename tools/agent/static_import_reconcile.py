@@ -208,12 +208,23 @@ def reconcile(args):
    if read_held(receipt_handle)!=receipt_bytes:raise ValueError('receipt_changed')
  return {'state':'operator_quarantined','record_id':args.record_id,'operation':operation}
 
+def expand_argument_file(argv):
+ """Read attestation arguments without placing archive names on process lines."""
+ if not argv or argv[0]!='--arguments-json':return argv
+ if len(argv) not in (2,3) or (len(argv)==3 and argv[2]!='--apply'):raise ValueError('invalid_argument_file_invocation')
+ path=Path(argv[1]);values=parse(read(path,65536))
+ if (not isinstance(values,list) or len(values)>64 or len(values)%2 or
+     any(not isinstance(x,str) or len(x)>4096 for x in values) or
+     any(not values[i].startswith('--') or values[i] in ('--arguments-json','--apply','--snapshot') for i in range(0,len(values),2))):raise ValueError('invalid_argument_file')
+ return values+(['--apply'] if len(argv)==3 else [])
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--snapshot',action='store_true');p.add_argument('--record-id');p.add_argument('--baseline');p.add_argument('--inventory-sha256');p.add_argument('--supervisor-pid',type=int);p.add_argument('--supervisor-created',type=int)
  for name in OLD:p.add_argument('--old-'+name)
  for name in FILES:p.add_argument('--'+name+'-sha256')
- p.add_argument('--apply',action='store_true');args=p.parse_args()
+ p.add_argument('--apply',action='store_true')
  try:
+  args=p.parse_args(expand_argument_file(sys.argv[1:]))
   if args.snapshot:
    if args.apply:raise ValueError('incompatible_modes')
    result=snapshot()

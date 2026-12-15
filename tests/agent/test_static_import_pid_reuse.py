@@ -1,4 +1,4 @@
-import importlib.util, os, subprocess, sys, unittest
+import importlib.util, json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -20,4 +20,19 @@ class PIDProofTests(unittest.TestCase):
    self.assertTrue(m.recorded_process_dead(1,1))
   with mock.patch.object(m.scheduler,'original_process_dead',return_value=False),mock.patch.object(m,'pid_reused_by_cim',return_value=False):
    self.assertFalse(m.recorded_process_dead(1,1))
+class ArgumentFileTests(unittest.TestCase):
+ def test_attestation_file_requires_explicit_apply(self):
+  with tempfile.TemporaryDirectory(dir=ROOT/'.tmp') as tmp:
+   path=Path(tmp)/'arguments.json';path.write_text(json.dumps(['--record-id','manifest:000005']))
+   self.assertEqual(m.expand_argument_file(['--arguments-json',str(path)]),['--record-id','manifest:000005'])
+   self.assertEqual(m.expand_argument_file(['--arguments-json',str(path),'--apply']),['--record-id','manifest:000005','--apply'])
+ def test_malformed_and_embedded_apply_are_rejected(self):
+  with tempfile.TemporaryDirectory(dir=ROOT/'.tmp') as tmp:
+   path=Path(tmp)/'arguments.json'
+   for value in (['--apply','yes'],['--snapshot','yes'],['--record-id'],{'not':'a list'}):
+    with self.subTest(value=value):
+     path.write_text(json.dumps(value))
+     with self.assertRaises(ValueError):m.expand_argument_file(['--arguments-json',str(path)])
+   path.write_text('[]')
+   with self.assertRaises(ValueError):m.expand_argument_file(['--arguments-json',str(path),'--unexpected'])
 if __name__=='__main__':unittest.main(verbosity=2)
