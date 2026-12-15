@@ -3,6 +3,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -122,6 +123,43 @@ class ResearchOverlayTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     index.merge_research(batch)
                 self.assertEqual(dest.read_bytes(), data)
+
+    def test_merge_preserves_extra_fields_and_distinguishes_null_from_absent(self):
+        with tempfile.TemporaryDirectory(prefix='research-extra-', dir=ROOT / '.tmp') as temp:
+            out=Path(temp)/'out';out.mkdir();batch=Path(temp)/'batch.jsonl';dest=out/index.RESEARCH_FILE
+            original=row();original.update(owner_note={'keep':[1,2]},explicit_null=None,number=1)
+            dest.write_text(json.dumps(original)+'\n',encoding='utf8')
+            incoming=row(attempts=[attempt(1,'success')]);incoming['new_null']=None
+            batch.write_text(json.dumps(incoming)+'\n',encoding='utf8')
+            with mock.patch.object(index,'OUT',out),mock.patch.object(index,'research_subjects',return_value={'manifest:000001':subject()}),contextlib.redirect_stdout(io.StringIO()):
+                index.merge_research(batch);merged=json.loads(dest.read_bytes())
+                self.assertEqual(merged['owner_note'],{'keep':[1,2]});self.assertIn('explicit_null',merged);self.assertIsNone(merged['explicit_null']);self.assertIn('new_null',merged);self.assertIsNone(merged['new_null']);self.assertEqual(merged['number'],1)
+                original_bytes=dest.read_bytes();index.merge_research(batch);self.assertEqual(dest.read_bytes(),original_bytes)
+                for key,value in (('explicit_null',False),('number',True),('owner_note',{'keep':[1,3]})):
+                    changed=dict(incoming);changed[key]=value;batch.write_text(json.dumps(changed)+'\n',encoding='utf8')
+                    with self.assertRaisesRegex(ValueError,'extra_research_field_conflict'):index.merge_research(batch)
+                    self.assertEqual(dest.read_bytes(),original_bytes)
+
+    def test_later_conflict_aborts_all_rows_before_publication(self):
+        with tempfile.TemporaryDirectory(prefix='research-extra-', dir=ROOT / '.tmp') as temp:
+            out=Path(temp)/'out';out.mkdir();batch=Path(temp)/'batch.jsonl';dest=out/index.RESEARCH_FILE
+            first=row();second=dict(row(),record_id='manifest:000002',name='Second',source_link='https://example.org/second',user_field=None)
+            original=''.join(json.dumps(x)+'\n' for x in (first,second)).encode();dest.write_bytes(original)
+            incoming1=row(attempts=[attempt(1,'success')]);incoming2=dict(second,user_field='changed')
+            batch.write_text(''.join(json.dumps(x)+'\n' for x in (incoming1,incoming2)),encoding='utf8')
+            second_subject={'record_id':'manifest:000002','name':'Second','research_list':'manifest','list_entry':{'fields':{'Link':'https://example.org/second'}}}
+            with mock.patch.object(index,'OUT',out),mock.patch.object(index,'research_subjects',return_value={'manifest:000001':subject(),'manifest:000002':second_subject}),contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(ValueError,'extra_research_field_conflict'):index.merge_research(batch)
+            self.assertEqual(dest.read_bytes(),original)
+
+    def test_existing_attempt_extra_value_type_is_not_silently_overwritten(self):
+        with tempfile.TemporaryDirectory(prefix='research-extra-', dir=ROOT / '.tmp') as temp:
+            out=Path(temp)/'out';out.mkdir();batch=Path(temp)/'batch.jsonl';dest=out/index.RESEARCH_FILE
+            old_attempt=dict(attempt(1,'success'),user_rank=1);old=row(attempts=[old_attempt]);dest.write_text(json.dumps(old)+'\n',encoding='utf8');before=dest.read_bytes()
+            new_attempt=dict(old_attempt,user_rank=True);batch.write_text(json.dumps(row(attempts=[new_attempt]))+'\n',encoding='utf8')
+            with mock.patch.object(index,'OUT',out),mock.patch.object(index,'research_subjects',return_value={'manifest:000001':subject()}),contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(ValueError):index.merge_research(batch)
+            self.assertEqual(dest.read_bytes(),before)
 
     @staticmethod
     def sharing_denied(winerror=5):

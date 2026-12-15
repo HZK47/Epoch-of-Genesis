@@ -337,14 +337,20 @@ def _merge_research_locked(input_file,expected_sha256):
         attempts = {item['attempt_id']: item for item in old['attempts']}
         for attempt in incoming['attempts']:
             aid = attempt['attempt_id']
-            if aid in attempts and attempts[aid] != attempt:
+            if aid in attempts and dump_json(attempts[aid]) != dump_json(attempt):
                 raise ValueError(f'Attempt {aid!r} already exists with different evidence')
             attempts[aid] = attempt
         findings = list(old['findings'])
         for finding in incoming['findings']:
             if finding not in findings:
                 findings.append(finding)
-        merged = dict(incoming)
+        # Partial candidates must not discard or silently change owner fields.
+        core_fields = {'record_id', 'name', 'research_list', 'source_link', 'status', 'attempts', 'findings'}
+        for field_name, value in incoming.items():
+            if field_name not in core_fields and field_name in old and dump_json(old[field_name]) != dump_json(value):
+                raise ValueError('extra_research_field_conflict')
+        merged = dict(old)
+        merged.update(incoming)
         merged['attempts'] = sorted(attempts.values(), key=lambda item: (item['observed_at'], item['attempt_id']))
         merged['findings'] = sorted(findings, key=lambda item: (item['field'], item['source_url'], item['scope'], item['attempt_id'], item['summary']))
         validate_research(merged, subjects[key])
