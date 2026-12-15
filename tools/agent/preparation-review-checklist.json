@@ -1,0 +1,181 @@
+{
+  "schema": "eog-preparation-batch-checklist/v1",
+  "entries": [
+    {
+      "path": "skills/eog-context/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-headless/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-implement/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-memory/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-mod-audit/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-neoforge-build/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-orchestrate/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-pack-data/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-release/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-test-debug/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-textures/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-toolchain/SKILL.md",
+      "check": "Find actionable conflicts, redundant reasoning or unnecessary spend; preserve owner policy and identify integration gaps."
+    },
+    {
+      "path": "skills/eog-textures/STYLE_GUIDE.md",
+      "check": "Check texture workflow, provenance, consistency and evidence needed for visual quality."
+    },
+    {
+      "path": "skills/eog-textures/WORKFLOW.md",
+      "check": "Check texture workflow, provenance, consistency and evidence needed for visual quality."
+    },
+    {
+      "path": ".claude/agents/eog-specialist.md",
+      "check": "Check role scope, unnecessary duplication, model routing and unverified claims."
+    },
+    {
+      "path": ".claude/agents/eog-routine-worker.md",
+      "check": "Check role scope, unnecessary duplication, model routing and unverified claims."
+    },
+    {
+      "path": ".claude/agents/eog-reviewer.md",
+      "check": "Check role scope, unnecessary duplication, model routing and unverified claims."
+    },
+    {
+      "path": ".claude/agents/eog-explorer.md",
+      "check": "Check role scope, unnecessary duplication, model routing and unverified claims."
+    },
+    {
+      "path": ".claude/agents/eog-developer.md",
+      "check": "Check role scope, unnecessary duplication, model routing and unverified claims."
+    },
+    {
+      "path": ".claude/agents/eog-debugger.md",
+      "check": "Check role scope, unnecessary duplication, model routing and unverified claims."
+    },
+    {
+      "path": "AGENTS.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "CLAUDE.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/spec/README.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/spec/csv/decisions.csv",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/agent/MODEL_ROUTING.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/agent/EFFICIENCY.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/agent/TOOLCHAIN.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/agent/NVIDIA_DELEGATION.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/agent/NOTEBOOK.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "docs/research/README.md",
+      "check": "Check owner decisions, contradictory instructions, handoff accuracy, model use and unresolved verification."
+    },
+    {
+      "path": "tools/agent/nvidia_mcp.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nvidia_meter.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nvidia_bridge_runner.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nvidia_source_bound_child.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nvidia_source_bound_scheduler.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/modrinth_source_capture.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/modrinth_candidate_queue.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/modrinth_source_only_merge.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nemotron_rights_prefilter.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nemotron_import.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/preparation_nvidia_review.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/agent/nvidia_bug_review.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/toolchain/preflight.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    },
+    {
+      "path": "tools/toolchain/preflight_test_shards.py",
+      "check": "Check crash safety, rights and identity, secrets, cost or request limits, stale inputs, failure reporting, and unsupported completion claims."
+    }
+  ]
+}
