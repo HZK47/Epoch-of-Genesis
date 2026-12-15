@@ -27,7 +27,7 @@ def safe(path):
   if part.is_symlink() or getattr(st,'st_file_attributes',0)&0x400:raise ValueError('unsafe_path')
  return path
 
-def publish_generated(payload,index_path,expected_stamp=None):
+def publish_generated(payload,index_path,expected_stamp=None,input_stamps=None):
  """Call only after existing index build has succeeded under its research lock."""
  index_path=safe(index_path);sidecar=safe(SIDECAR);before=index_path.stat()
  if expected_stamp is not None and (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=expected_stamp:raise ValueError('index_changed')
@@ -35,6 +35,7 @@ def publish_generated(payload,index_path,expected_stamp=None):
  entries=entries_from_generated(payload);after=index_path.stat()
  if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):raise ValueError('index_changed')
  data={'schema':'eog-mod-index-offsets/v1','index_sha256':hashlib.sha256(payload).hexdigest(),'index_size':len(payload),'index_mtime_ns':after.st_mtime_ns,'index_inode':after.st_ino,'entries':entries}
+ if input_stamps is not None:data['input_stamps']=input_stamps
  sidecar.parent.mkdir(parents=True,exist_ok=True);safe(sidecar.parent);safe(sidecar)
  fd,name=tempfile.mkstemp(prefix='.mod-offsets-',suffix='.tmp',dir=sidecar.parent)
  try:

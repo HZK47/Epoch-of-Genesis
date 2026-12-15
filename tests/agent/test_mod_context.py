@@ -43,12 +43,17 @@ class Tests(unittest.TestCase):
   with mock.patch.object(m,'MAX_OWNER_FILE',1):
    with self.assertRaisesRegex(ValueError,'unsafe_owner_list'):m.search('x',0,1)
   with mock.patch('sys.argv',['tool','search','a','--limit','1000']):self.assertEqual(m.main(),2)
+ def write_fixture_owner_stamps(self,base):
+  owner=base/'docs/spec/csv';owner.mkdir(parents=True,exist_ok=True)
+  for _,name in m.OWNER_LISTS:(owner/name).write_text('Mod,Link\nFixture,https://example.org\n')
+  with mock.patch.object(m,'ROOT',base):return m.input_stamps()
  def test_findings_seek_only_requested_record_and_reject_stale(self):
   base=Path(self.tmp.name);index=base/'mod-index.jsonl';cache=base/'.cache/agent';cache.mkdir(parents=True)
   held=json.dumps({'record_id':'manifest:000002','fresh_research':{'findings':[{'summary':'HELD SECRET'}]}}).encode()+b'\n'
   wanted=json.dumps({'record_id':'manifest:000001','fresh_research':{'findings':[{'field':'feature','summary':'allowed','source_url':'https://example.org'}]}}).encode()+b'\n'
   index.write_bytes(held+wanted);st=index.stat();entry={'offset':len(held),'length':len(wanted),'sha256':hashlib.sha256(wanted).hexdigest()}
   side={'schema':'eog-mod-index-offsets/v1','index_sha256':hashlib.sha256(held+wanted).hexdigest(),'index_size':st.st_size,'index_mtime_ns':st.st_mtime_ns,'index_inode':st.st_ino,'entries':{'manifest:000001':entry}}
+  side['input_stamps']=self.write_fixture_owner_stamps(base)
   (cache/'mod-index-offsets.json').write_text(json.dumps(side))
   with mock.patch.object(m,'ROOT',base),mock.patch.object(m,'INDEX',index):
    original_open=Path.open;reads=[]
@@ -71,6 +76,7 @@ class Tests(unittest.TestCase):
   base=Path(self.tmp.name);index=base/'index.jsonl';cache=base/'.cache/agent';cache.mkdir(parents=True)
   old=json.dumps({'record_id':'manifest:000001','fresh_research':{'findings':[]}}).encode()+b'\n';index.write_bytes(old);st=index.stat()
   side={'schema':'eog-mod-index-offsets/v1','index_sha256':hashlib.sha256(old).hexdigest(),'index_size':st.st_size,'index_mtime_ns':st.st_mtime_ns,'index_inode':st.st_ino,'entries':{'manifest:000001':{'offset':0,'length':len(old),'sha256':hashlib.sha256(old).hexdigest()}}}
+  side['input_stamps']=self.write_fixture_owner_stamps(base)
   (cache/'mod-index-offsets.json').write_text(json.dumps(side));replacement=base/'new.jsonl';replacement.write_bytes(old.replace(b'000001',b'000002'))
   original=Path.open;changed=[]
   class Watched:
@@ -125,11 +131,65 @@ class Tests(unittest.TestCase):
    try:out.append(m.detail('manifest:000001','findings',0,5))
    except Exception as exc:errors.append(exc)
    finally:done.set()
-  with mock.patch.object(m.importer,'_guard_evidence_read',REAL_GUARD),mock.patch.object(state,'PATH',lock),mock.patch.object(rights,'guarded_metadata',side_effect=metadata),mock.patch.object(rights,'check_unchanged'),mock.patch.object(m,'indexed_record',return_value={'fresh_research':{'findings':[]}}):
+  with mock.patch.object(m.importer,'_guard_evidence_read',REAL_GUARD),mock.patch.object(state,'PATH',lock),mock.patch.object(rights,'guarded_metadata',side_effect=metadata),mock.patch.object(rights,'check_unchanged'),mock.patch.object(m,'indexed_record',return_value=({'fresh_research':{'findings':[]}},'unknown_legacy_sidecar')):
    with nvidia_mcp.file_lock(lock,wait=0):
     worker=threading.Thread(target=run);worker.start();self.assertTrue(started.wait(2));self.assertFalse(done.wait(.4))
    worker.join(10);self.assertFalse(worker.is_alive())
   self.assertFalse(errors);self.assertEqual(out[0]['state'],'unknown_or_no_more_items')
  def test_main_hard_output_limit(self):
   with mock.patch.object(m,'search',return_value={'data':'x'*(m.MAX_OUTPUT+1)}),mock.patch('sys.argv',['tool','search','a']):self.assertEqual(m.main(),2)
+ def test_findings_reports_overlay_change_without_reading_other_records(self):
+  base=Path(self.tmp.name);index=base/'mod-index.jsonl';cache=base/'.cache/agent';cache.mkdir(parents=True)
+  overlay=base/'docs/research/research-findings.jsonl';overlay.parent.mkdir(parents=True);overlay.write_text('old fixture')
+  wanted=json.dumps({'record_id':'manifest:000001','fresh_research':{'findings':[{'summary':'old finding'}]}}).encode()+b'\n';index.write_bytes(wanted);st=index.stat()
+  side={'schema':'eog-mod-index-offsets/v1','index_sha256':hashlib.sha256(wanted).hexdigest(),'index_size':st.st_size,'index_mtime_ns':st.st_mtime_ns,'index_inode':st.st_ino,'entries':{'manifest:000001':{'offset':0,'length':len(wanted),'sha256':hashlib.sha256(wanted).hexdigest()}}}
+  self.write_fixture_owner_stamps(base)
+  with mock.patch.object(m,'ROOT',base),mock.patch.object(m,'INDEX',index):
+   side['input_stamps']=m.input_stamps();(cache/'mod-index-offsets.json').write_text(json.dumps(side))
+   before=m.detail('manifest:000001','findings',0,5);self.assertEqual(before['index_input_freshness'],'inputs_current')
+   overlay.write_text('new fixture evidence')
+   after=m.detail('manifest:000001','findings',0,5);self.assertEqual(after['index_input_freshness'],'inputs_changed');self.assertEqual(after['items'][0]['summary'],'old finding')
+   del side['input_stamps'];(cache/'mod-index-offsets.json').write_text(json.dumps(side))
+   with self.assertRaisesRegex(m.IndexFreshnessError,'index_freshness_unknown_rebuild_offsets'):m.detail('manifest:000001','findings',0,5)
+ def test_change_during_index_read_reports_changed(self):
+  base=Path(self.tmp.name);index=base/'mod-index.jsonl';cache=base/'.cache/agent';cache.mkdir(parents=True)
+  wanted=json.dumps({'record_id':'manifest:000001','fresh_research':{'findings':[]}}).encode()+b'\n';index.write_bytes(wanted);st=index.stat()
+  side={'schema':'eog-mod-index-offsets/v1','index_sha256':hashlib.sha256(wanted).hexdigest(),'index_size':st.st_size,'index_mtime_ns':st.st_mtime_ns,'index_inode':st.st_ino,'entries':{'manifest:000001':{'offset':0,'length':len(wanted),'sha256':hashlib.sha256(wanted).hexdigest()}}}
+  stamps=self.write_fixture_owner_stamps(base);side['input_stamps']=stamps;changed={**stamps,'docs/research/research-findings.jsonl':[1,2,3,4]}
+  (cache/'mod-index-offsets.json').write_text(json.dumps(side))
+  with mock.patch.object(m,'ROOT',base),mock.patch.object(m,'INDEX',index),mock.patch.object(m,'input_stamps',side_effect=[stamps,changed]):
+   self.assertEqual(m.detail('manifest:000001','findings',0,5)['index_input_freshness'],'inputs_changed')
+ def test_changed_owner_identity_blocks_before_index_open(self):
+  base=Path(self.tmp.name);index=base/'mod-index.jsonl';cache=base/'.cache/agent';cache.mkdir(parents=True)
+  stamps=self.write_fixture_owner_stamps(base);old={'schema':'eog-mod-index-offsets/v1','index_sha256':'a'*64,'index_size':0,'index_mtime_ns':0,'index_inode':0,'entries':{},'input_stamps':stamps}
+  (cache/'mod-index-offsets.json').write_text(json.dumps(old));(base/'docs/spec/csv/mod_manifest.csv').write_text('Mod,Link\nDifferent,https://example.org\n')
+  real_open=Path.open
+  def checked_open(path,*a,**kw):
+   if path==index:raise AssertionError('stale identity index must not be opened')
+   return real_open(path,*a,**kw)
+  with mock.patch.object(m,'ROOT',base),mock.patch.object(m,'INDEX',index),mock.patch.object(Path,'open',checked_open):
+   with self.assertRaisesRegex(m.IndexFreshnessError,'index_owner_identity_stale'):m.detail('manifest:000001','findings',0,5)
+ def test_owner_atomic_replacement_during_row_read_blocks_output(self):
+  base=Path(self.tmp.name);index=base/'mod-index.jsonl';cache=base/'.cache/agent';cache.mkdir(parents=True)
+  wanted=json.dumps({'record_id':'manifest:000001','fresh_research':{'findings':[{'summary':'old subject'}]}}).encode()+b'\n';index.write_bytes(wanted);st=index.stat()
+  stamps=self.write_fixture_owner_stamps(base);side={'schema':'eog-mod-index-offsets/v1','index_sha256':hashlib.sha256(wanted).hexdigest(),'index_size':st.st_size,'index_mtime_ns':st.st_mtime_ns,'index_inode':st.st_ino,'entries':{'manifest:000001':{'offset':0,'length':len(wanted),'sha256':hashlib.sha256(wanted).hexdigest()}},'input_stamps':stamps}
+  (cache/'mod-index-offsets.json').write_text(json.dumps(side));owner=base/'docs/spec/csv/mod_manifest.csv';replacement=owner.with_name('replacement.csv');replacement.write_text('Mod,Link\nDifferent,https://example.org\n')
+  original=Path.open;did_replace=[]
+  class Watched:
+   def __init__(self,f):self.f=f
+   def __enter__(self):return self
+   def __exit__(self,*args):self.f.close()
+   def fileno(self):return self.f.fileno()
+   def seek(self,*args):return self.f.seek(*args)
+   def read(self,n):
+    result=self.f.read(n);os.replace(replacement,owner);did_replace.append(True);return result
+  def watched_open(path,*args,**kwargs):
+   f=original(path,*args,**kwargs);return Watched(f) if path==index else f
+  with mock.patch.object(m,'ROOT',base),mock.patch.object(m,'INDEX',index),mock.patch.object(Path,'open',new=watched_open):
+   with self.assertRaisesRegex(m.IndexFreshnessError,'index_owner_identity_stale'):m.detail('manifest:000001','findings',0,5)
+  self.assertEqual(did_replace,[True])
+ def test_cli_freshness_error_is_explicit(self):
+  with mock.patch('sys.argv',['tool','detail','manifest:000001','--section','findings']),mock.patch.object(m,'detail',side_effect=m.IndexFreshnessError('index_owner_identity_stale')),mock.patch('sys.stdout',new_callable=io.StringIO) as out:
+   self.assertEqual(m.main(),2)
+  self.assertEqual(json.loads(out.getvalue()),{'state':'unavailable','reason':'index_owner_identity_stale','retryable':False})
 if __name__=='__main__':unittest.main(verbosity=2)

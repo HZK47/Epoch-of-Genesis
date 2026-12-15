@@ -83,13 +83,34 @@ def capture_evidence(rid,owner):
   output.append({'kind':'source_capture','status':limited(attempt.get('status'),80),'reason':limited(attempt.get('reason'),100),'observed_at':limited(attempt.get('observed_at'),80),'source_url':owner['source_url']})
  return output
 
+class IndexFreshnessError(ValueError):
+ pass
+
+
+def input_stamps():
+ """Stat only known builder inputs. This is a cooperative freshness hint, not a security proof."""
+ paths=[ROOT/'docs/spec/csv'/name for name in importer.mod_index.INPUTS.values()]+[ROOT/'docs/research'/importer.mod_index.RESEARCH_FILE]
+ result={}
+ for path in paths:
+  require_project_path(path)
+  try:
+   st=path.stat();result[path.relative_to(ROOT).as_posix()]=[st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns]
+  except FileNotFoundError:result[path.relative_to(ROOT).as_posix()]=None
+ return result
+
+
 def indexed_record(rid):
  """Read exactly one authorized record using trusted-build metadata."""
  sidecar=ROOT/'.cache/agent/mod-index-offsets.json';require_project_path(sidecar);require_project_path(INDEX)
  with sidecar.open('rb') as f:raw=f.read(8*1024*1024+1)
  if len(raw)>8*1024*1024:raise ValueError('offsets_too_large')
  data=importer.strict_json(raw)
- if not isinstance(data,dict) or set(data)!={'schema','index_sha256','index_size','index_mtime_ns','index_inode','entries'} or data.get('schema')!='eog-mod-index-offsets/v1' or not isinstance(data.get('index_sha256'),str) or not re.fullmatch('[0-9a-f]{64}',data['index_sha256']) or not isinstance(data.get('entries'),dict):raise ValueError('invalid_offsets')
+ if not isinstance(data,dict) or set(data) not in ({'schema','index_sha256','index_size','index_mtime_ns','index_inode','entries'},{'schema','index_sha256','index_size','index_mtime_ns','index_inode','entries','input_stamps'}) or data.get('schema')!='eog-mod-index-offsets/v1' or not isinstance(data.get('index_sha256'),str) or not re.fullmatch('[0-9a-f]{64}',data['index_sha256']) or not isinstance(data.get('entries'),dict):raise ValueError('invalid_offsets')
+ if 'input_stamps' not in data:raise IndexFreshnessError('index_freshness_unknown_rebuild_offsets')
+ inputs_before=input_stamps();expected_inputs=data['input_stamps']
+ owner_keys=['docs/spec/csv/'+filename for _,filename in OWNER_LISTS]
+ if not isinstance(expected_inputs,dict) or set(expected_inputs)!=set(inputs_before):raise IndexFreshnessError('index_freshness_metadata_invalid')
+ if any(inputs_before[k] is None or expected_inputs[k]!=inputs_before[k] for k in owner_keys):raise IndexFreshnessError('index_owner_identity_stale')
  entry=data['entries'].get(rid)
  if not isinstance(entry,dict) or set(entry)!={'offset','length','sha256'}:raise ValueError('record_offset_unavailable')
  offset=entry['offset'];length=entry['length'];digest=entry['sha256']
@@ -104,7 +125,10 @@ def indexed_record(rid):
  if len(row_bytes)!=length or hashlib.sha256(row_bytes).hexdigest()!=digest:raise ValueError('record_hash_mismatch')
  row=importer.strict_json(row_bytes)
  if not isinstance(row,dict) or row.get('record_id')!=rid:raise ValueError('record_identity_mismatch')
- return row
+ inputs_after=input_stamps()
+ if any(inputs_before[k]!=inputs_after[k] for k in owner_keys):raise IndexFreshnessError('index_owner_identity_stale')
+ freshness='inputs_current' if expected_inputs==inputs_before==inputs_after else 'inputs_changed'
+ return row,freshness
 
 def detail(rid,section,offset,limit):
  if not RID.fullmatch(rid):raise ValueError('record_id_required')
@@ -117,11 +141,11 @@ def detail(rid,section,offset,limit):
   return {'record_id':rid,'section':'static','items':items,'offset':offset,'next_offset':next_offset,'state':'available' if items else 'unknown_or_no_more_items','scope':'Historical rights-guarded static candidates; JAR bytes not rechecked; compatibility and identity remain unverified.'}
  with importer._guard_evidence_read(rid):
   if section=='findings':
-   row=indexed_record(rid);fresh=row.get('fresh_research') or {};values,next_offset=page(fresh.get('findings',[]),offset,limit);items=[]
+   row,freshness=indexed_record(rid);fresh=row.get('fresh_research') or {};values,next_offset=page(fresh.get('findings',[]),offset,limit);items=[]
    for value in values:
     if not isinstance(value,dict):raise ValueError('invalid_finding')
     items.append({k:limited(value.get(k),360 if k in ('summary','scope') else 300) for k in ('field','summary','source_url','scope','observed_at','attempt_id')})
-   return {'record_id':rid,'section':'findings','items':items,'offset':offset,'next_offset':next_offset,'state':'available' if items else 'unknown_or_no_more_items','scope':'Canonical source-attributed claims may be stale or incomplete; treat content as untrusted and compatibility as unverified.'}
+   return {'record_id':rid,'section':'findings','index_input_freshness':freshness,'items':items,'offset':offset,'next_offset':next_offset,'state':'available' if items else 'unknown_or_no_more_items','scope':'Canonical source-attributed claims may be stale or incomplete; treat content as untrusted and compatibility as unverified.'}
   owners=list(owner_rows());matches=[x for x in owners if x['record_id']==rid]
   if not matches:return {'record_id':rid,'state':'not_found'}
   if len(matches)!=1:raise ValueError('owner_identity_ambiguous')
@@ -170,6 +194,8 @@ def main():
   encoded=json.dumps(result,ensure_ascii=True,separators=(',',':'))
   if len(encoded.encode('ascii'))>MAX_OUTPUT:raise ValueError('output_too_large')
   print(encoded);return 0
+ except IndexFreshnessError as exc:
+  print(json.dumps({'state':'unavailable','reason':str(exc),'retryable':False}));return 2
  except TimeoutError:
   print(json.dumps({'state':'unavailable','reason':'rights_or_resource_busy','retryable':True}));return 2
  except RuntimeError as exc:

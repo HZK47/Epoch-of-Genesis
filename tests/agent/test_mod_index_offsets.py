@@ -10,7 +10,7 @@ class Tests(unittest.TestCase):
   self.t=tempfile.TemporaryDirectory(dir=ROOT/'.tmp');self.addCleanup(self.t.cleanup);self.root=Path(self.t.name);self.out=self.root/'docs/research';self.out.mkdir(parents=True);self.side=self.root/'.cache/agent/mod-index-offsets.json'
   self.payload=b'{"record_id":"manifest:000001","fresh_research":{}}\n{"record_id":"manifest:000002","fresh_research":{}}\n';self.output={b.OUTPUTS[0]:self.payload,b.OUTPUTS[1]:b'{}\n',b.OUTPUTS[2]:b''}
   for name,data in self.output.items():(self.out/name).write_bytes(data)
-  for obj,name,value in [(o,'ROOT',self.root),(o,'SIDECAR',self.side),(b,'OUT',self.out),(b,'generate',lambda:(self.output,{'output_records':2,'unresolved_references':0,'joins':{}}))]:
+  for obj,name,value in [(o,'ROOT',self.root),(o,'SIDECAR',self.side),(b,'ROOT',self.root),(b,'BASE',self.root/'docs/spec/csv'),(b,'OUT',self.out),(b,'generate',lambda:(self.output,{'output_records':2,'unresolved_references':0,'joins':{}}))]:
    p=mock.patch.object(obj,name,value);p.start();self.addCleanup(p.stop)
  def test_generated_offsets_bind_individual_rows(self):
   self.assertTrue(o.publish_generated(self.payload,self.out/b.OUTPUTS[0]));d=json.loads(self.side.read_text());e=d['entries']['manifest:000002'];self.assertEqual(self.payload[e['offset']:e['offset']+e['length']],b'{"record_id":"manifest:000002","fresh_research":{}}\n')
@@ -44,4 +44,11 @@ class Tests(unittest.TestCase):
  def test_wrong_size_never_publishes(self):
   (self.out/b.OUTPUTS[0]).write_bytes(b'x')
   self.assertFalse(o.publish_generated(self.payload,self.out/b.OUTPUTS[0]));self.assertFalse(self.side.exists())
+ def test_cache_build_detects_changed_input_during_generate(self):
+  source=self.out/b.RESEARCH_FILE;source.write_text('old')
+  def change():
+   source.write_text('new longer');return self.output,{}
+  with mock.patch.object(b,'load_offsets_module',return_value=o),mock.patch.object(b,'research_write_lock',side_effect=lambda _:contextlib.nullcontext()),mock.patch.object(b,'generate',side_effect=change):
+   with self.assertRaisesRegex(ValueError,'index_inputs_changed'):b.build_offsets()
+  self.assertFalse(self.side.exists())
 if __name__=='__main__':unittest.main(verbosity=2)
