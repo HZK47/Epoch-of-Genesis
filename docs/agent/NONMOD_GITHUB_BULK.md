@@ -8,11 +8,10 @@ Each child uses current identity and rights checks, the shared GitHub limiter, b
 
 Bulk coordinator checkpoint replacements retry a Windows sharing/access denial at most twice after confirming the prior bytes have not changed. Other errors remain visible and block. This does not change the canary child's own write behavior; a child write failure can still interrupt the batch and require inspection. The check coordinates project writers; an uncooperative writer can race between the check and replacement.
 
-After independent review and installation, prepare and inspect from PowerShell in the project folder:
+The first queue is already prepared and has been started. Inspect its status and actual worker liveness before considering a restart from PowerShell in the project folder:
 
 ```powershell
 $p = '.\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe'
-& $p -I -B .\tools\agent\run_bounded.py --seconds 120 -- $p -I -B .\tools\agent\nonmod_github_bulk.py --prepare
 & $p -I -B .\tools\agent\run_bounded.py --seconds 30 -- $p -I -B .\tools\agent\nonmod_github_bulk.py --status
 ```
 
@@ -26,4 +25,4 @@ $worker = Join-Path $root 'tools\agent\nonmod_github_bulk.py'
 Start-Process -FilePath $python -ArgumentList @('-I','-B',$worker,'--work') -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logDir 'worker.stdout.log') -RedirectStandardError (Join-Path $logDir 'worker.stderr.log') -PassThru
 ```
 
-Request a graceful stop with `--stop` under the same 30-second bounded wrapper as `--status`. `--resume` clears the stop under the worker lock but does not clear attempts, circuit, queue or child lease. Do not delete a circuit, result or lease to force progress. No command above has been executed as part of staging.
+Request a graceful stop with `--stop` under the same 30-second bounded wrapper as `--status`. `--resume` clears the stop under the worker lock but does not clear attempts, circuit, queue or child lease. Do not delete a circuit, result or lease to force progress. The exact queue checkpoint and any interrupted claims are recorded in NOTEBOOK.md; preserve them.
