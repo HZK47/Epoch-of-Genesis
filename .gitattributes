@@ -6,3 +6,9 @@
 /tools/agent/nvidia_source_bound_scheduler.py -text
 /docs/agent/journal/NOTEBOOK-archive-2026-12-15-a11b3b27f606.md -text
 /tools/agent/nvidia_batch_driver.py -text
+/tools/agent/mod_index.py -text
+/tools/agent/nemotron_import.py -text
+/tools/agent/static_import_adapter.py -text
+/tools/agent/static_import_queue.py -text
+/tools/agent/static_import_supervisor.py -text
+/tools/agent/nvidia_review_process.py -text
