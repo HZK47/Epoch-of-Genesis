@@ -176,12 +176,14 @@ def invoke(rid,baseline):
 
 def safe_child_diagnostic(value):
  """Accept only fixed categories and bounded numeric codes from child output."""
- stages={'unknown','import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'}
+ stages={'unknown','import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','import_prepare_compare','inspection_directory_check','merge_result_decode','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'}
  errors={'PermissionError','FileNotFoundError','TimeoutError','UnicodeError','OSError','ValueError','RuntimeError','TypeError','KeyError','OtherException'}
  if not isinstance(value,dict):return None
  stage=value.get('stage');error=value.get('exception_class')
  if not isinstance(stage,str) or stage not in stages or not isinstance(error,str) or error not in errors:return None
  result={'stage':stage,'exception_class':error}
+ detail=value.get('detail')
+ if stage=='import_prepare_compare' and isinstance(detail,str) and detail in ('locked_audit_unavailable','locked_evidence_io','locked_integrity_mismatch','locked_rights_held','locked_other_skips','payload_changed','manifest_changed'):result['detail']=detail
  for name in ('errno','winerror'):
   code=value.get(name)
   if type(code) is int and 0<=code<=65535:result[name]=code

@@ -365,6 +365,7 @@ def rejection_category(exc):
     if isinstance(exc,OSError): return 'evidence_io_error'
     if isinstance(exc,ValueError):
         message=str(exc)
+        if message in ('independent audit timed out or exceeded output limit','independent audit failed or exceeded output limit'): return 'audit_unavailable'
         if message=='audit reports errors or lacks an errors list': return 'audit_contains_errors'
         if message in ('report hash mismatch','artifact hash or format mismatch','artifact or report changed during import','audit report changed during import','receipt changed during import','independent audit metadata or counts mismatch'):
             return 'hash_or_integrity_mismatch'
@@ -540,10 +541,21 @@ def merge_verified(ids, expected_sha256=None):
                 raise ValueError('Research overlay does not match expected baseline inside lock')
         with mod_index.permission_stage('import_prepare_locked'):
             current_payload,current_manifest=prepare(ids)
-        if current_payload!=payload or current_manifest!=manifest:
-            raise ValueError('Candidate inputs changed before verified merge')
-        if INSPECTIONS.is_symlink() or not INSPECTIONS.resolve().is_relative_to(ROOT.resolve()):
-            raise ValueError('Inspection directory escapes project or is a symlink')
+        with mod_index.permission_stage('import_prepare_compare'):
+            if current_payload!=payload or current_manifest!=manifest:
+                error=ValueError('Candidate inputs changed before verified merge')
+                skipped=current_manifest.get('skipped',[])
+                categories={category for item in skipped if isinstance(item,dict) and isinstance(item.get('categories'),list) for category in item['categories'] if isinstance(category,str)} if isinstance(skipped,list) else set()
+                error.eog_diagnostic_detail=('locked_audit_unavailable' if 'audit_unavailable' in categories else
+                    'locked_evidence_io' if 'evidence_io_error' in categories else
+                    'locked_integrity_mismatch' if 'hash_or_integrity_mismatch' in categories else
+                    'locked_rights_held' if 'rights_held' in categories else
+                    'locked_other_skips' if skipped else
+                    'payload_changed' if current_payload!=payload else 'manifest_changed')
+                raise error
+        with mod_index.permission_stage('inspection_directory_check'):
+            if INSPECTIONS.is_symlink() or not INSPECTIONS.resolve().is_relative_to(ROOT.resolve()):
+                raise ValueError('Inspection directory escapes project or is a symlink')
         stem='verified-static-'+manifest['batch_sha256']
         manifest_bytes=(json.dumps(manifest,sort_keys=True,ensure_ascii=True,indent=2)+'\n').encode('ascii')
         batch=INSPECTIONS/(stem+'.jsonl'); sidecar=INSPECTIONS/(stem+'--provenance-'+digest(manifest_bytes)+'.json')
@@ -555,8 +567,9 @@ def merge_verified(ids, expected_sha256=None):
         with contextlib.redirect_stdout(output):
             with mod_index.permission_stage('merge_unspecified'):
                 code=mod_index._merge_research_locked(batch,manifest['canonical_research_sha256'])
-        if code: raise RuntimeError('Verified merge failed')
-        report=json.loads(output.getvalue())
+        with mod_index.permission_stage('merge_result_decode'):
+            if code: raise RuntimeError('Verified merge failed')
+            report=json.loads(output.getvalue())
         return {'status':'verified_merge','changed':report.get('changed'),'records':manifest['records'],
                 'batch':batch.relative_to(ROOT).as_posix(),'manifest':sidecar.relative_to(ROOT).as_posix(),
                 'baseline_sha256':manifest['canonical_research_sha256'],

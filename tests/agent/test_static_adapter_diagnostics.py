@@ -54,6 +54,23 @@ class Tests(unittest.TestCase):
    result=self.invoke(ready,real)
   self.assertEqual(len(writes),2);self.assertEqual([x[0] for x in writes],['.jsonl','.json'])
   self.assertEqual(result['reason'],'merge_outcome_unverified');self.assertFalse(result['retryable']);self.assertEqual(result['diagnostic']['stage'],'merge_replace');self.assertNotIn('sensitive',json.dumps(result))
+ def test_prepare_comparison_failure_is_distinguished_before_immutable_writes(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  path=MODULE.parent/'nemotron_import.py';spec=importlib.util.spec_from_file_location('staged_import_compare',path);staged=importlib.util.module_from_spec(spec);spec.loader.exec_module(staged)
+  baseline='a'*64;manifest={'canonical_research_sha256':baseline,'batch_sha256':'b'*64,'records':1};changed={**manifest,'skipped':[{'reason':'fixture'}]}
+  with mock.patch.object(m,'importer',staged),mock.patch.object(staged,'prepare',side_effect=[(b'fixture',manifest),(b'fixture',changed)]),mock.patch.object(staged.mod_index,'research_write_lock',return_value=contextlib.nullcontext()),mock.patch.object(staged,'write_immutable') as write,mock.patch.object(staged,'digest',return_value=baseline),mock.patch.object(Path,'read_bytes',return_value=b'baseline'):
+   result=self.invoke(ready,staged.merge_verified)
+  self.assertFalse(write.called);self.assertFalse(result['retryable']);self.assertEqual(result['diagnostic'],{'stage':'import_prepare_compare','exception_class':'ValueError','detail':'locked_other_skips'})
+ def test_locked_audit_timeout_has_fixed_safe_comparison_detail(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  path=MODULE.parent/'nemotron_import.py';spec=importlib.util.spec_from_file_location('staged_import_timeout',path);staged=importlib.util.module_from_spec(spec);spec.loader.exec_module(staged)
+  baseline='a'*64;manifest={'canonical_research_sha256':baseline,'batch_sha256':'b'*64,'records':1};changed={**manifest,'skipped':[{'reason':'fixture','categories':['audit_unavailable']}]}
+  self.assertEqual(staged.rejection_category(ValueError('independent audit timed out or exceeded output limit')),'audit_unavailable')
+  with mock.patch.object(m,'importer',staged),mock.patch.object(staged,'prepare',side_effect=[(b'fixture',manifest),(b'',changed)]),mock.patch.object(staged.mod_index,'research_write_lock',return_value=contextlib.nullcontext()),mock.patch.object(staged,'write_immutable') as write,mock.patch.object(staged,'digest',return_value=baseline),mock.patch.object(Path,'read_bytes',return_value=b'baseline'):
+   result=self.invoke(ready,staged.merge_verified)
+  self.assertFalse(write.called);self.assertEqual(result['diagnostic']['detail'],'locked_audit_unavailable');self.assertFalse(result['retryable'])
  def test_unannotated_error_is_unknown_not_invented(self):
   @contextlib.contextmanager
   def ready(ids):yield

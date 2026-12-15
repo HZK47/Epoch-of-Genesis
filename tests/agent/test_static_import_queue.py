@@ -158,6 +158,8 @@ class Tests(unittest.TestCase):
   self.assertEqual(m.run_once(resolve=lambda r:self.fail('must not retry'),launch=lambda *a:self.fail('must not retry')),'reconciliation_required')
   self.assertEqual(json.loads(m.PROGRESS.read_text())['diagnostic'],{'stage':'merge_replace','exception_class':'PermissionError','winerror':32});self.assertIsNotNone(m.ledger_read()['pending'])
   self.assertIsNone(m.safe_child_diagnostic({'stage':'private','exception_class':'PermissionError'}));self.assertIsNone(m.safe_child_diagnostic({'stage':[],'exception_class':'PermissionError'}))
+  diag=m.safe_child_diagnostic({'stage':'import_prepare_compare','exception_class':'ValueError','detail':'locked_audit_unavailable','sensitive':'hidden'});self.assertEqual(diag,{'stage':'import_prepare_compare','exception_class':'ValueError','detail':'locked_audit_unavailable'})
+  self.assertNotIn('detail',m.safe_child_diagnostic({'stage':'import_prepare_compare','exception_class':'ValueError','detail':'private'}))
  def test_candidate_changed_after_merge_requires_reconciliation(self):
   calls=[]
   def resolve(r):

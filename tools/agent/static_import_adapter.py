@@ -96,7 +96,7 @@ def verify_bindings(bindings,selected):
 
 # Diagnostic labels and exception categories are fixed allowlists: never emit
 # exception messages, tracebacks, paths, URLs, source data or API credentials.
-_DIAG_STAGES=frozenset(('import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'))
+_DIAG_STAGES=frozenset(('import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','import_prepare_compare','inspection_directory_check','merge_result_decode','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'))
 _DIAG_ERRORS=(PermissionError,FileNotFoundError,TimeoutError,UnicodeError,OSError,ValueError,RuntimeError,TypeError,KeyError)
 
 @contextlib.contextmanager
@@ -121,6 +121,8 @@ def merge_diagnostic(exc):
  if not isinstance(stage,str) or stage not in _DIAG_STAGES:stage='unknown'
  error=next((c.__name__ for c in _DIAG_ERRORS if isinstance(exc,c)),'OtherException')
  result={'stage':stage,'exception_class':error}
+ detail=getattr(exc,'eog_diagnostic_detail',None)
+ if stage=='import_prepare_compare' and isinstance(detail,str) and detail in ('locked_audit_unavailable','locked_evidence_io','locked_integrity_mismatch','locked_rights_held','locked_other_skips','payload_changed','manifest_changed'):result['detail']=detail
  for name in ('errno','winerror'):
   value=getattr(exc,name,None)
   if type(value) is int and 0<=value<=65535:result[name]=value
