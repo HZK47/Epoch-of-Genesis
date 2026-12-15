@@ -210,7 +210,7 @@ def version_index(rid,project_id,version_id,initial,state,state_path,opener=None
         require_project_path(receipt_file);immutable(receipt_file,receipt_raw);receipt['receipt_sha256']=receipt_sha
         state['stages']['version_index']=receipt;atomic(state_path,state)
 
-def capture(rid,project_id,version_id,opener=None):
+def capture(rid,project_id,version_id,opener=None,index_only=False):
     if not RID.fullmatch(rid) or not ID.fullmatch(project_id) or not ID.fullmatch(version_id):
         raise ValueError('invalid_id')
     # Resolve every cache component and reject junctions, including parent paths.
@@ -230,7 +230,14 @@ def capture(rid,project_id,version_id,opener=None):
         if state.get('identity')!=initial or not isinstance(state.get('stages'),dict): raise ValueError('capture_identity_changed')
         for stage,provider_id in (('project',project_id),('version',version_id)):
             if identity(rid,project_id)!=initial: raise ValueError('capture_identity_changed')
-            if stage=='version':version_index(rid,project_id,version_id,initial,state,state_path,opener)
+            if stage=='version':
+                version_index(rid,project_id,version_id,initial,state,state_path,opener)
+                if index_only:
+                    if identity(rid,project_id)!=initial:raise ValueError('capture_identity_changed')
+                    check_candidate(rid,project_id,initial)
+                    return {'status':'index_only','scope':'provider_project_version_list_only',
+                            'record_id':rid,'project_id':project_id,'version_id':version_id,
+                            'state':state_path.relative_to(ROOT).as_posix()}
             url='https://api.modrinth.com/v2/'+stage+'/'+provider_id
             old=state['stages'].get(stage)
             if old:
@@ -284,9 +291,9 @@ def capture(rid,project_id,version_id,opener=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--record-id',required=True); p.add_argument('--project-id',required=True); p.add_argument('--version-id',required=True)
+    p.add_argument('--record-id',required=True); p.add_argument('--project-id',required=True); p.add_argument('--version-id',required=True); p.add_argument('--index-only',action='store_true')
     args=p.parse_args()
-    try: print(json.dumps(capture(args.record_id,args.project_id,args.version_id),sort_keys=True)); return 0
+    try: print(json.dumps(capture(args.record_id,args.project_id,args.version_id,index_only=args.index_only),sort_keys=True)); return 0
     except (OSError,ValueError,TypeError,KeyError,TimeoutError) as exc:
         print(json.dumps({'status':'deferred','reason':str(exc) if isinstance(exc,ValueError) and re.fullmatch('[a-z0-9_]{1,80}',str(exc)) else 'capture_error'})); return 1
 if __name__=='__main__': raise SystemExit(main())

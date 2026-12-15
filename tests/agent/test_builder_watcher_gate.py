@@ -8,7 +8,7 @@ import nemotron_rights_state_gate as state
 def load(name,path):
  spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
 builder=load('staged_builder',ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/'modrinth_source_candidates.py')
-watcher=load('staged_watcher',ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/'modrinth_candidate_queue.py')
+watcher=load('staged_watcher',ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/os.environ.get('EOG_TEST_WATCHER','modrinth_candidate_queue.py'))
 
 class GateTests(unittest.TestCase):
  def setUp(self):

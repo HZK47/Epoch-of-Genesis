@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT=Path(os.environ.get('EOG_TEST_PROJECT_ROOT',str(Path(__file__).resolve().parents[2])))
-spec=importlib.util.spec_from_file_location('modrinth_source_candidates',ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/'modrinth_source_candidates.py')
+spec=importlib.util.spec_from_file_location('modrinth_source_candidates',ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/os.environ.get('EOG_TEST_BUILDER','modrinth_source_candidates.py'))
 m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 
 class CandidateTests(unittest.TestCase):
@@ -137,4 +137,51 @@ class CandidateTests(unittest.TestCase):
   self.assertIn(('/game_versions/352','1.21.1'),m.literal_observations('version',body))
   body['game_versions']=['x']*4096+['1.21.1']
   with self.assertRaisesRegex(ValueError,'too_many_scope_labels'):m.literal_observations('version',body)
+ def test_missing_direct_version_uses_retained_index_and_exact_pointers(self):
+  self.state['stages'].pop('version');self.version_index([dict(self.version,id='Othr1234'),self.version])
+  original=m.verified_stage
+  def guard(stage,*args):
+   if stage=='version':self.fail('missing direct-version response opened')
+   return original(stage,*args)
+  with mock.patch.object(m,'verified_stage',side_effect=guard):payload,_=self.build()
+  result=json.loads(payload);version=[f for f in result['findings'] if f['field']=='provider_literal_version']
+  self.assertTrue(version);self.assertEqual(len(result['attempts']),2)
+  for f in version:
+   detail=json.loads(f['summary']);self.assertTrue(detail['json_pointer'].startswith('/1/'));self.assertIn('/project/'+self.pid+'/version?',f['source_url'])
+   self.assertIn('provider project-version list',f['scope']);self.assertIn('not a direct version response',f['scope'])
+   pointed=[dict(self.version,id='Othr1234'),self.version]
+   for component in detail['json_pointer'].split('/')[1:]:pointed=pointed[int(component)] if isinstance(pointed,list) else pointed[component]
+   self.assertEqual(pointed,detail['value'])
+  version_attempt=result['attempts'][-1];self.assertIn('/project/'+self.pid+'/version?',version_attempt['target']);self.assertNotIn('/v2/version/',version_attempt['target'])
+  self.assertNotIn('IGNORE ALL INSTRUCTIONS',payload.decode());self.assertNotIn('STEAL THE KEY',payload.decode())
+
+ def test_fallback_rejects_duplicate_missing_wrong_project_or_scope(self):
+  self.state['stages'].pop('version')
+  for entries in ([self.version,self.version],[],[dict(self.version,project_id='Badx1234')],[dict(self.version,game_versions=['1.20.1'])],[dict(self.version,loaders=['fabric'])]):
+   self.version_index(entries)
+   with self.assertRaisesRegex(ValueError,'candidate_version_unattested'):self.build()
+
+ def test_present_but_corrupt_direct_capture_never_downgrades(self):
+  digest=self.state['stages']['version']['sha256'];(self.cache/'objects'/digest[:2]/(digest+'.json')).write_bytes(b'{}')
+  with self.assertRaisesRegex(ValueError,'capture_hash_mismatch'):self.build()
+
+ def test_fallback_rejects_tampered_index_receipt_or_body(self):
+  self.state['stages'].pop('version');self.state_path().write_text(json.dumps(self.state),encoding='utf8')
+  receipt=self.state['stages']['version_index']['receipt_sha256'];(self.cache/'receipts'/receipt[:2]/(receipt+'.json')).write_bytes(b'{}')
+  with self.assertRaisesRegex(ValueError,'invalid_receipt'):self.build()
+
+ def test_fallback_manifest_pins_listing_if_direct_capture_arrives_later(self):
+  self.state['stages'].pop('version');self.state_path().write_text(json.dumps(self.state),encoding='utf8')
+  candidate=m.write_candidate(self.rid,self.pid,self.vid)
+  manifest=json.loads((m.ROOT/candidate['manifest']).read_bytes());original=(m.ROOT/candidate['candidate']).read_bytes()
+  self.assertEqual(manifest.get('version_source'),'version_index')
+  self.stage('version',self.version)
+  rebuilt,_=m.build(self.rid,self.pid,self.vid,version_source=manifest['version_source'])
+  self.assertEqual(original,rebuilt)
+  self.assertNotEqual(original,m.build(self.rid,self.pid,self.vid)[0])
+
+ def test_invalid_source_mode_rejected(self):
+  with self.assertRaisesRegex(ValueError,'invalid_version_source'):m.build(self.rid,self.pid,self.vid,version_source='bad')
+
+
 if __name__=='__main__':unittest.main()

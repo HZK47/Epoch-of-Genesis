@@ -118,7 +118,7 @@ def make_queue():
 
 def invoke(item):
     cmd = [sys.executable, str(CAPTURE), '--record-id', item['record_id'],
-           '--project-id', item['project_id'], '--version-id', item['version_id']]
+           '--project-id', item['project_id'], '--version-id', item['version_id'], '--index-only']
     proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     data = bytearray(); overflow = threading.Event()
     def collect():
@@ -162,6 +162,8 @@ def invoke(item):
     try: result = json.loads(data.decode('utf8'))
     except (ValueError, UnicodeError): return {'status': 'deferred', 'reason': 'worker_invalid_output'}
     if not isinstance(result, dict): return {'status': 'deferred', 'reason': 'worker_invalid_output'}
+    if proc.returncode == 0 and result.get('status') == 'index_only' and result.get('scope') == 'provider_project_version_list_only' and all(result.get(k) == item[k] for k in ('record_id', 'project_id', 'version_id')):
+        return {'status':'index_only', 'reason':None, 'scope':'provider_project_version_list_only'}
     if proc.returncode == 0 and result.get('status') == 'captured' and all(result.get(k) == item[k] for k in ('record_id', 'project_id', 'version_id')):
         return {'status': 'captured', 'reason': None}
     reason = result.get('reason')
@@ -192,7 +194,7 @@ def work(queue, call=invoke):
     validate_queue(queue)
     stop = STATE / 'stop.requested'; circuit = 0
     counts = {'total': len(queue['items']), 'eligible': 0, 'predeferred': 0,
-              'attempted': 0, 'captured': 0, 'deferred': 0, 'attempts': 0}
+              'attempted': 0, 'captured': 0, 'index_only': 0, 'deferred': 0, 'attempts': 0}
     for item in queue['items']:
         if item['deferred_reason']: counts['predeferred'] += 1; continue
         counts['eligible'] += 1
@@ -203,7 +205,7 @@ def work(queue, call=invoke):
             attempts = record['attempts']
             if attempts:
                 status = attempts[-1].get('status')
-                if status not in ('captured', 'deferred') or len(attempts) > 2: raise ValueError('invalid_result')
+                if status not in ('captured', 'index_only', 'deferred') or len(attempts) > 2: raise ValueError('invalid_result')
                 counts['attempted'] += 1; counts[status] += 1; counts['attempts'] += len(attempts)
     def progress(status, item=None, reason=None):
         atomic(STATE / 'progress.json', {'status': status, 'observed_at': utc(), 'counts': dict(counts),

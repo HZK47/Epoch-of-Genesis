@@ -156,4 +156,27 @@ class QueueTests(unittest.TestCase):
         with patch.object(queue.scheduler,'read_rows',return_value=rows):self.assertEqual(queue.work(q,call),'circuit_breaker')
         self.assertEqual(len(calls),3)
 
+    def test_index_only_worker_protocol_is_distinct_and_bounded(self):
+        value=queue.candidate(row(),saved());script=Path(self.temp.name)/'fake_index_capture.py'
+        payload={'status':'index_only','scope':'provider_project_version_list_only',**{k:value[k] for k in ('record_id','project_id','version_id')}}
+        script.write_text('import json,sys\nassert "--index-only" in sys.argv\nprint(json.dumps('+repr(payload)+'))\n',encoding='utf8')
+        with patch.object(queue,'CAPTURE',script):outcome=queue.invoke(value)
+        self.assertEqual(outcome,{'status':'index_only','reason':None,'scope':'provider_project_version_list_only'})
+
+    def test_500_gets_one_index_only_retry_and_history_is_preserved(self):
+        value=queue.candidate(row(),saved());q={'schema':'eog-modrinth-source-queue/v1','items':[value]};calls=[]
+        old={'item':value,'attempts':[{'status':'deferred','reason':'provider_http_500','observed_at':'old'}]};queue.atomic(queue.result_path(value),old)
+        def call(_):calls.append(1);return {'status':'index_only','reason':None,'scope':'provider_project_version_list_only'}
+        with patch.object(queue.scheduler,'read_rows',return_value=[row()]):
+            self.assertEqual(queue.work(q,call),'queue_exhausted');self.assertEqual(queue.work(q,call),'queue_exhausted')
+        saved_result=queue.read_json(queue.result_path(value),queue.MAX_OUTPUT)
+        self.assertEqual(saved_result['attempts'][0],old['attempts'][0]);self.assertEqual(saved_result['attempts'][1]['status'],'index_only');self.assertEqual(len(calls),1)
+
+    def test_two_unrelated_prior_errors_remain_untouched(self):
+        value=queue.candidate(row(),saved());q={'schema':'eog-modrinth-source-queue/v1','items':[value]}
+        old={'item':value,'attempts':[{'status':'deferred','reason':'capture_error'},{'status':'deferred','reason':'capture_error'}]};queue.atomic(queue.result_path(value),old)
+        with patch.object(queue.scheduler,'read_rows',return_value=[row()]):self.assertEqual(queue.work(q,lambda _:self.fail('extra attempt')),'queue_exhausted')
+        self.assertEqual(queue.read_json(queue.result_path(value),queue.MAX_OUTPUT),old)
+
+
 if __name__ == '__main__': unittest.main()

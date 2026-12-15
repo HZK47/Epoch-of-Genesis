@@ -149,13 +149,20 @@ def verify_version_binding(state,identity,rid,pid,vid):
     raw=read(capture.CACHE/'objects'/digest[:2]/(digest+'.json'),capture.LIMIT)
     if sha(raw)!=digest or type(receipt.get('size_bytes')) is not int or receipt['size_bytes']!=len(raw): raise ValueError('capture_hash_mismatch')
     capture.validate_version_index(raw,pid,vid)
+    entries=capture.parse(raw)
+    matches=[(i,value) for i,value in enumerate(entries) if isinstance(value,dict) and value.get('id')==vid]
+    if len(matches)!=1: raise ValueError('candidate_version_unattested')
+    index,body=matches[0]
+    capture.validate(json.dumps(body,ensure_ascii=True,separators=(',',':')).encode('ascii'),'version',pid,vid,identity['source_slug'])
+    return receipt,receipt_sha,body,index
 
-def build(rid,pid,vid):
+def build(rid,pid,vid,version_source=None):
     if not capture.RID.fullmatch(rid) or not capture.ID.fullmatch(pid) or not capture.ID.fullmatch(vid): raise ValueError('invalid_id')
+    if version_source not in (None,'version_index'): raise ValueError('invalid_version_source')
     with guarded_candidate(rid,pid):
-        return _build_guarded(rid,pid,vid)
+        return _build_guarded(rid,pid,vid,version_source)
 
-def _build_guarded(rid,pid,vid):
+def _build_guarded(rid,pid,vid,version_source=None):
     if not capture.RID.fullmatch(rid) or not capture.ID.fullmatch(pid) or not capture.ID.fullmatch(vid): raise ValueError('invalid_id')
     identity=capture.identity(rid,pid)
     list_hashes=source_list_hashes()
@@ -170,18 +177,27 @@ def _build_guarded(rid,pid,vid):
     candidate['attempts']=[]; candidate['findings']=[]
     for stage in ('project','version'):
         if capture.identity(rid,pid)!=identity: raise ValueError('capture_identity_changed')
-        if stage=='version': verify_version_binding(state,identity,rid,pid,vid)
-        receipt,receipt_sha,body=verified_stage(stage,state,identity,rid,pid,vid)
-        aid='modrinth-capture-'+sha((stage+'\n'+receipt_sha).encode())[:24]
+        prefix='';source_stage=stage;scope=SCOPE
+        if stage=='version':
+            index_receipt,index_sha,index_body,index_number=verify_version_binding(state,identity,rid,pid,vid)
+            if version_source=='version_index' or 'version' not in state.get('stages',{}):
+                receipt,receipt_sha,body=index_receipt,index_sha,index_body
+                source_stage='version_index';prefix='/'+str(index_number)
+                scope=SCOPE+' Values are from the provider project-version list, not a direct version response.'
+            else:
+                receipt,receipt_sha,body=verified_stage(stage,state,identity,rid,pid,vid)
+        else:
+            receipt,receipt_sha,body=verified_stage(stage,state,identity,rid,pid,vid)
+        aid='modrinth-capture-'+sha((source_stage+'\n'+receipt_sha).encode())[:24]
         candidate['attempts'].append({'attempt_id':aid,'method':'retained_modrinth_api_capture',
           'target':receipt['source_url'],'observed_at':receipt['observed_at'],'outcome':'success',
           'evidence':'Retained response SHA-256 '+receipt['sha256']+'; immutable capture receipt SHA-256 '+receipt_sha+'.'})
         for pointer,value in literal_observations(stage,body):
             # Values are whitelisted enums or provider IDs. No source prose is copied.
             finding={'attempt_id':aid,'field':'provider_literal_'+stage,'source_url':receipt['source_url'],
-                     'observed_at':receipt['observed_at'],'scope':SCOPE,
+                     'observed_at':receipt['observed_at'],'scope':scope,
                      'summary':json.dumps({'source_sha256':receipt['sha256'],'receipt_sha256':receipt_sha,
-                                           'json_pointer':pointer,'value':value},sort_keys=True,separators=(',',':'))}
+                                           'json_pointer':prefix+pointer,'value':value},sort_keys=True,separators=(',',':'))}
             candidate['findings'].append(finding)
     mod_index.validate_research(candidate,subject)
     payload=(json.dumps(candidate,sort_keys=True,ensure_ascii=True,separators=(',',':'))+'\n').encode('ascii')
@@ -205,6 +221,8 @@ def write_candidate(rid,pid,vid):
         manifest={'schema':'eog-modrinth-source-candidate/v1','record_id':rid,'project_id':pid,'version_id':vid,
               'candidate_sha256':digest,'research_baseline_sha256':baseline,'source_list_sha256':lists,
               'rights_policy_sha256':identity['policy'],'scope':'Unmerged candidate; source declarations only.'}
+        if any(f.get('field')=='provider_literal_version' and f.get('scope','').endswith('Values are from the provider project-version list, not a direct version response.') for f in capture.parse(payload)['findings']):
+            manifest['version_source']='version_index'
         raw=(json.dumps(manifest,sort_keys=True,ensure_ascii=True,separators=(',',':'))+'\n').encode('ascii')
         manifest_sha=sha(raw); sidecar=OUTPUT/(rid.replace(':','-')+'--'+digest+'--'+manifest_sha+'.json')
         require_project_path(sidecar); capture.immutable(sidecar,raw)

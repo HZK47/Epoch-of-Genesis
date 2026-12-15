@@ -1,10 +1,10 @@
-import contextlib, importlib.util, json, tempfile, unittest
+import contextlib, importlib.util, json, os, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError
 
-ROOT=Path(__file__).resolve().parents[2]
-spec=importlib.util.spec_from_file_location('modrinth_source_capture',ROOT/'tools/agent/modrinth_source_capture.py')
+ROOT=Path(os.environ.get('EOG_TEST_PROJECT_ROOT',str(Path(__file__).resolve().parents[2])))
+spec=importlib.util.spec_from_file_location('modrinth_source_capture',ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/os.environ.get('EOG_TEST_CAPTURE','modrinth_source_capture.py'))
 c=importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
 
 class Response:
@@ -31,7 +31,7 @@ class CaptureTests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory(dir=ROOT/'.tmp'); self.addCleanup(self.temp.cleanup)
   self.cache=Path(self.temp.name)/'cache'; self.ident={'record_id':'manifest:000001','name':'Sample','research_list':'manifest',
    'source_link':'https://modrinth.com/mod/sample-mod','source_slug':'sample-mod','policy':'a'*64}
-  self.patchers=[mock.patch.object(c,'CACHE',self.cache),mock.patch.object(c,'identity',return_value=self.ident),
+  self.patchers=[mock.patch.object(c.state_gate,'PATH',Path(self.temp.name)/'rights-state.lock'),mock.patch.object(c,'CACHE',self.cache),mock.patch.object(c,'identity',return_value=self.ident),
    mock.patch.object(c,'check_candidate'),mock.patch.object(c.scheduler,'reserve_provider'),mock.patch.object(c.nvidia_mcp,'file_lock',return_value=contextlib.nullcontext())]
   for p in self.patchers:p.start();self.addCleanup(p.stop)
  def capture(self,opener): return c.capture('manifest:000001','AbCd1234','Vrsn1234',opener)
@@ -130,10 +130,31 @@ class CaptureTests(unittest.TestCase):
   row={'record_id':'manifest:000001','name':'Sample','research_list':'manifest','source_link':'https://modrinth.com/mod/sample-mod'}
   policy={'record_ids':set(),'sha256':set(),'reason':'fixture'}
   # Stop the method patch from setUp to exercise real policy and alias gating.
-  self.patchers[1].stop()
+  self.patchers[2].stop()
   with mock.patch.object(c.scheduler,'read_rows',side_effect=[[row],[],[]]),mock.patch.object(c.artifact_rights,'load_current_policy',return_value=policy),mock.patch.object(c.scheduler,'held_records',return_value=(set(),set())),mock.patch.object(c.discovery,'held_projects',return_value={'AbCd1234'}):
    with self.assertRaisesRegex(ValueError,'rights_held'):c.identity('manifest:000001','AbCd1234')
   with mock.patch.object(c.scheduler,'read_rows',return_value=[dict(row,source_link='https://example.com/mod')]):
    with self.assertRaisesRegex(ValueError,'explicit_modrinth_source_required'):c.identity('manifest:000001','AbCd1234')
+
+ def test_explicit_index_only_is_distinct_and_never_calls_direct_version(self):
+  opener=Opener();result=c.capture('manifest:000001','AbCd1234','Vrsn1234',opener,index_only=True)
+  self.assertEqual(result['status'],'index_only');self.assertEqual(result['scope'],'provider_project_version_list_only')
+  self.assertEqual(len(opener.calls),2);self.assertFalse(any('/v2/version/' in url for url in opener.calls))
+  state=json.loads(next((self.cache/'state').glob('*.json')).read_text())
+  self.assertEqual(set(state['stages']),{'project','version_index'});self.assertNotIn('stages',result)
+  c.capture('manifest:000001','AbCd1234','Vrsn1234',opener,index_only=True);self.assertEqual(len(opener.calls),2)
+
+ def test_index_only_rejects_unbound_or_ambiguous_versions(self):
+  for versions in ([],[{'id':'Vrsn1234','project_id':'Held9999','game_versions':['1.21.1'],'loaders':['neoforge']}],
+                   [{'id':'Vrsn1234','project_id':'AbCd1234','game_versions':['1.21.1'],'loaders':['neoforge']}]*2):
+   opener=Opener();opener.index=versions
+   with self.assertRaisesRegex(ValueError,'candidate_version_unattested'):c.capture('manifest:000001','AbCd1234','Vrsn1234',opener,index_only=True)
+   self.assertFalse(any('/v2/version/' in url for url in opener.calls))
+
+ def test_index_only_does_not_remove_or_relabel_existing_direct_capture(self):
+  opener=Opener();self.capture(opener);state_path=next((self.cache/'state').glob('*.json'));before=state_path.read_bytes()
+  result=c.capture('manifest:000001','AbCd1234','Vrsn1234',opener,index_only=True)
+  self.assertEqual(result['status'],'index_only');self.assertEqual(state_path.read_bytes(),before);self.assertEqual(len(opener.calls),3)
+
 
 if __name__=='__main__':unittest.main()

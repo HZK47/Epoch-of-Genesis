@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(os.environ.get('EOG_TEST_PROJECT_ROOT',str(Path(__file__).resolve().parents[2])))
-spec = importlib.util.spec_from_file_location('modrinth_candidate_queue', ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/'modrinth_candidate_queue.py')
+spec = importlib.util.spec_from_file_location('modrinth_candidate_queue', ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/os.environ.get('EOG_TEST_WATCHER','modrinth_candidate_queue.py'))
 module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
 
 
@@ -137,12 +137,12 @@ class CandidateQueueTests(unittest.TestCase):
         one=item();self.capture_result(one);calls=[];refreshes=[]
         def build(_):calls.append(1);return {'status':'deferred','reason':'candidate_version_unattested'}
         def crash(_):refreshes.append(1);raise RuntimeError('crash')
-        module.scan(q([one]),build,refresh=crash)
         with self.assertRaises(RuntimeError):module.scan(q([one]),build,refresh=crash)
         def build_crash(_):calls.append(1);raise RuntimeError('crash')
         with self.assertRaises(RuntimeError):module.scan(q([one]),build_crash,refresh=crash)
+        with self.assertRaises(RuntimeError):module.scan(q([one]),build_crash,refresh=crash)
         module.scan(q([one]),build_crash,refresh=crash)
-        self.assertEqual(len(refreshes),1);self.assertEqual(len(calls),2)
+        self.assertEqual(len(refreshes),1);self.assertEqual(len(calls),3)
         journal=module.read(module.result_path(one))['guarded_work']
         self.assertEqual(journal['refresh']['status'],'started');self.assertEqual(journal['builds'][-1]['status'],'started')
 
@@ -196,6 +196,164 @@ class CandidateQueueTests(unittest.TestCase):
         def refresh(_):refreshes.append(1);return {'status':'captured','reason':None}
         self.assertEqual(module.work(queue,call=build,refresh=refresh),'capture_exited_final_scan_complete')
         self.assertEqual(len(calls),3);self.assertEqual(len(refreshes),1)
+
+
+    def test_item_completes_refresh_before_next_item_starts(self):
+        a,b=item(1),item(2);self.capture_result(a);self.capture_result(b);events=[];first=[]
+        def build(i):
+            events.append(('build',i['record_id']))
+            if i['record_id']==a['record_id'] and not first:first.append(1);return {'status':'deferred','reason':'candidate_version_unattested'}
+            return ok()
+        def refresh(i):events.append(('refresh',i['record_id']));return {'status':'captured','reason':None}
+        module.scan(q([a,b]),build,refresh=refresh)
+        self.assertEqual(events,[('build',a['record_id']),('refresh',a['record_id']),('build',a['record_id']),('build',b['record_id'])])
+
+    def test_stop_cancels_builder_and_refresh_children_promptly(self):
+        script=self.testroot/'slow.py';script.write_text('import time\ntime.sleep(20)\n',encoding='utf8')
+        for kind in ('build','refresh'):
+            with self.subTest(kind=kind):
+                (self.state/'stop.requested').unlink(missing_ok=True)
+                timer=threading.Timer(.3,lambda:module.atomic(self.state/'stop.requested',{'requested':True}));timer.start()
+                start=time.monotonic()
+                try:
+                    with patch.object(module,'BUILDER',script),patch.object(module.capture_queue,'CAPTURE',script):
+                        outcome=module.invoke(item()) if kind=='build' else module.invoke_refresh(item())
+                finally:timer.cancel()
+                self.assertEqual(outcome['reason'],'stop_requested');self.assertLess(time.monotonic()-start,5)
+
+
+    def test_stopped_initial_build_keeps_one_bounded_retry(self):
+        one=item();self.capture_result(one);calls=[]
+        def build(_):
+            calls.append(1)
+            if len(calls)==1:
+                module.atomic(self.state/'stop.requested',{'requested':True});return {'status':'deferred','reason':'stop_requested'}
+            return ok()
+        self.assertEqual(module.scan(q([one]),build),'stopped');(self.state/'stop.requested').unlink()
+        module.scan(q([one]),build);module.scan(q([one]),build)
+        journal=module.read(module.result_path(one))['guarded_work']
+        self.assertEqual([b['status'] for b in journal['builds']],['started','done']);self.assertEqual(len(calls),2)
+
+    def test_stopped_refresh_checks_committed_index_before_retry(self):
+        one=item();self.capture_result(one);builds=[];refreshes=[]
+        def build(_):
+            builds.append(1);return {'status':'deferred','reason':'candidate_version_unattested'} if len(builds)==1 else ok()
+        def refresh(_):
+            refreshes.append(1);module.atomic(self.state/'stop.requested',{'requested':True});return {'status':'deferred','reason':'stop_requested'}
+        self.assertEqual(module.scan(q([one]),build,refresh=refresh),'stopped');(self.state/'stop.requested').unlink()
+        module.scan(q([one]),build,refresh=refresh);module.scan(q([one]),build,refresh=refresh)
+        journal=module.read(module.result_path(one))['guarded_work']
+        self.assertEqual([b['phase'] for b in journal['builds']],['initial','refresh_check']);self.assertEqual(len(refreshes),1)
+        self.assertNotIn('refresh_retry',journal)
+
+    def test_stopped_refresh_unattested_gets_only_one_additional_refresh(self):
+        one=item();self.capture_result(one);builds=[];refreshes=[]
+        def build(_):
+            builds.append(1);return {'status':'deferred','reason':'candidate_version_unattested'} if len(builds)<3 else ok()
+        def refresh(_):
+            refreshes.append(1)
+            if len(refreshes)==1:
+                module.atomic(self.state/'stop.requested',{'requested':True});return {'status':'deferred','reason':'stop_requested'}
+            return {'status':'captured','reason':None}
+        self.assertEqual(module.scan(q([one]),build,refresh=refresh),'stopped');(self.state/'stop.requested').unlink()
+        for _ in range(3):module.scan(q([one]),build,refresh=refresh)
+        journal=module.read(module.result_path(one))['guarded_work']
+        self.assertEqual([b['phase'] for b in journal['builds']],['initial','refresh_check','post_refresh'])
+        self.assertEqual(journal['refresh_retry']['outcome']['status'],'captured');self.assertEqual(len(refreshes),2)
+
+
+    def test_post_stop_attestation_check_retries_one_transient_change(self):
+        one=item();self.capture_result(one);builds=[];refreshes=[]
+        def build(_):
+            builds.append(1)
+            if len(builds) in (1,3):return {'status':'deferred','reason':'candidate_version_unattested'}
+            if len(builds)==2:return {'status':'deferred','reason':'input_changed_during_build'}
+            return ok()
+        def refresh(_):
+            refreshes.append(1)
+            if len(refreshes)==1:
+                module.atomic(self.state/'stop.requested',{'requested':True});return {'status':'deferred','reason':'stop_requested'}
+            return {'status':'captured','reason':None}
+        self.assertEqual(module.scan(q([one]),build,refresh=refresh),'stopped');(self.state/'stop.requested').unlink()
+        for _ in range(3):module.scan(q([one]),build,refresh=refresh)
+        journal=module.read(module.result_path(one))['guarded_work']
+        self.assertEqual([b['phase'] for b in journal['builds']],['initial','refresh_check','refresh_check','post_refresh'])
+        self.assertEqual(journal['builds'][-1]['outcome']['status'],'candidate_only');self.assertEqual(len(refreshes),2)
+
+
+    def test_interrupted_post_refresh_build_gets_one_bounded_retry(self):
+        one=item();self.capture_result(one);builds=[];refreshes=[]
+        def build(_):
+            builds.append(1)
+            if len(builds)==1:return {'status':'deferred','reason':'candidate_version_unattested'}
+            if len(builds)==2:
+                module.atomic(self.state/'stop.requested',{'requested':True});return {'status':'deferred','reason':'stop_requested'}
+            return ok()
+        def refresh(_):refreshes.append(1);return {'status':'captured','reason':None}
+        self.assertEqual(module.scan(q([one]),build,refresh=refresh),'stopped');(self.state/'stop.requested').unlink()
+        for _ in range(3):module.scan(q([one]),build,refresh=refresh)
+        journal=module.read(module.result_path(one))['guarded_work']
+        self.assertEqual([b['phase'] for b in journal['builds']],['initial','post_refresh','post_refresh'])
+        self.assertEqual([b['status'] for b in journal['builds']],['done','started','done'])
+        self.assertEqual(len(builds),3);self.assertEqual(len(refreshes),1)
+
+    def test_post_refresh_transient_retries_but_arbitrary_failure_does_not(self):
+        for n,reason,expected in ((1,'input_changed_during_build',3),(2,'invalid_receipt',2)):
+            one=item(n);self.capture_result(one);builds=[]
+            def build(_):
+                builds.append(1)
+                if len(builds)==1:return {'status':'deferred','reason':'candidate_version_unattested'}
+                if len(builds)==2:return {'status':'deferred','reason':reason}
+                return ok()
+            for _ in range(3):module.scan(q([one]),build,refresh=lambda _:{'status':'captured','reason':None})
+            self.assertEqual(len(builds),expected)
+
+
+    def test_forged_second_same_phase_after_nontransient_is_rejected(self):
+        done=lambda phase,status,reason=None:{'phase':phase,'status':'done','outcome':{'status':status,'reason':reason}}
+        unattested=done('initial','deferred','candidate_version_unattested')
+        stopped={'status':'done','outcome':{'status':'deferred','reason':'stop_requested'}}
+        captured={'status':'done','outcome':{'status':'captured','reason':None}}
+        cases=[([done('initial','candidate_only'),done('initial','candidate_only')],None,None),
+               ([unattested,done('refresh_check','candidate_only'),done('refresh_check','candidate_only')],stopped,None),
+               ([unattested,done('post_refresh','deferred','invalid_receipt'),done('post_refresh','candidate_only')],captured,None)]
+        for builds,refresh,retry in cases:
+            with self.subTest(phases=[b['phase'] for b in builds]):
+                with self.assertRaisesRegex(ValueError,'invalid_guarded_work'):
+                    module.work_state({'guarded_work':{'schema':'eog-guarded-candidate-work/v1','builds':builds,'refresh':refresh,'refresh_retry':retry}})
+
+
+    def test_only_explicit_exact_item_index_or_5xx_sources_are_eligible(self):
+        one=item();partial={'item':one,'attempts':[{'status':'deferred','reason':'provider_http_500'}]}
+        self.assertEqual(module.source_kind(partial,one),'partial_index_candidate')
+        partial['attempts'][0]={'status':'index_only','scope':'provider_project_version_list_only'}
+        self.assertEqual(module.source_kind(partial,one),'partial_index_candidate')
+        partial['attempts'][0]['scope']='wrong';self.assertIsNone(module.source_kind(partial,one))
+        partial['attempts'][0]={'status':'deferred','reason':'provider_blocked'};self.assertIsNone(module.source_kind(partial,one))
+        partial['attempts'][0]={'status':'deferred','reason':'provider_http_500'};self.assertIsNone(module.source_kind(partial,item(2)))
+
+    def test_partial_index_is_counted_separately_and_never_triggers_refresh(self):
+        one=item();source=self.capture/'results'/'manifest-000001.json'
+        module.atomic(source,{'item':one,'attempts':[{'status':'deferred','reason':'provider_http_500'}]});calls=[]
+        counts,eligible,_=module.snapshot_jobs(q([one]));self.assertEqual(counts['source_captured'],0);self.assertEqual(counts['source_index_partial'],1)
+        self.assertIn(one['record_id'],eligible.partial)
+        def build(_):calls.append(1);return {'status':'deferred','reason':'candidate_version_unattested'}
+        for _ in range(3):module.scan(q([one]),build,refresh=lambda _:self.fail('partial source caused network refresh'))
+        self.assertEqual(len(calls),1)
+
+    def test_captured_legacy_refresh_accepts_index_only_result(self):
+        one=item();self.capture_result(one);calls=[];refreshes=[]
+        def build(_):calls.append(1);return {'status':'deferred','reason':'candidate_version_unattested'} if len(calls)==1 else ok()
+        def refresh(_):refreshes.append(1);return {'status':'index_only','reason':None,'scope':'provider_project_version_list_only'}
+        module.scan(q([one]),build,refresh=refresh)
+        journal=module.read(module.result_path(one))['guarded_work'];self.assertEqual(journal['builds'][-1]['outcome']['status'],'candidate_only')
+        self.assertEqual(len(refreshes),1);self.assertEqual(module.work_state({'guarded_work':journal}),'candidate_only')
+
+    def test_refresh_child_uses_index_only_and_validates_scope(self):
+        one=item();script=self.testroot/'index.py';payload={'status':'index_only','scope':'provider_project_version_list_only',**{k:one[k] for k in ('record_id','project_id','version_id')}}
+        script.write_text('import json,sys\nassert "--index-only" in sys.argv\nprint(json.dumps('+repr(payload)+'))\n',encoding='utf8')
+        with patch.object(module.capture_queue,'CAPTURE',script):result=module.invoke_refresh(one)
+        self.assertEqual(result['status'],'index_only');self.assertEqual(result['scope'],'provider_project_version_list_only')
 
 
 if __name__=='__main__':unittest.main()
