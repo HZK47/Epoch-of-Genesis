@@ -1,4 +1,4 @@
-import hashlib,importlib.util,io,json,sys,tempfile,unittest,zipfile
+import hashlib,importlib.util,io,json,os,sys,tempfile,unittest,zipfile
 from contextlib import ExitStack,contextmanager,nullcontext
 from pathlib import Path
 from unittest import mock
@@ -9,8 +9,37 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class ImportTests(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory(prefix='import-test-',dir=ROOT/'.cache/mod-research/artifacts');self.root=Path(self.tmp.name);self.stack=ExitStack()
+  self.tmp=tempfile.TemporaryDirectory(prefix='import-test-',dir=ROOT/'.tmp');self.root=Path(self.tmp.name);self.stack=ExitStack()
   self.addCleanup(self.tmp.cleanup);self.addCleanup(self.stack.close)
+  import types
+  gate={'binding':{'policy_sha256':'a'*64,'statuses_sha256':'b'*64},'statuses':{'manifest:000001':'allowed'}}
+  fake=types.SimpleNamespace(guarded_metadata=lambda root:nullcontext(gate),check_unchanged=lambda root,snapshot,rid:None)
+  self.stack.enter_context(mock.patch.dict(sys.modules,{'nemotron_rights_prefilter':fake,'nemotron_rights_state_gate':types.SimpleNamespace(hold=lambda wait:nullcontext())}))
+  # Child-only stubs are created in the isolated fixture, never installed as tools.
+  child=self.root/'synthetic-child-guard';child.mkdir()
+  (child/'sitecustomize.py').write_text(
+   "import contextlib,sys,types\n"
+   "class Allowed(dict):\n def get(self,key,default=None): return 'allowed'\n"
+   "@contextlib.contextmanager\ndef guard(root):\n yield {'statuses':Allowed({'manifest:000001':'allowed'}),'binding':{'policy_sha256':'a'*64,'statuses_sha256':'b'*64}}\n"
+   "@contextlib.contextmanager\ndef hold(wait=30):\n yield\n"
+   "sys.modules['nemotron_rights_prefilter']=types.SimpleNamespace(guarded_metadata=guard,check_unchanged=lambda root,snapshot,rid=None:None)\n"
+   "sys.modules['nemotron_rights_state_gate']=types.SimpleNamespace(hold=hold)\n",
+   encoding='utf8')
+  self.stack.enter_context(mock.patch.dict(os.environ,{'PYTHONPATH':str(child),'EOG_TEST_FAKE_ROOT':str(self.root)}))
+  self.stack.enter_context(mock.patch.object(m.jar_audit,'ROOT',self.root))
+  wrapper=child/'run_fixture_snapshot.py'
+  wrapper.write_text(
+   "import os,runpy,sys\nfrom pathlib import Path\n"
+   "script=sys.argv[1];sys.argv=[script]+sys.argv[2:]\n"
+   "ns=runpy.run_path(script,run_name='synthetic_snapshot')\n"
+   "g=ns['main'].__globals__;g['ROOT']=Path(os.environ['EOG_TEST_FAKE_ROOT']);g['CACHE']=g['ROOT']/'.cache/mod-research/artifacts'\n"
+   "raise SystemExit(ns['main']())\n",encoding='utf8')
+  real_popen=m.subprocess.Popen
+  def fixture_popen(args,*a,**kw):
+   if isinstance(args,(tuple,list)) and len(args)>1 and Path(str(args[1])).name=='snapshot_jar_audit.py':
+    args=[args[0],str(wrapper),*args[1:]]
+   return real_popen(args,*a,**kw)
+  self.stack.enter_context(mock.patch.object(m.subprocess,'Popen',side_effect=fixture_popen))
   artifacts=self.root/'.cache/mod-research/artifacts';results=self.root/'.cache/agent/nemotron-research/enriched-results';audits=self.root/'.cache/agent/nemotron-evidence/audits';csv=self.root/'docs/spec/csv';research=self.root/'docs/research/research-findings.jsonl'
   for p in (artifacts,results,audits,csv,research.parent):p.mkdir(parents=True,exist_ok=True)
   for k,v in {'ROOT':self.root,'ARTIFACTS':artifacts,'RESULTS':results,'AUDITS':audits,'RESEARCH':research}.items():self.stack.enter_context(mock.patch.object(m,k,v))
@@ -30,8 +59,39 @@ class ImportTests(unittest.TestCase):
   self.policy={'record_ids':set(),'sha256':set(),'reason':'fixture'};self.stack.enter_context(mock.patch.object(m.artifact_rights,'load_current_policy',return_value=self.policy))
   self.stack.enter_context(mock.patch.object(m.mod_index,'research_subjects',return_value={}))
   self.stack.enter_context(mock.patch.object(m.mod_index,'read_research',side_effect=lambda *a,**k:{self.rid:self.row}))
+ def test_blank_source_link_stays_explicitly_unconfirmed(self):
+  payload,_=m.prepare([self.rid]);scope=json.loads(payload)['findings'][0]['scope']
+  self.assertIn('original source-list link is blank',scope);self.assertIn('association with this candidate project and artifact remains unconfirmed',scope)
+  self.assertIn('legacy_unbound',scope);self.assertIn('does not authenticate the original project or selected release',scope)
+ def test_nonblank_source_also_preserves_legacy_uncertainty(self):
+  self.row['source_link']='https://example.org/project'
+  payload,_=m.prepare([self.rid]);scope=json.loads(payload)['findings'][0]['scope']
+  self.assertIn('legacy_unbound',scope);self.assertIn('does not authenticate the original project or selected release',scope)
+ def test_evidence_guard_refuses_held_before_report_or_receipt_read(self):
+  import types
+  gate={'statuses':{self.rid:'held'}}
+  rights=types.SimpleNamespace(guarded_metadata=lambda root:nullcontext(gate),check_unchanged=lambda root,snapshot,rid:None)
+  item=self.result['evidence']['artifacts'][0]
+  with mock.patch.dict(sys.modules,{'nemotron_rights_prefilter':rights}),mock.patch.object(m,'bounded_read',side_effect=AssertionError('evidence read')):
+   with self.assertRaisesRegex(RuntimeError,'result_not_rights_allowed'):m.extract(item,self.row,self.policy)
+ def test_evidence_guard_is_released_before_independent_jar_audit(self):
+  import types
+  from contextlib import contextmanager
+  active=[]
+  @contextmanager
+  def hold(wait):
+   active.append(1)
+   try:yield
+   finally:active.pop()
+  state=types.SimpleNamespace(hold=hold)
+  def audit(*args):
+   self.assertEqual(active,[]);return {'sha256':'a'*64,'max_classes':100}
+  with mock.patch.dict(sys.modules,{'nemotron_rights_state_gate':state}),mock.patch.object(m,'independent_reaudit',side_effect=audit):
+   payload,_=m.prepare([self.rid])
+  self.assertTrue(payload);self.assertEqual(active,[])
  def test_snapshot_self_check_exercises_path_swap(self):
-  self.assertTrue(m.snapshot_safety_self_check())
+  # The real in-process worker uses synthetic fixture bytes and a fake project root.
+  m._snapshot_self_check_worker()
  def test_snapshot_self_check_fails_closed_on_timeout(self):
   with mock.patch.object(m.subprocess,'run',side_effect=m.subprocess.TimeoutExpired('fixture',30)):
    self.assertFalse(m.snapshot_safety_self_check())

@@ -1,0 +1,10 @@
+# Creator-published Maven identity leads — 15 December 2026
+
+These are starting points for independently binding blank-link source-list rows to project identities and artifact repositories. They do not establish that a particular cached JAR is authorized, selected, or the exact 1.21.1 release. They do not change any mod list, rights hold, or classification. Verify current creator/provider evidence, artifact coordinates and rights before using them.
+
+- **The Twilight Forest (`manifest:000127`)**: [the project's repository](https://github.com/TeamTwilight/twilightforest) describes the mod and publishes the 1.20.6+ Maven repository and `team-twilight:twilightforest:{version}:universal` coordinate. Compare the exact catalog coordinate and release against retained provider evidence.
+- **Neruina (`manifest:000092`)**: [the project's NeoForge build configuration](https://github.com/Bawnorton/Neruina/blob/stonecutter/build.neoforge.gradle.kts) configures publication to the creator's Maven repository and derives group, artifact and version fields from project properties. Resolve those properties for the relevant historical release; the present branch alone is not an exact release proof.
+- **FTB Ultimine (`manifest:000107`)**: [FTB's Ultimine API documentation](https://github.com/FTBTeam/docs/blob/main/mod-docs/mods/suite/Ultimine/api.md) references FTB Maven and an Ultimine coordinate. Confirm the exact NeoForge coordinate and 1.21.1 version separately.
+- **FTB Teams (`manifest:000080`)**: [FTB Team Bases' build configuration](https://github.com/FTBTeam/FTB-Team-Bases/blob/main/build.gradle) references FTB Maven and an FTB Teams NeoForge dependency. Confirm the exact release and connect the project to the original blank-link list entry independently.
+
+Evidence for the remaining blank-link records and historical bindings is still needed. A name, filename, current repository, third-party listing, or old static report alone does not prove project identity, current rights, release selection or compatibility.

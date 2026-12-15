@@ -119,4 +119,24 @@ class QueueTests(unittest.TestCase):
             finally: kernel.CloseHandle(handle)
 
 
+    def test_rights_input_change_gets_one_retry_and_preserves_history(self):
+        item = queue.candidate(row(), saved()); q = {'schema':'eog-modrinth-source-queue/v1','items':[item]}; calls = []
+        def call(_):
+            calls.append(1)
+            return {'status':'deferred','reason':'rights_inputs_changed'} if len(calls)==1 else {'status':'captured','reason':None}
+        with patch.object(queue.scheduler,'read_rows',return_value=[row()]):
+            self.assertEqual(queue.work(q,call),'queue_exhausted')
+            self.assertEqual(queue.work(q,call),'queue_exhausted')
+        self.assertEqual(len(calls),2)
+        self.assertEqual([x['status'] for x in queue.read_json(queue.result_path(item),queue.MAX_OUTPUT)['attempts']],['deferred','captured'])
+
+    def test_persistent_rights_input_change_trips_circuit(self):
+        rows = [row(i) for i in range(1,6)]
+        q = {'schema':'eog-modrinth-source-queue/v1','items':[queue.candidate(r,saved(i)) for i,r in enumerate(rows,1)]}; calls=[]
+        def call(_):
+            calls.append(1); return {'status':'deferred','reason':'rights_inputs_changed'}
+        with patch.object(queue.scheduler,'read_rows',return_value=rows):
+            self.assertEqual(queue.work(q,call),'circuit_breaker')
+        self.assertEqual(len(calls),3)
+
 if __name__ == '__main__': unittest.main()

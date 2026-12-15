@@ -73,25 +73,33 @@ def open_checked(path,cache):
         if fd is not None:os.close(fd)
 
 def snapshot(value,record_id,expected_sha256):
+    # No public opt-out: classify before bounded bytes are copied; all
+    # archive parsing happens after the state/metadata locks are released.
     if not isinstance(record_id,str) or not RID.fullmatch(record_id) or not isinstance(expected_sha256,str) or not SHA.fullmatch(expected_sha256):
         raise ValueError('Valid record ID and expected lowercase SHA-256 are required')
-    candidate={'record_id':record_id,'sha256':expected_sha256}
-    policy=artifact_rights.load_current_policy()
-    artifact_rights.assert_allowed(candidate,policy)
-    # The path may itself name a held record or same-byte alias. Check its
-    # identity before opening, independently of caller-provided identity.
-    artifact_rights.assert_named_path_allowed(value,policy)
-    expected_name=record_id.replace(':','-')+'--'+expected_sha256+'.jar'
-    if Path(value).name != expected_name:
-        raise ValueError('Artifact filename must match record ID and expected SHA-256')
-    path,cache=checked_path(value)
-    with open_checked(path,cache) as f:
-        size=os.fstat(f.fileno()).st_size
-        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode) or size>MAX_SNAPSHOT:raise ValueError('Artifact is not a regular file or exceeds snapshot limit')
-        data=f.read(MAX_SNAPSHOT)
-        if len(data)!=size or f.read(1):raise ValueError('Artifact changed or exceeds snapshot limit')
-    if hashlib.sha256(data).hexdigest()!=expected_sha256:raise ValueError('Snapshot hash mismatch')
-    artifact_rights.assert_allowed(candidate,artifact_rights.load_current_policy())
+    import nemotron_rights_state_gate as state
+    import nemotron_rights_prefilter as rights
+    with state.hold(wait=30), rights.guarded_metadata(root=ROOT) as gate:
+        if gate['statuses'].get(record_id)!='allowed': raise ValueError('Artifact identity is held or unverified')
+        rights.check_unchanged(root=ROOT,snapshot=gate,rid=record_id)
+        candidate={'record_id':record_id,'sha256':expected_sha256}
+        policy=artifact_rights.load_current_policy()
+        artifact_rights.assert_allowed(candidate,policy)
+        # The path may itself name a held record or same-byte alias. Check its
+        # identity before opening, independently of caller-provided identity.
+        artifact_rights.assert_named_path_allowed(value,policy)
+        expected_name=record_id.replace(':','-')+'--'+expected_sha256+'.jar'
+        if Path(value).name != expected_name:
+            raise ValueError('Artifact filename must match record ID and expected SHA-256')
+        path,cache=checked_path(value)
+        with open_checked(path,cache) as f:
+            size=os.fstat(f.fileno()).st_size
+            if not stat.S_ISREG(os.fstat(f.fileno()).st_mode) or size>MAX_SNAPSHOT:raise ValueError('Artifact is not a regular file or exceeds snapshot limit')
+            data=f.read(MAX_SNAPSHOT)
+            if len(data)!=size or f.read(1):raise ValueError('Artifact changed or exceeds snapshot limit')
+        if hashlib.sha256(data).hexdigest()!=expected_sha256:raise ValueError('Snapshot hash mismatch')
+        artifact_rights.assert_allowed(candidate,artifact_rights.load_current_policy())
+        rights.check_unchanged(root=ROOT,snapshot=gate,rid=record_id)
     return data,path
 
 def inspect(value,record_id,expected_sha256,source_url=None,max_classes=None):

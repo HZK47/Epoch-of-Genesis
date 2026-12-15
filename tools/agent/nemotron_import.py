@@ -158,7 +158,14 @@ def literal_metadata(audit):
 
 def _snapshot_self_check_worker():
     """Exercise an actual file swap after immutable snapshot creation."""
-    import snapshot_jar_audit as snapshot_audit
+    import importlib.util
+    import nemotron_rights_state_gate as state
+    import nemotron_rights_prefilter as rights
+    snapshot_path=Path(__file__).with_name('snapshot_jar_audit.py')
+    spec=importlib.util.spec_from_file_location('eog_self_check_snapshot',snapshot_path)
+    snapshot_audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(snapshot_audit)
+    snapshot_audit.ROOT=ROOT
+    snapshot_audit.CACHE=ROOT/'.cache/mod-research/artifacts'
     def fixture(mod_id):
         output=io.BytesIO()
         with zipfile.ZipFile(output,'w') as archive:
@@ -166,7 +173,13 @@ def _snapshot_self_check_worker():
                 'modLoader="javafml"\n[[mods]]\nmodId="'+mod_id+'"\nversion="1"\n')
         return output.getvalue()
     first,second=fixture('first'),fixture('second')
-    expected=digest(first); record_id='manifest:999998'
+    expected=digest(first)
+    # Use a currently allowed existing record; fake bytes remain confined to a
+    # temporary directory and cannot overwrite a real candidate.
+    with state.hold(wait=30), rights.guarded_metadata(root=ROOT) as gate:
+        allowed=sorted(rid for rid,status in gate['statuses'].items() if status=='allowed')
+        if not allowed: raise ValueError('No allowed identity for snapshot self-check')
+        record_id=allowed[0]
     snapshot_audit.CACHE.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='snapshot-self-check-',dir=snapshot_audit.CACHE) as directory:
         path=Path(directory)/(record_id.replace(':','-')+'--'+expected+'.jar')
@@ -195,10 +208,10 @@ def _snapshot_self_check_worker():
 def snapshot_safety_self_check():
     """Fail closed unless the bounded child validates a real post-snapshot path swap."""
     try:
-        result=subprocess.run([sys.executable,str(jar_audit.ROOT/'tools/agent/nemotron_import.py'),
+        result=subprocess.run([sys.executable,str(Path(__file__).resolve()),
                                '--snapshot-self-check-worker'],cwd=jar_audit.ROOT,
                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
-                              timeout=30,check=False,
+                              timeout=120,check=False,
                               creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         return result.returncode==0
     except (OSError,subprocess.TimeoutExpired):
@@ -212,7 +225,7 @@ def independent_reaudit(jar,receipt,original):
         raise ValueError('original audit has unsupported scan configuration')
     artifact_rights.assert_allowed({'record_id':receipt['record_id'],'sha256':receipt['sha256']},artifact_rights.load_current_policy())
     artifact_rights.assert_named_path_allowed(jar,artifact_rights.load_current_policy())
-    cmd=[sys.executable,str(jar_audit.ROOT/'tools/agent/snapshot_jar_audit.py'),str(jar),
+    cmd=[sys.executable,str(Path(__file__).with_name('snapshot_jar_audit.py')),str(jar),
          '--source-url',receipt['source_url'],'--record-id',receipt['record_id'],
          '--sha256',receipt['sha256'],'--max-classes',str(limit)]
     proc=subprocess.Popen(cmd,cwd=jar_audit.ROOT,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
@@ -279,6 +292,17 @@ def independent_reaudit(jar,receipt,original):
             proc.wait(timeout=15)
         reader.join(timeout=15)
 
+@contextlib.contextmanager
+def _guard_evidence_read(rid):
+    """Hold current source/alias classification only around sensitive evidence reads."""
+    import nemotron_rights_state_gate as state
+    import nemotron_rights_prefilter as rights
+    with state.hold(wait=30), rights.guarded_metadata(root=ROOT) as gate:
+        if gate['statuses'].get(rid)!='allowed': raise RuntimeError('result_not_rights_allowed')
+        rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+        yield
+        rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+
 def extract(item,row,policy):
     rid=row['record_id']
     if not isinstance(item,dict) or item.get('status') not in ('audited_static_only','reused_static_outer_audit'): raise ValueError('audit not eligible')
@@ -289,28 +313,30 @@ def extract(item,row,policy):
     if (url.scheme!='https' or not url.hostname or url.username or url.password or url.query or url.fragment
         or url.port not in (None,443)): raise ValueError('unsafe artifact source')
     artifact_rights.assert_allowed({'record_id':rid,'sha256':sha},policy)
-    report=safe_file(item.get('report'),(ARTIFACTS,AUDITS),MAX_REPORT)
-    raw=bounded_read(report,MAX_REPORT)
-    if digest(raw)!=report_sha: raise ValueError('report hash mismatch')
-    audit=strict_json(raw); artifact=audit.get('artifact',{})
-    if (audit.get('schema')!='eog-static-jar-audit/v1' or artifact.get('record_id_supplied')!=rid
-        or artifact.get('sha256')!=sha or artifact.get('source_url_supplied')!=source): raise ValueError('audit identity mismatch')
-    jar=safe_file(artifact.get('path'),(ARTIFACTS,),MAX_JAR)
-    if jar.name!=rid.replace(':','-')+'--'+sha+'.jar' or jar.stat().st_size!=artifact.get('size_bytes'): raise ValueError('artifact path or size mismatch')
-    receipt=safe_file(jar.with_suffix('.json').relative_to(ROOT).as_posix(),(ARTIFACTS,),128*1024)
-    receipt_raw=bounded_read(receipt,128*1024)
-    receipt_data=strict_json(receipt_raw)
-    if (receipt_data.get('record_id')!=rid or receipt_data.get('name')!=row.get('name') or receipt_data.get('sha256')!=sha
-        or receipt_data.get('source_url')!=source or receipt_data.get('size_bytes')!=jar.stat().st_size
-        or (ROOT/str(receipt_data.get('path',''))).resolve()!=jar): raise ValueError('receipt mismatch')
-    if not any(f.get('source_url')==source and sha in str(f.get('summary','')) for f in row.get('findings',[]) if isinstance(f,dict)):
-        raise ValueError('artifact lacks prior source-linked research')
-    if not isinstance(audit.get('errors'),list) or audit['errors']: raise ValueError('audit reports errors or lacks an errors list')
-    values=literal_metadata(audit)
+    with _guard_evidence_read(rid):
+        report=safe_file(item.get('report'),(ARTIFACTS,AUDITS),MAX_REPORT)
+        raw=bounded_read(report,MAX_REPORT)
+        if digest(raw)!=report_sha: raise ValueError('report hash mismatch')
+        audit=strict_json(raw); artifact=audit.get('artifact',{})
+        if (audit.get('schema')!='eog-static-jar-audit/v1' or artifact.get('record_id_supplied')!=rid
+            or artifact.get('sha256')!=sha or artifact.get('source_url_supplied')!=source): raise ValueError('audit identity mismatch')
+        jar=safe_file(artifact.get('path'),(ARTIFACTS,),MAX_JAR)
+        if jar.name!=rid.replace(':','-')+'--'+sha+'.jar' or jar.stat().st_size!=artifact.get('size_bytes'): raise ValueError('artifact path or size mismatch')
+        receipt=safe_file(jar.with_suffix('.json').relative_to(ROOT).as_posix(),(ARTIFACTS,),128*1024)
+        receipt_raw=bounded_read(receipt,128*1024)
+        receipt_data=strict_json(receipt_raw)
+        if (receipt_data.get('record_id')!=rid or receipt_data.get('name')!=row.get('name') or receipt_data.get('sha256')!=sha
+            or receipt_data.get('source_url')!=source or receipt_data.get('size_bytes')!=jar.stat().st_size
+            or (ROOT/str(receipt_data.get('path',''))).resolve()!=jar): raise ValueError('receipt mismatch')
+        if not any(f.get('source_url')==source and sha in str(f.get('summary','')) for f in row.get('findings',[]) if isinstance(f,dict)):
+            raise ValueError('artifact lacks prior source-linked research')
+        if not isinstance(audit.get('errors'),list) or audit['errors']: raise ValueError('audit reports errors or lacks an errors list')
+        values=literal_metadata(audit)
     verification=independent_reaudit(jar,receipt_data,audit)
     artifact_rights.assert_allowed({'record_id':rid,'sha256':sha},artifact_rights.load_current_policy())
-    if digest(bounded_read(report,MAX_REPORT))!=report_sha: raise ValueError('audit report changed during import')
-    if bounded_read(receipt,128*1024)!=receipt_raw: raise ValueError('receipt changed during import')
+    with _guard_evidence_read(rid):
+        if digest(bounded_read(report,MAX_REPORT))!=report_sha: raise ValueError('audit report changed during import')
+        if bounded_read(receipt,128*1024)!=receipt_raw: raise ValueError('receipt changed during import')
     tags,scope_sha=receipt_scope_tags(receipt_data.get('scope'))
     return {'sha256':sha,'source_url':source,'report':report.relative_to(ROOT).as_posix(),'report_sha256':report_sha,
             'receipt_sha256':digest(receipt_raw),'independent_audit_sha256':verification['sha256'],'receipt_scope_tags':tags,'receipt_scope_sha256':scope_sha,
@@ -325,7 +351,7 @@ def extract_with_transient_retry(item,row,policy,result_path,expected_result_sha
             if os.name!='nt' or getattr(exc,'winerror',None) not in (5,32) or attempt==2:
                 raise
             time.sleep(0.1*(attempt+1))
-            try: current=digest(bounded_read(result_path,MAX_RESULT))
+            try: current=digest(_read_result_with_rights(row['record_id'],result_path))
             except OSError: raise RuntimeError('result_unavailable_during_evidence_retry') from None
             if current!=expected_result_sha: raise RuntimeError('result_changed_during_evidence_retry')
 
@@ -348,6 +374,46 @@ def rejection_category(exc):
             return 'unsafe_or_invalid_input'
     return 'invalid_evidence'
 
+def _read_result_with_rights(rid,path):
+    # Keep the rights-state gate short: release it before JAR audit and overlay writes.
+    import nemotron_rights_prefilter as rights
+    import nemotron_rights_state_gate as state
+    with state.hold(wait=30), rights.guarded_metadata(root=ROOT) as gate:
+        if gate['statuses'].get(rid)!='allowed': raise RuntimeError('result_not_rights_allowed')
+        rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+        raw=bounded_read(path,MAX_RESULT)
+        rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+        return raw
+
+def _read_result_batch_with_rights(ids,existing):
+    """Read up to four results per short rights guard, before any JAR inspection."""
+    import nemotron_rights_prefilter as rights
+    import nemotron_rights_state_gate as state
+    captured={};total=0;binding=None
+    eligible=[rid for rid in sorted(ids) if existing.get(rid) and existing[rid].get('status')!='failed']
+    for offset in range(0,len(eligible),4):
+        with state.hold(wait=30), rights.guarded_metadata(root=ROOT) as gate:
+            current=gate.get('binding')
+            if not isinstance(current,dict) or set(current)!={'policy_sha256','statuses_sha256'} or any(not isinstance(v,str) or not SHA.fullmatch(v) for v in current.values()): raise RuntimeError('invalid_rights_binding')
+            if binding is None: binding=current
+            elif current!=binding: raise RuntimeError('rights_inputs_changed')
+            for rid in eligible[offset:offset+4]:
+                if gate['statuses'].get(rid)!='allowed': raise RuntimeError('result_not_rights_allowed')
+                path=RESULTS/(rid.replace(':','-')+'.json')
+                rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+                try:
+                    if path.is_symlink() or not path.is_file() or path.stat().st_size>MAX_RESULT: raise ValueError('result unavailable')
+                    raw=bounded_read(path,MAX_RESULT)
+                except (OSError,ValueError) as exc:
+                    captured[rid]=exc
+                    rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+                    continue
+                rights.check_unchanged(root=ROOT,snapshot=gate,rid=rid)
+                total+=len(raw)
+                if total>20*MAX_RESULT: raise ValueError('batch input exceeds read limit')
+                captured[rid]=raw
+    return captured
+
 def prepare(ids):
     if not ids or len(ids)>20 or len(set(ids))!=len(ids) or any(not RID.fullmatch(x) for x in ids): raise ValueError('provide 1–20 distinct valid record IDs')
     baseline=RESEARCH.read_bytes(); base_sha=digest(baseline)
@@ -355,6 +421,7 @@ def prepare(ids):
     list_sha={p.name:digest(p.read_bytes()) for p in list_paths}
     subjects=mod_index.research_subjects()
     existing=mod_index.read_research(RESEARCH,subjects); policy=artifact_rights.load_current_policy()
+    inputs=_read_result_batch_with_rights(ids,existing)
     batch=[]; provenance=[]; skipped=[]
     for rid in sorted(ids):
         row=existing.get(rid)
@@ -363,8 +430,9 @@ def prepare(ids):
         path=RESULTS/(rid.replace(':','-')+'.json')
         result_sha=None
         try:
-            if path.is_symlink() or not path.is_file() or path.stat().st_size>MAX_RESULT: raise ValueError('result unavailable')
-            raw=bounded_read(path,MAX_RESULT); result_sha=digest(raw); result=strict_json(raw)
+            raw=inputs[rid]
+            if isinstance(raw,Exception): raise raw
+            result_sha=digest(raw); result=strict_json(raw)
             if result.get('record_id')!=rid: raise ValueError('result identity mismatch')
             if result.get('status') in ('rights_held','rights_held_alias'):
                 skipped.append({'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':['rights_held'],'result_sha256':result_sha});continue
@@ -413,7 +481,10 @@ def prepare(ids):
                     'Receipt scope SHA-256: '+str(out['receipt_scope_sha256'] or 'unavailable')+
                     '; conservative detected caution tags: '+', '.join(out['receipt_scope_tags'])+
                     '. Consult the receipt under current rights policy before any selection; '
-                    'absence of a caution tag does not establish identity, target version or compatibility.',
+                    'absence of a caution tag does not establish identity, target version or compatibility. '
+                    'Result provenance is legacy_unbound unless a separate queue-item binding is independently established; '
+                    'static evidence does not authenticate the original project or selected release.'+
+                    (' The original source-list link is blank; association with this candidate project and artifact remains unconfirmed.' if not row['source_link'] else ''),
                     'summary':summary})
                 provenance.append({'record_id':rid,'result_sha256':digest(raw),'jar_sha256':out['sha256'],
                     'report':out['report'],'report_sha256':out['report_sha256'],'receipt_sha256':out['receipt_sha256'],'independent_audit_sha256':out['independent_audit_sha256']})

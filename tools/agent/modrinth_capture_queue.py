@@ -25,7 +25,7 @@ RID = re.compile(r'^(?:manifest|reserve|excluded):[0-9]{6}$')
 MAX_SAVED = 4 * 1024 * 1024
 MAX_OUTPUT = 65536
 TIMEOUT = 240
-RETRYABLE = {'provider_unavailable', 'provider_rate_limited', 'worker_timeout'}
+RETRYABLE = {'provider_unavailable', 'provider_rate_limited', 'worker_timeout', 'rights_inputs_changed'}
 CIRCUIT = RETRYABLE | {'provider_blocked'}
 
 
@@ -242,6 +242,8 @@ def main():
     for flag in ('prepare', 'work', 'resume', 'status', 'stop'): g.add_argument('--' + flag, action='store_true')
     a = parser.parse_args()
     try:
+        if a.prepare:
+            raise ValueError('new queues require transitive-rights-safe preparation; an existing queue may be resumed')
         safe(STATE); STATE.mkdir(parents=True, exist_ok=True); safe(STATE)
         if a.stop:
             atomic(STATE / 'stop.requested', {'requested_at': utc()}); print('Stop requested.'); return 0
@@ -254,9 +256,6 @@ def main():
                               'stop_requested': (STATE / 'stop.requested').exists(), 'progress': progress})); return 0
         lock = STATE / 'worker.lock'; safe(lock)
         with nvidia_mcp.file_lock(lock, wait=1):
-            if a.prepare:
-                if (STATE / 'queue.json').exists(): raise ValueError('queue_already_exists')
-                atomic(STATE / 'queue.json', make_queue()); print('Queue prepared; no worker started.'); return 0
             if a.resume: (STATE / 'stop.requested').unlink(missing_ok=True)
             q = read_json(STATE / 'queue.json', 16 * 1024 * 1024)
             status = work(q); print(status)

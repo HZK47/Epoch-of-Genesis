@@ -10,20 +10,49 @@ import artifact_rights
 
 class SnapshotAuditTests(unittest.TestCase):
  def setUp(self):
-  snap.CACHE.mkdir(parents=True,exist_ok=True)
-  self.temp=tempfile.TemporaryDirectory(prefix='snapshot-test-',dir=snap.CACHE);self.addCleanup(self.temp.cleanup)
-  self.path=Path(self.temp.name)/'candidate.jar';self.rid='manifest:000001'
+  self.temp=tempfile.TemporaryDirectory(prefix='snapshot-test-',dir=ROOT/'.tmp');self.addCleanup(self.temp.cleanup)
+  self.fake_root=Path(self.temp.name);cache=self.fake_root/'.cache/mod-research/artifacts';cache.mkdir(parents=True)
+  for module,name,value in ((snap,'ROOT',self.fake_root),(snap,'CACHE',cache),(strict,'ROOT',self.fake_root)):
+   patcher=mock.patch.object(module,name,value);patcher.start();self.addCleanup(patcher.stop)
+  self.path=cache/'candidate.jar';self.rid='manifest:000001'
   self.create(self.path,'first')
   self.digest=hashlib.sha256(self.path.read_bytes()).hexdigest()
   canonical=self.path.with_name(self.rid.replace(':','-')+'--'+self.digest+'.jar');self.path.rename(canonical);self.path=canonical
   self.policy={'record_ids':frozenset(),'sha256':frozenset(),'reason':'test'}
   self.policy_patch=mock.patch.object(artifact_rights,'load_current_policy',return_value=self.policy);self.policy_patch.start();self.addCleanup(self.policy_patch.stop)
+  import contextlib,types
+  gate={'statuses':{'manifest:000001':'allowed'}}
+  rights=types.SimpleNamespace(guarded_metadata=lambda root:contextlib.nullcontext(gate),check_unchanged=lambda root,snapshot,rid:None)
+  state=types.SimpleNamespace(hold=lambda wait:contextlib.nullcontext())
+  modules=mock.patch.dict(sys.modules,{'nemotron_rights_prefilter':rights,'nemotron_rights_state_gate':state});modules.start();self.addCleanup(modules.stop)
  def create(self,path,name):
   classfile=bytes.fromhex('cafebabe0000003d0001')
   with zipfile.ZipFile(path,'w') as z:
    z.writestr('META-INF/neoforge.mods.toml','modLoader="javafml"\n[[mods]]\nmodId="'+name+'"\nversion="1"\n')
    z.writestr('data/'+name+'/recipe/example.json','{}');z.writestr('assets/'+name+'/x.txt','x')
    z.writestr('classes/A.class',classfile);z.writestr('classes/B.class',classfile)
+ def test_transitively_held_or_unverified_never_opens_jar(self):
+  import contextlib,types
+  for status in ('held','unverified'):
+   gate={'statuses':{self.rid:status}}
+   rights=types.SimpleNamespace(guarded_metadata=lambda root:contextlib.nullcontext(gate),check_unchanged=lambda root,snapshot,rid:None)
+   with self.subTest(status=status),mock.patch.dict(sys.modules,{'nemotron_rights_prefilter':rights}),mock.patch.object(snap,'open_checked') as opened:
+    with self.assertRaisesRegex(ValueError,'held or unverified'):snap.snapshot(self.path,self.rid,self.digest)
+    opened.assert_not_called()
+ def test_zip_parsing_happens_only_after_state_gate_release(self):
+  import contextlib,types
+  active=[]
+  @contextlib.contextmanager
+  def hold(wait):
+   active.append(1)
+   try:yield
+   finally:active.pop()
+  state=types.SimpleNamespace(hold=hold);original=snap.zipfile.ZipFile
+  def guarded_zip(*args,**kwargs):
+   self.assertEqual(active,[]);return original(*args,**kwargs)
+  with mock.patch.dict(sys.modules,{'nemotron_rights_state_gate':state}),mock.patch.object(snap.zipfile,'ZipFile',side_effect=guarded_zip):
+   result=snap.inspect(str(self.path),self.rid,self.digest,'https://example.test/file.jar',1)
+  self.assertEqual(result['artifact']['sha256'],self.digest);self.assertEqual(active,[])
  def test_snapshot_matches_strict_outer_auditor_at_exact_limit(self):
   original=strict.inspect(str(self.path),'https://example.test/file.jar',self.rid,1)
   observed=snap.inspect(str(self.path),self.rid,self.digest,'https://example.test/file.jar',1)
@@ -61,7 +90,7 @@ class SnapshotAuditTests(unittest.TestCase):
   with mock.patch.object(snap,'MAX_SNAPSHOT',4):
    with self.assertRaisesRegex(ValueError,'snapshot limit'):snap.inspect(str(self.path),self.rid,self.digest)
  def test_outside_cache_and_symlinks_rejected(self):
-  outside=ROOT/'.tmp'/self.path.name;outside.write_bytes(b'zip');self.addCleanup(outside.unlink,missing_ok=True)
+  outside=self.fake_root/self.path.name;outside.write_bytes(b'zip')
   with self.assertRaisesRegex(ValueError,'artifact cache'):snap.inspect(str(outside),self.rid,self.digest)
   orig=Path.is_symlink
   def pretend(p):return p==self.path or orig(p)
