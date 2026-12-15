@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT=Path(os.environ.get('EOG_TEST_PROJECT_ROOT',str(Path(__file__).resolve().parents[2])))
-MODULE=ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/'github_readme_triage.py'
+MODULE=ROOT/os.environ.get('EOG_TEST_TOOLS','tools/agent')/os.environ.get('EOG_TEST_README_TRIAGE','github_readme_triage.py')
 spec=importlib.util.spec_from_file_location('github_readme_triage',MODULE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 REAL_FILE_LOCK=m.nvidia_mcp.file_lock
 
@@ -150,22 +150,25 @@ class Tests(unittest.TestCase):
   found=m.observations(data);self.assertEqual(found['lines_skipped_overlong'],1)
   self.assertFalse(any(x['literal']=='dependency' for x in found['keyword_leads']))
   self.assertTrue(any(x['literal']=='server' for x in found['keyword_leads']))
- def test_stop_status_and_resume_are_explicit_and_do_not_delete_results(self):
+ def test_stop_status_and_resume_delegate_without_clearing_stop(self):
   self.state.mkdir(parents=True);old=self.state/'results'/'preserved.json';old.parent.mkdir();old.write_text('{"keep":true}')
   with mock.patch.object(sys,'argv',['triage','--stop']):self.assertEqual(m.main(),0)
   self.assertTrue((self.state/'stop.requested').exists())
   with mock.patch.object(sys,'argv',['triage','--status']):self.assertEqual(m.main(),0)
-  held=[]
-  @contextlib.contextmanager
-  def lock(path,wait):held.append(True);yield;held.pop()
-  def resumed():
-   self.assertTrue(held);self.assertFalse((self.state/'stop.requested').exists());self.assertTrue(old.exists());return 'queue_exhausted'
-  with mock.patch.object(m.nvidia_mcp,'file_lock',side_effect=lock),mock.patch.object(m,'work',side_effect=resumed),mock.patch.object(sys,'argv',['triage','--resume']):self.assertEqual(m.main(),0)
-  self.assertEqual(old.read_text(),'{"keep":true}')
- def test_resume_does_not_clear_stop_when_singleton_unavailable(self):
-  self.state.mkdir(parents=True);m.common.atomic(self.state/'stop.requested',{'stop':True})
-  with mock.patch.object(m.nvidia_mcp,'file_lock',side_effect=TimeoutError),mock.patch.object(sys,'argv',['triage','--resume']):self.assertEqual(m.main(),2)
-  self.assertTrue((self.state/'stop.requested').exists())
+  seen=[]
+  class Phase:
+   @staticmethod
+   def main():
+    seen.append(list(sys.argv));self.assertTrue((self.state/'stop.requested').exists());return 0
+  with mock.patch.dict(sys.modules,{'github_readme_phase':Phase}),mock.patch.object(sys,'argv',['triage','--resume']):self.assertEqual(m.main(),0)
+  self.assertEqual(seen,[['triage','--resume']]);self.assertTrue((self.state/'stop.requested').exists());self.assertEqual(old.read_text(),'{"keep":true}')
+ def test_work_delegates_to_phase_coordinator(self):
+  seen=[]
+  class Phase:
+   @staticmethod
+   def main():seen.append(True);return 0
+  with mock.patch.dict(sys.modules,{'github_readme_phase':Phase}),mock.patch.object(sys,'argv',['triage','--work']):self.assertEqual(m.main(),0)
+  self.assertEqual(seen,[True])
  @unittest.skipUnless(os.name=='nt','Windows producer locks')
  def test_active_producer_locks_block_result_reads_for_held_record(self):
   self.snapshot['statuses'][self.rid]='held'

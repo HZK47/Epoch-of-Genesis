@@ -279,13 +279,15 @@ def main():
     try:
         require_project_path(STATE);STATE.mkdir(parents=True,exist_ok=True)
         if args.status:
-            path=STATE/'progress.json';print(json.dumps(parsed(path,65536) if path.exists() else {'status':'not_started'}));return 0
+            path=STATE/'progress.json';phase_path=STATE/'phase-progress.json'
+            current=parsed(path,65536) if path.exists() else {'status':'not_started'}
+            print(json.dumps({'phase':parsed(phase_path,65536),'triage':current} if phase_path.exists() else current));return 0
         if args.stop:
             common.atomic(STATE/'stop.requested',{'requested_at':common.utc()});print(json.dumps({'status':'stop_requested'}));return 0
-        with nvidia_mcp.file_lock(STATE/'worker.lock',wait=1):
-            if args.resume:(STATE/'stop.requested').unlink(missing_ok=True)
-            status=work()
-        print(json.dumps({'status':status}));return 0
+        # Always use phase scheduling for CLI work; direct --work would
+        # contend with the active source pipeline's non-FIFO state gate.
+        import github_readme_phase as phase
+        return phase.main()
     except (OSError,ValueError,TypeError,KeyError,TimeoutError) as exc:
         reason=str(exc) if isinstance(exc,ValueError) and re.fullmatch('[a-z0-9_]{1,80}',str(exc)) else 'triage_error'
         print(json.dumps({'status':'deferred','reason':reason}));return 2
