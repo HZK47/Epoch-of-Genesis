@@ -1,9 +1,10 @@
-import contextlib,importlib.util,unittest
+import contextlib,importlib.util,os,sys,unittest
 import json
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2])))
+sys.path.insert(0,str(ROOT/'tests/agent'))
 spec=importlib.util.spec_from_file_location('staged_source_capture',ROOT/'tools/agent/modrinth_source_capture.py')
 c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
 
@@ -32,7 +33,7 @@ class Tests(unittest.TestCase):
   with patch.object(c,'identity',return_value={'identity':'fixture'}),patch.object(c.state_gate,'hold',side_effect=lambda **kw:contextlib.nullcontext()),patch.object(c.rights_prefilter,'guarded_metadata',side_effect=lambda *a:contextlib.nullcontext(snap)),patch.object(c.rights_prefilter,'check_unchanged',side_effect=ValueError('rights_inputs_changed')):
    with self.assertRaisesRegex(ValueError,'rights_inputs_changed'):c.check_candidate('manifest:000001','AbCd1234')
  def test_real_joint_alias_chain_blocks_capture_before_network(self):
-  import test_terminal_receipt_rights as fixture
+  import test_nemotron_terminal_receipt as fixture
   f=fixture.Tests(methodName='test_held_and_unverified_results_are_never_opened');f.setUp()
   try:
    row5=f.row(5,'https://modrinth.com/mod/source-alias');row6=f.row(6,'https://modrinth.com/mod/hash-alias');f.rows.extend([row5,row6]);f.write_jsonl(f.docs/'research-findings.jsonl',f.rows)

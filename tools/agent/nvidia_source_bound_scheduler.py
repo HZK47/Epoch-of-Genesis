@@ -20,6 +20,7 @@ import modrinth_candidate_queue as watcher
 
 LIVE_ENABLED=True
 STATE=child.WORK/'jobs'
+STATIC_AUDIT_LEASE_CHECK='eog-static-audit-child/v1'
 CHILD=Path(child.__file__).resolve()
 MAX_WORKERS=8
 MAX_LAUNCHES=4
@@ -270,10 +271,23 @@ def original_process_dead(pid,created):
     except OSError:return False
     finally:kernel.CloseHandle(handle)
 
+def static_audit_orphan_exists():
+    """Called under the global lock; rollout first drains pre-lease workers."""
+    path=safe(ROOT/'.cache/agent/static-jar-evidence-pass/active-child.json')
+    if not path.exists():return False
+    value=parse(child.builder.read(path,4096))
+    if (not isinstance(value,dict) or set(value)!={'schema','pid','process_created'} or
+        value.get('schema')!=STATIC_AUDIT_LEASE_CHECK or type(value.get('pid')) is not int or value['pid']<=0 or
+        type(value.get('process_created')) is not int or value['process_created']<=0):raise ValueError('invalid_static_audit_lease')
+    return not original_process_dead(value['pid'],value['process_created'])
+
 def global_orphan_exists():
     """Called under the project-wide scheduler lock before any child launch."""
+    if static_audit_orphan_exists():return True
     count=0
-    with os.scandir(safe(STATE)) as entries:
+    try:entries=os.scandir(safe(STATE))
+    except FileNotFoundError:return False
+    with entries:
         for entry in entries:
             if not child.RUN_ID.fullmatch(entry.name):continue
             count+=1

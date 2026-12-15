@@ -367,6 +367,7 @@ def main():
         if args.status:
             path = STATE/'progress.json'; print(json.dumps(read(path) if path.exists() else {'status':'not_started'})); return 0
         with nvidia_mcp.file_lock(safe(STATE/'worker.lock'), wait=1):
+            capture_queue.assert_static_audit_clear()
             if args.resume: (STATE/'stop.requested').unlink(missing_ok=True)
             q = read(CAPTURE_STATE/'queue.json', 16*1024*1024)
             status = work(q); print(status)

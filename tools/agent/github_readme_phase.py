@@ -62,17 +62,19 @@ def preliminary_complete():
 def nvidia_orphan_exists():
     """Called only while owning the NVIDIA global lock; unknown is blocked."""
     jobs=NVIDIA_GLOBAL_LOCK.parent;require_project_path(jobs)
+    static_lease=ROOT/'.cache/agent/static-jar-evidence-pass/active-child.json';require_project_path(static_lease)
     try:
         with os.scandir(jobs) as entries:
             names=[entry.name for entry in entries if NVIDIA_JOB_ID.fullmatch(entry.name)]
-    except FileNotFoundError:return False
+    except FileNotFoundError:names=[]
     if len(names)>10000:raise ValueError('too_many_nvidia_jobs')
-    if not names:return False  # scheduler persists a job before launching a child
+    if not names and not static_lease.exists():return False
     require_project_path(NVIDIA_SCHEDULER)
     if not NVIDIA_SCHEDULER.is_file():raise ValueError('nvidia_orphan_proof_unavailable')
     try:module=importlib.import_module('nvidia_source_bound_scheduler')
     except (ImportError,OSError) as exc:raise ValueError('nvidia_orphan_proof_unavailable') from exc
-    if Path(module.__file__).resolve()!=NVIDIA_SCHEDULER.resolve() or Path(module.STATE).resolve()!=jobs.resolve() or not callable(getattr(module,'global_orphan_exists',None)):
+    if (Path(module.__file__).resolve()!=NVIDIA_SCHEDULER.resolve() or Path(module.STATE).resolve()!=jobs.resolve() or
+        getattr(module,'STATIC_AUDIT_LEASE_CHECK',None)!='eog-static-audit-child/v1' or not callable(getattr(module,'global_orphan_exists',None))):
         raise ValueError('nvidia_orphan_proof_unavailable')
     try:value=module.global_orphan_exists()
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:raise ValueError('nvidia_orphan_proof_unavailable') from exc

@@ -7,8 +7,8 @@ stage=Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
 fixture_dir=Path(os.environ.get('EOG_TEST_FIXTURE_DIR',str(ROOT/'tests/agent')))
 sys.path.insert(0,str(stage))
 bridge_dir=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
-assert hashlib.sha256((stage/'nvidia_source_bound_child.py').read_bytes()).hexdigest()=='7e4d56c1152d1950ee1f0ad2797f34c62888aacfde3740e0831acfd8c6210ad7'
-assert hashlib.sha256((stage/'nvidia_source_bound_scheduler.py').read_bytes()).hexdigest()=='b9af227aebed65342921338b2cdc07ce60d02e5e51897899f9d0f13ac1f14cda'
+assert hashlib.sha256((stage/'nvidia_source_bound_child.py').read_bytes()).hexdigest()=='159143228865c0e8b5d5ef7efc3a561f4b01e6be75920911833554e056f91467'
+assert hashlib.sha256((stage/'nvidia_source_bound_scheduler.py').read_bytes()).hexdigest()=='35a4152822e4fe8360c4264a38a44d431b589a5b3d191d060b23be9a66aaef07'
 spec=importlib.util.spec_from_file_location('source_fixtures',fixture_dir/'test_nvidia_source_bound_child.py');fixtures=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixtures)
 child=fixtures.m;bridge=fixtures.bridge;REAL_FILE_LOCK=bridge.file_lock
 sys.modules['nvidia_source_bound_child']=child
@@ -24,6 +24,8 @@ from unittest import mock
 from urllib.error import HTTPError
 root=Path('''+repr(str(fx.root))+''');cache=root/'source';work=root/'work'
 sys.path.insert(0,str(Path('''+repr(str(stage))+''')))
+sys.path.append(str(Path('''+repr(str(bridge_dir))+''')))
+sys.path.append(str(Path('''+repr(str(ROOT/'tools/agent'))+''')))
 spec=importlib.util.spec_from_file_location('nvidia_mcp',Path('''+repr(str(bridge_dir/'nvidia_mcp.py'))+'''));bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge;bridge.STATE=root/'limiter';bridge.meter.ROOT=root;bridge.meter.STATE=root/'limiter'
 spec=importlib.util.spec_from_file_location('child',Path('''+repr(str(stage/'nvidia_source_bound_child.py'))+'''));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.ROOT=root;m.WORK=work;m.builder.capture.CACHE=cache
 parser=argparse.ArgumentParser();parser.add_argument('--record-id');parser.add_argument('--receipt-sha256');parser.add_argument('--run-id');args=parser.parse_args();token=sys.stdin.buffer.read(65).decode('ascii').strip()

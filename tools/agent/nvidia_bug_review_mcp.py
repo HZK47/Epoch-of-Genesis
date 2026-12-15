@@ -16,7 +16,7 @@ def handle(arguments):
  if action=='resume':return review.start(None,resume=True)
  if action=='status':return review.status()
  if action=='advisories':return review.advisories()
- if action=='stop':review.atomic(review.STOP,b'{"requested":true}\n');return {'state':'stop_requested'}
+ if action=='stop':return review.request_stop()
  if action=='mark_patched':
   identifier=arguments.get('bug_id')
   if not isinstance(identifier,str) or not 1<=len(identifier)<=100:raise ValueError('invalid_bug_id')

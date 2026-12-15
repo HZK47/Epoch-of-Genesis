@@ -29,6 +29,14 @@ class ShardTests(unittest.TestCase):
   self.assertEqual(json.loads(path.read_text())['state'],'completed')
   for item in report['records']:self.assertTrue((self.root/item['log']).is_file())
   self.assertIn('synthetic failure',(self.root/report['records'][1]['log']).read_text())
+ def test_shards_import_only_explicit_project_module_roots(self):
+  agent=self.root/'tools/agent';agent.mkdir(parents=True);toolchain=self.root/'tools/toolchain';toolchain.mkdir(parents=True)
+  (agent/'fixture_agent_dep.py').write_text('VALUE="project-agent"\n');(toolchain/'fixture_tool_dep.py').write_text('VALUE="project-toolchain"\n')
+  external=self.root/'untrusted';external.mkdir()
+  (external/'fixture_agent_dep.py').write_text('VALUE="external"\n')
+  self.write('test_imports.py','import unittest,fixture_agent_dep,fixture_tool_dep\nclass T(unittest.TestCase):\n def test_sources(self):\n  self.assertEqual(fixture_agent_dep.VALUE,"project-agent")\n  self.assertEqual(fixture_tool_dep.VALUE,"project-toolchain")\n')
+  with mock.patch.dict(os.environ,{'PYTHONPATH':str(external)}):report,_=self.run_all(timeout=5)
+  self.assertEqual(report['failed'],0,report['records']);self.assertEqual(report['records'][0]['tests_observed'],1)
  def test_bounded_output_is_marked_and_truncated(self):
   self.write('test_noisy.py','import sys\nsys.stdout.write("x"*2000000);sys.stdout.flush()\n')
   with mock.patch.object(m,'MAX_LOG_BYTES',1024):report,_=self.run_all(timeout=5,poll_seconds=.01)

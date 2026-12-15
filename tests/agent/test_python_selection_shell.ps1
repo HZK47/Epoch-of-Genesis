@@ -10,6 +10,10 @@ try {
   $target=Join-Path $stage 'tools\toolchain'
   [IO.Directory]::CreateDirectory($target) | Out-Null
   foreach($file in @('activate.ps1','activate-python-local.ps1','preflight.ps1','setup.ps1')) { Copy-Item -LiteralPath (Join-Path $toolchain $file) -Destination $target }
+  try { . (Join-Path $target 'activate.ps1'); throw 'missing_wrapper_accepted' } catch { if ($_.Exception.Message -notmatch 'Packwiz wrapper missing') { throw } }
+  $fixtureWrapper=Join-Path $stage '.tools\wrappers\packwiz.exe'
+  [IO.Directory]::CreateDirectory((Split-Path -Parent $fixtureWrapper)) | Out-Null
+  [IO.File]::WriteAllText($fixtureWrapper,'isolated fixture; not executed')
 $venv=Join-Path $stage '.tools\python-local\installs\fixture\venv'
 New-Item -ItemType Directory -Force -Path (Join-Path $venv 'Scripts') | Out-Null
 $exe=Join-Path $venv 'Scripts\python.exe'

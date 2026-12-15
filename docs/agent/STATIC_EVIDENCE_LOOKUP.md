@@ -1,0 +1,12 @@
+# Source-linked static evidence retrieval
+
+`static_evidence_lookup.py --record-id manifest:000001` is a read-only retrieval layer for completed static candidate reports. It acquires the current record rights guard before opening a result or report, checks the source-linked catalog entry and receipt, validates the report hash and supplied artifact identity, and derives the same bounded literal projection as the existing static importer. Duplicate evidence keys are returned once. It reports local report path, archive source URL, SHA-256, receipt and report hashes, partial scan counts, and explicit limitations. It does not read or execute JAR bytes, establish current on-disk JAR identity, prove release selection or runtime compatibility, modify canonical index rows, or imply the mod has completed research. Held or changed evidence is deferred; do not bypass the rights guard. A missing or interrupted result returns no candidate, not a research failure.
+
+After installation and independent review, run from the project root using the tagged project Python and bounded wrapper:
+
+```powershell
+$p='.\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe'
+& $p -I -B .\tools\agent\run_bounded.py --seconds 60 -- $p -I -B .\tools\agent\static_evidence_lookup.py --record-id manifest:000001
+```
+
+The bounded wrapper records output in a project-local log; the command does not maintain a separate duplicate index. Use the record ID from `docs/research/mod-index.jsonl` for incremental context. This lookup is not a canonical importer: before canonical publication, independently re-audit exact current JAR bytes and bind report, receipt, current rights and source identity in one guarded transaction, or extend `nemotron_import.extract` to accept this result schema while preserving its independent audit and rights checks. Deduplicate canonical inspection entries by record ID plus artifact hash, report hash and receipt hash; preserve existing different reports and original evidence. Recheck compatibility only through the appropriate build/config/runtime tests, and never treat lexical class indicators as reachable behavior. Until that importer is independently reviewed and run, canonical research-index completeness is unproven.

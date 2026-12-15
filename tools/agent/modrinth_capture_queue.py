@@ -29,6 +29,15 @@ RETRYABLE = {'provider_unavailable', 'provider_rate_limited', 'worker_timeout', 
 CIRCUIT = RETRYABLE | {'provider_blocked'}
 
 
+def assert_static_audit_clear():
+    """Called with this producer's worker lock held; fail closed on unknown lease."""
+    import nvidia_source_bound_scheduler as guard
+    if (getattr(guard, 'STATIC_AUDIT_LEASE_CHECK', None) != 'eog-static-audit-child/v1'
+            or not callable(getattr(guard, 'static_audit_orphan_exists', None))):
+        raise ValueError('static_orphan_guard_missing')
+    if guard.static_audit_orphan_exists(): raise ValueError('static_audit_child_live_or_unknown')
+
+
 def utc(): return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
 
@@ -258,6 +267,7 @@ def main():
                               'stop_requested': (STATE / 'stop.requested').exists(), 'progress': progress})); return 0
         lock = STATE / 'worker.lock'; safe(lock)
         with nvidia_mcp.file_lock(lock, wait=1):
+            assert_static_audit_clear()
             if a.resume: (STATE / 'stop.requested').unlink(missing_ok=True)
             q = read_json(STATE / 'queue.json', 16 * 1024 * 1024)
             status = work(q); print(status)

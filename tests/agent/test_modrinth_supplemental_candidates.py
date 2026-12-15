@@ -2,7 +2,7 @@ import importlib.util,json,os,subprocess,sys,tempfile,threading,time,unittest
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2])))
 spec=importlib.util.spec_from_file_location('modrinth_supplemental_candidates',ROOT/'tools/agent/modrinth_supplemental_candidates.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
@@ -78,9 +78,11 @@ class Tests(unittest.TestCase):
     def test_builder_subprocess_timeout_and_output_cap(self):
         script=self.root/'noisy.py';script.write_text('import sys\nsys.stdout.write("x"*200000)\nsys.stdout.flush()\n',encoding='utf8')
         lead={'record_id':'manifest:000001','project_id':'AbCd1234','version_id':'ZyXw9876'}
-        with patch.object(m.candidates,'BUILDER',script):self.assertEqual(m.candidates.invoke(lead)['reason'],'worker_output_limit')
+        with patch.object(m.candidates,'STATE',self.state),patch.object(m.candidates,'BUILDER',script):self.assertEqual(m.candidates.invoke(lead)['reason'],'worker_output_limit')
         script.write_text('import time\ntime.sleep(10)\n',encoding='utf8')
-        with patch.object(m.candidates,'BUILDER',script),patch.object(m.candidates,'TIMEOUT',.2):self.assertEqual(m.candidates.invoke(lead)['reason'],'worker_timeout')
+        with patch.object(m.candidates,'STATE',self.state),patch.object(m.candidates,'BUILDER',script),patch.object(m.candidates,'TIMEOUT',.2):self.assertEqual(m.candidates.invoke(lead)['reason'],'worker_timeout')
+        (self.state/'stop.requested').write_text('{}',encoding='utf8')
+        with patch.object(m.candidates,'STATE',self.state),patch.object(m.candidates,'BUILDER',script):self.assertEqual(m.candidates.invoke(lead)['reason'],'stop_requested')
 
 
     def test_scope_limit_deferral_retries_once_without_retrying_other_reasons(self):

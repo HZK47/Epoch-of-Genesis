@@ -13,7 +13,7 @@ class Tests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory(dir=ROOT/'.tmp');self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name)
   self.source=self.base/'source';self.candidate=self.base/'candidate';self.state=self.base/'triage';self.jar=self.base/'jar'
   for p in (self.source,self.candidate,self.state,self.jar):p.mkdir()
-  paths={'STATE':self.state,'PHASE_LOCK':self.state/'phase.lock','TRIAGE_LOCK':self.state/'worker.lock',
+  paths={'ROOT':self.base,'STATE':self.state,'PHASE_LOCK':self.state/'phase.lock','TRIAGE_LOCK':self.state/'worker.lock',
    'STOP':self.state/'stop.requested','PROGRESS':self.state/'phase-progress.json','SOURCE':self.source,'WATCHER':self.candidate,
    'SOURCE_SUPERVISOR_LOCK':self.source/'supervisor.lock','SOURCE_LOCK':self.source/'worker.lock','WATCHER_LOCK':self.candidate/'worker.lock',
    'JAR_COORD_LOCK':self.jar/'coordinator.lock','SCHEDULER_LOCK':self.base/'scheduler.lock','NVIDIA_GLOBAL_LOCK':self.base/'jobs'/'global-scheduler.lock',
@@ -84,14 +84,14 @@ class Tests(unittest.TestCase):
   (m.NVIDIA_GLOBAL_LOCK.parent/('a'*32)).mkdir(parents=True);m.NVIDIA_SCHEDULER.parent.mkdir();m.NVIDIA_SCHEDULER.write_text('# fixture')
   calls=[]
   def proof():calls.append(1);self.assertEqual(self.held[-1],m.NVIDIA_GLOBAL_LOCK);return True
-  module=types.SimpleNamespace(__file__=str(m.NVIDIA_SCHEDULER),STATE=m.NVIDIA_GLOBAL_LOCK.parent,global_orphan_exists=proof)
+  module=types.SimpleNamespace(__file__=str(m.NVIDIA_SCHEDULER),STATE=m.NVIDIA_GLOBAL_LOCK.parent,STATIC_AUDIT_LEASE_CHECK='eog-static-audit-child/v1',global_orphan_exists=proof)
   def sleep(_):self.assertFalse(self.held);m.producer.atomic(m.STOP,{'stop':True})
   with mock.patch.object(m.importlib,'import_module',return_value=module),mock.patch.object(m.triage,'work',side_effect=AssertionError('live orphan')):
    self.assertEqual(m.run(sleep),'stopped')
   self.assertEqual(calls,[1])
  def test_invalid_or_unknown_nvidia_orphan_proof_fails_closed(self):
   (m.NVIDIA_GLOBAL_LOCK.parent/('a'*32)).mkdir(parents=True);m.NVIDIA_SCHEDULER.parent.mkdir();m.NVIDIA_SCHEDULER.write_text('# fixture')
-  module=types.SimpleNamespace(__file__=str(m.NVIDIA_SCHEDULER),STATE=m.NVIDIA_GLOBAL_LOCK.parent,global_orphan_exists=lambda:None)
+  module=types.SimpleNamespace(__file__=str(m.NVIDIA_SCHEDULER),STATE=m.NVIDIA_GLOBAL_LOCK.parent,STATIC_AUDIT_LEASE_CHECK='eog-static-audit-child/v1',global_orphan_exists=lambda:None)
   with mock.patch.object(m.importlib,'import_module',return_value=module),m.phase_locks():
    with self.assertRaisesRegex(ValueError,'nvidia_orphan_proof_unavailable'):m.nvidia_orphan_exists()
  @unittest.skipUnless(os.name=='nt','Windows process identity')
@@ -106,7 +106,7 @@ class Tests(unittest.TestCase):
    pid,created=module.process_identity(proc)
    checkpoint={'schema':'eog-nvidia-job-checkpoint/v1','run_id':'a'*32,'records':{'manifest:000004':{'status':'started','pid':pid,'process_created':created}}}
    (job/'checkpoint.json').write_text(json.dumps(checkpoint))
-   with mock.patch.object(m,'NVIDIA_SCHEDULER',path),mock.patch.object(module,'STATE',jobs),mock.patch.object(m.importlib,'import_module',return_value=module),m.phase_locks():
+   with mock.patch.object(m,'NVIDIA_SCHEDULER',path),mock.patch.object(module,'ROOT',self.base),mock.patch.object(module,'STATE',jobs),mock.patch.object(m.importlib,'import_module',return_value=module),m.phase_locks():
     self.assertTrue(m.nvidia_orphan_exists())
     proc.terminate();proc.wait(timeout=5)
     self.assertFalse(m.nvidia_orphan_exists())

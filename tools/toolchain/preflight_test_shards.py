@@ -95,7 +95,14 @@ def run_agent_shards(root, python_exec, stop_tree, *, timeout=120, poll_seconds=
             checked_path(root,log)
             with log.open('xb') as out:
                 kind='powershell' if path.suffix=='.ps1' else 'python'
-                if kind=='python':command=[str(python_exec),'-m','unittest','discover','-s',str(path.parent),'-p',path.name,'-v']
+                if kind=='python':
+                    # Isolated interpreter: add only the two checked project
+                    # module roots; ignore inherited PYTHONPATH and user site.
+                    agent=checked_path(root,root/'tools/agent');toolchain=checked_path(root,root/'tools/toolchain')
+                    bootstrap=("import sys,unittest;sys.path[:0]=sys.argv[1:3];"
+                               "del sys.argv[1:3];unittest.main(module=None)")
+                    command=[str(python_exec),'-I','-B','-c',bootstrap,str(agent),str(toolchain),
+                             'discover','-s',str(path.parent),'-p',path.name,'-v']
                 else:
                     if os.name!='nt':raise RuntimeError('powershell_tests_require_windows')
                     powershell=Path(os.environ.get('SYSTEMROOT',r'C:\Windows'))/'System32/WindowsPowerShell/v1.0/powershell.exe'

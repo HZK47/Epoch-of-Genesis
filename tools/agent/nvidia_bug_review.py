@@ -366,13 +366,24 @@ def write_role_cache(role,snap,board,value):
   if raw(path,MAX_OUTPUT+8192)!=data:raise RoleFailure('cache_invalid')
  else:atomic(path,data)
 
+def atomic_partial_checkpoint(path,data):
+ # Single watcher owns the worker lock; never overwrite changed state on retry.
+ baseline=raw(path,65536) if path.exists() else None
+ for attempt in range(3):
+  try:atomic(path,data);return
+  except PermissionError as exc:
+   if os.name!='nt' or getattr(exc,'winerror',None) not in (5,32,33) or attempt==2:raise
+   time.sleep((.1,.25)[attempt])
+   current=raw(path,65536) if path.exists() else None
+   if current!=baseline:raise ValueError('partial_checkpoint_changed_during_retry') from None
+
 def run_roles(snap,board,invoke=launch_role):
  payload=canonical({'snapshot':snap,'board':board})+b'\n';digest=sha(payload);path=safe(STATE/'rounds'/(digest+'.json'))
  if path.exists():
   if raw(path,4*1024*1024)!=payload:raise ValueError('round_input_changed')
  else:atomic(path,payload)
  roles={role:'pending' for role in ROLES};reasons={};partial=safe(STATE/'partial-status.json')
- def checkpoint():atomic(partial,canonical({'input_sha256':digest,'roles':roles,'reasons':reasons,'scope':'Role completion only; partial outputs are not confirmed findings.'})+b'\n')
+ def checkpoint():atomic_partial_checkpoint(partial,canonical({'input_sha256':digest,'roles':roles,'reasons':reasons,'scope':'Role completion only; partial outputs are not confirmed findings.'})+b'\n')
  checkpoint();results={};failed=False;needed=[]
  for role in ROLES:
   try:
@@ -533,6 +544,12 @@ def monitor(files):
    atomic(PROGRESS,canonical({'state':'round_deferred','snapshot_sha256':last,'attempts':attempts,'completed':False,**retained})+b'\n');pause(POLL_SECONDS)
  atomic(PROGRESS,canonical({'state':'stopped','snapshot_sha256':last,'attempts':attempts,'completed':done,**retained})+b'\n')
 
+def request_stop():
+ safe(STATE);STATE.mkdir(parents=True,exist_ok=True);safe(STATE)
+ with bridge.file_lock(safe(STATE/'control.lock'),wait=30):
+  atomic(STOP,b'{"requested":true}\n')
+ return {'state':'stop_requested'}
+
 def set_files(files):
  """Change the explicit scope only while stopped; preserve old config and checkpoints."""
  safe(STATE);STATE.mkdir(parents=True,exist_ok=True);safe(STATE)
@@ -629,7 +646,7 @@ def main():
  a=p.parse_args();safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
  if a.self_test:print(json.dumps({'model':MODEL,'roles':list(ROLES),'status':'staged'}));return
  if a.status:print(json.dumps(status()));return
- if a.stop:atomic(STOP,b'{"requested":true}\n');print('{"state":"stop_requested"}');return
+ if a.stop:print(json.dumps(request_stop()));return
  if a.set_files:print(json.dumps(set_files(a.files)));return
  if a.start or a.resume:print(json.dumps(start(a.files,resume=a.resume)));return
  if not isinstance(a.launch_token,str) or not re.fullmatch(r'[a-f0-9]{32}',a.launch_token):raise ValueError('invalid_launch_token')

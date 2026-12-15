@@ -6,7 +6,7 @@ ROOT=Path(os.environ.get('EOG_TEST_ROOT',str(Path(__file__).resolve().parents[2]
 directory=Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
 bridge_path=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))/'nvidia_mcp.py'
 sys.path.insert(0,str(bridge_path.parent))
-assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='6519714ed83c13c49b6427ac57c434262824ae731b977cf2982eff728a6025f5'
+assert hashlib.sha256(bridge_path.read_bytes()).hexdigest()=='ef8182b33048f4ca912f28baadefd53337d9eeaa6d28953c80e291a2306171d4'
 spec=importlib.util.spec_from_file_location('nvidia_mcp',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge);sys.modules['nvidia_mcp']=bridge
 REAL_FILE_LOCK=bridge.file_lock
 spec=importlib.util.spec_from_file_location('nvidia_source_bound_child',directory/'nvidia_source_bound_child.py');child=importlib.util.module_from_spec(spec);spec.loader.exec_module(child);sys.modules['nvidia_source_bound_child']=child

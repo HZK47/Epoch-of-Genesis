@@ -289,9 +289,13 @@ def delegate(arguments):
         if type(tokens) is not int or not 128 <= tokens <= 32768:
             raise ValueError('max_tokens must be an integer from 128 to 32768.')
     def launch(task):
-        result=bounded_role({'kind':'generic','task':task},task.get('timeout_seconds',360))
-        if 'id' not in result:result['id']=task['id']
-        return result
+        try:
+            result=bounded_role({'kind':'generic','task':task},task.get('timeout_seconds',360))
+            if not isinstance(result,dict):raise ValueError('invalid_role_result')
+            if 'id' not in result:result['id']=task['id']
+            return result
+        except Exception:
+            return {'id':task['id'],'ok':False,'error_code':'NVIDIA_ROLE_START_FAILED','error':'The bounded NVIDIA role could not complete.'}
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_TASKS) as pool:
         futures = [pool.submit(launch, task) for task in tasks]
         return [future.result() for future in futures]
