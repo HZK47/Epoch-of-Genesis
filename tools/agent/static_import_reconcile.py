@@ -19,8 +19,8 @@ import nvidia_source_bound_scheduler as scheduler
 STATE=ROOT/'.cache/agent/static-import-queue';RESEARCH=ROOT/'docs/research/research-findings.jsonl';INSPECTIONS=ROOT/'docs/research/inspections';ARCHIVE=STATE/'reconciliations'
 FILES={'ledger':STATE/'ledger.json','progress':STATE/'progress.json','supervisor':STATE/'supervisor-state.json','lease':STATE/'active-child.json','stop':STATE/'stop.requested'}
 SHA=re.compile(r'^[a-f0-9]{64}$');RID=re.compile(r'^(manifest|reserve|excluded):[0-9]{6}$')
-PINNED={'static_import_adapter.py':'2e0aed5f436d0b08325fc60a74ce3a36ade3c0e752d0be2aee359d8312acd5f8','nemotron_import.py':'cba3ef7003aa10f031bdfe14260cbea7eddad9a5b7e89de7bdc49af2e695c1e5','mod_index.py':'4a3b19ae0ecc6b4eee7d3c007e6fdd2385906d95330617636850b8ca06635a6d','static_import_queue.py':'efcbb505dc5cffc9b4bd21ffd6d6807e8b24f77c151bafa8a9ace0aa8d6dad9d','nvidia_review_process.py':'72ca1d6b0321d51065e278db629bbc0bd6b8c489bcb0759c5ba76f3d2892b872','static_import_supervisor.py':'af83226b4107453cf2095db206b1f61a375716de8ca23ad96401fdb3d0aadcbf'}
-OLD={'adapter':'65f43923ca87aa4253084edf74cd8522821d361dfd5100aad32521101ae8cb7d','importer':'322a912f28de4a37038139ab3fa36b7357575d5a68287e7b538c352bbffc8be5','index':'dfd1d1dc97f1a46bf279aa4f9519fdf650df0e7ad8ffffd9734a4b5c61c07cbf','queue':'51265fb1a41edcf4e130ef0fe7354a98ffa7720fe38b14835a89eaaaa5ac027b'}
+PINNED={'static_import_adapter.py':'8efa0ed6662208e02798b276a059a6f45408e7af1fab152e34bd2038751f4e6d','nemotron_import.py':'55d27ecca7d1b0199fc260d68e8635b154d748d63de6e86880487d91b617d968','mod_index.py':'4a3b19ae0ecc6b4eee7d3c007e6fdd2385906d95330617636850b8ca06635a6d','static_import_queue.py':'b9c216cefdd418939e89d78820184b347addb8011c77173ba39d3166c7b9fc2c','nvidia_review_process.py':'72ca1d6b0321d51065e278db629bbc0bd6b8c489bcb0759c5ba76f3d2892b872','static_import_supervisor.py':'46af344c6eb5f8fcd41916e9439074062eb80e3f0fd812c161b47db5ffb07ca4'}
+OLD={'adapter':'65f43923ca87aa4253084edf74cd8522821d361dfd5100aad32521101ae8cb7d','importer':'322a912f28de4a37038139ab3fa36b7357575d5a68287e7b538c352bbffc8be5','index':'dfd1d1dc97f1a46bf279aa4f9519fdf650df0e7ad8ffffd9734a4b5c61c07cbf','queue':'51265fb1a41edcf4e130ef0fe7354a98ffa7720fe38b14835a89eaaaa5ac027b','supervisor':'af83226b4107453cf2095db206b1f61a375716de8ca23ad96401fdb3d0aadcbf'}
 LIMIT=16*1024*1024
 SCOPE_RECORD='manifest:000005';SCOPE_BASELINE='923d7c43f28fe54b0444814fdf3aa74113805d0dd1783343e33f087cf243aea8'
 
@@ -73,9 +73,9 @@ def code_file(path,expected,created=None):
  if created is not None and st.st_mtime_ns//100+116444736000000000>created:raise ValueError('code_newer_than_recorded_child')
 def code_check(adapter_created,queue_created,supervisor_created,archives):
  for name,expected in PINNED.items():
-  created=supervisor_created if name=='static_import_supervisor.py' else adapter_created if name=='nvidia_review_process.py' else None
+  created=adapter_created if name=='nvidia_review_process.py' else None
   code_file(ROOT/'tools/agent'/name,expected,created)
- for name,expected in OLD.items():code_file(archives[name],expected,queue_created if name=='queue' else adapter_created)
+ for name,expected in OLD.items():code_file(archives[name],expected,supervisor_created if name=='supervisor' else queue_created if name=='queue' else adapter_created)
 
 def inventory():
  """Fingerprint only immutable output names and stat metadata, never content."""

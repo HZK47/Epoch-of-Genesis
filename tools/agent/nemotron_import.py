@@ -528,7 +528,7 @@ def write_immutable(path,data):
     finally:
         if temp.exists(): temp.unlink()
 
-def merge_verified(ids, expected_sha256=None, *, prepublication_timeout_result=None):
+def merge_verified(ids, expected_sha256=None, *, prepublication_timeout_result=None, initial_timeout_result=None):
     """Double-check evidence and merge only while holding the cooperative overlay lock.
 
     Writers that ignore the lock can still race source/policy changes and the final
@@ -536,8 +536,12 @@ def merge_verified(ids, expected_sha256=None, *, prepublication_timeout_result=N
     """
     if expected_sha256 is not None and (not isinstance(expected_sha256,str) or not SHA.fullmatch(expected_sha256)):
         raise ValueError('Expected research SHA-256 must be 64 lowercase hexadecimal characters')
-    with mod_index.permission_stage('import_prepare_initial'):
-        payload,manifest=prepare(ids)
+    try:
+        with mod_index.permission_stage('import_prepare_initial'):
+            payload,manifest=prepare(ids)
+    except TimeoutError as exc:
+        if type(exc) is TimeoutError and initial_timeout_result is not None:return initial_timeout_result
+        raise
     if expected_sha256 is not None and manifest['canonical_research_sha256']!=expected_sha256:
         raise ValueError('Research overlay does not match expected baseline')
     if not payload:

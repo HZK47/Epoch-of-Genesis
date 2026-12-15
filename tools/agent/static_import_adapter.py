@@ -251,8 +251,10 @@ def main():
   with adapted(a.record_ids):
    if a.merge:
     phase='merging'
-    prepublication_token=object()
-    with diagnostic_stages(),static_replace_scope(a.record_ids):result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256,prepublication_timeout_result=prepublication_token)
+    prepublication_token=object();initial_token=object()
+    with diagnostic_stages(),static_replace_scope(a.record_ids):result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256,prepublication_timeout_result=prepublication_token,initial_timeout_result=initial_token)
+    if result is initial_token:
+     print(json.dumps({'state':'deferred','reason':'initial_prepare_timeout_before_publication','retryable':True,'diagnostic':{'stage':'import_prepare_initial','exception_class':'TimeoutError'}}));return 2
     if result is prepublication_token:
      print(json.dumps({'state':'deferred','reason':'locked_prepare_timeout_before_publication','retryable':True,'diagnostic':{'stage':'import_prepare_locked','exception_class':'TimeoutError'}}));return 2
    else:

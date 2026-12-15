@@ -276,6 +276,8 @@ def run_once(max_records=16,resolve=lookup.lookup,launch=invoke,deadline=None):
    final='no_new_import' if isinstance(skipped,list) and skipped and all(isinstance(x,dict) and x.get('reason')=='audit_already_in_canonical_findings' for x in skipped) else 'deferred'
   elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is True and outcome.get('reason') in ('resource_busy_before_merge','resource_open_unavailable_before_merge','overlay_baseline_changed'):
    final='retryable' if attempts<MAX_ATTEMPTS else 'deferred'
+  elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is True and outcome.get('reason')=='initial_prepare_timeout_before_publication' and (checked_diagnostic:=safe_child_diagnostic(outcome.get('diagnostic'))) is not None and checked_diagnostic.get('stage')=='import_prepare_initial' and checked_diagnostic.get('exception_class')=='TimeoutError':
+   final='retryable' if attempts<MAX_ATTEMPTS else 'deferred'
   elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is True and outcome.get('reason')=='locked_prepare_timeout_before_publication' and (checked_diagnostic:=safe_child_diagnostic(outcome.get('diagnostic'))) is not None and checked_diagnostic.get('stage')=='import_prepare_locked' and checked_diagnostic.get('exception_class')=='TimeoutError':
    final='retryable' if attempts<MAX_ATTEMPTS else 'deferred'
   elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is False and outcome.get('reason')=='rights_or_evidence_unavailable':

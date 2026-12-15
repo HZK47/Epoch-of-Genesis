@@ -55,7 +55,8 @@ def checkpoint(token):
  body=queue.parse(queue.read(queue.PROGRESS,65536))
  if not isinstance(body,dict) or body.get('run_token')!=token:raise ValueError('child_checkpoint_unbound')
  status=body.get('state')
- if status not in ('pass_finished','batch_limit_reached','watch_deadline','stopped'):raise ValueError('child_checkpoint_unverified')
+ if status not in ('pass_finished','batch_limit_reached','watch_deadline','stopped','snapshot_retry_exhausted'):raise ValueError('child_checkpoint_unverified')
+ if status=='snapshot_retry_exhausted' and (queue.ledger_read().get('pending') is not None or not queue.prior_child_dead()):raise ValueError('contention_claim_unverified')
  return status
 
 def supervise(cycles=MAX_CYCLES,launch=run_child,sleep=time.sleep):
@@ -68,13 +69,13 @@ def supervise(cycles=MAX_CYCLES,launch=run_child,sleep=time.sleep):
   token=secrets.token_hex(16);state['sequence']+=1;state['pending']={'sequence':state['sequence'],'token':token,'pid':None,'created':None};state['state']='running';write(state)
   try:
    code=launch(token,state)
-   if code!=0:raise ValueError('child_exit_unverified')
    result=checkpoint(token)
+   if code!=0 and (code!=2 or result!='snapshot_retry_exhausted'):raise ValueError('child_exit_unverified')
   except (OSError,ValueError,RuntimeError,TypeError,KeyError,TimeoutError):
    state['state']='reconciliation_required';write(state);return 'reconciliation_required'
   state['pending']=None;state['last']={'token':token,'state':result};state['state']='ready';write(state)
   if result=='stopped' or queue.STOP.exists():state['state']='stopped';write(state);return 'stopped'
-  if result in ('pass_finished','watch_deadline'):
+  if result in ('pass_finished','watch_deadline','snapshot_retry_exhausted'):
    until=time.monotonic()+COOLDOWN
    while time.monotonic()<until:
     if queue.STOP.exists():state['state']='stopped';write(state);return 'stopped'
