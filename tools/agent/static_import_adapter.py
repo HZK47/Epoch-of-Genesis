@@ -18,6 +18,15 @@ RID=re.compile(r'^(?:manifest|reserve|excluded):[0-9]{6}$');SHA=re.compile(r'^[0
 RESULTS=ROOT/'.cache/agent/static-jar-evidence-pass/results'
 REPORTS=ROOT/'.cache/agent/static-jar-evidence-pass/reports';_ADAPTER_LOCK=threading.Lock();_REPLACE_CONTEXT=None
 
+@contextlib.contextmanager
+def preparation_stage(name):
+ try:yield
+ except Exception as exc:
+  if not hasattr(exc,'eog_diagnostic_stage'):
+   try:exc.eog_diagnostic_stage=name
+   except Exception:pass
+  raise
+
 def source_binding(rid,candidate):
  with importer._guard_evidence_read(rid):
   return source_binding_no_guard(rid,candidate)
@@ -37,28 +46,32 @@ def adapted(ids):
 def _adapted(ids):
  global _REPLACE_CONTEXT
  if not isinstance(ids,list) or not 1<=len(ids)<=20 or len(set(ids))!=len(ids) or any(not isinstance(x,str) or not RID.fullmatch(x) for x in ids):raise ValueError('invalid_record_ids')
- subjects=mod_index.research_subjects();rows=mod_index.read_research(importer.RESEARCH,subjects);policy=artifact_rights.load_current_policy()
+ with preparation_stage('prep_project_inputs'):
+  subjects=mod_index.research_subjects();rows=mod_index.read_research(importer.RESEARCH,subjects);policy=artifact_rights.load_current_policy()
  selected={};bindings=[]
  for rid in sorted(ids):
   row=rows.get(rid)
   if not row or row.get('status')=='failed':raise ValueError('research_row_not_importable')
-  candidates=lookup.lookup(rid)
-  if not 1<=len(candidates)<=2:raise ValueError('candidate_count_out_of_bounds')
+  with preparation_stage('prep_candidate_lookup'):
+   candidates=lookup.lookup(rid)
+   if not 1<=len(candidates)<=2:raise ValueError('candidate_count_out_of_bounds')
   selected[rid]=candidates
-  for candidate in candidates:bindings.append(source_binding(rid,candidate))
+  with preparation_stage('prep_source_binding'):
+   for candidate in candidates:bindings.append(source_binding(rid,candidate))
  original_results,original_audits,original_prepare=importer.RESULTS,importer.AUDITS,importer.prepare
  try:
   importer.AUDITS=REPORTS
   # A successful strict independent audit actually occurs before this time is
   # recorded; it is not the timestamp of the earlier static candidate scan.
-  for rid,candidates in selected.items():
-   for candidate in candidates:importer.extract(evidence_item(candidate),rows[rid],policy)
+  with preparation_stage('prep_independent_audit'):
+   for rid,candidates in selected.items():
+    for candidate in candidates:importer.extract(evidence_item(candidate),rows[rid],policy)
   observed=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='microseconds')
   batch.safe(ROOT/'.tmp')
   with tempfile.TemporaryDirectory(prefix='static-import-adapter-',dir=ROOT/'.tmp') as directory:
    importer.RESULTS=Path(directory)
    for rid,candidates in selected.items():
-    with importer._guard_evidence_read(rid):
+    with preparation_stage('prep_result_recheck'),importer._guard_evidence_read(rid):
      current=[source_binding_no_guard(rid,candidate) for candidate in candidates]
      expected=[x for x in bindings if x['record_id']==rid]
      if current!=expected:raise ValueError('static_result_changed')
@@ -101,7 +114,7 @@ def verify_bindings(bindings,selected):
 
 # Diagnostic labels and exception categories are fixed allowlists: never emit
 # exception messages, tracebacks, paths, URLs, source data or API credentials.
-_DIAG_STAGES=frozenset(('import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','import_prepare_compare','inspection_directory_check','merge_result_decode','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'))
+_DIAG_STAGES=frozenset(('prep_project_inputs','prep_candidate_lookup','prep_source_binding','prep_independent_audit','prep_result_recheck','import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','import_prepare_compare','inspection_directory_check','merge_result_decode','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'))
 _DIAG_ERRORS=(PermissionError,FileNotFoundError,TimeoutError,UnicodeError,OSError,ValueError,RuntimeError,TypeError,KeyError)
 
 @contextlib.contextmanager
@@ -209,6 +222,17 @@ def merge_diagnostic(exc):
   if type(value) is int and 0<=value<=65535:result[name]=value
  return result
 
+def preparation_diagnostic(exc):
+ result=merge_diagnostic(exc)
+ message=str(exc) if type(exc) in (ValueError,RuntimeError) else ''
+ codes={'rights_inputs_busy':'rights_inputs_open_failed','rights_inputs_changed':'rights_inputs_changed',
+        'result_not_rights_allowed':'rights_unavailable','candidate_count_out_of_bounds':'candidate_count_invalid',
+        'research_row_not_importable':'research_row_unavailable',
+        'independent audit timed out or exceeded output limit':'audit_timeout_or_limit',
+        'independent audit failed or exceeded output limit':'audit_failed_or_limit'}
+ if message in codes:result['detail']=codes[message]
+ return result
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('record_ids',nargs='+');p.add_argument('--merge',action='store_true');p.add_argument('--expected-sha256')
  a=p.parse_args()
@@ -225,17 +249,23 @@ def main():
     result={'mode':'preview','payload_sha256':hashlib.sha256(payload).hexdigest(),'payload_jsonl':payload.decode('ascii'),'manifest':manifest}
   print(json.dumps(result,ensure_ascii=True,sort_keys=True));return 0
  except TimeoutError as exc:
-  if phase=='preparing':print(json.dumps({'state':'deferred','reason':'resource_busy_before_merge','retryable':True}));return 2
+  if phase=='preparing':print(json.dumps({'state':'deferred','reason':'resource_busy_before_merge','retryable':True,'diagnostic':preparation_diagnostic(exc)}));return 2
   print(json.dumps({'state':'deferred','reason':'merge_outcome_unverified','retryable':False,'diagnostic':merge_diagnostic(exc)}));return 2
  except ValueError as exc:
+  if phase=='preparing' and type(exc) is ValueError and str(exc) in ('rights_inputs_changed','rights_inputs_busy'):
+   reason='resource_busy_before_merge' if str(exc)=='rights_inputs_changed' else 'resource_open_unavailable_before_merge'
+   print(json.dumps({'state':'deferred','reason':reason,'retryable':True,'diagnostic':preparation_diagnostic(exc)}));return 2
   if phase=='merging' and str(exc) in ('Research overlay does not match expected baseline','Research overlay does not match expected baseline inside lock'):
    print(json.dumps({'state':'deferred','reason':'overlay_baseline_changed','retryable':True}));return 2
   reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
-  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,**({'diagnostic':merge_diagnostic(exc)} if phase=='merging' else {})}));return 2
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,'diagnostic':merge_diagnostic(exc) if phase=='merging' else preparation_diagnostic(exc)}));return 2
  except (OSError,RuntimeError,TypeError,KeyError) as exc:
+  if phase=='preparing' and os.name=='nt' and isinstance(exc,PermissionError) and getattr(exc,'winerror',None) in (5,32,33):
+   reason='resource_open_unavailable_before_merge' if exc.winerror==5 else 'resource_busy_before_merge'
+   print(json.dumps({'state':'deferred','reason':reason,'retryable':True,'diagnostic':preparation_diagnostic(exc)}));return 2
   reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
-  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,**({'diagnostic':merge_diagnostic(exc)} if phase=='merging' else {})}));return 2
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,'diagnostic':merge_diagnostic(exc) if phase=='merging' else preparation_diagnostic(exc)}));return 2
  except Exception as exc:
   reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
-  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,**({'diagnostic':merge_diagnostic(exc)} if phase=='merging' else {})}));return 2
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,'diagnostic':merge_diagnostic(exc) if phase=='merging' else preparation_diagnostic(exc)}));return 2
 if __name__=='__main__':raise SystemExit(main())

@@ -47,6 +47,11 @@ class Tests(unittest.TestCase):
   def launch(r,b):calls.append(1);return 2,{'state':'deferred','reason':'resource_busy_before_merge','retryable':True}
   for _ in range(3):m.run_once(resolve=lambda r:value(),launch=launch)
   self.assertEqual(len(calls),2);row=next(iter(m.ledger_read()['records'].values()));self.assertEqual((row['attempts'],row['state']),(2,'deferred'))
+ def test_ambiguous_premerge_open_failure_is_bounded_to_two(self):
+  calls=[]
+  def launch(r,b):calls.append(1);return 2,{'state':'deferred','reason':'resource_open_unavailable_before_merge','retryable':True}
+  for _ in range(3):m.run_once(resolve=lambda r:value(),launch=launch)
+  self.assertEqual(len(calls),2);self.assertEqual(next(iter(m.ledger_read()['records'].values()))['state'],'deferred')
  def test_baseline_retry_uses_new_current_hash(self):
   calls=[]
   def launch(r,b):
@@ -177,6 +182,10 @@ class Tests(unittest.TestCase):
   def launch(r,b):return 0,{'status':'verified_merge','changed':True,'baseline_sha256':'f'*64,'records':1}
   self.assertEqual(m.run_once(resolve=lambda r:value(),launch=launch),'reconciliation_required')
   self.assertIsNotNone(m.ledger_read()['pending'])
+ def test_deferred_preparation_diagnostic_survives_pass_in_ledger(self):
+  def launch(r,b):return 2,{'state':'deferred','reason':'rights_or_evidence_unavailable','retryable':False,'diagnostic':{'stage':'prep_candidate_lookup','exception_class':'ValueError','detail':'rights_inputs_open_failed','secret':'private'}}
+  self.assertEqual(m.run_once(resolve=lambda r:value(),launch=launch),'pass_finished');record=next(iter(m.ledger_read()['records'].values()))
+  self.assertEqual(record['state'],'deferred');self.assertEqual(record['diagnostic'],{'stage':'prep_candidate_lookup','exception_class':'ValueError','detail':'rights_inputs_open_failed'});self.assertNotIn('private',json.dumps(record))
  def test_empty_with_nonduplicate_skips_stays_deferred(self):
   m.run_once(resolve=lambda r:value(),launch=lambda *a:(0,{'status':'empty','skipped':[{'reason':'rights_held'}]}))
   self.assertEqual(next(iter(m.ledger_read()['records'].values()))['state'],'deferred')

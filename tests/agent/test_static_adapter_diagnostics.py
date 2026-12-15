@@ -10,7 +10,42 @@ class Tests(unittest.TestCase):
  def test_timeout_before_merge_is_retryable(self):
   @contextlib.contextmanager
   def busy(ids):raise TimeoutError('hidden');yield
-  result=self.invoke(busy,AssertionError('merge forbidden'));self.assertEqual(result,{'state':'deferred','reason':'resource_busy_before_merge','retryable':True})
+  result=self.invoke(busy,AssertionError('merge forbidden'));self.assertEqual(result['state'],'deferred');self.assertEqual(result['reason'],'resource_busy_before_merge');self.assertTrue(result['retryable']);self.assertEqual(result['diagnostic']['exception_class'],'TimeoutError')
+ def test_premerge_sharing_codes_are_narrowly_retryable(self):
+  for code in (32,33,5,123):
+   @contextlib.contextmanager
+   def busy(ids):
+    with m.preparation_stage('prep_candidate_lookup'):
+     error=PermissionError('PRIVATE_PATH');error.winerror=code;raise error
+    yield
+   result=self.invoke(busy,AssertionError('merge forbidden'));self.assertEqual(result['retryable'],code in (5,32,33));self.assertEqual(result['diagnostic']['stage'],'prep_candidate_lookup');self.assertEqual(result['diagnostic']['winerror'],code);self.assertNotIn('PRIVATE',json.dumps(result))
+ def test_changed_rights_snapshot_retries_but_open_failure_and_held_do_not(self):
+  for error,detail,retryable in ((ValueError('rights_inputs_changed'),'rights_inputs_changed',True),(ValueError('rights_inputs_busy'),'rights_inputs_open_failed',True),(RuntimeError('result_not_rights_allowed'),'rights_unavailable',False)):
+   @contextlib.contextmanager
+   def fail(ids):
+    with m.preparation_stage('prep_candidate_lookup'):raise error
+    yield
+   result=self.invoke(fail,AssertionError('merge forbidden'));self.assertEqual(result['retryable'],retryable);self.assertEqual(result['diagnostic']['detail'],detail)
+ def test_rights_hold_subclass_is_never_retried_even_with_busy_message(self):
+  @contextlib.contextmanager
+  def held(ids):raise m.artifact_rights.RightsHoldError('rights_inputs_busy');yield
+  result=self.invoke(held,AssertionError('merge forbidden'));self.assertFalse(result['retryable']);self.assertEqual(result['reason'],'rights_or_evidence_unavailable')
+ def test_non_windows_permission_error_is_not_retryable(self):
+  @contextlib.contextmanager
+  def busy(ids):
+   error=PermissionError('fixture');error.winerror=5;raise error
+   yield
+  with mock.patch.object(m.os,'name','posix'):result=self.invoke(busy,AssertionError('merge forbidden'))
+  self.assertFalse(result['retryable']);self.assertEqual(result['reason'],'rights_or_evidence_unavailable')
+ def test_late_sharing_denial_is_ambiguous_not_retryable(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  error=PermissionError('secret');error.winerror=32;result=self.invoke(ready,error)
+  self.assertFalse(result['retryable']);self.assertEqual(result['reason'],'merge_outcome_unverified')
+ def test_actual_adapter_selection_reports_safe_failure_stage(self):
+  with mock.patch.object(sys,'argv',['adapter','manifest:000001','--merge','--expected-sha256','a'*64]),mock.patch.object(m.mod_index,'research_subjects',return_value={}),mock.patch.object(m.mod_index,'read_research',return_value={'manifest:000001':{'status':'in_progress'}}),mock.patch.object(m.artifact_rights,'load_current_policy',return_value={}),mock.patch.object(m.lookup,'lookup',side_effect=ValueError('rights_inputs_busy')),mock.patch.object(m.importer,'merge_verified') as merge,mock.patch('sys.stdout',new_callable=io.StringIO) as out:
+   self.assertEqual(m.main(),2);result=json.loads(out.getvalue())
+  merge.assert_not_called();self.assertEqual(result['diagnostic']['stage'],'prep_candidate_lookup');self.assertEqual(result['diagnostic']['detail'],'rights_inputs_open_failed');self.assertTrue(result['retryable']);self.assertEqual(result['reason'],'resource_open_unavailable_before_merge')
  def test_exact_baseline_mismatch_is_retryable(self):
   @contextlib.contextmanager
   def ready(ids):yield
