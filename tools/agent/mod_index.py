@@ -117,6 +117,7 @@ def _source_url(value):
 
 
 def validate_research(row, subject):
+    """Validate stored structure; target strings do not authenticate distinct leads."""
     if not isinstance(row, dict):
         raise ValueError('Each research row must be an object')
     for key in ('record_id', 'name', 'research_list', 'source_link', 'status', 'attempts', 'findings'):
@@ -319,6 +320,10 @@ def _merge_research_locked(input_file,expected_sha256):
         existing = read_research(destination, subjects)
         batch = read_research(input_file, subjects, partial=True)
     for key, incoming in batch.items():
+        # Existing failed rows are retained, but unverified target strings are
+        # insufficient to authorize a new failed status.
+        if incoming['status'] == 'failed' and (key not in existing or existing[key]['status'] != 'failed'):
+            raise ValueError('new_failed_status_requires_verified_leads')
         batch_ids = [_required_text(attempt, 'attempt_id') for attempt in incoming['attempts'] if isinstance(attempt, dict)]
         if len(batch_ids) != len(incoming['attempts']) or len(set(batch_ids)) != len(batch_ids):
             raise ValueError(f'Invalid or duplicate batch attempts: {key!r}')
