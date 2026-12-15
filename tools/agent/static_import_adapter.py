@@ -98,14 +98,26 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('record_ids',nargs='+');p.add_argument('--merge',action='store_true');p.add_argument('--expected-sha256')
  a=p.parse_args()
  if a.merge and (not isinstance(a.expected_sha256,str) or not SHA.fullmatch(a.expected_sha256)):p.error('--merge requires --expected-sha256')
+ phase='preparing'
  try:
   with adapted(a.record_ids):
-   if a.merge:result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256)
+   if a.merge:
+    phase='merging'
+    result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256)
    else:
     payload,manifest=importer.prepare(a.record_ids)
     if len(payload)>128*1024:raise ValueError('preview_too_large')
     result={'mode':'preview','payload_sha256':hashlib.sha256(payload).hexdigest(),'payload_jsonl':payload.decode('ascii'),'manifest':manifest}
   print(json.dumps(result,ensure_ascii=True,sort_keys=True));return 0
- except (OSError,ValueError,RuntimeError,TypeError,KeyError,TimeoutError):
-  print(json.dumps({'state':'deferred','reason':'rights_or_evidence_unavailable'}));return 2
+ except TimeoutError:
+  if phase=='preparing':print(json.dumps({'state':'deferred','reason':'resource_busy_before_merge','retryable':True}));return 2
+  print(json.dumps({'state':'deferred','reason':'merge_outcome_unverified','retryable':False}));return 2
+ except ValueError as exc:
+  if phase=='merging' and str(exc) in ('Research overlay does not match expected baseline','Research overlay does not match expected baseline inside lock'):
+   print(json.dumps({'state':'deferred','reason':'overlay_baseline_changed','retryable':True}));return 2
+  reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False}));return 2
+ except (OSError,RuntimeError,TypeError,KeyError):
+  reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False}));return 2
 if __name__=='__main__':raise SystemExit(main())
