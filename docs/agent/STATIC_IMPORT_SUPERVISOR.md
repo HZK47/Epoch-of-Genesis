@@ -12,3 +12,5 @@ After separate review and installation, start from the project root. The command
     & $p -I -B .\tools\agent\run_bounded.py --seconds 30 -- $p -I -B .\tools\agent\static_import_queue.py --stop
 
 A machine shutdown or supervisor crash may interrupt a child and require reconciliation; no promise of automatic recovery or full research completion is made. A verified merge updates the research overlay and provenance, not the derived mod index. Stop and investigate before any rerun if `supervisor-state.json` contains a pending claim.
+
+The snapshot auditor returns a distinct temporary status only for an exact resource timeout. The importer propagates that status before publication so its existing bounded retry rules apply; ordinary audit errors and timeout subclasses remain evidence deferrals or ambiguous outcomes. Previously saved deferred records and exhausted attempts are preserved and are not automatically reset by this change.

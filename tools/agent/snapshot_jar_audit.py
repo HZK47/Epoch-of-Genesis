@@ -166,6 +166,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('jar');p.add_argument('--record-id',required=True);p.add_argument('--sha256',required=True);p.add_argument('--source-url');p.add_argument('--max-classes',type=int)
     a=p.parse_args()
     try:result=inspect(a.jar,a.record_id,a.sha256,a.source_url,a.max_classes)
+    except TimeoutError as exc:
+        if type(exc) is TimeoutError:
+            print('ERROR: temporary resource timeout',file=sys.stderr);return 75
+        print('ERROR: '+str(exc),file=sys.stderr);return 1
     except (OSError,ValueError,RuntimeError,zipfile.BadZipFile,NotImplementedError) as exc:
         print('ERROR: '+str(exc),file=sys.stderr);return 1
     print(json.dumps(result,ensure_ascii=True,sort_keys=True,separators=(',',':'),default=lambda x:x.isoformat() if isinstance(x,(date,datetime,time)) else str(x)));return 0

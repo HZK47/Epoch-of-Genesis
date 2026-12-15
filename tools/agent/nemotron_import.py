@@ -260,6 +260,8 @@ def independent_reaudit(jar,receipt,original):
             cause='output_limit' if over.is_set() else 'output_read_error' if read_error.is_set() else 'deadline_expired'
             raise AuditProcessFailure('independent audit timed out or exceeded output limit',cause)
         reader.join(timeout=15)
+        if proc.returncode==75 and not reader.is_alive() and not over.is_set() and not read_error.is_set():
+            raise TimeoutError('independent audit temporarily unavailable')
         if reader.is_alive() or over.is_set() or read_error.is_set() or proc.returncode:
             cause='output_limit' if over.is_set() else 'output_read_error' if read_error.is_set() else 'output_reader_timeout' if reader.is_alive() else 'child_exit_nonzero'
             raise AuditProcessFailure('independent audit failed or exceeded output limit',cause,proc.returncode if cause=='child_exit_nonzero' else None)
@@ -463,6 +465,9 @@ def prepare(ids):
             else:
                 for item in eligible:
                     try: outputs.append(extract_with_transient_retry(item,row,policy,path,result_sha))
+                    except TimeoutError as exc:
+                        if type(exc) is TimeoutError:raise
+                        rejections.append(rejection_category(exc))
                     except (OSError,ValueError,TypeError,KeyError) as exc: rejections.append(rejection_category(exc))
             if rejections or not outputs:
                 skipped.append({'record_id':rid,'reason':'invalid_or_unavailable_evidence',
@@ -499,6 +504,11 @@ def prepare(ids):
             if attempts:
                 batch.append({k:row[k] for k in ('record_id','name','research_list','source_link','status')}|{'attempts':attempts,'findings':findings})
             else: skipped.append({'record_id':rid,'reason':'audit_already_in_canonical_findings','result_sha256':result_sha})
+        except TimeoutError as exc:
+            if type(exc) is TimeoutError:raise
+            rejection={'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':[rejection_category(exc)]}
+            if result_sha is not None: rejection['result_sha256']=result_sha
+            skipped.append(rejection)
         except (OSError,ValueError,TypeError,KeyError) as exc:
             rejection={'record_id':rid,'reason':'invalid_or_unavailable_evidence','categories':[rejection_category(exc)]}
             if result_sha is not None: rejection['result_sha256']=result_sha
