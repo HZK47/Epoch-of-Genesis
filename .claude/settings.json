@@ -9,5 +9,9 @@
   "skillOverrides": {
     "eog-headless": "user-invocable-only",
     "eog-release": "user-invocable-only"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "\"C:/EoG/.tools/python-local/installs/eog-py31317/venv/Scripts/python.exe\" -I -B \"C:/EoG/tools/agent/context_checkpoint.py\" statusline"
   }
 }
