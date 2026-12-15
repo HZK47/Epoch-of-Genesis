@@ -95,6 +95,24 @@ class ImportTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'timed out'):m.independent_reaudit(self.jar,receipt,original)
   self.assertTrue(proc.killed)
   if m.os.name=='nt':self.assertEqual(stop.call_args.args[0][:2],['taskkill','/PID'])
+ def _set_legacy_class_scan(self,mutator=None):
+  audit=json.loads(self.report.read_text(encoding='utf-8'))
+  audit['class_scan'].pop('class_bytes_attempted');audit['class_scan'].pop('max_class_bytes')
+  if mutator:mutator(audit)
+  self.report.write_text(json.dumps(audit),encoding='utf-8')
+  self.result['evidence']['artifacts'][0]['report_sha256']=hashlib.sha256(self.report.read_bytes()).hexdigest()
+  self.result_path.write_text(json.dumps(self.result),encoding='utf-8')
+ def test_legacy_missing_byte_budget_fields_pass_without_inventing_observations(self):
+  self._set_legacy_class_scan();payload,meta=m.prepare([self.rid])
+  self.assertTrue(payload);self.assertEqual(meta['records'],1)
+  summary=json.loads(payload)['findings'][0]['summary']
+  self.assertNotIn('class_bytes_attempted',summary);self.assertNotIn('max_class_bytes',summary)
+ def test_legacy_report_with_changed_scanned_count_is_rejected(self):
+  self._set_legacy_class_scan(lambda a:a['class_scan'].__setitem__('scanned',123))
+  payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['hash_or_integrity_mismatch'])
+ def test_legacy_report_with_unknown_scan_field_is_rejected(self):
+  self._set_legacy_class_scan(lambda a:a['class_scan'].__setitem__('unknown',1))
+  payload,meta=m.prepare([self.rid]);self.assertEqual(payload,b'');self.assertEqual(meta['skipped'][0]['categories'],['hash_or_integrity_mismatch'])
  def test_forged_descriptor_in_hash_consistent_report_is_rejected(self):
   audit=json.loads(self.report.read_text(encoding='utf-8')); audit['loader_metadata']['META-INF/neoforge.mods.toml']['mods'][0]['modId']='forged'
   self.report.write_text(json.dumps(audit),encoding='utf-8'); self.result['evidence']['artifacts'][0]['report_sha256']=hashlib.sha256(self.report.read_bytes()).hexdigest(); self.result_path.write_text(json.dumps(self.result),encoding='utf-8')

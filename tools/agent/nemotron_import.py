@@ -250,7 +250,23 @@ def independent_reaudit(jar,receipt,original):
             or actual.get('size_bytes')!=receipt['size_bytes']
             or (jar_audit.ROOT/str(actual.get('path',''))).resolve()!=jar.resolve()):
             raise ValueError('independent audit identity mismatch')
-        if literal_metadata(checked)!=literal_metadata(original):
+        # Older strict reports predate the class-byte budget fields. Compare all
+        # supplied fields, permitting only these two omissions; do not add them to
+        # the old report's projected findings or forgive any differing values.
+        original_scan=original.get('class_scan',{})
+        fresh_scan=checked.get('class_scan',{})
+        scan_fields={'attempted','scanned','skipped_due_to_limits','max_classes',
+                     'class_bytes_attempted','max_class_bytes','order'}
+        legacy_optional=('class_bytes_attempted','max_class_bytes')
+        if (not isinstance(original_scan,dict) or not isinstance(fresh_scan,dict)
+            or set(original_scan)-scan_fields or set(fresh_scan)-scan_fields
+            or any(key not in fresh_scan for key in legacy_optional)):
+            raise ValueError('independent audit metadata or counts mismatch')
+        old_projection=literal_metadata(original)
+        fresh_projection=literal_metadata(checked)
+        for key in legacy_optional:
+            if key not in original_scan: fresh_projection['class_scan'].pop(key,None)
+        if fresh_projection!=old_projection:
             raise ValueError('independent audit metadata or counts mismatch')
         artifact_rights.assert_allowed({'record_id':receipt['record_id'],'sha256':receipt['sha256']},artifact_rights.load_current_policy())
         return {'sha256':digest(bytes(data)),'max_classes':limit}
