@@ -15,6 +15,10 @@ class Tests(unittest.TestCase):
   p=mock.patch.object(m,'discovery_fingerprint',return_value='f'*64);p.start();self.addCleanup(p.stop)
   p=mock.patch.object(m,'rights_snapshot_fingerprint',return_value='e'*64);p.start();self.addCleanup(p.stop)
   p=mock.patch.object(m,'imported_finding_hash',return_value='c'*64);p.start();self.addCleanup(p.stop)
+ def test_progress_is_bound_to_supervisor_token(self):
+  with mock.patch.object(m,'RUN_TOKEN','a'*32):
+   self.assertEqual(m.run_once(resolve=lambda r:[],launch=lambda *a:self.fail('must not launch')),'pass_finished')
+  self.assertEqual(json.loads(m.PROGRESS.read_text())['run_token'],'a'*32)
  def test_rights_owner_receipt_and_capture_changes_change_snapshot(self):
   root=self.root;owner=root/'docs/spec/csv';owner.mkdir(parents=True);artifact=root/'.cache/mod-research/artifacts';artifact.mkdir(parents=True)
   for name in ('mod_manifest.csv','mods_excluded.csv','mods_reserve.csv'):(owner/name).write_text('Mod,Link\n',encoding='utf8')

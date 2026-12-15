@@ -16,9 +16,11 @@ STATE=ROOT/'.cache/agent/static-import-queue';RESULTS=ROOT/'.cache/agent/static-
 ADAPTER=ROOT/'tools/agent/static_import_adapter.py';LEDGER=STATE/'ledger.json';PROGRESS=STATE/'progress.json';STOP=STATE/'stop.requested';LEASE=STATE/'active-child.json'
 RID=re.compile(r'^(?:manifest|reserve|excluded):[0-9]{6}$');NAME=re.compile(r'^((?:manifest|reserve|excluded)-[0-9]{6})--[a-f0-9]{64}\.json$')
 MAX_RECORDS=64;MAX_LIST=20000;MAX_OUTPUT=1024*1024;CHILD_SECONDS=1200;MAX_ATTEMPTS=2
+RUN_TOKEN=None
 def safe(p):require_project_path(p);return p
 def digest(v):return hashlib.sha256(v).hexdigest()
 def atomic(path,obj):
+ if path==PROGRESS and RUN_TOKEN is not None:obj={**obj,'run_token':RUN_TOKEN}
  path=safe(path);baseline=batch.raw(path,16*1024*1024) if path.exists() else None
  for attempt in range(3):
   try:batch.atomic(path,obj);return
@@ -308,7 +310,10 @@ def worker_control(resume):
 def main():
  p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True)
  for flag in ('work','resume','status','stop'):g.add_argument('--'+flag,action='store_true')
- p.add_argument('--max-records',type=int,default=16);p.add_argument('--watch-seconds',type=int,default=0);a=p.parse_args();safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
+ p.add_argument('--max-records',type=int,default=16);p.add_argument('--watch-seconds',type=int,default=0);p.add_argument('--run-token');a=p.parse_args();safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
+ global RUN_TOKEN
+ if a.run_token is not None and not re.fullmatch('[a-f0-9]{32}',a.run_token):raise ValueError('invalid_run_token')
+ RUN_TOKEN=a.run_token
  if not 0<=a.watch_seconds<=3600:raise ValueError('invalid_watch_seconds')
  if a.status:print(read(PROGRESS,65536).decode() if PROGRESS.exists() else '{"state":"not_started"}');return 0
  if a.stop:print(request_stop());return 0
