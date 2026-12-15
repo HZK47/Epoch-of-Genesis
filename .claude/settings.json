@@ -7,17 +7,7 @@
     "serena@claude-plugins-official": false
   },
   "skillOverrides": {
-    "eog-context": "user-invocable-only",
     "eog-headless": "user-invocable-only",
-    "eog-implement": "user-invocable-only",
-    "eog-memory": "user-invocable-only",
-    "eog-mod-audit": "user-invocable-only",
-    "eog-neoforge-build": "user-invocable-only",
-    "eog-orchestrate": "user-invocable-only",
-    "eog-pack-data": "user-invocable-only",
-    "eog-release": "user-invocable-only",
-    "eog-test-debug": "user-invocable-only",
-    "eog-textures": "user-invocable-only",
-    "eog-toolchain": "user-invocable-only"
+    "eog-release": "user-invocable-only"
   }
 }

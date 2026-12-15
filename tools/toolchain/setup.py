@@ -9,7 +9,9 @@ import subprocess
 import sys
 import time
 import urllib.request
+import uuid
 import zipfile
+from pathlib import PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = json.loads((ROOT / 'tools/toolchain/lock.json').read_text(encoding='utf-8'))
@@ -24,45 +26,133 @@ def digest(path):
             h.update(block)
     return h.hexdigest()
 
+MAX_DOWNLOAD_BYTES = 200 * 1024 * 1024
+DOWNLOAD_SECONDS = 180
+MAX_GO_ENTRIES = 100_000
+MAX_GO_UNPACKED = 1024 * 1024 * 1024
+
+def reparse(path):
+    try: st = path.lstat()
+    except FileNotFoundError: return False
+    return path.is_symlink() or bool(getattr(st, 'st_file_attributes', 0) & 0x400)
+
+def require_safe_project_path(path):
+    # Never follow junctions/symlinks while repairing project-local tools.
+    if not path.resolve(strict=False).is_relative_to(ROOT.resolve(strict=True)):
+        raise ValueError('Tool path is outside project')
+    for part in (path, *path.parents):
+        if part == ROOT: break
+        if reparse(part): raise ValueError('Refusing tool path reparse point: ' + str(part))
+
 def download(url, output, expected):
+    require_safe_project_path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists() and digest(output) == expected:
         print('Using verified cached archive:', output)
         return
-    temp = output.with_name(output.name + '.partial')
     for attempt in range(2):
+        temp = output.with_name(output.name + '.' + uuid.uuid4().hex + '.partial')
+        backup = None
+        created = False
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'EOG-bootstrap'}), timeout=60) as r, temp.open('wb') as f:
-                shutil.copyfileobj(r, f, 1024 * 1024)
-            if digest(temp) != expected:
-                raise ValueError('SHA-256 mismatch for ' + url)
-            temp.replace(output)
+            deadline = time.monotonic() + DOWNLOAD_SECONDS
+            with temp.open('xb') as f:
+                created = True
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'EOG-bootstrap'}), timeout=20) as r:
+                    total = 0
+                    while True:
+                        if time.monotonic() >= deadline: raise TimeoutError('Download deadline exceeded')
+                        block = r.read(65536)
+                        if time.monotonic() >= deadline: raise TimeoutError('Download deadline exceeded')
+                        if not block: break
+                        total += len(block)
+                        if total > MAX_DOWNLOAD_BYTES: raise ValueError('Download exceeds size limit')
+                        f.write(block)
+            if digest(temp) != expected: raise ValueError('SHA-256 mismatch for ' + url)
+            require_safe_project_path(output)
+            if output.exists():
+                backup=output.with_name(output.name + '.previous-' + uuid.uuid4().hex)
+                output.rename(backup)
+            try: temp.rename(output)
+            except BaseException:
+                if backup is not None: backup.rename(output)
+                raise
+            if backup is not None: print('Previous cached archive preserved:', backup)
             return
         except Exception:
-            temp.unlink(missing_ok=True)
-            if attempt == 1:
-                raise
+            if created: temp.unlink(missing_ok=True)
+            if attempt == 1: raise
             time.sleep(2)
 
-def extract_go(archive):
-    with zipfile.ZipFile(archive) as z:
-        for item in z.infolist():
-            path = Path(item.filename)
-            if path.is_absolute() or '..' in path.parts or not path.parts or path.parts[0] != 'go' or ':' in item.filename or stat.S_ISLNK(item.external_attr >> 16):
-                raise ValueError('Unsafe archive member: ' + item.filename)
-        z.extractall(TOOLS)
+def go_entries(z):
+    seen=set(); total=0; infos=z.infolist()
+    if len(infos)>MAX_GO_ENTRIES: raise ValueError('Go archive entry limit exceeded')
+    for item in infos:
+        name=item.filename; path=PurePosixPath(name)
+        if ('\\' in name or ':' in name or path.is_absolute() or '..' in path.parts or not path.parts
+                or path.parts[0]!='go' or stat.S_ISLNK(item.external_attr >> 16)):
+            raise ValueError('Unsafe Go archive member: ' + name)
+        key=name.rstrip('/').casefold()
+        if key in seen: raise ValueError('Duplicate Go archive member: ' + name)
+        seen.add(key); total += item.file_size
+        if total>MAX_GO_UNPACKED: raise ValueError('Go archive expansion limit exceeded')
+    return infos
 
-def run_build(args, env):
+def verify_go(archive, go_dir):
+    require_safe_project_path(go_dir)
+    if not go_dir.is_dir(): return False
+    with zipfile.ZipFile(archive) as z:
+        entries=go_entries(z)
+        if not any(i.filename=='go/bin/go.exe' and not i.is_dir() for i in entries):
+            raise ValueError('Go archive missing executable')
+        for info in entries:
+            if info.is_dir(): continue
+            target=go_dir.joinpath(*PurePosixPath(info.filename).parts[1:])
+            require_safe_project_path(target)
+            if not target.is_file() or target.stat().st_size != info.file_size: return False
+            with z.open(info) as a, target.open('rb') as b:
+                if hashlib.file_digest(a,'sha256').digest()!=hashlib.file_digest(b,'sha256').digest(): return False
+    return True
+
+def ensure_go(archive):
+    dest=TOOLS/'go'; require_safe_project_path(dest)
+    if verify_go(archive,dest):
+        print('Go distribution matches every pinned archive file.')
+        return
+    stage=TOOLS/('.go-stage-'+uuid.uuid4().hex)
+    stage.mkdir(exist_ok=False)
+    try:
+        with zipfile.ZipFile(archive) as z:
+            entries=go_entries(z); z.extractall(stage,members=entries)
+        staged_go=stage/'go'
+        if not verify_go(archive,staged_go): raise ValueError('Staged Go verification failed')
+        require_safe_project_path(dest)
+        backup=None
+        if dest.exists():
+            backup=TOOLS/('.go-previous-'+uuid.uuid4().hex)
+            dest.rename(backup)
+        try: staged_go.rename(dest)
+        except BaseException:
+            if backup is not None: backup.rename(dest)
+            raise
+        if backup is not None: print('Previous Go installation preserved:', backup)
+    finally:
+        # Delete only an empty staging directory; preserve failed data for inspection.
+        try: stage.rmdir()
+        except OSError: print('Go repair staging preserved:', stage)
+
+
+def run_build(args, env, timeout=600):
     proc = subprocess.Popen(args, env=env, cwd=ROOT, stdin=subprocess.DEVNULL,
                             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
     try:
-        code = proc.wait(timeout=600)
+        code = proc.wait(timeout=timeout)
     except subprocess.TimeoutExpired:
         subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], timeout=15,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         if proc.poll() is None: proc.kill()
         proc.wait(timeout=10)
-        raise RuntimeError('Packwiz build exceeded 600 seconds')
+        raise RuntimeError('Setup child exceeded %d seconds' % timeout)
     if code: raise subprocess.CalledProcessError(code,args)
 
 def main():
@@ -70,9 +160,9 @@ def main():
         raise SystemExit('This installer currently supports Windows x64 only.')
     go = LOCK['go']
     archive = TOOLS / 'downloads' / go['archive']
-    if not GO.exists():
-        download(go['url'], archive, go['sha256'])
-        extract_go(archive)
+    require_safe_project_path(archive)
+    download(go['url'], archive, go['sha256'])
+    ensure_go(archive)
     env = os.environ.copy()
     env.update({'GOPATH': str(TOOLS / 'gopath'), 'GOMODCACHE': str(TOOLS / 'gomodcache'), 'GOCACHE': str(TOOLS / 'gocache'), 'GOBIN': str(TOOLS / 'bin'), 'GOTOOLCHAIN':'local', 'GOENV':'off', 'PIP_CONFIG_FILE':os.devnull, 'PIP_NO_INPUT':'1', 'PIP_DISABLE_PIP_VERSION_CHECK':'1', 'TEMP':str(ROOT / '.tmp'), 'TMP':str(ROOT / '.tmp')})
     Path(env['TEMP']).mkdir(exist_ok=True)
@@ -113,6 +203,10 @@ def main():
         subprocess.run([str(vpython),'-m','pip','install','--no-index','--no-deps','--no-cache-dir','--force-reinstall',*wheels],env=env,cwd=ROOT,timeout=120,check=True)
     subprocess.run(probe,env=env,cwd=ROOT,timeout=30,check=True)
     print('SNBT parser ready:', vpython)
+    # The installer verifies the pinned publisher checksum and every installed
+    # file, and safely preserves a prior installation during repair.
+    run_build([str(vpython), str(ROOT/'tools/claude-jdtls-plugin/install_jdtls.py')], env, timeout=300)
+    print('Pinned JDT language server verified or repaired.')
 
 if __name__ == '__main__':
     main()

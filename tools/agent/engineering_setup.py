@@ -20,6 +20,8 @@ MAX_TEXT_BYTES=128*1024
 SKILLS=('eog-context','eog-headless','eog-implement','eog-memory','eog-mod-audit',
         'eog-neoforge-build','eog-orchestrate','eog-pack-data','eog-release',
         'eog-test-debug','eog-textures','eog-toolchain')
+AUTO_SKILLS=frozenset(('eog-context','eog-orchestrate','eog-implement','eog-test-debug','eog-memory',
+                       'eog-mod-audit','eog-neoforge-build','eog-pack-data','eog-textures','eog-toolchain'))
 AGENTS={
  'eog-explorer':('claude-haiku-5-5','low',True),
  'eog-routine-worker':('claude-haiku-5-5','medium',False),
@@ -218,7 +220,8 @@ def validate(root=ROOT, require_local=True):
         ('superpowers@claude-plugins-official','serena@claude-plugins-official')):
         raise ValueError('Project plugin visibility is not configured')
     overrides=shared.get('skillOverrides')
-    if not isinstance(overrides,dict) or any(overrides.get(name)!='user-invocable-only' for name in SKILLS):
+    if (not isinstance(overrides,dict) or any(name in overrides for name in AUTO_SKILLS) or
+        any(overrides.get(name)!='user-invocable-only' for name in SKILLS if name not in AUTO_SKILLS)):
         raise ValueError('Project skill visibility is not configured')
     if require_local:
         if local.get('syncClaudeAiSkills') is not False:

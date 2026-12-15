@@ -20,7 +20,7 @@ class EngineeringSetupTests(unittest.TestCase):
         (self.root/'.claude/agents').mkdir(parents=True)
         shared={'model':'claude-sonnet-5-5','effortLevel':'medium','disableBundledSkills':True,
                 'enabledPlugins':{'superpowers@claude-plugins-official':False,'serena@claude-plugins-official':False},
-                'skillOverrides':{name:'user-invocable-only' for name in setup.SKILLS}}
+                'skillOverrides':{name:'user-invocable-only' for name in setup.SKILLS if name not in setup.AUTO_SKILLS}}
         self.write_json('.claude/settings.json',shared)
         for name in setup.SKILLS:
             text='---\nname: '+name+'\ndescription: Fixture description.\n---\n\nFixture.\n'
@@ -44,6 +44,34 @@ class EngineeringSetupTests(unittest.TestCase):
         target=self.root/path
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf8',newline='\n')
+
+    def test_core_skill_must_be_model_invocable(self):
+        setup.apply_local(self.root)
+        path=self.root/'.claude/settings.json'
+        shared=json.loads(path.read_text(encoding='utf8'))
+        shared['skillOverrides']['eog-orchestrate']='user-invocable-only'
+        self.write_json('.claude/settings.json',shared)
+        with self.assertRaisesRegex(ValueError,'skill visibility'):setup.validate(self.root)
+
+    def test_domain_skills_are_visible_and_manual_boundaries_preserved(self):
+        expected={'eog-mod-audit','eog-neoforge-build','eog-pack-data','eog-textures','eog-toolchain'}
+        self.assertTrue(expected.issubset(setup.AUTO_SKILLS))
+        self.assertEqual(set(setup.SKILLS)-setup.AUTO_SKILLS,{'eog-headless','eog-release'})
+        setup.apply_local(self.root)
+        path=self.root/'.claude/settings.json'
+        original=json.loads(path.read_text(encoding='utf8'))
+        for name in expected:
+            with self.subTest(name=name):
+                shared=json.loads(json.dumps(original))
+                shared['skillOverrides'][name]='user-invocable-only'
+                self.write_json('.claude/settings.json',shared)
+                with self.assertRaisesRegex(ValueError,'skill visibility'):setup.validate(self.root)
+        for name in ('eog-headless','eog-release'):
+            with self.subTest(name=name):
+                shared=json.loads(json.dumps(original))
+                shared['skillOverrides'].pop(name)
+                self.write_json('.claude/settings.json',shared)
+                with self.assertRaisesRegex(ValueError,'skill visibility'):setup.validate(self.root)
 
     def test_create_and_repeat_are_idempotent_and_check_is_read_only(self):
         first=setup.apply_local(self.root)

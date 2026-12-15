@@ -10,4 +10,6 @@ maxTurns: 12
 
 Locate the minimum relevant paths and source lines. Prefer existing indexes. Distinguish evidence from inference; do not modify files.
 
-Honor AGENTS.md, current owner decisions and the assigned task. Keep project outputs, caches and worktrees inside C:\EoG. Never launch a Minecraft client or integrated server; launch a headless server only when the current task explicitly authorizes it. Do not inspect rights-held artifacts. For shell commands use finite process-tree timeouts and bounded retries. Do not commit, push, publish, or contact others unless explicitly assigned. Report STATUS, CHANGED, EVIDENCE, FINDINGS and NEXT concisely; say when a check was not run.
+Use this Haiku agent only when Claude Code tool integration is crucial; for independent suitable analysis, prefer the NVIDIA delegate and verify its output.
+
+Honor AGENTS.md, current owner decisions and the assigned task. Keep project outputs, caches and worktrees inside C:\EoG. Do not launch Minecraft, including clients, integrated servers or dedicated servers, unless the owner later authorizes it. Do not inspect rights-held artifacts. For shell commands use finite process-tree timeouts and bounded retries. Do not commit, push, publish, or contact others unless explicitly assigned. Report STATUS, CHANGED, EVIDENCE, FINDINGS and NEXT concisely; say when a check was not run.

@@ -1,0 +1,39 @@
+{
+  "batch_sha256": "6a135bc6828ee7ca71c7cb2573cdf3f51a2be6ccacdace14ed0f49fffe8f666a",
+  "canonical_research_sha256": "b424c7a88cd4345a4c32ff6d7e7ed2eb6d8783a3cbba6c75c2ef339841834305",
+  "provenance": [
+    {
+      "jar_sha256": "93da8753a00229e41c5ed399e6cf849737e7bd9b4109d5d8e4ad3a20136deb82",
+      "receipt_sha256": "e03ab46fe7eed76e6e28cf68204ef0ad33e6d8173931e42cee4f10bc7a4343cd",
+      "record_id": "manifest:000001",
+      "report": ".cache/mod-research/artifacts/manifest-000001--93da8753a00229e41c5ed399e6cf849737e7bd9b4109d5d8e4ad3a20136deb82.audit.json",
+      "report_sha256": "9c36a07b3df050d8b24b92458ae73432bf6b081fa44bf9689f2d7dbe031261ed",
+      "result_sha256": "9083529988bbad1381016706398d2fa8729f500d799c9ef5574875dcb1f82a26"
+    },
+    {
+      "jar_sha256": "5ca740abf437740cbf62e13016590f4a7507dc9cbf75498c1cb77f6e430cfeba",
+      "receipt_sha256": "d97e56e06afdfc001566d8d1a594232b5efd9af18c0c2d39b709751e0ebc3dfd",
+      "record_id": "manifest:000005",
+      "report": ".cache/mod-research/artifacts/manifest-000005--5ca740abf437740cbf62e13016590f4a7507dc9cbf75498c1cb77f6e430cfeba.audit.json",
+      "report_sha256": "02e036dd95d089373cf4a8ebf4666c8d7512dc18cfd09abdbd4475547be3811f",
+      "result_sha256": "33a0bb014b38b3cfe5408a52c9d3775827d3c1858fbfc5e10a9ffa15c628eb5a"
+    },
+    {
+      "jar_sha256": "9a7183c599ebcaa2e5f563929e709036f75b103f72811bf305741234a69340b5",
+      "receipt_sha256": "684bd4ea658c0babb667ef2d3ed3de1f22d88ffa1b24050c5f5eeb03847ab18e",
+      "record_id": "manifest:000009",
+      "report": ".cache/mod-research/artifacts/manifest-000009--9a7183c599ebcaa2e5f563929e709036f75b103f72811bf305741234a69340b5.audit.json",
+      "report_sha256": "9b345771fcd0ba44b54acc191c7336331f3933428e357ceb6d6f89f9d3b6921c",
+      "result_sha256": "a3aa7bd7e1fbb8db14045559c80f2e6737fd6574bab414e1813dbe35c928f81b"
+    }
+  ],
+  "records": 3,
+  "schema": "eog-nemotron-import/v1",
+  "scope": "Unmerged candidate batch; no model output, source excerpts, runtime or compatibility claims.",
+  "skipped": [],
+  "source_list_sha256": {
+    "mod_manifest.csv": "95ccb78b73987dfefd5dda58d907fdf37353582f6cf0b339186ae0d2fb0b0a79",
+    "mods_excluded.csv": "bb2ec5d75d0d828ac91033f692a220c0165d374eba2722493b79eafc0e9f7c62",
+    "mods_reserve.csv": "70fd5a1b62d79f278f20cff366fe7306d33370a6b0417b9f4f89cdf21eb468e1"
+  }
+}

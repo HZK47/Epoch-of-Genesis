@@ -6,6 +6,7 @@ manifest, or exhaustive description of functionality. No network is accessed.
 from __future__ import annotations
 
 import argparse
+import contextlib
 from datetime import datetime, timezone
 import csv
 from collections import Counter, defaultdict
@@ -17,6 +18,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -231,12 +233,56 @@ def research_subjects():
     return subjects
 
 
-def merge_research(input_file):
+@contextlib.contextmanager
+def research_write_lock(destination, timeout=30):
+    """Serialize cooperating merges for the same resolved overlay path.
+
+    External writers that ignore this lock are not excluded.
+    """
+    lock_dir=ROOT/'.cache/agent/research-merge-locks'
+    if not lock_dir.resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError('Research merge lock directory escapes project')
+    lock_dir.mkdir(parents=True,exist_ok=True)
+    key=hashlib.sha256(os.path.normcase(str(Path(destination).resolve())).encode('utf-8')).hexdigest()
+    deadline=time.monotonic()+timeout
+    with (lock_dir/(key+'.lock')).open('a+b') as handle:
+        handle.seek(0,2)
+        if not handle.tell(): handle.write(b'0'); handle.flush()
+        while True:
+            try:
+                handle.seek(0)
+                if os.name=='nt':
+                    import msvcrt
+                    msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+                else:
+                    import fcntl
+                    fcntl.flock(handle.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+                break
+            except OSError:
+                if time.monotonic()>=deadline: raise TimeoutError('Timed out waiting for research merge lock')
+                time.sleep(min(0.05,max(0,deadline-time.monotonic())))
+        try: yield
+        finally:
+            handle.seek(0)
+            if os.name=='nt': msvcrt.locking(handle.fileno(),msvcrt.LK_UNLCK,1)
+            else: fcntl.flock(handle.fileno(),fcntl.LOCK_UN)
+
+def merge_research(input_file, expected_sha256=None):
+    if expected_sha256 is not None and not re.fullmatch(r'[0-9a-f]{64}',expected_sha256):
+        raise ValueError('Expected research SHA-256 must be 64 lowercase hexadecimal characters')
+    destination=OUT/RESEARCH_FILE
+    with research_write_lock(destination):
+        return _merge_research_locked(input_file,expected_sha256)
+
+def _merge_research_locked(input_file,expected_sha256):
     input_file = Path(input_file).resolve()
     if not input_file.is_relative_to(ROOT) or not input_file.is_file():
         raise ValueError('Research batch must be an existing project-local file')
-    subjects = research_subjects()
     destination = OUT / RESEARCH_FILE
+    baseline=destination.read_bytes() if destination.exists() else b''
+    if expected_sha256 is not None and hashlib.sha256(baseline).hexdigest()!=expected_sha256:
+        raise ValueError('Research overlay SHA-256 does not match the expected baseline')
+    subjects = research_subjects()
     if input_file == destination.resolve():
         raise ValueError('Research batch must differ from the destination overlay')
     existing = read_research(destination, subjects)
@@ -269,8 +315,10 @@ def merge_research(input_file):
         existing[key] = merged
     OUT.mkdir(parents=True, exist_ok=True)
     contents = ''.join(dump_json(existing[key]) + '\n' for key in sorted(existing)).encode('utf-8')
-    current = destination.read_bytes().replace(b'\r\n', b'\n') if destination.exists() else b''
-    changed = contents != current
+    current = destination.read_bytes() if destination.exists() else b''
+    if current!=baseline:
+        raise ValueError('Research overlay changed during merge')
+    changed = contents != current.replace(b'\r\n', b'\n')
     if changed:
         fd, tmp = tempfile.mkstemp(prefix='.research-', suffix='.tmp', dir=OUT)
         try:
@@ -547,6 +595,12 @@ def generate():
 
 
 def build(check=False, force=False):
+    # Coordinate the entire derived-index snapshot/write cycle with research merges.
+    with research_write_lock(OUT / RESEARCH_FILE):
+        return _build_locked(check, force)
+
+
+def _build_locked(check=False, force=False):
     output, stats = generate()
     mismatches = []
     for name, value in output.items():
@@ -564,10 +618,16 @@ def build(check=False, force=False):
     OUT.mkdir(parents=True, exist_ok=True)
     for name in mismatches:
         path = OUT / name
-        temporary = path.with_name(path.name + '.tmp')
-        with temporary.open('xb') as handle:
-            handle.write(output[name])
-        os.replace(temporary, path)
+        fd, temporary = tempfile.mkstemp(prefix='.' + path.name + '-', suffix='.tmp', dir=OUT)
+        try:
+            with os.fdopen(fd, 'wb') as handle:
+                handle.write(output[name])
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary, path)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
     print(dump_json({'status': 'PASS', 'written': mismatches,
                      'records': stats['output_records'], 'unresolved': stats['unresolved_references'],
                      'joins': stats['joins']}))
@@ -609,6 +669,7 @@ def main():
     make.add_argument('--force', action='store_true', help='Replace differing generated files after review')
     merge = commands.add_parser('research-merge', help='Validate and atomically merge a project-local JSONL research batch')
     merge.add_argument('--input', required=True, help='Project-local JSONL batch file')
+    merge.add_argument('--expected-sha256', help='Require this exact raw current overlay SHA-256 inside the cooperative merge lock')
     lookup = commands.add_parser('find', help='Find records by name substring or exact record ID')
     lookup.add_argument('query')
     lookup.add_argument('--limit', type=int, default=5)
@@ -620,7 +681,7 @@ def main():
                 parser.error('--check and --force cannot be combined')
             return build(args.check, args.force)
         if args.command == 'research-merge':
-            return merge_research(args.input)
+            return merge_research(args.input, args.expected_sha256)
         if not 1 <= args.limit <= 100 or not args.query.strip():
             parser.error('Query must not be blank and limit must be between 1 and 100')
         return find(args.query, args.limit, args.summary)

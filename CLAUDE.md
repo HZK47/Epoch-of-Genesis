@@ -3,3 +3,8 @@
 @AGENTS.md
 
 The imported root policy is canonical. If the import is unavailable, read `AGENTS.md` directly. Do not create a second conflicting policy. Preserve governing constraints, current branch, blockers, exact test results and next actions when compacting context. Use `docs/agent/EFFICIENCY.md` for incremental retrieval.
+
+
+## NVIDIA delegation preference
+
+For suitable independent analysis, prefer the project MCP server eog-nvidia and its delegate_nvidia tool, using Nemotron Ultra; provide only necessary context and verify all results. For bounded read-only, file-aware tasks, use delegate_opencode with explicitly selected project files; staged-file reading has been verified. Fall back to your own tools if it fails. Use Haiku only when its Claude Code integration is crucial. If NVIDIA_ALL_KEYS_FAILED occurs, choose the best available next action and report the failure. Never send credentials in prompts. Respect owner instructions and do not resume stopped research without a new request. See docs/agent/NVIDIA_DELEGATION.md and docs/agent/MODEL_ROUTING.md.

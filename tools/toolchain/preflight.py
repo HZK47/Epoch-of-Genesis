@@ -12,6 +12,8 @@ import tempfile
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/agent'))
+import run_bounded
 LOCK = json.loads((ROOT / 'tools/toolchain/lock.json').read_text(encoding='utf-8'))
 results = []
 
@@ -23,10 +25,19 @@ def check(name, function):
         results.append({'check': name, 'status': 'FAIL', 'detail': str(exc)})
 
 def command(args, cwd=ROOT, timeout=25, env=None):
-    p = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    p = subprocess.Popen(args, cwd=cwd, env=env, text=True, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
+                         start_new_session=os.name != 'nt',
+                         creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0)
+    try:
+        stdout, stderr = p.communicate(timeout=timeout)
+    except (subprocess.TimeoutExpired, KeyboardInterrupt):
+        run_bounded.stop_tree(p)
+        p.communicate(timeout=10)
+        raise
     if p.returncode:
-        raise RuntimeError('exit ' + str(p.returncode) + ': ' + (p.stdout + p.stderr)[-1500:])
-    return (p.stdout + p.stderr).strip().splitlines()[0]
+        raise RuntimeError('exit ' + str(p.returncode) + ': ' + (stdout + stderr)[-1500:])
+    return (stdout + stderr).strip().splitlines()[0]
 
 def fts():
     with sqlite3.connect(':memory:') as db:
