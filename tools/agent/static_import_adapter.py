@@ -94,6 +94,38 @@ def verify_bindings(bindings,selected):
    actual=[source_binding_no_guard(rid,candidate) for candidate in candidates]
   if actual!=[x for x in bindings if x['record_id']==rid]:raise ValueError('static_result_changed')
 
+# Diagnostic labels and exception categories are fixed allowlists: never emit
+# exception messages, tracebacks, paths, URLs, source data or API credentials.
+_DIAG_STAGES=frozenset(('import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'))
+_DIAG_ERRORS=(PermissionError,FileNotFoundError,TimeoutError,UnicodeError,OSError,ValueError,RuntimeError,TypeError,KeyError)
+
+@contextlib.contextmanager
+def diagnostic_stages():
+ """Temporarily wrap importer stage contexts, only in this isolated CLI."""
+ original=mod_index.permission_stage
+ @contextlib.contextmanager
+ def observe(name):
+  try:
+   with original(name):yield
+  except Exception as exc:
+   if name in _DIAG_STAGES and not hasattr(exc,'eog_diagnostic_stage'):
+    try:exc.eog_diagnostic_stage=name
+    except Exception:pass
+   raise
+ mod_index.permission_stage=observe
+ try:yield
+ finally:mod_index.permission_stage=original
+
+def merge_diagnostic(exc):
+ stage=getattr(exc,'eog_diagnostic_stage',None)
+ if not isinstance(stage,str) or stage not in _DIAG_STAGES:stage='unknown'
+ error=next((c.__name__ for c in _DIAG_ERRORS if isinstance(exc,c)),'OtherException')
+ result={'stage':stage,'exception_class':error}
+ for name in ('errno','winerror'):
+  value=getattr(exc,name,None)
+  if type(value) is int and 0<=value<=65535:result[name]=value
+ return result
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('record_ids',nargs='+');p.add_argument('--merge',action='store_true');p.add_argument('--expected-sha256')
  a=p.parse_args()
@@ -103,21 +135,24 @@ def main():
   with adapted(a.record_ids):
    if a.merge:
     phase='merging'
-    result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256)
+    with diagnostic_stages():result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256)
    else:
     payload,manifest=importer.prepare(a.record_ids)
     if len(payload)>128*1024:raise ValueError('preview_too_large')
     result={'mode':'preview','payload_sha256':hashlib.sha256(payload).hexdigest(),'payload_jsonl':payload.decode('ascii'),'manifest':manifest}
   print(json.dumps(result,ensure_ascii=True,sort_keys=True));return 0
- except TimeoutError:
+ except TimeoutError as exc:
   if phase=='preparing':print(json.dumps({'state':'deferred','reason':'resource_busy_before_merge','retryable':True}));return 2
-  print(json.dumps({'state':'deferred','reason':'merge_outcome_unverified','retryable':False}));return 2
+  print(json.dumps({'state':'deferred','reason':'merge_outcome_unverified','retryable':False,'diagnostic':merge_diagnostic(exc)}));return 2
  except ValueError as exc:
   if phase=='merging' and str(exc) in ('Research overlay does not match expected baseline','Research overlay does not match expected baseline inside lock'):
    print(json.dumps({'state':'deferred','reason':'overlay_baseline_changed','retryable':True}));return 2
   reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
-  print(json.dumps({'state':'deferred','reason':reason,'retryable':False}));return 2
- except (OSError,RuntimeError,TypeError,KeyError):
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,**({'diagnostic':merge_diagnostic(exc)} if phase=='merging' else {})}));return 2
+ except (OSError,RuntimeError,TypeError,KeyError) as exc:
   reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
-  print(json.dumps({'state':'deferred','reason':reason,'retryable':False}));return 2
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,**({'diagnostic':merge_diagnostic(exc)} if phase=='merging' else {})}));return 2
+ except Exception as exc:
+  reason='merge_outcome_unverified' if phase=='merging' else 'rights_or_evidence_unavailable'
+  print(json.dumps({'state':'deferred','reason':reason,'retryable':False,**({'diagnostic':merge_diagnostic(exc)} if phase=='merging' else {})}));return 2
 if __name__=='__main__':raise SystemExit(main())

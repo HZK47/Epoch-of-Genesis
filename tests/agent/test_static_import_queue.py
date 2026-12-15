@@ -151,6 +151,13 @@ class Tests(unittest.TestCase):
   self.assertEqual(m.run_once(resolve=lambda r:value(),launch=launch),'reconciliation_required')
   self.assertIsNotNone(m.ledger_read()['pending'])
   self.assertEqual(m.run_once(resolve=lambda r:value(),launch=lambda *a:self.fail('must not retry')),'reconciliation_required')
+ def test_ambiguous_merge_keeps_only_bounded_sanitized_diagnostic(self):
+  def launch(r,b):return 2,{'state':'deferred','reason':'merge_outcome_unverified','retryable':False,'diagnostic':{'stage':'merge_replace','exception_class':'PermissionError','winerror':32,'private':'sensitive'}}
+  self.assertEqual(m.run_once(resolve=lambda r:value(),launch=launch),'reconciliation_required')
+  self.assertIsNotNone(m.ledger_read()['pending']);progress=json.loads(m.PROGRESS.read_text());self.assertEqual(progress['diagnostic'],{'stage':'merge_replace','exception_class':'PermissionError','winerror':32});self.assertNotIn('sensitive',json.dumps(progress))
+  self.assertEqual(m.run_once(resolve=lambda r:self.fail('must not retry'),launch=lambda *a:self.fail('must not retry')),'reconciliation_required')
+  self.assertEqual(json.loads(m.PROGRESS.read_text())['diagnostic'],{'stage':'merge_replace','exception_class':'PermissionError','winerror':32});self.assertIsNotNone(m.ledger_read()['pending'])
+  self.assertIsNone(m.safe_child_diagnostic({'stage':'private','exception_class':'PermissionError'}));self.assertIsNone(m.safe_child_diagnostic({'stage':[],'exception_class':'PermissionError'}))
  def test_candidate_changed_after_merge_requires_reconciliation(self):
   calls=[]
   def resolve(r):

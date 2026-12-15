@@ -20,7 +20,44 @@ class Tests(unittest.TestCase):
   @contextlib.contextmanager
   def ready(ids):yield
   for exc in (TimeoutError('hidden'),ValueError('rights_inputs_changed'),OSError('hidden'),RuntimeError('hidden')):
-   result=self.invoke(ready,exc);self.assertEqual(result,{'state':'deferred','reason':'merge_outcome_unverified','retryable':False})
+   result=self.invoke(ready,exc);self.assertEqual(result['state'],'deferred');self.assertEqual(result['reason'],'merge_outcome_unverified');self.assertFalse(result['retryable']);self.assertEqual(result['diagnostic']['stage'],'unknown');self.assertNotIn('hidden',json.dumps(result))
+ def test_nested_real_stage_labels_and_numeric_errors_are_sanitized(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  before=m.mod_index.permission_stage
+  def merge(*args,**kwargs):
+   with m.mod_index.permission_stage('merge_unspecified'):
+    with m.mod_index.permission_stage('merge_replace'):
+     e=PermissionError('PRIVATE PATH AND KEY');e.winerror=32;raise e
+  result=self.invoke(ready,merge)
+  self.assertIs(m.mod_index.permission_stage,before)
+  self.assertEqual(result['diagnostic'],{'stage':'merge_replace','exception_class':'PermissionError','winerror':32})
+  self.assertEqual(result['reason'],'merge_outcome_unverified');self.assertFalse(result['retryable']);self.assertNotIn('PRIVATE',json.dumps(result))
+ def test_unknown_labels_and_exception_classes_are_not_exposed(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  class PrivateClass(Exception):pass
+  def merge(*args,**kwargs):
+   with m.mod_index.permission_stage('PRIVATE_STAGE'):
+    raise PrivateClass('PRIVATE_MESSAGE')
+  result=self.invoke(ready,merge);self.assertEqual(result['diagnostic'],{'stage':'unknown','exception_class':'OtherException'});self.assertNotIn('PRIVATE',json.dumps(result))
+ def test_existing_immutable_outputs_then_replace_failure_stays_ambiguous(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  writes=[];baseline='a'*64;data=b'synthetic batch';manifest={'batch_sha256':'b'*64,'canonical_research_sha256':baseline,'records':1}
+  def replace_failure(*args):
+   with m.mod_index.permission_stage('merge_replace'):
+    error=PermissionError('sensitive fixture path');error.winerror=32;raise error
+  with mock.patch.object(m.importer,'prepare',return_value=(data,manifest)),mock.patch.object(m.importer.mod_index,'research_write_lock',return_value=contextlib.nullcontext()),mock.patch.object(m.importer,'write_immutable',side_effect=lambda path,payload:writes.append((path.suffix,payload))),mock.patch.object(m.importer.mod_index,'_merge_research_locked',side_effect=replace_failure),mock.patch.object(m.importer,'digest',return_value=baseline),mock.patch.object(Path,'read_bytes',return_value=b'baseline'):
+   # Call the real verified merge path, but every mutating operation is a fixture.
+   real=m.importer.merge_verified
+   result=self.invoke(ready,real)
+  self.assertEqual(len(writes),2);self.assertEqual([x[0] for x in writes],['.jsonl','.json'])
+  self.assertEqual(result['reason'],'merge_outcome_unverified');self.assertFalse(result['retryable']);self.assertEqual(result['diagnostic']['stage'],'merge_replace');self.assertNotIn('sensitive',json.dumps(result))
+ def test_unannotated_error_is_unknown_not_invented(self):
+  @contextlib.contextmanager
+  def ready(ids):yield
+  result=self.invoke(ready,ValueError('PRIVATE_MESSAGE'));self.assertEqual(result['diagnostic'],{'stage':'unknown','exception_class':'ValueError'})
  def test_preparation_rights_failure_never_retry(self):
   @contextlib.contextmanager
   def held(ids):raise ValueError('private');yield

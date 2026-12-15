@@ -174,11 +174,32 @@ def invoke(rid,baseline):
    except subprocess.TimeoutExpired:proc.kill();proc.wait(timeout=10)
   if thread is not None:thread.join(timeout=5)
 
+def safe_child_diagnostic(value):
+ """Accept only fixed categories and bounded numeric codes from child output."""
+ stages={'unknown','import_prepare_initial','research_lock','import_baseline_check','import_prepare_locked','inspection_batch_write','inspection_manifest_write','merge_unspecified','merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write','merge_replace','merge_retry_baseline_read','merge_temp_cleanup'}
+ errors={'PermissionError','FileNotFoundError','TimeoutError','UnicodeError','OSError','ValueError','RuntimeError','TypeError','KeyError','OtherException'}
+ if not isinstance(value,dict):return None
+ stage=value.get('stage');error=value.get('exception_class')
+ if not isinstance(stage,str) or stage not in stages or not isinstance(error,str) or error not in errors:return None
+ result={'stage':stage,'exception_class':error}
+ for name in ('errno','winerror'):
+  code=value.get(name)
+  if type(code) is int and 0<=code<=65535:result[name]=code
+ return result
+
 def run_once(max_records=16,resolve=lookup.lookup,launch=invoke,deadline=None):
  if type(max_records) is not int or not 1<=max_records<=MAX_RECORDS:raise ValueError('invalid_limit')
  state=ledger_read()
  if state['pending'] is not None:
-  atomic(PROGRESS,{'state':'reconciliation_required','record_id':state['pending']['record_id']});return 'reconciliation_required'
+  rid=state['pending']['record_id'];progress={'state':'reconciliation_required','record_id':rid}
+  if PROGRESS.exists():
+   try:
+    previous=parse(read(PROGRESS,65536))
+    if isinstance(previous,dict) and previous.get('state')=='reconciliation_required' and previous.get('record_id')==rid:
+     diagnostic=safe_child_diagnostic(previous.get('diagnostic'))
+     if diagnostic is not None:progress['diagnostic']=diagnostic
+   except (OSError,ValueError,TypeError,KeyError):pass
+  atomic(PROGRESS,progress);return 'reconciliation_required'
  if not prior_child_dead():atomic(PROGRESS,{'state':'prior_child_live_or_unknown'});return 'prior_child_live_or_unknown'
  seen=0;unavailable=0
  ids=candidates()
@@ -247,7 +268,11 @@ def run_once(max_records=16,resolve=lookup.lookup,launch=invoke,deadline=None):
   elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is False and outcome.get('reason')=='rights_or_evidence_unavailable':
    final='deferred'
   else:
-   atomic(PROGRESS,{'state':'reconciliation_required','record_id':rid});return 'reconciliation_required'
+   progress={'state':'reconciliation_required','record_id':rid}
+   if outcome.get('reason')=='merge_outcome_unverified':
+    diagnostic=safe_child_diagnostic(outcome.get('diagnostic'))
+    if diagnostic is not None:progress['diagnostic']=diagnostic
+   atomic(PROGRESS,progress);return 'reconciliation_required'
   if final in ('imported','no_new_import'):
    try:
     if fingerprint(rid,resolve(rid))!=candidate_key:raise ValueError('candidate_changed_after_child')
