@@ -178,10 +178,16 @@ def worker(mode,ids,expected=None):
 SAFE_WORKER_EXCEPTIONS=frozenset(('PermissionError','FileNotFoundError','OSError','ValueError',
                                   'TypeError','KeyError','RuntimeError','TimeoutExpired'))
 
+SAFE_WORKER_STAGES=frozenset(('import_prepare_initial','research_lock','import_baseline_check',
+    'import_prepare_locked','inspection_batch_write','inspection_manifest_write','merge_unspecified',
+    'merge_baseline_read','merge_input_read','merge_overlay_reread','merge_temp_create','merge_temp_write',
+    'merge_replace','merge_retry_baseline_read','merge_temp_cleanup'))
+
 class WorkerFailure(RuntimeError):
-    def __init__(self,reason,category=None):
+    def __init__(self,reason,category=None,stage=None):
         super().__init__(reason)
         self.category=category if isinstance(category,str) and category in SAFE_WORKER_EXCEPTIONS else None
+        self.stage=stage if self.category=='PermissionError' and isinstance(stage,str) and stage in SAFE_WORKER_STAGES else None
 
 def bounded(args,seconds,expect_json=False):
     proc=subprocess.Popen(args,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
@@ -219,7 +225,8 @@ def bounded(args,seconds,expect_json=False):
         code=failure.get('error_code') if isinstance(failure,dict) else None
         safe={'snapshot_audit_not_ready','snapshot_self_check_failed','expected_baseline_interface_missing'}
         category=failure.get('category') if isinstance(failure,dict) and code=='worker_error' else None
-        raise WorkerFailure(code if isinstance(code,str) and code in safe else 'operation_failed',category)
+        stage=failure.get('stage') if isinstance(failure,dict) and code=='worker_error' else None
+        raise WorkerFailure(code if isinstance(code,str) and code in safe else 'operation_failed',category,stage)
     if not expect_json: return None
     try: value=json.loads(out.decode('utf-8'))
     except (ValueError,UnicodeError) as exc: raise RuntimeError('operation_invalid_json') from exc
@@ -227,10 +234,11 @@ def bounded(args,seconds,expect_json=False):
     return value
 
 class OperationError(RuntimeError):
-    def __init__(self,operation,reason,worker_category=None):
+    def __init__(self,operation,reason,worker_category=None,worker_stage=None):
         super().__init__(reason)
         self.operation=operation
         self.worker_category=worker_category if isinstance(worker_category,str) and worker_category in SAFE_WORKER_EXCEPTIONS else None
+        self.worker_stage=worker_stage if self.worker_category=='PermissionError' and isinstance(worker_stage,str) and worker_stage in SAFE_WORKER_STAGES else None
 
 def operation(label,function,*args,**kwargs):
     try: return function(*args,**kwargs)
@@ -240,7 +248,8 @@ def operation(label,function,*args,**kwargs):
                  'operation_timeout_or_interrupted','operation_invalid_json','operation_invalid_result'}
         reason=str(exc) if isinstance(exc,RuntimeError) and str(exc) in allowed else 'operation_failed'
         category=exc.category if isinstance(exc,WorkerFailure) else None
-        raise OperationError(label,reason,category) from None
+        stage=exc.stage if isinstance(exc,WorkerFailure) else None
+        raise OperationError(label,reason,category,stage) from None
 
 def call_worker(mode,ids=(),expected=None):
     request={'mode':mode,'ids':list(ids),'expected':expected}
@@ -377,6 +386,8 @@ def record_error(exc):
     else: old.pop('operation',None)
     if isinstance(exc,OperationError) and exc.worker_category: old['worker_exception_type']=exc.worker_category
     else: old.pop('worker_exception_type',None)
+    if isinstance(exc,OperationError) and exc.worker_stage: old['worker_exception_stage']=exc.worker_stage
+    else: old.pop('worker_exception_stage',None)
     atomic(PROGRESS,old)
 
 
@@ -407,7 +418,9 @@ if __name__=='__main__':
             safe={'snapshot_audit_not_ready','snapshot_self_check_failed','expected_baseline_interface_missing'}
             code=str(exc) if isinstance(exc,RuntimeError) and str(exc) in safe else 'worker_error'
             category=type(exc).__name__ if type(exc).__name__ in SAFE_WORKER_EXCEPTIONS else 'Other'
-            print(json.dumps({'status':'error','category':category,'error_code':code})); raise SystemExit(1)
+            stage=getattr(exc,'eog_stage',None) if category=='PermissionError' else None
+            if not isinstance(stage,str) or stage not in SAFE_WORKER_STAGES: stage=None
+            print(json.dumps({'status':'error','category':category,'stage':stage,'error_code':code})); raise SystemExit(1)
     else:
         if len(sys.argv)!=1: raise SystemExit('Usage: nemotron_import_coordinator.py')
         try: raise SystemExit(main())

@@ -147,7 +147,7 @@ class ResearchOverlayTests(unittest.TestCase):
             source=Path(temp)/'replacement';source.write_bytes(b'updated')
             with mock.patch.object(index.os,'name','nt'),mock.patch.object(index.os,'replace',side_effect=self.sharing_denied()) as replace,mock.patch.object(index.time,'sleep') as sleep:
                 with self.assertRaises(PermissionError):index._replace_research_overlay(source,destination,b'baseline')
-            self.assertEqual(replace.call_count,3);self.assertEqual(sleep.call_count,2);self.assertEqual(destination.read_bytes(),b'baseline')
+            self.assertEqual(replace.call_count,8);self.assertEqual(sleep.call_count,7);self.assertEqual(destination.read_bytes(),b'baseline')
 
     def test_changed_baseline_aborts_before_retry(self):
         with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:
@@ -157,6 +157,14 @@ class ResearchOverlayTests(unittest.TestCase):
             with mock.patch.object(index.os,'name','nt'),mock.patch.object(index.os,'replace',side_effect=replace) as call,mock.patch.object(index.time,'sleep'):
                 with self.assertRaisesRegex(ValueError,'changed during merge'):index._replace_research_overlay(source,destination,b'baseline')
             self.assertEqual(call.call_count,1);self.assertEqual(destination.read_bytes(),b'external-change')
+
+    def test_exhausted_sharing_error_identifies_replace_stage(self):
+        with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:
+            destination=Path(temp)/'overlay';destination.write_bytes(b'baseline')
+            source=Path(temp)/'replacement';source.write_bytes(b'updated')
+            with mock.patch.object(index.os,'name','nt'),mock.patch.object(index.os,'replace',side_effect=self.sharing_denied()),mock.patch.object(index.time,'sleep'):
+                with self.assertRaises(PermissionError) as caught:index._replace_research_overlay(source,destination,b'baseline')
+            self.assertEqual(caught.exception.eog_stage,'merge_replace')
 
     def test_non_windows_and_other_errors_are_not_retried(self):
         with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:

@@ -274,21 +274,31 @@ def merge_research(input_file, expected_sha256=None):
     with research_write_lock(destination):
         return _merge_research_locked(input_file,expected_sha256)
 
+@contextlib.contextmanager
+def permission_stage(name):
+    """Annotate PermissionError with a fixed operation label, never a path or message."""
+    try: yield
+    except PermissionError as exc:
+        if not hasattr(exc,'eog_stage'): exc.eog_stage=name
+        raise
+
 def _replace_research_overlay(temp, destination, baseline):
     """Retry transient Windows sharing denials while retaining the caller's lock.
 
     Cooperating writers are serialized by the caller. External writers remain
     outside that lock; the baseline check is not an OS compare-and-swap.
     """
-    for attempt in range(3):
+    retry_delays=(0.1,0.2,0.4,0.8,1.0,1.0,1.0)
+    for attempt in range(len(retry_delays)+1):
         try:
-            os.replace(temp,destination)
+            with permission_stage('merge_replace'): os.replace(temp,destination)
             return
         except PermissionError as exc:
-            if os.name!='nt' or getattr(exc,'winerror',None) not in (5,32) or attempt==2:
+            if os.name!='nt' or getattr(exc,'winerror',None) not in (5,32) or attempt==len(retry_delays):
                 raise
-            time.sleep(0.1*(attempt+1))
-            current=destination.read_bytes() if destination.exists() else b''
+            time.sleep(retry_delays[attempt])
+            with permission_stage('merge_retry_baseline_read'):
+                current=destination.read_bytes() if destination.exists() else b''
             if current!=baseline:
                 raise ValueError('Research overlay changed during merge') from None
 
@@ -297,14 +307,16 @@ def _merge_research_locked(input_file,expected_sha256):
     if not input_file.is_relative_to(ROOT) or not input_file.is_file():
         raise ValueError('Research batch must be an existing project-local file')
     destination = OUT / RESEARCH_FILE
-    baseline=destination.read_bytes() if destination.exists() else b''
+    with permission_stage('merge_baseline_read'):
+        baseline=destination.read_bytes() if destination.exists() else b''
     if expected_sha256 is not None and hashlib.sha256(baseline).hexdigest()!=expected_sha256:
         raise ValueError('Research overlay SHA-256 does not match the expected baseline')
-    subjects = research_subjects()
-    if input_file == destination.resolve():
-        raise ValueError('Research batch must differ from the destination overlay')
-    existing = read_research(destination, subjects)
-    batch = read_research(input_file, subjects, partial=True)
+    with permission_stage('merge_input_read'):
+        subjects = research_subjects()
+        if input_file == destination.resolve():
+            raise ValueError('Research batch must differ from the destination overlay')
+        existing = read_research(destination, subjects)
+        batch = read_research(input_file, subjects, partial=True)
     for key, incoming in batch.items():
         batch_ids = [_required_text(attempt, 'attempt_id') for attempt in incoming['attempts'] if isinstance(attempt, dict)]
         if len(batch_ids) != len(incoming['attempts']) or len(set(batch_ids)) != len(batch_ids):
@@ -333,21 +345,25 @@ def _merge_research_locked(input_file,expected_sha256):
         existing[key] = merged
     OUT.mkdir(parents=True, exist_ok=True)
     contents = ''.join(dump_json(existing[key]) + '\n' for key in sorted(existing)).encode('utf-8')
-    current = destination.read_bytes() if destination.exists() else b''
+    with permission_stage('merge_overlay_reread'):
+        current = destination.read_bytes() if destination.exists() else b''
     if current!=baseline:
         raise ValueError('Research overlay changed during merge')
     changed = contents != current.replace(b'\r\n', b'\n')
     if changed:
-        fd, tmp = tempfile.mkstemp(prefix='.research-', suffix='.tmp', dir=OUT)
+        with permission_stage('merge_temp_create'):
+            fd, tmp = tempfile.mkstemp(prefix='.research-', suffix='.tmp', dir=OUT)
         try:
-            with os.fdopen(fd, 'wb') as handle:
-                handle.write(contents)
-                handle.flush()
-                os.fsync(handle.fileno())
+            with permission_stage('merge_temp_write'):
+                with os.fdopen(fd, 'wb') as handle:
+                    handle.write(contents)
+                    handle.flush()
+                    os.fsync(handle.fileno())
             _replace_research_overlay(tmp, destination, baseline)
         finally:
-            if os.path.exists(tmp):
-                os.unlink(tmp)
+            with permission_stage('merge_temp_cleanup'):
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
     print(dump_json({'status': 'PASS', 'changed': changed, 'records': len(existing),
                      'note': 'Run build --check; after reviewing changes run build --force to update derived index.'}))
     return 0

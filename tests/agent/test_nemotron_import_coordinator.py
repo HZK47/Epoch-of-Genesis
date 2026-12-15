@@ -89,6 +89,16 @@ class CoordinatorTests(unittest.TestCase):
     text=c.PROGRESS.read_text(encoding='utf-8');saved=json.loads(text)
     self.assertEqual(saved['operation'],'import_merge');self.assertEqual(saved['reason'],'operation_failed')
     self.assertNotIn('SECRET_SENTINEL',text)
+ def test_worker_permission_stage_is_allowlisted_without_leaking_values(self):
+  for stage,expected in (('merge_replace','merge_replace'),('SECRET_SENTINEL',None),(['SECRET_SENTINEL'],None)):
+   with self.subTest(stage=stage):
+    response=json.dumps({'status':'error','error_code':'worker_error','category':'PermissionError','stage':stage})
+    code='import sys; print('+repr(response)+'); sys.exit(1)'
+    try:c.operation('import_merge',c.bounded,[sys.executable,'-c',code],10,True)
+    except c.OperationError as exc:c.record_error(exc)
+    else:self.fail('expected worker failure')
+    text=c.PROGRESS.read_text(encoding='utf-8');saved=json.loads(text)
+    self.assertEqual(saved.get('worker_exception_stage'),expected);self.assertNotIn('SECRET_SENTINEL',text)
  def test_unknown_worker_exception_type_is_not_persisted(self):
   code='import json,sys; print(json.dumps({"status":"error","error_code":"worker_error","category":"SECRET_SENTINEL"})); sys.exit(1)'
   try:c.operation('import_merge',c.bounded,[sys.executable,'-c',code],10,True)

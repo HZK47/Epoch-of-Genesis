@@ -457,15 +457,18 @@ def merge_verified(ids, expected_sha256=None):
     """
     if expected_sha256 is not None and (not isinstance(expected_sha256,str) or not SHA.fullmatch(expected_sha256)):
         raise ValueError('Expected research SHA-256 must be 64 lowercase hexadecimal characters')
-    payload,manifest=prepare(ids)
+    with mod_index.permission_stage('import_prepare_initial'):
+        payload,manifest=prepare(ids)
     if expected_sha256 is not None and manifest['canonical_research_sha256']!=expected_sha256:
         raise ValueError('Research overlay does not match expected baseline')
     if not payload:
         return {'status':'empty','skipped':manifest['skipped']}
-    with mod_index.research_write_lock(RESEARCH):
-        if expected_sha256 is not None and digest(RESEARCH.read_bytes())!=expected_sha256:
-            raise ValueError('Research overlay does not match expected baseline inside lock')
-        current_payload,current_manifest=prepare(ids)
+    with mod_index.permission_stage('research_lock'), mod_index.research_write_lock(RESEARCH):
+        with mod_index.permission_stage('import_baseline_check'):
+            if expected_sha256 is not None and digest(RESEARCH.read_bytes())!=expected_sha256:
+                raise ValueError('Research overlay does not match expected baseline inside lock')
+        with mod_index.permission_stage('import_prepare_locked'):
+            current_payload,current_manifest=prepare(ids)
         if current_payload!=payload or current_manifest!=manifest:
             raise ValueError('Candidate inputs changed before verified merge')
         if INSPECTIONS.is_symlink() or not INSPECTIONS.resolve().is_relative_to(ROOT.resolve()):
@@ -473,13 +476,14 @@ def merge_verified(ids, expected_sha256=None):
         stem='verified-static-'+manifest['batch_sha256']
         manifest_bytes=(json.dumps(manifest,sort_keys=True,ensure_ascii=True,indent=2)+'\n').encode('ascii')
         batch=INSPECTIONS/(stem+'.jsonl'); sidecar=INSPECTIONS/(stem+'--provenance-'+digest(manifest_bytes)+'.json')
-        write_immutable(batch,payload)
-        write_immutable(sidecar,manifest_bytes)
+        with mod_index.permission_stage('inspection_batch_write'): write_immutable(batch,payload)
+        with mod_index.permission_stage('inspection_manifest_write'): write_immutable(sidecar,manifest_bytes)
         # We already hold the exact lock used by the public merge wrapper; call
         # its inner implementation to avoid recursively acquiring the lock.
         output=io.StringIO()
         with contextlib.redirect_stdout(output):
-            code=mod_index._merge_research_locked(batch,manifest['canonical_research_sha256'])
+            with mod_index.permission_stage('merge_unspecified'):
+                code=mod_index._merge_research_locked(batch,manifest['canonical_research_sha256'])
         if code: raise RuntimeError('Verified merge failed')
         report=json.loads(output.getvalue())
         return {'status':'verified_merge','changed':report.get('changed'),'records':manifest['records'],
