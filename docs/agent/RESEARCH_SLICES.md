@@ -30,3 +30,5 @@ $journalHash=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $state 'jou
 $stopHash=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $state 'stop.requested')).Hash.ToLowerInvariant()
 & $p -I -B .\tools\agent\run_bounded.py --seconds 60 -- $p -I -B .\tools\agent\research_slice_coordinator.py --extend-drain --expected-journal-sha256 $journalHash --expected-stop-sha256 $stopHash
 ~~~
+
+A terminal candidate checkpoint is accepted only when the source checkpoint is also terminal and the candidate file has a later modification time; the coordinator checks that the queue and both checkpoints remain unchanged across the read. A stale candidate must be scanned again. Modification times remain filesystem evidence, not a cryptographic ordering proof against clock changes or deliberate timestamp manipulation.

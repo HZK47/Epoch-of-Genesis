@@ -128,6 +128,7 @@ class Tests(unittest.TestCase):
   (self.source/'progress.json').write_text('{"status":"queue_exhausted"}')
   (self.candidate/'binding.json').write_text(json.dumps({'schema':'eog-capture-binding/v1','queue_sha256':s['source_sha256'],'queue_mtime_ns':self.sourceq.stat().st_mtime_ns}))
   (self.candidate/'progress.json').write_text('{"status":"capture_exited_final_scan_complete"}')
+  stamp=(self.source/'progress.json').stat().st_mtime_ns+1000000000;os.utime(self.candidate/'progress.json',ns=(stamp,stamp))
   self.assertEqual(m.step(s,1000),'research_complete');self.assertEqual(self.launches,[]);self.assertTrue(s['research_done'])
  def test_windows_sharing_retry_aborts_if_checkpoint_changes(self):
   p=self.state/'retry.json';p.write_text('old');err=PermissionError('synthetic');err.winerror=5;calls=[]
@@ -189,6 +190,7 @@ class Tests(unittest.TestCase):
   (self.source/'progress.json').write_text('{"status":"queue_exhausted"}')
   (self.candidate/'binding.json').write_text(json.dumps({'schema':'eog-capture-binding/v1','queue_sha256':s['source_sha256'],'queue_mtime_ns':self.sourceq.stat().st_mtime_ns}))
   (self.candidate/'progress.json').write_text('{"status":"capture_exited_final_scan_complete"}')
+  stamp=(self.source/'progress.json').stat().st_mtime_ns+1000000000;os.utime(self.candidate/'progress.json',ns=(stamp,stamp))
   self.assertEqual(m.step(s,1607),'done');self.assertTrue(s['research_done'])
  def make_static_done_research(self):
   s=self.state0();m.step(s,1000);m.step(s,1000);m.step(s,1600);self.stopped_checkpoints();m.step(s,1601);m.step(s,1602);m.step(s,1603)

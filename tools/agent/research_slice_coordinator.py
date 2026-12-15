@@ -276,10 +276,24 @@ def candidate_binding_current(state):
  if value!={'schema':'eog-capture-binding/v1','queue_sha256':state['source_sha256'],'queue_mtime_ns':SOURCE_QUEUE.stat().st_mtime_ns}:raise ValueError('candidate_binding_changed')
  return True
 
+def candidate_terminal_after_source(state,status):
+ """Accept only a stable terminal candidate checkpoint newer than the source."""
+ source=SOURCE/'progress.json';candidate=CANDIDATE/'progress.json'
+ try:
+  before_queue=SOURCE_QUEUE.stat();before_source=source.stat();before_candidate=candidate.stat()
+  source_data=strict_json(read(source,65536));candidate_data=strict_json(read(candidate,65536))
+  after_queue=SOURCE_QUEUE.stat();after_source=source.stat();after_candidate=candidate.stat()
+ except FileNotFoundError:return False
+ stamp=lambda st:(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)
+ if any(stamp(x)!=stamp(y) for x,y in ((before_queue,after_queue),(before_source,after_source),(before_candidate,after_candidate))):return False
+ if not isinstance(source_data,dict) or not isinstance(candidate_data,dict):raise ValueError('candidate_or_source_progress_invalid')
+ if source_data.get('status')!='queue_exhausted' or candidate_data.get('status')!=status:return False
+ if before_source.st_mtime_ns<before_queue.st_mtime_ns or before_candidate.st_mtime_ns<=before_source.st_mtime_ns:return False
+ return candidate_binding_current(state)
+
 def candidate_complete(state):
- progress=CANDIDATE/'progress.json'
- if not progress.exists() or progress.stat().st_mtime_ns<SOURCE_QUEUE.stat().st_mtime_ns or not candidate_binding_current(state):return False
- return strict_json(read(progress,65536)).get('status')=='capture_exited_final_scan_complete'
+ return candidate_terminal_after_source(state,'capture_exited_final_scan_complete')
+
 def static_position(state):
  queue=strict_json(read(STATIC_QUEUE,16*1024*1024))
  if not isinstance(queue,dict) or queue.get('schema')!='eog-static-evidence-queue/v1' or not isinstance(queue.get('items'),list):raise ValueError('static_queue_invalid')
