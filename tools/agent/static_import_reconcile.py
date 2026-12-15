@@ -97,13 +97,32 @@ def no_related_processes():
  if not result.stdout.strip().isdigit():raise ValueError('process_inventory_unavailable')
  return int(result.stdout.strip())==0
 
+def pid_reused_by_cim(pid,created):
+ """Supplement an inaccessible handle only with an unambiguously newer PID.
+
+ Windows CIM is a separate OS source. Never infer absence from a failed query,
+ missing output, a same/older timestamp or a malformed result. The one-minute
+ margin exceeds timestamp precision differences between CIM and GetProcessTimes.
+ """
+ if os.name!='nt' or type(pid) is not int or pid<=0 or type(created) is not int or created<=0:return False
+ script=("$ErrorActionPreference='Stop';$p=Get-CimInstance Win32_Process -Filter 'ProcessId="+str(pid)+"';"
+         "if($null -ne $p -and $p.ProcessId -eq "+str(pid)+" -and $null -ne $p.CreationDate){"
+         "[Console]::Out.Write(([long]$p.CreationDate.ToUniversalTime().ToFileTimeUtc()).ToString())}")
+ try:r=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',script],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=20,check=True,text=True)
+ except (OSError,subprocess.SubprocessError):return False
+ value=r.stdout.strip()
+ return bool(re.fullmatch(r'[0-9]{15,20}',value)) and int(value)>created+600000000
+
+def recorded_process_dead(pid,created):
+ return scheduler.original_process_dead(pid,created) or pid_reused_by_cim(pid,created)
+
 def process_checks(args,supervisor_state,lease):
  p=supervisor_state.get('pending')
  if not isinstance(p,dict):raise ValueError('supervisor_claim_missing')
  identities=((args.supervisor_pid,args.supervisor_created),(p.get('pid'),p.get('created')),(lease.get('pid'),lease.get('process_created')))
  if any(type(pid) is not int or pid<=0 or type(created) is not int or created<=0 for pid,created in identities):raise ValueError('identity_invalid')
  if len({pid for pid,_ in identities})!=3:raise ValueError('identity_not_distinct')
- if any(not scheduler.original_process_dead(pid,created) for pid,created in identities):raise ValueError('process_live_or_unknown')
+ if any(not recorded_process_dead(pid,created) for pid,created in identities):raise ValueError('process_live_or_unknown')
  if not no_related_processes():raise ValueError('related_process_live_or_unknown')
  return identities
 
