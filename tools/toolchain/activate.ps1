@@ -1,7 +1,7 @@
-param([string]$PythonTag)
+param([string]$PythonTag,[switch]$SetupBootstrap)
 if ($PSBoundParameters.ContainsKey('PythonTag')) {
     & {
-        param([string]$RequestedTag)
+        param([string]$RequestedTag,[bool]$AllowMissingWrapper)
         $environmentNames=@('JAVA_HOME','GRADLE_USER_HOME','GOPATH','GOMODCACHE','GOCACHE','CONTEXT_MODE_DATA_DIR','GOBIN','GOTOOLCHAIN','GOENV','TEMP','TMP','PATH','VIRTUAL_ENV','PYTHONHOME','PYTHONPATH','PYTHONPYCACHEPREFIX','PYTHONUSERBASE')
         $previousEnvironment=@{}
         foreach ($environmentName in $environmentNames) { $previousEnvironment[$environmentName]=[Environment]::GetEnvironmentVariable($environmentName,'Process') }
@@ -36,16 +36,18 @@ if ($PSBoundParameters.ContainsKey('PythonTag')) {
                 $config[$key]=$value
             }
             if ($config['home'] -ine $runtime -or $config['executable'] -ine $base -or $config['version'] -cne '3.13.17' -or $config['include-system-site-packages'] -ine 'false') { throw 'python_selection_config_mismatch' }
-            . $PSCommandPath
+            if ($AllowMissingWrapper) { . $PSCommandPath -SetupBootstrap } else { . $PSCommandPath }
             . (Join-Path $PSScriptRoot 'activate-python-local.ps1') -Tag $RequestedTag
         } catch {
             foreach ($environmentName in $environmentNames) { [Environment]::SetEnvironmentVariable($environmentName,$previousEnvironment[$environmentName],'Process') }
             throw
         }
-    } $PythonTag
+    } $PythonTag ([bool]$SetupBootstrap)
     return
 }
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$PackwizWrapper = Join-Path $Root '.tools\wrappers\packwiz.exe'
+if (-not $SetupBootstrap -and -not (Test-Path -LiteralPath $PackwizWrapper -PathType Leaf)) { throw 'Packwiz wrapper missing; run tools/toolchain/repair_packwiz_wrapper.py with project Python.' }
 $Java = (Get-Command javac -ErrorAction Stop).Source
 $env:JAVA_HOME = Split-Path -Parent (Split-Path -Parent $Java)
 $env:GRADLE_USER_HOME = Join-Path $Root '.tools\gradle'
@@ -59,4 +61,4 @@ $env:GOENV = 'off'
 $env:TEMP = Join-Path $Root '.tmp'
 $env:TMP = $env:TEMP
 New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
-$env:PATH = "$(Join-Path $Root '.tools\venv\Scripts');$env:GOBIN;$(Join-Path $Root 'tools\toolchain');$env:JAVA_HOME\bin;$env:PATH"
+$env:PATH = "$(Join-Path $Root '.tools\venv\Scripts');$(Join-Path $Root '.tools\wrappers');$env:GOBIN;$(Join-Path $Root 'tools\toolchain');$env:JAVA_HOME\bin;$env:PATH"

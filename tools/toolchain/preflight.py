@@ -97,6 +97,7 @@ def main():
     check('Go', lambda: version_check([str(ROOT/'.tools/go/bin/go.exe'), 'version'], LOCK['go']['version'], env=go_environment()))
     check('Go telemetry containment', go_telemetry_path)
     check('Packwiz', lambda: command([str(ROOT/'.tools/bin/packwiz.exe'), '--help']))
+    check('Packwiz project wrapper', lambda: command([str(ROOT/'.tools/wrappers/packwiz.exe'), '--help']))
     installer = LOCK['packwiz_installer_bootstrap']
     check('Packwiz installer bootstrap archive', lambda: file_hash(ROOT/'.tools/bin'/installer['filename'],installer['sha256']))
     installer_core = LOCK['packwiz_installer']

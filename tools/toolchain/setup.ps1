@@ -8,7 +8,7 @@ $ownedActivation=$false
 try {
     $setupArguments=@((Join-Path $PSScriptRoot 'setup.py'))
     if ($PSBoundParameters.ContainsKey('PythonTag')) {
-        . (Join-Path $PSScriptRoot 'activate.ps1') -PythonTag $PythonTag
+        . (Join-Path $PSScriptRoot 'activate.ps1') -PythonTag $PythonTag -SetupBootstrap
         $ownedActivation=$true
         $python=Join-Path $env:VIRTUAL_ENV 'Scripts\python.exe'
         $setupArguments+=@('--python-tag',$PythonTag)

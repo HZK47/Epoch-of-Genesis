@@ -173,6 +173,23 @@ def ensure_python(selected, env):
     print('SNBT parser ready:', vpython)
     return vpython
 
+def build_packwiz_wrapper(go_env):
+    """Build the local, shell-free launcher from project source using local Go."""
+    source = ROOT / 'tools/toolchain/packwiz-wrapper.go'
+    directory = TOOLS / 'wrappers'
+    output = directory / 'packwiz.exe'
+    temporary = directory / ('packwiz-' + uuid.uuid4().hex + '.tmp.exe')
+    for path in (GO, source, directory, output, temporary): require_safe_project_path(path)
+    directory.mkdir(parents=True, exist_ok=True)
+    local_env = go_env.copy()
+    local_env.update({'GOPROXY': 'off', 'GOSUMDB': 'off', 'GOWORK': 'off', 'GO111MODULE': 'off'})
+    try:
+        run_build([str(GO), 'build', '-o', str(temporary), str(source)], local_env, timeout=120)
+        require_safe_project_path(output); require_safe_project_path(temporary)
+        os.replace(temporary, output)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return output
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--python-tag')
@@ -201,6 +218,7 @@ def main():
     if go['version'] not in version:
         raise RuntimeError('Unexpected Go version: ' + version)
     print(version, flush=True)
+    build_packwiz_wrapper(go_env)
     expected = LOCK['packwiz']['commit']
     usable = False
     if PACKWIZ.exists():
