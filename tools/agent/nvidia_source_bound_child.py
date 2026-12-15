@@ -18,7 +18,7 @@ import nemotron_import_coordinator as coordinator
 SCHEMA='eog-nvidia-source-candidate/v1'
 PROMPT_VERSION='eog-provider-literal-review/v1'
 PLAN_SCOPE='Provisional source candidates; every request revalidates current rights and exact source bytes.'
-BRIDGE_SHA256='0b96fa0af7d9da03bca19d2cace7c8029cc438488111ea2accf8bb147f1477be'
+BRIDGE_SHA256='6519714ed83c13c49b6427ac57c434262824ae731b977cf2982eff728a6025f5'
 MAX_SOURCE=16*1024
 MAX_RESULT=1024*1024
 MAX_ATTEMPTS=3

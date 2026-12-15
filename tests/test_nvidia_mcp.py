@@ -10,15 +10,24 @@ import threading
 import unittest
 from unittest import mock
 
-SERVER = Path(__file__).resolve().parents[1] / 'tools' / 'agent' / 'nvidia_mcp.py'
+SERVER = Path(os.environ.get('EOG_TEST_BRIDGE_DIR', str(Path(__file__).resolve().parents[1] / 'tools' / 'agent'))) / 'nvidia_mcp.py'
+sys.path.insert(0, str(SERVER.parent))
 spec = importlib.util.spec_from_file_location('nvidia_mcp', SERVER)
 bridge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bridge)
 sys.path.insert(0, str(SERVER.parent))
 import opencode_agent
+REAL_METERED_OPEN = bridge.metered_open
 
 
 class BridgeTest(unittest.TestCase):
+    def setUp(self):
+        self.network = mock.patch.object(bridge, 'metered_open', side_effect=AssertionError('Unmocked external request blocked'))
+        self.network.start()
+        self.addCleanup(self.network.stop)
+        self.lease = mock.patch.object(bridge, 'agent_lease', side_effect=lambda: __import__('contextlib').nullcontext(mock.MagicMock()))
+        self.lease.start()
+        self.addCleanup(self.lease.stop)
     def test_stdio_handshake_and_discovery(self):
         requests = [
             {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18'}},
@@ -36,12 +45,11 @@ class BridgeTest(unittest.TestCase):
     def test_empty_key_returns_sanitized_error(self):
         with tempfile.TemporaryDirectory(dir=bridge.ROOT / '.tmp') as directory:
             with mock.patch.object(bridge, 'KEY_FILE', Path(directory) / 'empty.env'):
-                result = bridge.dispatch({'method': 'tools/call', 'params': {'name': 'delegate_nvidia', 'arguments': {'tasks': [{'id': 'one', 'prompt': 'test'}]}}})
-        self.assertTrue(result['isError'])
-        self.assertIn('NVIDIA_API_KEY', result['content'][0]['text'])
+                with self.assertRaisesRegex(ValueError, 'NVIDIA_API_KEY'):
+                    bridge.settings()
 
     def test_invalid_or_duplicate_tasks_rejected_before_network(self):
-        for tasks in ([], [{'id': 'x', 'prompt': 'a'}] * 9, [{'id': 'x', 'prompt': 'a'}, {'id': 'x', 'prompt': 'b'}], [{'id': 'x', 'prompt': 'a', 'max_tokens': True}]):
+        for tasks in ([], [{'id': str(i), 'prompt': 'a'} for i in range(17)], [{'id': 'x', 'prompt': 'a'}, {'id': 'x', 'prompt': 'b'}], [{'id': 'x', 'prompt': 'a', 'max_tokens': True}]):
             with self.subTest(tasks=tasks), self.assertRaises(ValueError):
                 bridge.delegate({'tasks': tasks})
 
@@ -49,7 +57,7 @@ class BridgeTest(unittest.TestCase):
         def fake_query(task, keys):
             self.assertEqual(keys, ['secret'])
             return {'id': task['id'], 'ok': True}
-        with mock.patch.object(bridge, 'settings', return_value=['secret']), mock.patch.object(bridge, 'query', side_effect=fake_query):
+        with mock.patch.object(bridge, 'bounded_role', side_effect=lambda payload, seconds: {'id': payload['task']['id'], 'ok': True}):
             result = bridge.delegate({'tasks': [{'id': 'a', 'prompt': 'first'}, {'id': 'b', 'prompt': 'second'}]})
         self.assertEqual([r['id'] for r in result], ['a', 'b'])
 
@@ -59,7 +67,7 @@ class BridgeTest(unittest.TestCase):
             def __exit__(self, *args): pass
         opener = mock.Mock()
         opener.open.return_value = Response()
-        with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge.urllib.request, 'build_opener', return_value=opener):
+        with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
             result = bridge.query({'id': '1', 'prompt': 'hello'}, ['example-secret'])
         request = opener.open.call_args.args[0]
         self.assertEqual(request.full_url, bridge.URL)
@@ -81,7 +89,7 @@ class BridgeTest(unittest.TestCase):
         opener = mock.Mock()
         failure = bridge.urllib.error.HTTPError(bridge.URL, 401, 'unauthorized', {}, None)
         opener.open.side_effect = [failure, Response(), failure, Response()]
-        with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge.urllib.request, 'build_opener', return_value=opener):
+        with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
             for _ in range(2):
                 self.assertTrue(bridge.query({'id': 'x', 'prompt': 'p'}, ['first', 'second'])['ok'])
         headers = [call.args[0].get_header('Authorization') for call in opener.open.call_args_list]
@@ -90,7 +98,7 @@ class BridgeTest(unittest.TestCase):
     def test_all_keys_fail_with_single_defined_outcome(self):
         opener = mock.Mock()
         opener.open.side_effect = lambda *a, **k: (_ for _ in ()).throw(bridge.urllib.error.HTTPError(bridge.URL, 403, 'forbidden', {}, None))
-        with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge.urllib.request, 'build_opener', return_value=opener):
+        with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
             result = bridge.query({'id': 'x', 'prompt': 'p'}, ['secret-one', 'secret-two'])
         self.assertEqual(result['error_code'], 'NVIDIA_ALL_KEYS_FAILED')
         self.assertEqual(result['attempted_keys'], 2)
@@ -135,7 +143,7 @@ class BridgeTest(unittest.TestCase):
             def __exit__(self, *args): pass
         opener = mock.Mock()
         opener.open.side_effect = lambda *args, **kwargs: Response()
-        with mock.patch.object(bridge, 'settings', return_value=['test-secret']), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(opencode_agent.urllib.request, 'build_opener', return_value=opener):
+        with mock.patch.object(bridge, 'settings', return_value=['test-secret']), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
             result = opencode_agent.run(bridge, 'Answer with the mocked text.', ['LICENSE'])
         self.assertTrue(result['ok'], result)
         self.assertIn('MOCK_NVIDIA_OK', result['content'])
@@ -170,7 +178,7 @@ class BridgeTest(unittest.TestCase):
             return Response({'role':'assistant','content':'Finished'}, 'stop')
         opener = mock.Mock()
         opener.open.side_effect = respond
-        with mock.patch.object(bridge, 'settings', return_value=['test-secret']), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(opencode_agent.urllib.request, 'build_opener', return_value=opener), mock.patch.object(opencode_agent, 'MAX_RUN_SECONDS', 45):
+        with mock.patch.object(bridge, 'settings', return_value=['test-secret']), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)), mock.patch.object(opencode_agent, 'MAX_RUN_SECONDS', 45):
             result = opencode_agent.run(bridge, 'Read the staged license.', ['LICENSE'])
         self.assertTrue(injected[0], 'The mock model did not request a read.')
         self.assertTrue(result['ok'], result)
@@ -206,7 +214,7 @@ class BridgeTest(unittest.TestCase):
                 return Response({'role':'assistant','content':'Finished'}, 'stop')
             opener = mock.Mock()
             opener.open.side_effect = respond
-            with mock.patch.object(bridge, 'settings', return_value=['test-secret']), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(opencode_agent.urllib.request, 'build_opener', return_value=opener), mock.patch.object(opencode_agent, 'MAX_RUN_SECONDS', 20):
+            with mock.patch.object(bridge, 'settings', return_value=['test-secret']), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)), mock.patch.object(opencode_agent, 'MAX_RUN_SECONDS', 20):
                 result = opencode_agent.run(bridge, 'Read the requested file and report.', ['LICENSE'])
             self.assertTrue(injected[0], 'The mock model must request a read tool; result=%r, calls=%d' % (result, len(calls)))
             self.assertTrue(result['ok'], result)
@@ -219,7 +227,7 @@ class BridgeTest(unittest.TestCase):
             def __enter__(self): return io.BytesIO(b'123456')
             def __exit__(self, *args): pass
         opener = mock.Mock(); opener.open.return_value = Response()
-        with mock.patch.object(bridge, 'MAX_RESPONSE_BYTES', 4), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge.urllib.request, 'build_opener', return_value=opener):
+        with mock.patch.object(bridge, 'MAX_RESPONSE_BYTES', 4), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
             result = bridge.query({'id':'one','prompt':'x'}, ['dummy-test-key'])
         self.assertEqual(result['error_code'], 'NVIDIA_ALL_KEYS_FAILED')
         self.assertNotIn('dummy-test-key', json.dumps(result))
@@ -237,11 +245,11 @@ class BridgeTest(unittest.TestCase):
         for chunks, expected in [([b'data: partial\n\n'], True), ([b'data: [DO', b'NE]\n\n'], False)]:
             with self.subTest(expected=expected):
                 opener = mock.Mock(); opener.open.return_value = Response(chunks)
-                server = http.server.ThreadingHTTPServer(('127.0.0.1',0), opencode_agent.make_handler(bridge, ['dummy-test-key'], 'proxy-test-token'))
+                server = http.server.ThreadingHTTPServer(('127.0.0.1',0), opencode_agent.make_handler(bridge, ['dummy-test-key'], 'proxy-test-token', mock.MagicMock()))
                 thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
                 try:
                     payload = json.dumps({'model':bridge.MODEL,'messages':[]})
-                    with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(opencode_agent.urllib.request, 'build_opener', return_value=opener):
+                    with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
                         conn = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=10)
                         conn.request('POST','/v1/chat/completions',body=payload,headers={'Authorization':'Bearer proxy-test-token','Content-Type':'application/json'})
                         response = conn.getresponse(); response.read(); conn.close()
@@ -285,11 +293,11 @@ class BridgeTest(unittest.TestCase):
         for raw, declared, expected in cases:
             with self.subTest(raw=raw, declared=declared):
                 opener = mock.Mock(); opener.open.return_value = Response(raw, declared)
-                server = http.server.ThreadingHTTPServer(('127.0.0.1',0), opencode_agent.make_handler(bridge, ['dummy-test-key'], 'proxy-test-token'))
+                server = http.server.ThreadingHTTPServer(('127.0.0.1',0), opencode_agent.make_handler(bridge, ['dummy-test-key'], 'proxy-test-token', mock.MagicMock()))
                 thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
                 try:
                     payload = json.dumps({'model':bridge.MODEL,'messages':[]})
-                    with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(opencode_agent.urllib.request, 'build_opener', return_value=opener):
+                    with mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'), mock.patch.object(bridge, 'metered_open', side_effect=lambda request, key, *args, **kwargs: opener.open(request)):
                         conn = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=10)
                         conn.request('POST','/v1/chat/completions',body=payload,headers={'Authorization':'Bearer proxy-test-token','Content-Type':'application/json'})
                         response = conn.getresponse(); data = response.read(); conn.close()
@@ -317,86 +325,61 @@ class BridgeTest(unittest.TestCase):
             if proc.poll() is None: proc.kill(); proc.wait(timeout=5)
 
     def test_direct_bridge_refuses_redirect_without_forwarding_authorization(self):
-        import http.server
-        seen = []
-        class Handler(http.server.BaseHTTPRequestHandler):
-            def log_message(self, *_): pass
-            def do_POST(self):
-                seen.append(('start', self.headers.get('Authorization')))
-                self.send_response(302); self.send_header('Location', '/target'); self.end_headers()
-            def do_GET(self):
-                seen.append(('target', self.headers.get('Authorization')))
-                self.send_response(200); self.end_headers()
-        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
-        thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
-        try:
-            url = 'http://127.0.0.1:%d/start' % server.server_port
-            with mock.patch.object(bridge, 'URL', url), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'):
-                result = bridge.query({'id':'test','prompt':'hello'}, ['dummy-test-key'])
-            self.assertEqual(result['error_code'], 'NVIDIA_ALL_KEYS_FAILED')
-            self.assertEqual([x[0] for x in seen], ['start'])
-        finally:
-            server.shutdown(); server.server_close(); thread.join(timeout=5)
+        import email.message
+        import urllib.response
+        seen=[]
+        def fake_transport(connection, request, **kwargs):
+            seen.append((request.full_url,request.get_header('Authorization')))
+            headers=email.message.Message();headers['Location']='https://attacker.invalid/target'
+            response=urllib.response.addinfourl(io.BytesIO(b''),headers,request.full_url,302);response.msg='Found';return response
+        with mock.patch.object(bridge,'metered_open',new=REAL_METERED_OPEN), mock.patch.object(bridge.urllib.request.HTTPSHandler,'do_open',side_effect=fake_transport), mock.patch.object(bridge,'request_slot',return_value=mock.MagicMock()):
+            result=bridge.query({'id':'test','prompt':'hello'},['dummy-test-key'])
+        self.assertEqual(result['error_code'],'NVIDIA_ALL_KEYS_FAILED')
+        self.assertEqual(seen,[(bridge.URL,'Bearer dummy-test-key')])
+        self.assertFalse(any(url=='https://attacker.invalid/target' for url,auth in seen))
+        self.assertNotIn('dummy-test-key',json.dumps(result))
+        # Negative control proves the synthetic transport would observe a followed redirect.
+        seen.clear()
+        with mock.patch.object(bridge,'metered_open',new=REAL_METERED_OPEN), mock.patch.object(bridge.urllib.request.HTTPSHandler,'do_open',side_effect=fake_transport), mock.patch.object(bridge,'request_slot',return_value=mock.MagicMock()), mock.patch.object(bridge,'NoRedirect',bridge.urllib.request.HTTPRedirectHandler):
+            bridge.query({'id':'negative','prompt':'hello'},['dummy-test-key'])
+        self.assertTrue(any(url=='https://attacker.invalid/target' for url,auth in seen))
 
     def test_opencode_proxy_refuses_redirect_without_forwarding_authorization(self):
+        import email.message
+        import http.client
         import http.server
-        import urllib.error
-        import urllib.request
-        seen = []
-        class Upstream(http.server.BaseHTTPRequestHandler):
-            def log_message(self, *_): pass
-            def do_POST(self):
-                seen.append(('start', self.headers.get('Authorization')))
-                self.send_response(302); self.send_header('Location', '/target'); self.end_headers()
-            def do_GET(self):
-                seen.append(('target', self.headers.get('Authorization')))
-                self.send_response(200); self.end_headers()
-        upstream = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Upstream)
-        upthread = threading.Thread(target=upstream.serve_forever, daemon=True); upthread.start()
-        proxy = http.server.ThreadingHTTPServer(('127.0.0.1', 0), opencode_agent.make_handler(bridge, ['dummy-test-key'], 'proxy-test-token'))
-        proxythread = threading.Thread(target=proxy.serve_forever, daemon=True); proxythread.start()
+        import urllib.response
+        seen=[]
+        def fake_transport(connection, request, **kwargs):
+            seen.append((request.full_url,request.get_header('Authorization')))
+            headers=email.message.Message();headers['Location']='https://attacker.invalid/target'
+            response=urllib.response.addinfourl(io.BytesIO(b''),headers,request.full_url,302);response.msg='Found';return response
+        server=http.server.ThreadingHTTPServer(('127.0.0.1',0),opencode_agent.make_handler(bridge,['dummy-test-key'],'proxy-test-token',mock.MagicMock()))
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         try:
-            url = 'http://127.0.0.1:%d/start' % upstream.server_port
-            data = json.dumps({'model':bridge.MODEL,'messages':[]}).encode()
-            request = urllib.request.Request('http://127.0.0.1:%d/v1/chat/completions' % proxy.server_port, data=data, headers={'Authorization':'Bearer proxy-test-token','Content-Type':'application/json'})
-            with mock.patch.object(bridge, 'URL', url), mock.patch.object(bridge, 'request_slot', return_value=mock.MagicMock()), mock.patch.object(bridge, 'reserve_request'):
-                with self.assertRaises(urllib.error.HTTPError): urllib.request.urlopen(request, timeout=10)
-            self.assertTrue(proxy.all_keys_failed)
-            self.assertEqual([x[0] for x in seen], ['start'])
-        finally:
-            proxy.shutdown(); proxy.server_close(); proxythread.join(timeout=5)
-            upstream.shutdown(); upstream.server_close(); upthread.join(timeout=5)
+            payload=json.dumps({'model':bridge.MODEL,'messages':[]})
+            with mock.patch.object(bridge,'metered_open',new=REAL_METERED_OPEN), mock.patch.object(bridge.urllib.request.HTTPSHandler,'do_open',side_effect=fake_transport), mock.patch.object(bridge,'request_slot',return_value=mock.MagicMock()):
+                conn=http.client.HTTPConnection('127.0.0.1',server.server_port,timeout=10);conn.request('POST','/v1/chat/completions',body=payload,headers={'Authorization':'Bearer proxy-test-token','Content-Type':'application/json'});response=conn.getresponse();body=response.read();conn.close()
+            self.assertEqual(response.status,400);self.assertTrue(server.all_keys_failed)
+            self.assertEqual(seen,[(bridge.URL,'Bearer dummy-test-key')]);self.assertFalse(any(url=='https://attacker.invalid/target' for url,auth in seen));self.assertNotIn(b'dummy-test-key',body)
+        finally:server.shutdown();server.server_close();thread.join(timeout=5)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows byte locking')
     def test_rolling_limit_shared_state_and_capacity(self):
         with tempfile.TemporaryDirectory(dir=bridge.ROOT / '.tmp') as directory:
-            with mock.patch.object(bridge, 'STATE', Path(directory)), mock.patch.object(bridge, 'MAX_RPM', 2):
-                bridge.reserve_request()
-                bridge.reserve_request()
-                self.assertEqual(len(json.loads((Path(directory) / 'requests.json').read_text())), 2)
-                with bridge.request_slot():
-                    with bridge.request_slot():
-                        self.assertTrue((Path(directory) / 'slot-1.lock').exists())
+            root=Path(directory);state=root/'limits';state.mkdir()
+            with mock.patch.object(bridge.meter, 'ROOT', root), mock.patch.object(bridge.meter, 'STATE', state):
+                for _ in range(40):bridge.meter.send('fixture-key',lambda:None,lambda:None,wait=0)
+                with self.assertRaises(bridge.meter.KeyUnavailable):bridge.meter.send('fixture-key',lambda:None,lambda:self.fail('unexpected send'),wait=0)
+                data=(state/'actual-starts-v2.json').read_bytes();self.assertEqual(len(json.loads(data)['events']),40);self.assertNotIn(b'fixture-key',data)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows byte locking')
     def test_rate_reservations_across_processes(self):
-        with tempfile.TemporaryDirectory(dir=bridge.ROOT / '.tmp') as directory:
-            code = ("import importlib.util,pathlib,sys; "
-                    "s=importlib.util.spec_from_file_location('bridge',sys.argv[1]); "
-                    "m=importlib.util.module_from_spec(s); s.loader.exec_module(m); "
-                    "m.STATE=pathlib.Path(sys.argv[2]); "
-                    "[m.reserve_request() for _ in range(8)]")
-            children = [subprocess.Popen([sys.executable, '-c', code, str(SERVER), directory], stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(5)]
-            try:
-                for child in children:
-                    _, err = child.communicate(timeout=20)
-                    self.assertEqual(child.returncode, 0, err.decode(errors='replace'))
-                self.assertEqual(len(json.loads((Path(directory) / 'requests.json').read_text())), 40)
-            finally:
-                for child in children:
-                    if child.poll() is None:
-                        child.kill()
-                        child.wait(timeout=5)
+        path = bridge.ROOT / 'tests' / 'agent' / 'test_nvidia_meter.py'
+        spec = importlib.util.spec_from_file_location('eog_meter_regression', path); module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        test = module.LimitsTests('test_concurrent_processes_share_eighty_starts_and_per_key_forty')
+        result = unittest.TestResult(); test.run(result)
+        self.assertTrue(result.wasSuccessful(), str(result.errors + result.failures))
 
 
 if __name__ == '__main__':

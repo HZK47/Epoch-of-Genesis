@@ -200,6 +200,11 @@ def bounded_output(proc, timeout):
                     exceeded.set()
         except (OSError, ValueError):
             exceeded.set()
+        finally:
+            try:
+                pipe.close()
+            except (OSError, ValueError):
+                pass
     readers = [threading.Thread(target=drain, args=(proc.stdout, 0), daemon=True),
                threading.Thread(target=drain, args=(proc.stderr, 1), daemon=True)]
     for reader in readers:

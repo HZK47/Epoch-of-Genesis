@@ -20,10 +20,10 @@ HTTP 429 can reflect provider quota or rate limiting even below the local ceilin
 
 Start Claude Code in `C:\EoG` with the project launcher, enable `eog-nvidia` if prompted, and use `/mcp` to check the connection. Restart or reconnect an existing MCP session after bridge updates. Ask Claude to provide only the context needed by an independent task, and verify the answer. Availability, account quotas and costs remain provider-dependent; the model is not universally stronger than Haiku. See [model routing](MODEL_ROUTING.md).
 
-Run the local meter regression without a key or NVIDIA request. The older top-level bridge suite is being adapted and must not be run against v2 until its fake transport is installed:
+Run the adapted bridge regression suite with fake NVIDIA transport. It also runs the actual local OpenCode executable; its child process is not OS-level network-isolated:
 
 ```powershell
-& .\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe -I -B .\tools\agent\run_bounded.py --seconds 120 -- .\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe -I -B tests/agent/test_nvidia_meter.py
+& .\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe -I -B .\tools\agent\run_bounded.py --seconds 120 -- .\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe -I -B -m unittest discover -s tests -p test_nvidia_mcp.py
 ```
 
 References: [Claude Code MCP configuration](https://code.claude.com/docs/en/mcp), [NVIDIA model and API](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/apireference).

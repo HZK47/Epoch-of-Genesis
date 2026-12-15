@@ -7,7 +7,7 @@ stage=Path(os.environ.get('EOG_TEST_NVIDIA_DIR',str(ROOT/'tools/agent')))
 fixture_dir=Path(os.environ.get('EOG_TEST_FIXTURE_DIR',str(ROOT/'tests/agent')))
 sys.path.insert(0,str(stage))
 bridge_dir=Path(os.environ.get('EOG_TEST_BRIDGE_DIR',str(ROOT/'tools/agent')))
-assert hashlib.sha256((stage/'nvidia_source_bound_child.py').read_bytes()).hexdigest()=='57729b1a383f0afc0a1e46e90554112b85c3d2faeec7554048ee8a7ac313b5f0'
+assert hashlib.sha256((stage/'nvidia_source_bound_child.py').read_bytes()).hexdigest()=='7e4d56c1152d1950ee1f0ad2797f34c62888aacfde3740e0831acfd8c6210ad7'
 assert hashlib.sha256((stage/'nvidia_source_bound_scheduler.py').read_bytes()).hexdigest()=='b9af227aebed65342921338b2cdc07ce60d02e5e51897899f9d0f13ac1f14cda'
 spec=importlib.util.spec_from_file_location('source_fixtures',fixture_dir/'test_nvidia_source_bound_child.py');fixtures=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixtures)
 child=fixtures.m;bridge=fixtures.bridge;REAL_FILE_LOCK=bridge.file_lock

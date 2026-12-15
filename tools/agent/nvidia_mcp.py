@@ -27,7 +27,7 @@ BRIDGE_LIMITS_CONTRACT = 'eog-nvidia-actual-starts/v2'
 BRIDGE_REASONING_CONTRACT = 'eog-nvidia-task-reasoning/v1'
 BRIDGE_LOADED_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 METER_SHA256 = 'c5800fd9804bbc610a88d75682deec941359ff75e324464d52221f9474b66a63'
-RUNNER_SHA256 = '60433e2f0b63ee66af53fa7aaac47ffe805cdf53f8041eb019b59e48e6f68f74'
+RUNNER_SHA256 = '392bd754a93c7d6bb463a70a3d96e06211995f6b0877a6523d6fe4bcfe9d0a99'
 
 def verify_meter_contract():
     import hashlib
