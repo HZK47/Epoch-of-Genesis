@@ -15,7 +15,7 @@ import uuid
 
 PROJECT = Path(__file__).resolve().parents[2]
 MAX_INPUT = 65536
-SECRET = re.compile(r"(?i)(?:\b(?:sk|nvapi|ghp|github_pat)-[a-z0-9_-]{12,}|\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*\S+|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
+SECRET = re.compile(r"(?i)(?:\b(?:sk|nvapi|ghp|github_pat)-[a-z0-9_-]{12,}|\b(?:github_pat_|gh[pousr]_)[a-z0-9_.-]{12,}|\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*\S+|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
 FIELDS = ("objective", "owner_constraints", "git_state", "impact_map", "verification_targets", "verified_results", "unresolved", "next_actions", "active_workers")
 
 def parse_stdin(stream):

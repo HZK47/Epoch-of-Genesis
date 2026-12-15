@@ -55,6 +55,16 @@ class ContextTests(unittest.TestCase):
                 with self.assertRaises(ValueError): module.handoff(record, Path(root))
             self.assertFalse((Path(root) / ".cache").exists())
 
+    def test_github_token_formats_cannot_enter_handoff(self):
+        prefixes = ("".join(("gh", kind, "_")) for kind in "pousr")
+        prefixes = list(prefixes) + ["".join(("github", "_pat_"))]
+        with project_tmp() as root:
+            for prefix in prefixes:
+                record = sample(); record["objective"] = "Review value " + prefix + "A" * 36
+                with self.subTest(prefix=prefix), self.assertRaises(ValueError):
+                    module.handoff(record, Path(root))
+            self.assertFalse((Path(root) / ".cache").exists())
+
     def test_schema_and_lengths(self):
         with project_tmp() as root:
             for change in ({"unknown": "value"}, {"next_actions": " "}, {"next_actions": "x" * 2001}):
