@@ -17,3 +17,5 @@ From `C:\EoG`, using a finite outer deadline suitable for the finite queue:
 ```
 
 Use `--stop` from a second shell to request a graceful stop. A stopped queue stays stopped; `--resume` explicitly clears that request and resumes with the existing attempt history. A circuit break returns a nonzero status and can be investigated before another `--work`; each item retains its bounded attempt count. `--status` reports counts and stop state. Results and progress are project-local cached operational data, not canonical index facts. A complete queue does not imply a complete mod index.
+
+The optional `tools/agent/modrinth_capture_supervisor.py --work` observes an existing worker through its OS lock or starts `--work` itself. It records a queue-bound launch budget of at most four child workers, uses interruptible 30/60/120-second cooldowns for verified provider circuit breaks, and respects the existing stop file. An ambiguous crash after a durable launch claim stops for reconciliation instead of risking duplicate workers. This supervisor does not change per-record attempt budgets or make incomplete research complete.
