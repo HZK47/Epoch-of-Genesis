@@ -69,6 +69,33 @@ class CoordinatorTests(unittest.TestCase):
   self.assertEqual(value['operation'],'index_check'); self.assertEqual(value['reason'],'operation_failed')
   self.assertTrue(value['pending_transaction']); self.assertEqual(value['record_ids'],['manifest:000001'])
   self.assertEqual(value['baseline_sha256'],'a'*64); self.assertNotIn('secret-raw-child-output',text)
+ def test_worker_exception_type_is_allowlisted_and_persisted_without_message(self):
+  c.atomic(c.PROGRESS,{'state':'merging','pending_transaction':True,'baseline_sha256':'a'*64,'record_ids':['manifest:000001']})
+  code='import json,sys; print(json.dumps({"status":"error","error_code":"worker_error","category":"PermissionError","message":"SECRET_SENTINEL"})); sys.exit(1)'
+  try:c.operation('import_merge',c.bounded,[sys.executable,'-c',code],10,True)
+  except c.OperationError as exc:c.record_error(exc)
+  else:self.fail('expected worker failure')
+  text=c.PROGRESS.read_text(encoding='utf-8');saved=json.loads(text)
+  self.assertEqual(saved['operation'],'import_merge');self.assertEqual(saved['worker_exception_type'],'PermissionError')
+  self.assertTrue(saved['pending_transaction']);self.assertNotIn('SECRET_SENTINEL',text)
+ def test_malformed_worker_error_code_is_sanitized_with_operation_label(self):
+  for malformed in ([],{},['SECRET_SENTINEL'],{'SECRET_SENTINEL':1}):
+   with self.subTest(malformed=malformed):
+    response=json.dumps({'status':'error','error_code':malformed,'category':'PermissionError'})
+    code='import sys; print('+repr(response)+'); sys.exit(1)'
+    try:c.operation('import_merge',c.bounded,[sys.executable,'-c',code],10,True)
+    except c.OperationError as exc:c.record_error(exc)
+    else:self.fail('expected worker failure')
+    text=c.PROGRESS.read_text(encoding='utf-8');saved=json.loads(text)
+    self.assertEqual(saved['operation'],'import_merge');self.assertEqual(saved['reason'],'operation_failed')
+    self.assertNotIn('SECRET_SENTINEL',text)
+ def test_unknown_worker_exception_type_is_not_persisted(self):
+  code='import json,sys; print(json.dumps({"status":"error","error_code":"worker_error","category":"SECRET_SENTINEL"})); sys.exit(1)'
+  try:c.operation('import_merge',c.bounded,[sys.executable,'-c',code],10,True)
+  except c.OperationError as exc:c.record_error(exc)
+  else:self.fail('expected worker failure')
+  text=c.PROGRESS.read_text(encoding='utf-8');self.assertNotIn('SECRET_SENTINEL',text)
+  self.assertNotIn('worker_exception_type',json.loads(text))
  def test_snapshot_failure_label_retains_safe_gate_reason(self):
   with mock.patch.object(c,'bounded',side_effect=RuntimeError('snapshot_audit_not_ready')):
    try: c.call_worker('snapshot')

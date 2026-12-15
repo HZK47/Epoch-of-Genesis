@@ -123,6 +123,50 @@ class ResearchOverlayTests(unittest.TestCase):
                     index.merge_research(batch)
                 self.assertEqual(dest.read_bytes(), data)
 
+    @staticmethod
+    def sharing_denied(winerror=5):
+        error=PermissionError(13,'sharing denied');error.winerror=winerror
+        return error
+
+    def test_transient_windows_sharing_denial_retries_then_succeeds(self):
+        with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:
+            destination=Path(temp)/'overlay';destination.write_bytes(b'baseline')
+            source=Path(temp)/'replacement';source.write_bytes(b'updated')
+            real_replace=index.os.replace;calls=[]
+            def replace(a,b):
+                calls.append((a,b))
+                if len(calls)<3:raise self.sharing_denied(32)
+                return real_replace(a,b)
+            with mock.patch.object(index.os,'name','nt'),mock.patch.object(index.os,'replace',side_effect=replace),mock.patch.object(index.time,'sleep'):
+                index._replace_research_overlay(source,destination,b'baseline')
+            self.assertEqual(len(calls),3);self.assertEqual(destination.read_bytes(),b'updated')
+
+    def test_repeated_sharing_denial_is_bounded(self):
+        with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:
+            destination=Path(temp)/'overlay';destination.write_bytes(b'baseline')
+            source=Path(temp)/'replacement';source.write_bytes(b'updated')
+            with mock.patch.object(index.os,'name','nt'),mock.patch.object(index.os,'replace',side_effect=self.sharing_denied()) as replace,mock.patch.object(index.time,'sleep') as sleep:
+                with self.assertRaises(PermissionError):index._replace_research_overlay(source,destination,b'baseline')
+            self.assertEqual(replace.call_count,3);self.assertEqual(sleep.call_count,2);self.assertEqual(destination.read_bytes(),b'baseline')
+
+    def test_changed_baseline_aborts_before_retry(self):
+        with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:
+            destination=Path(temp)/'overlay';destination.write_bytes(b'baseline')
+            source=Path(temp)/'replacement';source.write_bytes(b'updated')
+            def replace(a,b):destination.write_bytes(b'external-change');raise self.sharing_denied()
+            with mock.patch.object(index.os,'name','nt'),mock.patch.object(index.os,'replace',side_effect=replace) as call,mock.patch.object(index.time,'sleep'):
+                with self.assertRaisesRegex(ValueError,'changed during merge'):index._replace_research_overlay(source,destination,b'baseline')
+            self.assertEqual(call.call_count,1);self.assertEqual(destination.read_bytes(),b'external-change')
+
+    def test_non_windows_and_other_errors_are_not_retried(self):
+        with tempfile.TemporaryDirectory(prefix='replace-test-',dir=ROOT/'.tmp') as temp:
+            destination=Path(temp)/'overlay';destination.write_bytes(b'baseline')
+            source=Path(temp)/'replacement';source.write_bytes(b'updated')
+            for platform,error in [('posix',self.sharing_denied()),('nt',self.sharing_denied(123)),('nt',OSError('other'))]:
+                with self.subTest(platform=platform,error=type(error).__name__),mock.patch.object(index.os,'name',platform),mock.patch.object(index.os,'replace',side_effect=error) as call,mock.patch.object(index.time,'sleep') as sleep:
+                    with self.assertRaises(OSError):index._replace_research_overlay(source,destination,b'baseline')
+                    self.assertEqual(call.call_count,1);sleep.assert_not_called()
+
     def test_duplicate_research_id_and_duplicate_json_keys_rejected(self):
         temp_root = ROOT / '.tmp'
         temp_root.mkdir(exist_ok=True)

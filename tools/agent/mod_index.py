@@ -274,6 +274,24 @@ def merge_research(input_file, expected_sha256=None):
     with research_write_lock(destination):
         return _merge_research_locked(input_file,expected_sha256)
 
+def _replace_research_overlay(temp, destination, baseline):
+    """Retry transient Windows sharing denials while retaining the caller's lock.
+
+    Cooperating writers are serialized by the caller. External writers remain
+    outside that lock; the baseline check is not an OS compare-and-swap.
+    """
+    for attempt in range(3):
+        try:
+            os.replace(temp,destination)
+            return
+        except PermissionError as exc:
+            if os.name!='nt' or getattr(exc,'winerror',None) not in (5,32) or attempt==2:
+                raise
+            time.sleep(0.1*(attempt+1))
+            current=destination.read_bytes() if destination.exists() else b''
+            if current!=baseline:
+                raise ValueError('Research overlay changed during merge') from None
+
 def _merge_research_locked(input_file,expected_sha256):
     input_file = Path(input_file).resolve()
     if not input_file.is_relative_to(ROOT) or not input_file.is_file():
@@ -326,7 +344,7 @@ def _merge_research_locked(input_file,expected_sha256):
                 handle.write(contents)
                 handle.flush()
                 os.fsync(handle.fileno())
-            os.replace(tmp, destination)
+            _replace_research_overlay(tmp, destination, baseline)
         finally:
             if os.path.exists(tmp):
                 os.unlink(tmp)
