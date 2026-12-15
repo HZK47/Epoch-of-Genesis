@@ -222,12 +222,12 @@ def scan(queue,call=invoke,min_mtime_ns=0,refresh=invoke_refresh):
     capture_queue.validate_queue(queue)
     counts,captured,records=snapshot_jobs(queue,min_mtime_ns)
     for item in queue['items']:
-        if (STATE/'stop.requested').exists():return 'stopped'
+        if ((STATE/'stop.requested').exists() or (STATE/'slice-stop.requested').exists()):return 'stopped'
         rid=item['record_id']
         if item['deferred_reason'] or rid not in captured:continue
         record=records.get(rid,{'item':item,'attempts':[]})
         for _ in range(6):
-            if (STATE/'stop.requested').exists():return 'stopped'
+            if ((STATE/'stop.requested').exists() or (STATE/'slice-stop.requested').exists()):return 'stopped'
             prior=work_state(record)
             journal=record.setdefault('guarded_work',{'schema':'eog-guarded-candidate-work/v1','builds':[],'refresh':None})
             builds=journal['builds'];initial=[b for b in builds if b['phase']=='initial'];checks=[b for b in builds if b['phase']=='refresh_check'];post=[b for b in builds if b['phase']=='post_refresh']
@@ -257,7 +257,7 @@ def scan(queue,call=invoke,min_mtime_ns=0,refresh=invoke_refresh):
                             journal['refresh']={'status':'done','observed_at':capture_queue.utc(),'outcome':refreshed}
                             if not guarded_store(item,record,min_mtime_ns):break
                             refresh_state=journal['refresh']
-                            if (STATE/'stop.requested').exists():return 'stopped'
+                            if ((STATE/'stop.requested').exists() or (STATE/'slice-stop.requested').exists()):return 'stopped'
                         stopped=(refresh_state['status']=='done' and refresh_state['outcome'].get('status')=='deferred' and refresh_state['outcome'].get('reason')=='stop_requested')
                         if stopped:
                             if not checks or checks[-1]['status']=='started':
@@ -276,7 +276,7 @@ def scan(queue,call=invoke,min_mtime_ns=0,refresh=invoke_refresh):
                                     journal['refresh_retry']={'status':'done','observed_at':capture_queue.utc(),'outcome':refreshed}
                                     if not guarded_store(item,record,min_mtime_ns):break
                                     retry=journal['refresh_retry']
-                                    if (STATE/'stop.requested').exists():return 'stopped'
+                                    if ((STATE/'stop.requested').exists() or (STATE/'slice-stop.requested').exists()):return 'stopped'
                                 if retry['status']=='done' and retry['outcome'].get('status') not in ('captured','index_only') and retry['outcome'].get('reason')!='stop_requested':break
                                 phase='post_refresh'
                             else:break
@@ -336,7 +336,7 @@ def work(queue, call=invoke, refresh=invoke_refresh):
     update_progress(queue, 'waiting_for_capture', min_mtime_ns=min_mtime)
     while True:
         if queue_binding(queue) != binding: raise ValueError('capture_queue_changed')
-        if (STATE / 'stop.requested').exists(): update_progress(queue, 'stopped', min_mtime_ns=min_mtime); return 'stopped'
+        if ((STATE / 'stop.requested').exists() or (STATE / 'slice-stop.requested').exists()): update_progress(queue, 'stopped', min_mtime_ns=min_mtime); return 'stopped'
         # Preparation itself leaves an unlocked lock file; only a published
         # progress checkpoint proves that a capture worker has actually begun.
         capture_progress = CAPTURE_STATE / 'progress.json'

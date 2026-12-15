@@ -61,7 +61,7 @@ def fresh_progress(before):
     return body,digest
 def wait_cooldown(state,now=time.time,sleep=time.sleep):
     while state['not_before_epoch'] is not None:
-        if STOP.exists():return False
+        if (STOP.exists() or (STATE / 'slice-stop.requested').exists()):return False
         if queue_digest()!=state['queue_sha256']:raise ValueError('supervisor_queue_changed')
         remaining=state['not_before_epoch']-now()
         if remaining<=0:return True
@@ -83,7 +83,7 @@ def wait_external(state,now=time.time,sleep=time.sleep):
         state['external_pending']=True
         state['status']='waiting_external';write(state)
     while True:
-        if STOP.exists():state['status']='stopped';write(state);return 'stopped'
+        if (STOP.exists() or (STATE / 'slice-stop.requested').exists()):state['status']='stopped';write(state);return 'stopped'
         try:
             with nvidia_mcp.file_lock(queue.safe(WORKER_LOCK),wait=0):
                 if queue_digest()!=state['queue_sha256']:raise ValueError('supervisor_queue_changed')
@@ -139,7 +139,7 @@ def supervise(start=launch,now=time.time,sleep=time.sleep):
         state['status']='interrupted';write(state);return 'interrupted_unverified_child'
     if state['status'] in ('completed','exhausted','error'):return state['status']
     while True:
-        if STOP.exists():state['status']='stopped';write(state);return 'stopped'
+        if (STOP.exists() or (STATE / 'slice-stop.requested').exists()):state['status']='stopped';write(state);return 'stopped'
         if state.get('external_pending',False) or worker_busy():
             try:adopted=wait_external(state,now,sleep)
             except (OSError,ValueError,TypeError,json.JSONDecodeError):state['status']='error';write(state);return 'external_checkpoint_unverified'
@@ -152,7 +152,7 @@ def supervise(start=launch,now=time.time,sleep=time.sleep):
         state['launches']+=1
         state['pending']={'sequence':state['launches'],'prior_progress_sha256':before}
         state['not_before_epoch']=None;state['status']='running';write(state)
-        if STOP.exists():
+        if (STOP.exists() or (STATE / 'slice-stop.requested').exists()):
             state['pending']=None;state['status']='stopped';write(state);return 'stopped'
         try:child=start()
         except (OSError,ValueError):
@@ -183,7 +183,7 @@ def supervise(start=launch,now=time.time,sleep=time.sleep):
         # reports a circuit break; resuming must not bypass the backoff.
         if status=='circuit_breaker' and code==2 and state['launches']<MAX_LAUNCHES:
             state['not_before_epoch']=now()+COOLDOWNS[state['launches']-1]
-        if STOP.exists() or (status=='stopped' and code==0):state['status']='stopped';write(state);return 'stopped'
+        if (STOP.exists() or (STATE / 'slice-stop.requested').exists()) or (status=='stopped' and code==0):state['status']='stopped';write(state);return 'stopped'
         if status=='queue_exhausted' and code==0:state['status']='completed';write(state);return 'completed'
         if status!='circuit_breaker' or code!=2:state['status']='error';write(state);return 'child_exit_mismatch'
         if state['launches']>=MAX_LAUNCHES:state['status']='exhausted';write(state);return 'exhausted'

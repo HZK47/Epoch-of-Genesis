@@ -222,7 +222,7 @@ def work(queue, call=invoke):
     progress('running')
     for pass_no in (0, 1):
         for item in queue['items']:
-            if stop.exists(): progress('stopped'); return 'stopped'
+            if stop.exists() or (STATE / 'slice-stop.requested').exists(): progress('stopped'); return 'stopped'
             if item['deferred_reason']: continue
             path = result_path(item)
             if path.exists():
