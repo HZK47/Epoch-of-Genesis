@@ -21,3 +21,11 @@ A verified merge updates docs/research/research-findings.jsonl and writes proven
 Imported entries retain a fingerprint of the complete current finding. Before reuse, current rights are checked and the finding is re-read under the per-record guard; removal, modification, ambiguity, or a failed guard stops with `reconciliation_required`. The queue never silently recreates a removed finding.
 
 An existing matching finding receives the distinct `already_present` state and the same guarded fingerprint check, avoiding repeat audits without claiming the queue imported it.
+
+
+For future pre-merge independent-audit deferrals, sanitized diagnostics may include `audit_cause`: `deadline_expired`, `output_limit`, `output_read_error`, `output_reader_timeout` or `child_exit_nonzero`. A nonzero child exit may include a bounded numeric `audit_returncode`; child stderr, paths, source text and credentials are never captured. A nonzero exit alone does not identify its underlying cause. These labels do not authorize retries, waive rights checks or resolve earlier ambiguous logs.
+
+
+A plain `TimeoutError` actually caught at the reviewed locked-prepare control-flow boundary returns a caller-specific identity token and is a bounded prepublication retry: this stage completes before the verified importer writes immutable inspection files or replaces the overlay. The normal two-attempt-per-input limit still applies. Mutable exception stage attributes never authorize retries. Other merge-stage errors, timeout subclasses, any unverified control flow, and any failure after publication may have begun remain ambiguous and require reconciliation. This classification applies to newly observed, code-bound child outcomes; it does not authorize clearing or replaying a historical pending claim without separate reconciliation.
+
+A `quarantined` ledger record blocks that record ID from discovery and launch across input-snapshot changes until a separately reviewed reconciliation resolves it. Quarantine preserves the existing attempt count and is not a research failure or automatic retry.

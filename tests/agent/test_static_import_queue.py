@@ -52,6 +52,14 @@ class Tests(unittest.TestCase):
   def launch(r,b):calls.append(1);return 2,{'state':'deferred','reason':'resource_open_unavailable_before_merge','retryable':True}
   for _ in range(3):m.run_once(resolve=lambda r:value(),launch=launch)
   self.assertEqual(len(calls),2);self.assertEqual(next(iter(m.ledger_read()['records'].values()))['state'],'deferred')
+ def test_locked_prepublication_timeout_retry_budget_is_bounded(self):
+  calls=[]
+  def launch(r,b):calls.append(1);return 2,{'state':'deferred','reason':'locked_prepare_timeout_before_publication','retryable':True,'diagnostic':{'stage':'import_prepare_locked','exception_class':'TimeoutError','errno':110}}
+  for _ in range(3):m.run_once(resolve=lambda r:value(),launch=launch)
+  self.assertEqual(len(calls),2);row=next(iter(m.ledger_read()['records'].values()));self.assertEqual((row['attempts'],row['state']),(2,'deferred'))
+ def test_locked_timeout_without_exact_stage_fails_closed(self):
+  outcome={'state':'deferred','reason':'locked_prepare_timeout_before_publication','retryable':True,'diagnostic':{'stage':'merge_replace','exception_class':'TimeoutError'}}
+  self.assertEqual(m.run_once(resolve=lambda r:value(),launch=lambda *a:(2,outcome)),'reconciliation_required');self.assertIsNotNone(m.ledger_read()['pending'])
  def test_baseline_retry_uses_new_current_hash(self):
   calls=[]
   def launch(r,b):
@@ -155,6 +163,12 @@ class Tests(unittest.TestCase):
   def busy(r):calls.append(r);raise TimeoutError('fixture')
   for _ in range(3):m.run_once(resolve=busy,launch=lambda *a:self.fail('must not launch'))
   self.assertEqual(calls,[rid,rid]);self.assertEqual(m.ledger_read()['discovery'][rid]['state'],'deferred')
+ def test_quarantine_never_relaunches_after_unrelated_snapshot_changes(self):
+  state=m.ledger_read();state['records']['a'*64]={'record_id':rid,'attempts':1,'state':'quarantined','diagnostic':{'stage':'import_prepare_locked','exception_class':'TimeoutError'}};m.atomic(m.LEDGER,state)
+  for marker in ('a','b','c'):
+   with mock.patch.object(m,'discovery_fingerprint',return_value=marker*64):
+    self.assertEqual(m.run_once(resolve=lambda r:self.fail('quarantine must not inspect'),launch=lambda *a:self.fail('quarantine must not launch')),'pass_finished')
+  self.assertEqual(m.ledger_read()['records']['a'*64]['attempts'],1)
  def test_ambiguous_failure_preserves_pending_and_never_retries(self):
   def launch(r,b):raise TimeoutError('unknown outcome')
   self.assertEqual(m.run_once(resolve=lambda r:value(),launch=launch),'reconciliation_required')

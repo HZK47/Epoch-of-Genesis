@@ -217,6 +217,11 @@ def snapshot_safety_self_check():
     except (OSError,subprocess.TimeoutExpired):
         return False
 
+class AuditProcessFailure(ValueError):
+    """Sanitized process outcome; never carries child output or paths."""
+    def __init__(self,message,cause,returncode=None):
+        super().__init__(message);self.audit_cause=cause;self.audit_returncode=returncode
+
 def independent_reaudit(jar,receipt,original):
     """Re-run strict JAR inspection in a bounded child; never execute archive code."""
     scan=original.get('class_scan',{})
@@ -252,10 +257,12 @@ def independent_reaudit(jar,receipt,original):
                 except (OSError,subprocess.TimeoutExpired): pass
             if proc.poll() is None: proc.kill()
             proc.wait(timeout=15)
-            raise ValueError('independent audit timed out or exceeded output limit')
+            cause='output_limit' if over.is_set() else 'output_read_error' if read_error.is_set() else 'deadline_expired'
+            raise AuditProcessFailure('independent audit timed out or exceeded output limit',cause)
         reader.join(timeout=15)
         if reader.is_alive() or over.is_set() or read_error.is_set() or proc.returncode:
-            raise ValueError('independent audit failed or exceeded output limit')
+            cause='output_limit' if over.is_set() else 'output_read_error' if read_error.is_set() else 'output_reader_timeout' if reader.is_alive() else 'child_exit_nonzero'
+            raise AuditProcessFailure('independent audit failed or exceeded output limit',cause,proc.returncode if cause=='child_exit_nonzero' else None)
         checked=strict_json(bytes(data)); actual=checked.get('artifact',{})
         if (checked.get('schema')!='eog-static-jar-audit/v1' or checked.get('errors')!=[]
             or actual.get('sha256')!=receipt['sha256'] or actual.get('record_id_supplied')!=receipt['record_id']
@@ -521,7 +528,7 @@ def write_immutable(path,data):
     finally:
         if temp.exists(): temp.unlink()
 
-def merge_verified(ids, expected_sha256=None):
+def merge_verified(ids, expected_sha256=None, *, prepublication_timeout_result=None):
     """Double-check evidence and merge only while holding the cooperative overlay lock.
 
     Writers that ignore the lock can still race source/policy changes and the final
@@ -539,8 +546,15 @@ def merge_verified(ids, expected_sha256=None):
         with mod_index.permission_stage('import_baseline_check'):
             if expected_sha256 is not None and digest(RESEARCH.read_bytes())!=expected_sha256:
                 raise ValueError('Research overlay does not match expected baseline inside lock')
-        with mod_index.permission_stage('import_prepare_locked'):
-            current_payload,current_manifest=prepare(ids)
+        try:
+            with mod_index.permission_stage('import_prepare_locked'):
+                current_payload,current_manifest=prepare(ids)
+        except TimeoutError as exc:
+            # A caller-provided identity token can only be returned from this
+            # control-flow point, before either immutable write or merge.
+            if type(exc) is TimeoutError and prepublication_timeout_result is not None:
+                return prepublication_timeout_result
+            raise
         with mod_index.permission_stage('import_prepare_compare'):
             if current_payload!=payload or current_manifest!=manifest:
                 error=ValueError('Candidate inputs changed before verified merge')

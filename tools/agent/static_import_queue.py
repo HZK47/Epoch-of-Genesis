@@ -69,7 +69,7 @@ def ledger_read():
  v=parse(read(LEDGER))
  if not isinstance(v,dict) or set(v)!={'schema','records','pending','discovery'} or v['schema']!='eog-static-import-queue/v1' or not isinstance(v['records'],dict) or not isinstance(v['discovery'],dict):raise ValueError('ledger_invalid')
  for k,row in v['records'].items():
-  if not re.fullmatch('[a-f0-9]{64}',k) or not isinstance(row,dict) or set(row)!=({'record_id','attempts','state','finding_hash'} if row.get('state') in ('imported','already_present') else ({'record_id','attempts','state','diagnostic'} if 'diagnostic' in row else {'record_id','attempts','state'})) or not RID.fullmatch(str(row['record_id'])) or type(row['attempts']) is not int or not 0<=row['attempts']<=MAX_ATTEMPTS or row['state'] not in ('retryable','deferred','imported','already_present','no_new_import') or (row['state'] in ('imported','already_present') and not re.fullmatch('[a-f0-9]{64}',str(row.get('finding_hash')))) or ('diagnostic' in row and (row['state'] not in ('deferred','retryable') or safe_child_diagnostic(row['diagnostic'])!=row['diagnostic'])):raise ValueError('ledger_invalid')
+  if not re.fullmatch('[a-f0-9]{64}',k) or not isinstance(row,dict) or set(row)!=({'record_id','attempts','state','finding_hash'} if row.get('state') in ('imported','already_present') else ({'record_id','attempts','state','diagnostic'} if 'diagnostic' in row else {'record_id','attempts','state'})) or not RID.fullmatch(str(row['record_id'])) or type(row['attempts']) is not int or not 0<=row['attempts']<=MAX_ATTEMPTS or row['state'] not in ('retryable','deferred','quarantined','imported','already_present','no_new_import') or (row['state'] in ('imported','already_present') and not re.fullmatch('[a-f0-9]{64}',str(row.get('finding_hash')))) or ('diagnostic' in row and (row['state'] not in ('deferred','retryable','quarantined') or safe_child_diagnostic(row['diagnostic'])!=row['diagnostic'])):raise ValueError('ledger_invalid')
  for rid,item in v['discovery'].items():
   if not RID.fullmatch(str(rid)) or not isinstance(item,dict) or set(item)!={'fingerprint','attempts','state','candidate_fingerprint'} or not re.fullmatch('[a-f0-9]{64}',str(item['fingerprint'])) or type(item['attempts']) is not int or not 0<=item['attempts']<=MAX_ATTEMPTS or item['state'] not in ('started','retryable','deferred','not_ready','ready') or (item['candidate_fingerprint'] is not None and not re.fullmatch('[a-f0-9]{64}',str(item['candidate_fingerprint']))):raise ValueError('discovery_ledger_invalid')
  if v['pending'] is not None and (not isinstance(v['pending'],dict) or set(v['pending'])!={'record_id','fingerprint','baseline_sha256'} or not RID.fullmatch(str(v['pending']['record_id'])) or any(not isinstance(v['pending'][k],str) or not re.fullmatch('[a-f0-9]{64}',v['pending'][k]) for k in ('fingerprint','baseline_sha256'))):raise ValueError('pending_invalid')
@@ -186,6 +186,11 @@ def safe_child_diagnostic(value):
  result={'stage':stage,'exception_class':error}
  detail=value.get('detail')
  if isinstance(detail,str) and ((stage=='import_prepare_compare' and detail in ('locked_audit_unavailable','locked_evidence_io','locked_integrity_mismatch','locked_rights_held','locked_other_skips','payload_changed','manifest_changed')) or (stage in {'unknown','prep_project_inputs','prep_candidate_lookup','prep_source_binding','prep_independent_audit','prep_result_recheck'} and detail in ('rights_inputs_open_failed','rights_inputs_changed','rights_unavailable','candidate_count_invalid','research_row_unavailable','audit_timeout_or_limit','audit_failed_or_limit'))):result['detail']=detail
+ cause=value.get('audit_cause')
+ if stage=='prep_independent_audit' and isinstance(cause,str) and cause in ('output_limit','output_read_error','output_reader_timeout','child_exit_nonzero','deadline_expired'):
+  result['audit_cause']=cause
+  audit_code=value.get('audit_returncode')
+  if cause=='child_exit_nonzero' and type(audit_code) is int and -(2**31)<=audit_code<2**32 and audit_code!=0:result['audit_returncode']=audit_code
  for name in ('errno','winerror'):
   code=value.get(name)
   if type(code) is int and 0<=code<=65535:result[name]=code
@@ -214,10 +219,12 @@ def run_once(max_records=16,resolve=lookup.lookup,launch=invoke,deadline=None):
  except ValueError as exc:
   if str(exc)!='rights_inputs_changed':raise
   atomic(PROGRESS,{'state':'snapshot_retryable','reason':'rights_inputs_changed'});return 'snapshot_retryable'
+ quarantined={row['record_id'] for row in state['records'].values() if row['state']=='quarantined'}
  for rid in ids:
   if STOP.exists():atomic(PROGRESS,{'state':'stopped','attempted':seen});return 'stopped'
   if deadline is not None and time.monotonic()>=deadline:atomic(PROGRESS,{'state':'watch_deadline','attempted':seen,'unavailable':unavailable});return 'watch_deadline'
   if seen>=max_records:atomic(PROGRESS,{'state':'batch_limit_reached','attempted':seen,'unavailable':unavailable});return 'batch_limit_reached'
+  if rid in quarantined:unavailable+=1;continue
   try:discovery_key=discovery_fingerprint(rid,rights_key)
   except (OSError,ValueError,RuntimeError):unavailable+=1;continue
   previous=state['discovery'].get(rid)
@@ -268,6 +275,8 @@ def run_once(max_records=16,resolve=lookup.lookup,launch=invoke,deadline=None):
    skipped=outcome.get('skipped')
    final='no_new_import' if isinstance(skipped,list) and skipped and all(isinstance(x,dict) and x.get('reason')=='audit_already_in_canonical_findings' for x in skipped) else 'deferred'
   elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is True and outcome.get('reason') in ('resource_busy_before_merge','resource_open_unavailable_before_merge','overlay_baseline_changed'):
+   final='retryable' if attempts<MAX_ATTEMPTS else 'deferred'
+  elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is True and outcome.get('reason')=='locked_prepare_timeout_before_publication' and (checked_diagnostic:=safe_child_diagnostic(outcome.get('diagnostic'))) is not None and checked_diagnostic.get('stage')=='import_prepare_locked' and checked_diagnostic.get('exception_class')=='TimeoutError':
    final='retryable' if attempts<MAX_ATTEMPTS else 'deferred'
   elif code==2 and outcome.get('state')=='deferred' and outcome.get('retryable') is False and outcome.get('reason')=='rights_or_evidence_unavailable':
    final='deferred'

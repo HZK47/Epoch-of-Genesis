@@ -121,13 +121,17 @@ _DIAG_ERRORS=(PermissionError,FileNotFoundError,TimeoutError,UnicodeError,OSErro
 def diagnostic_stages():
  """Temporarily wrap importer stage contexts, only in this isolated CLI."""
  original=mod_index.permission_stage
+ captured={}
  @contextlib.contextmanager
  def observe(name):
   try:
    with original(name):yield
   except Exception as exc:
-   if name in _DIAG_STAGES and not hasattr(exc,'eog_diagnostic_stage'):
-    try:exc.eog_diagnostic_stage=name
+   if name in _DIAG_STAGES:
+    entry=captured.get(id(exc))
+    if entry is None or entry[0] is not exc:
+     entry=(exc,name);captured[id(exc)]=entry
+    try:exc.eog_diagnostic_stage=entry[1]
     except Exception:pass
    raise
  mod_index.permission_stage=observe
@@ -224,13 +228,18 @@ def merge_diagnostic(exc):
 
 def preparation_diagnostic(exc):
  result=merge_diagnostic(exc)
- message=str(exc) if type(exc) in (ValueError,RuntimeError) else ''
+ message=str(exc) if type(exc) in (ValueError,RuntimeError) or isinstance(exc,importer.AuditProcessFailure) else ''
  codes={'rights_inputs_busy':'rights_inputs_open_failed','rights_inputs_changed':'rights_inputs_changed',
         'result_not_rights_allowed':'rights_unavailable','candidate_count_out_of_bounds':'candidate_count_invalid',
         'research_row_not_importable':'research_row_unavailable',
         'independent audit timed out or exceeded output limit':'audit_timeout_or_limit',
         'independent audit failed or exceeded output limit':'audit_failed_or_limit'}
  if message in codes:result['detail']=codes[message]
+ if isinstance(exc,importer.AuditProcessFailure) and result['stage']=='prep_independent_audit':
+  cause=exc.audit_cause
+  if cause in ('output_limit','output_read_error','output_reader_timeout','child_exit_nonzero','deadline_expired'):result['audit_cause']=cause
+  code=exc.audit_returncode
+  if cause=='child_exit_nonzero' and type(code) is int and -(2**31)<=code<2**32 and code!=0:result['audit_returncode']=code
  return result
 
 def main():
@@ -242,7 +251,10 @@ def main():
   with adapted(a.record_ids):
    if a.merge:
     phase='merging'
-    with diagnostic_stages(),static_replace_scope(a.record_ids):result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256)
+    prepublication_token=object()
+    with diagnostic_stages(),static_replace_scope(a.record_ids):result=importer.merge_verified(a.record_ids,expected_sha256=a.expected_sha256,prepublication_timeout_result=prepublication_token)
+    if result is prepublication_token:
+     print(json.dumps({'state':'deferred','reason':'locked_prepare_timeout_before_publication','retryable':True,'diagnostic':{'stage':'import_prepare_locked','exception_class':'TimeoutError'}}));return 2
    else:
     payload,manifest=importer.prepare(a.record_ids)
     if len(payload)>128*1024:raise ValueError('preview_too_large')
