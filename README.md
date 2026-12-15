@@ -4,10 +4,10 @@ An autonomous-development Minecraft Java 1.21.1 / NeoForge 21.1.x / Java 21 mega
 
 ## Start here
 
-1. Clone the existing GitHub repository and extract this starter archive into that checkout, preserving its existing `LICENSE` and `.git` history. Do not initialize a separate repository or overwrite unrelated work.
+1. For a fresh checkout only, clone the existing GitHub repository and extract this starter archive into that checkout, preserving its existing `LICENSE` and `.git` history. Do not initialize a separate repository or overwrite unrelated work.
 2. Read root `AGENTS.md` (Claude Code: `CLAUDE.md` imports it), then `docs/decisions/OWNER_DECISIONS.md`, `docs/DEVELOPMENT_CONSTITUTION.md` and the master specification on first onboarding.
 3. Inspect `docs/agent/NOTEBOOK.md`, `docs/AI_WORKSPACE.md`, `docs/PROJECT_METRICS.md`, and `docs/decisions/AUTONOMOUS_DEFAULTS.md`.
-4. Follow the exact current setup, preflight, checkpoint and next-task instructions in `docs/agent/NOTEBOOK.md` and `docs/agent/TOOLCHAIN.md` when available. Verify the remote before pushing. Future isolated headless servers and GameTests are authorized; never launch a Minecraft client. The one-time bootstrap itself does not launch any Minecraft runtime.
+4. Follow the exact current setup, preflight, checkpoint and next-task instructions in `docs/agent/NOTEBOOK.md` and `docs/agent/TOOLCHAIN.md` when available. Verify the remote before pushing. Do not launch any Minecraft runtime until later owner authorization. If authorized, use isolated, bounded headless tests.
 
 ## Status
 
