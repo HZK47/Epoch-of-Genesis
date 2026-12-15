@@ -254,7 +254,11 @@ def run_once(max_records=16,resolve=lookup.lookup,launch=invoke,deadline=None):
   if stable is not None:
    try:
     if imported_finding_hash(rid,found)!=stable['finding_hash']:raise ValueError('imported_finding_changed')
-   except (OSError,ValueError,RuntimeError,TypeError,KeyError,TimeoutError):
+   except TimeoutError as exc:
+    if type(exc) is TimeoutError:
+     atomic(PROGRESS,{'state':'snapshot_retryable','record_id':rid,'reason':'imported_finding_busy'});return 'snapshot_retryable'
+    atomic(PROGRESS,{'state':'reconciliation_required','record_id':rid,'reason':'imported_finding_unverified'});return 'reconciliation_required'
+   except (OSError,ValueError,RuntimeError,TypeError,KeyError):
     atomic(PROGRESS,{'state':'reconciliation_required','record_id':rid,'reason':'imported_finding_unverified'});return 'reconciliation_required'
    continue
   entry=state['records'].get(key)
