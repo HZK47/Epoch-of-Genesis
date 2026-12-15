@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/agent'))
 import run_bounded
+import preflight_test_shards
 LOCK = json.loads((ROOT / 'tools/toolchain/lock.json').read_text(encoding='utf-8'))
 results = []
 
@@ -66,6 +67,14 @@ def go_telemetry_path():
         raise RuntimeError('Go telemetry is outside the project-local Go configuration')
     return str(actual.relative_to(ROOT))
 
+def project_tests(python_exec, python_tag):
+    report,path=preflight_test_shards.run_agent_shards(ROOT,python_exec,run_bounded.stop_tree,timeout=120,scope='project',python_tag=python_tag)
+    relative=path.relative_to(ROOT).as_posix()
+    if report['failed']:
+        failed=[item['module']+':'+str(item['reason']) for item in report['records'] if item['status']!='PASS']
+        raise RuntimeError(str(report['failed'])+' module(s) failed: '+', '.join(failed)+'; details: '+relative)
+    return str(report['passed'])+' isolated Python and PowerShell test shards passed; details: '+relative
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true', help='Resolve and run build checks; network may be required')
@@ -96,8 +105,7 @@ def main():
     check('Skill copies', lambda: command([sys.executable, str(ROOT/'tools/agent/sync_skills.py'), '--check']))
     check('Claude engineering settings', lambda: command([sys.executable, str(ROOT/'tools/agent/engineering_setup.py'), '--check'], timeout=60))
     check('Java language server distribution', lambda: command([sys.executable, str(ROOT/'tools/claude-jdtls-plugin/install_jdtls.py'), '--verify'], timeout=90))
-    check('Agent tests', lambda: command([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests/agent', '-v'], timeout=120))
-    check('Data format validator tests', lambda: command([python_exec, '-m', 'unittest', 'discover', '-s', 'tests/validation', '-v'], timeout=120))
+    check('Project test shards', lambda: project_tests(python_exec, args.python_tag))
     # Do not claim the entire contract passes merely because local commands exist.
     if args.full:
         check('Companion compile and pure tests', lambda: command([sys.executable, str(ROOT/'tools/agent/run_bounded.py'), '--seconds', '1200', '--cwd', 'companion', '--', 'cmd', '/d', '/c', 'gradlew.bat', '--no-daemon', '--console=plain', 'compileJava', 'test'], timeout=1250))

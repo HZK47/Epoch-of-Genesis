@@ -48,17 +48,26 @@ class SelectionTest(unittest.TestCase):
         with mock.patch('pathlib.Path.read_text',return_value=(ROOT/'tools/toolchain/lock.json').read_text(encoding='utf-8')):
             mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
         mod.ROOT=self.root;calls=[]
+        shard=mock.Mock(return_value=({'failed':0,'passed':2},self.root/'.cache/toolchain/preflight-test-runs/fixture/summary.json'))
         def command(args,**kwargs): calls.append(args);return 'ok'
         args=['preflight.py']+(['--python-tag',tag] if tag else [])
         patches=[mock.patch.object(sys,'argv',args), mock.patch.object(mod,'command',side_effect=command),
                  mock.patch.object(mod,'fts',return_value='ok'),mock.patch.object(mod,'java_version',return_value='ok'),
                  mock.patch.object(mod,'go_telemetry_path',return_value='ok'),mock.patch.object(mod,'version_check',return_value='ok'),
-                 mock.patch.object(mod,'file_hash',return_value='ok')]
+                 mock.patch.object(mod,'file_hash',return_value='ok'),
+                 mock.patch.object(mod.preflight_test_shards,'run_agent_shards',shard)]
+        if not tag: patches.append(mock.patch.object(sys,'executable',str(self.root/'.tools/venv/Scripts/python.exe')))
         if tag: patches.extend([mock.patch.object(sys,'executable',str(self.exe)),mock.patch.object(sys,'_base_executable',str(self.base)),mock.patch.object(sys,'prefix',str(self.venv)),mock.patch.object(sys,'base_prefix',str(self.runtime)),mock.patch.object(sys,'version_info',(3,13,17))])
         with __import__('contextlib').ExitStack() as stack:
             for p in patches:stack.enter_context(p)
             self.assertEqual(mod.main(),1) # full checks deliberately remain blocked
-        return calls
+        shard.assert_called_once()
+        shard_call=shard.call_args
+        self.assertEqual(shard_call.args[0],self.root)
+        self.assertIs(shard_call.args[2],mod.run_bounded.stop_tree)
+        self.assertEqual(shard_call.kwargs,{'timeout':120,'scope':'project','python_tag':tag})
+        self.assertTrue(any(x['check']=='Project test shards' and x['status']=='PASS' for x in mod.results))
+        return calls,shard_call
     def test_setup_selected_probe_never_repairs_in_place(self):
         spec=importlib.util.spec_from_file_location('fixture_setup',TOOLS/'setup.py')
         with mock.patch('pathlib.Path.read_text',return_value=(ROOT/'tools/toolchain/lock.json').read_text(encoding='utf-8')):
@@ -73,13 +82,17 @@ class SelectionTest(unittest.TestCase):
             self.assertEqual(run.call_count,2)
             self.assertTrue(all(c.args[0][0]==str(self.exe) for c in run.call_args_list))
     def test_preflight_selected_and_default_children(self):
-        selected=self.run_preflight('good')
+        selected,selected_shard=self.run_preflight('good')
+        self.assertEqual(selected_shard.args[1],str(self.exe))
         python_commands=[c for c in selected if c[0]==str(self.exe)]
-        self.assertGreaterEqual(len(python_commands),6)
-        self.assertTrue(any('tests/validation' in c for c in python_commands))
-        default=self.run_preflight(None)
+        self.assertTrue(any('-c' in c and 'nbtlib' in c[-1] for c in python_commands))
+        for script in ('sync_skills.py','engineering_setup.py','install_jdtls.py'):
+            self.assertTrue(any(any(str(arg).endswith(script) for arg in c) for c in python_commands),script)
+        default,default_shard=self.run_preflight(None)
         old=str(self.root/'.tools/venv/Scripts/python.exe')
-        self.assertTrue(any(c[0]==old and 'tests/validation' in c for c in default))
+        self.assertEqual(default_shard.args[1],old)
         self.assertTrue(any(c[0]==old and '-c' in c for c in default))
+        for script in ('sync_skills.py','engineering_setup.py','install_jdtls.py'):
+            self.assertTrue(any(c[0]==old and any(str(arg).endswith(script) for arg in c) for c in default),script)
 
 if __name__=='__main__': unittest.main(verbosity=2)

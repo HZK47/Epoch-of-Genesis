@@ -12,3 +12,7 @@ For suitable independent analysis, prefer the project MCP server eog-nvidia and 
 ## Change impact and modularity
 
 Before changing a shared function or data contract, trace its callers, imports, event or mixin hooks, configuration, persisted data and relevant tests. Keep a concise impact map with file and line references; mark dynamic or unlisted dependencies unknown. Verify affected integrations and preserve clear module boundaries. Use nvidia_bug_review_team for selected files; treat advisories as unverified and mark fixes through its tool so the reviewer can recheck them.
+
+## Context handoff
+
+At a completed task boundary, or when the project context indicator reports checkpoint_due, save a concise handoff with the exact checkpoint, unresolved work, impact map and verification targets using docs/agent/CONTEXT_HANDOFF.md. Start a fresh session only through a supported host workflow after in-flight operations finish; compaction or resuming an old session is not a fresh session. Do not discard active work.
