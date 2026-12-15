@@ -184,12 +184,16 @@ def adopt_roles(roles,inventory):
    if roots[0]['pid'] not in seen:raise ValueError('ambiguous_producer_tree')
   active[role]=live_identity(leaves[0]['pid'])
  return active
+RELATED_WORKER_PATTERN=(r'modrinth_[a-z0-9_]+[.]py|static_[a-z0-9_]+[.]py|snapshot_jar_audit[.]py'
+ r'|nvidia_[a-z0-9_]+[.]py|nemotron_[a-z0-9_]+[.]py|nonmod_[a-z0-9_]+[.]py'
+ r'|github_[a-z0-9_]+[.]py|resume_stable_handoff_000001[.]py|reconcile_stable_read_000001[.]py')
+
 def no_matching_processes():
  # Command lines never leave this process; only a count is returned. Unknown
- # Python command lines block because they cannot be classified safely.
+ # Python command lines and related project workers block phase admission.
  script=("$ErrorActionPreference='Stop'; $p=@(Get-CimInstance Win32_Process | "
          "Where-Object { $_.Name -eq 'python.exe' -and ([string]::IsNullOrWhiteSpace($_.CommandLine) -or "
-         "$_.CommandLine -match 'modrinth_capture_queue[.]py|modrinth_candidate_queue[.]py|modrinth_capture_supervisor[.]py|modrinth_source_capture[.]py|modrinth_source_candidates[.]py|static_jar_batch[.]py|snapshot_jar_audit[.]py') }); [Console]::Out.Write($p.Count)")
+         "$_.CommandLine -match '"+RELATED_WORKER_PATTERN+"') }); [Console]::Out.Write($p.Count)")
  result=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',script],cwd=ROOT,capture_output=True,timeout=20,check=True,text=True)
  if not result.stdout.strip().isdigit():raise ValueError('process_inventory_unavailable')
  return int(result.stdout.strip())==0
@@ -309,8 +313,8 @@ def prepare(roles):
  if not roles or len(set(roles))!=len(roles) or any(r not in ROLE_ORDER for r in roles) or 'candidate' not in roles or not ({'capture','supervisor'} & set(roles)):raise ValueError('invalid_roles')
  if any(p.exists() for p in PAUSES.values()) or any(OWNER[r].exists() for r in ('capture','candidate','static')):raise ValueError('owner_or_foreign_stop_present')
  inventory=inventory_roles();active=adopt_roles(roles,inventory)
- if not active and (not no_matching_processes() or not free_locks() or not static_child_clear()):raise ValueError('initial_workers_or_orphans_present')
- if active and not static_child_clear():raise ValueError('initial_orphan_or_phase_busy')
+ if active:raise ValueError('active_worker_adoption_not_supported')
+ if not no_matching_processes() or not free_locks() or not static_child_clear():raise ValueError('initial_workers_or_orphans_present')
  state={'schema':SCHEMA,'token':uuid.uuid4().hex,'source_sha256':digest(SOURCE_QUEUE),'static_sha256':digest(STATIC_QUEUE),
         'roles':[r for r in ROLE_ORDER if r in roles],'phase':'research' if active else 'research_start','deadline':time.time()+600 if active else 0,'processes':active,'launching':None,'static_done':False,'research_done':False,'static_before':None,'static_before_index':None,'static_retry':0,'blocked_reason':None,'round':0}
  save(state);return state

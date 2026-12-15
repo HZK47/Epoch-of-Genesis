@@ -80,12 +80,26 @@ class Tests(unittest.TestCase):
   with mock.patch.object(m,'ROOT',root):
    argv=m.windows_argv('"'+exe+'" -I -B "'+target+'" --resume')
    self.assertEqual(m.classify_process(exe,argv),'candidate')
- def test_adopts_existing_single_process_trees_by_exact_identity(self):
+ def test_active_producers_are_rejected_before_any_phase_lock_check(self):
   inventory=[{'role':'capture','pid':11,'parent':1},{'role':'capture','pid':12,'parent':11},{'role':'candidate','pid':21,'parent':1}]
-  with mock.patch.object(m,'inventory_roles',return_value=inventory),mock.patch.object(m,'live_identity',side_effect=lambda pid:{'pid':pid,'created':pid+100}):
-   state=self.state0()
-  self.assertEqual(state['phase'],'research');self.assertEqual(state['processes'],{'capture':{'pid':12,'created':112},'candidate':{'pid':21,'created':121}})
+  with mock.patch.object(m,'inventory_roles',return_value=inventory),mock.patch.object(m,'live_identity',side_effect=lambda pid:{'pid':pid,'created':pid+100}),mock.patch.object(m,'free_locks',side_effect=AssertionError('must not check locks')),mock.patch.object(m,'static_child_clear',side_effect=AssertionError('must not check locks')):
+   with self.assertRaisesRegex(ValueError,'active_worker_adoption_not_supported'):self.state0()
   self.assertEqual(self.launches,[])
+ def test_related_worker_blocks_before_any_phase_lock_check(self):
+  with mock.patch.object(m,'no_matching_processes',return_value=False),mock.patch.object(m,'free_locks',side_effect=AssertionError('must not check locks')),mock.patch.object(m,'static_child_clear',side_effect=AssertionError('must not check locks')):
+   with self.assertRaisesRegex(ValueError,'initial_workers_or_orphans_present'):self.state0()
+ def test_related_worker_blocks_phase_admission_before_lock_checks(self):
+  for phase in ('research_start','static_start','static_launch','static'):
+   with self.subTest(phase=phase):
+    s=self.state0();s['phase']=phase
+    if phase=='static':s['processes']={'static':{'pid':123,'created':456}}
+    with mock.patch.object(m,'no_matching_processes',return_value=False),mock.patch.object(m,'free_locks',side_effect=AssertionError('must not check locks')),mock.patch.object(m,'static_child_clear',side_effect=AssertionError('must not check locks')):
+     self.assertEqual(m.step(s,1000),'static_draining' if phase=='static' else 'waiting_for_quiescence')
+    m.JOURNAL.unlink()
+ def test_related_worker_blocks_drain_admission_before_lock_checks(self):
+  s=self.state0();m.step(s,1000);m.step(s,1000);m.step(s,1600);self.stopped_checkpoints()
+  with mock.patch.object(m,'no_matching_processes',return_value=False),mock.patch.object(m,'free_locks',side_effect=AssertionError('must not check locks')),mock.patch.object(m,'static_child_clear',side_effect=AssertionError('must not check locks')):
+   self.assertEqual(m.step(s,1601),'waiting_for_phase_admission')
  def test_adoption_refuses_multiple_or_unmanaged_trees(self):
   dup=[{'role':'capture','pid':11,'parent':1},{'role':'capture','pid':12,'parent':1}]
   with self.assertRaisesRegex(ValueError,'ambiguous_producer_tree'):m.adopt_roles(['capture'],dup)
