@@ -1,6 +1,6 @@
 # Project-local Python
 
-The project-local Python installer and activator are in `tools/toolchain`. Existing setup launches `python` from PATH but provisions `.tools/venv`; preflight activates and checks `.tools/venv`. Neither has been migrated. This Python workflow does not establish overall workspace readiness.
+The project-local Python installer and activator are in `tools/toolchain`. Setup and preflight accept an optional `-PythonTag` to use a verified tagged install. With no tag, their existing behavior and `.tools/venv` default are unchanged. This Python workflow does not establish overall workspace readiness.
 
 From a fresh PowerShell in `C:\EoG`, first verify the existing `eog-py31317` installation:
 
@@ -19,13 +19,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\python
 
 Install creates `.tools\python-local\installs\eog-local-01\runtime` and its `venv` without changing existing environments. On success the command prints a `watchdog_log_<id>`; inspect `.tmp\python-runtime-watchdog\<id>.out` and `.err` for details. The PowerShell watchdog bounds Verify to 180 seconds and Install or Repair to 300 seconds. Verify may populate missing project-local download caches and writes project-local probe and log files.
 
-After Verify succeeds, use the existing toolchain activator **first** and the local Python activator **second**. This order gives the verified local Python priority in the current shell and its children. To use a different verified install, substitute its tag:
+After Verify succeeds, select the tag in the current shell. The combined command activates the general toolchain first and tagged Python second; to use another verified install, substitute its tag:
 
 ```powershell
 # If needed, enable script execution for this PowerShell process only.
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-. .\tools\toolchain\activate.ps1
-. .\tools\toolchain\activate-python-local.ps1 -Tag eog-py31317
+. .\tools\toolchain\activate.ps1 -PythonTag eog-py31317
 python -c "import sys, nbtlib, numpy; print(sys.executable, sys.prefix)"
 Disable-EogPythonLocal
 ```
@@ -43,4 +42,15 @@ Repair quarantines a corrupt cached archive or wheel with a unique project-local
 
 Verification compares expanded files against the pinned Python archive and wheel members, checks the venv and imports, and rejects selected startup hooks. It does not authenticate every extra file in a venv, eliminate races from noncooperating filesystem writers, or establish overall modpack readiness. The existing `.tools\venv` and `.tools\venv-python-3.13.17-local` are separate environments; their runtime provenance and active consumers are not changed by these commands.
 
-Suggested migration, after independent review and while relevant jobs are quiescent: make runtime selection explicit in setup and worker launchers, then have preflight report and exercise that exact interpreter instead of hardcoding `.tools/venv/Scripts/python.exe`. Keep existing defaults until the selected tagged venv, fresh-shell activation, dependency checks and a full preflight pass under that interpreter. `tools/toolchain/activate.ps1` currently prepends `.tools\venv\Scripts`, and `preflight.ps1` invokes it; a PATH-only activation therefore does not migrate preflight or its fixed-path checks. Avoid changing existing processes or swapping venv directories beneath them.
+To opt into tagged Python for setup or preflight, run these as scripts in a fresh PowerShell after Verify:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\setup.ps1 -PythonTag eog-py31317
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\preflight.ps1 -PythonTag eog-py31317
+# Full preflight additionally runs build and network-dependent checks.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\preflight.ps1 -PythonTag eog-py31317 -Full
+```
+
+Tagged setup refuses to repair that venv in place if its Python dependency probe fails; use the side-by-side Repair and Verify commands above. Tagged preflight selects and checks the same interpreter for its Python child validators. Run setup and full preflight when their build, network and test activity will not interfere with current work. Avoid changing existing processes or swapping venv directories beneath them.
+
+The production selection fixtures passed after installation (logs `.cache/agent/logs/e5d3a7fc797045a4bc3865582e8fa703.log` and `.cache/agent/logs/8db26c6e9f5e4bc29639af2d48ab879f.log`). A real full selected-runtime preflight has **not** been rerun while research is active; its checks and the overall workspace must not be reported ready on the basis of these fixtures.

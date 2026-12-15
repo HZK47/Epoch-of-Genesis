@@ -69,10 +69,18 @@ def go_telemetry_path():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true', help='Resolve and run build checks; network may be required')
+    parser.add_argument('--python-tag', help='Use an explicitly provisioned project-local interpreter')
     args = parser.parse_args()
+    if args.python_tag is not None:
+        from selected_python import select
+        selected = select(ROOT, args.python_tag)
+        python_exec = str(selected)
+        check('Selected Python', lambda: python_exec)
+    else:
+        python_exec = str(ROOT/'.tools/venv/Scripts/python.exe')
     check('Python 3.13', lambda: sys.version.split()[0] if sys.version_info[:2] == (3,13) else (_ for _ in ()).throw(RuntimeError('Python 3.13 required for pinned Windows wheels')))
     check('SQLite FTS5', fts)
-    check('SNBT parser', lambda: command([str(ROOT/'.tools/venv/Scripts/python.exe'), '-c', "import nbtlib,numpy; assert nbtlib.__version__ == '2.0.4'; assert numpy.__version__ == '2.2.6'; nbtlib.parse_nbt('{value:1b}'); print('nbtlib 2.0.4 with numpy 2.2.6')"]))
+    check('SNBT parser', lambda: command([python_exec, '-c', "import nbtlib,numpy; assert nbtlib.__version__ == '2.0.4'; assert numpy.__version__ == '2.2.6'; nbtlib.parse_nbt('{value:1b}'); print('nbtlib 2.0.4 with numpy 2.2.6')"]))
     check('Node.js', lambda: command(['node', '--version']))
     check('Git', lambda: command(['git', '--version']))
     check('Claude Code CLI', lambda: command(['claude', '--version']))
@@ -89,7 +97,7 @@ def main():
     check('Claude engineering settings', lambda: command([sys.executable, str(ROOT/'tools/agent/engineering_setup.py'), '--check'], timeout=60))
     check('Java language server distribution', lambda: command([sys.executable, str(ROOT/'tools/claude-jdtls-plugin/install_jdtls.py'), '--verify'], timeout=90))
     check('Agent tests', lambda: command([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests/agent', '-v'], timeout=120))
-    check('Data format validator tests', lambda: command([str(ROOT/'.tools/venv/Scripts/python.exe'), '-m', 'unittest', 'discover', '-s', 'tests/validation', '-v'], timeout=120))
+    check('Data format validator tests', lambda: command([python_exec, '-m', 'unittest', 'discover', '-s', 'tests/validation', '-v'], timeout=120))
     # Do not claim the entire contract passes merely because local commands exist.
     if args.full:
         check('Companion compile and pure tests', lambda: command([sys.executable, str(ROOT/'tools/agent/run_bounded.py'), '--seconds', '1200', '--cwd', 'companion', '--', 'cmd', '/d', '/c', 'gradlew.bat', '--no-daemon', '--console=plain', 'compileJava', 'test'], timeout=1250))

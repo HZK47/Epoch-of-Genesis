@@ -1,4 +1,5 @@
 """Install the pinned, project-local Packwiz build tool. Windows x64 only."""
+import argparse
 import hashlib
 import json
 import os
@@ -155,7 +156,31 @@ def run_build(args, env, timeout=600):
         raise RuntimeError('Setup child exceeded %d seconds' % timeout)
     if code: raise subprocess.CalledProcessError(code,args)
 
+def ensure_python(selected, env):
+    vpython = selected if selected is not None else TOOLS / 'venv/Scripts/python.exe'
+    if not vpython.exists():
+        subprocess.run([sys.executable, '-m', 'venv', str(TOOLS / 'venv')], env=env, cwd=ROOT, timeout=120, check=True)
+    probe = [str(vpython), '-c', "import nbtlib,numpy; assert numpy.__version__ == '2.2.6'; assert nbtlib.__version__ == '2.0.4'; nbtlib.parse_nbt('{value:1b}')"]
+    if subprocess.run(probe, env=env, cwd=ROOT, timeout=30, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        if selected is not None:
+            raise RuntimeError('Selected Python dependencies failed; use side-by-side Repair and Verify')
+        wheels = []
+        for key in ('numpy', 'nbtlib'):
+            item=LOCK[key]; wheel=TOOLS/'downloads'/item['filename']
+            download(item['url'],wheel,item['sha256']); wheels.append(str(wheel))
+        subprocess.run([str(vpython),'-m','pip','install','--no-index','--no-deps','--no-cache-dir','--force-reinstall',*wheels],env=env,cwd=ROOT,timeout=120,check=True)
+    subprocess.run(probe,env=env,cwd=ROOT,timeout=30,check=True)
+    print('SNBT parser ready:', vpython)
+    return vpython
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--python-tag')
+    args = parser.parse_args()
+    selected = None
+    if args.python_tag is not None:
+        from selected_python import select
+        selected = select(ROOT, args.python_tag)
     if sys.platform != 'win32' or os.environ.get('PROCESSOR_ARCHITECTURE') != 'AMD64':
         raise SystemExit('This installer currently supports Windows x64 only.')
     go = LOCK['go']
@@ -191,18 +216,7 @@ def main():
     print('Packwiz ready:', PACKWIZ)
     if sys.version_info[:2] != (3, 13):
         raise RuntimeError('The pinned Windows NumPy wheel requires CPython 3.13; use Python 3.13 to run setup.')
-    vpython = TOOLS / 'venv/Scripts/python.exe'
-    if not vpython.exists():
-        subprocess.run([sys.executable, '-m', 'venv', str(TOOLS / 'venv')], env=env, cwd=ROOT, timeout=120, check=True)
-    probe = [str(vpython), '-c', "import nbtlib,numpy; assert numpy.__version__ == '2.2.6'; assert nbtlib.__version__ == '2.0.4'; nbtlib.parse_nbt('{value:1b}')"]
-    if subprocess.run(probe, env=env, cwd=ROOT, timeout=30, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
-        wheels = []
-        for key in ('numpy', 'nbtlib'):
-            item=LOCK[key]; wheel=TOOLS/'downloads'/item['filename']
-            download(item['url'],wheel,item['sha256']); wheels.append(str(wheel))
-        subprocess.run([str(vpython),'-m','pip','install','--no-index','--no-deps','--no-cache-dir','--force-reinstall',*wheels],env=env,cwd=ROOT,timeout=120,check=True)
-    subprocess.run(probe,env=env,cwd=ROOT,timeout=30,check=True)
-    print('SNBT parser ready:', vpython)
+    vpython = ensure_python(selected, env)
     # The installer verifies the pinned publisher checksum and every installed
     # file, and safely preserves a prior installation during repair.
     run_build([str(vpython), str(ROOT/'tools/claude-jdtls-plugin/install_jdtls.py')], env, timeout=300)
