@@ -62,7 +62,8 @@ def save(state):
 def load():
  value=strict_json(read(JOURNAL,65536))
  expected={'schema','token','source_sha256','static_sha256','roles','phase','deadline','processes','launching','static_done','research_done','static_before','static_before_index','static_retry','blocked_reason','round'}
- if not isinstance(value,dict) or set(value)!=expected or value.get('schema')!=SCHEMA:raise ValueError('invalid_journal')
+ if not isinstance(value,dict) or set(value) not in (expected,expected|{'drain_started'}) or value.get('schema')!=SCHEMA:raise ValueError('invalid_journal')
+ if 'drain_started' in value and (value.get('phase')!='draining' or not isinstance(value['drain_started'],(int,float)) or isinstance(value['drain_started'],bool) or not math.isfinite(value['drain_started']) or not 0<=value['drain_started']<=value['deadline']):raise ValueError('invalid_drain_origin')
  if not isinstance(value['token'],str) or not re.fullmatch(r'[a-f0-9]{32}',value['token']):raise ValueError('invalid_journal_token')
  if not isinstance(value['roles'],list) or not value['roles'] or len(set(value['roles']))!=len(value['roles']) or any(x not in ROLE_ORDER for x in value['roles']) or 'candidate' not in value['roles'] or not ({'capture','supervisor'} & set(value['roles'])):raise ValueError('invalid_roles')
  if value['phase'] not in ('research_start','research_launch','research','draining','static_start','static_launch','static','blocked','done'):raise ValueError('invalid_phase')
@@ -338,14 +339,15 @@ def step(state,now=None):
   for path in PAUSES.values():set_pause(path,state['token'])
   return 'draining'
  if phase=='draining':
-  if now<state['deadline']-DRAIN_SECONDS-60:raise ValueError('clock_regressed')
+  drain_started=state.get('drain_started',state['deadline']-DRAIN_SECONDS)
+  if now<drain_started-60:raise ValueError('clock_regressed')
   for path in PAUSES.values():set_pause(path,state['token'])
   if now>state['deadline']:raise ValueError('producer_drain_timeout')
   if any(not process_dead(v) for k,v in state['processes'].items() if k!='static'):return 'draining'
   if not no_matching_processes() or not free_locks() or not static_child_clear():return 'draining'
-  if ('capture' in state['processes'] or 'supervisor' in state['processes']) and not checkpoint(SOURCE/'progress.json',('queue_exhausted',),state['deadline']-DRAIN_SECONDS):raise ValueError('capture_checkpoint_unverified')
-  if 'candidate' in state['processes'] and not checkpoint(CANDIDATE/'progress.json',('capture_exited_final_scan_complete',),state['deadline']-DRAIN_SECONDS):raise ValueError('candidate_checkpoint_unverified')
-  state['phase']='static_start';save(state);return 'drained'
+  if ('capture' in state['processes'] or 'supervisor' in state['processes']) and not checkpoint(SOURCE/'progress.json',('queue_exhausted',),drain_started):raise ValueError('capture_checkpoint_unverified')
+  if 'candidate' in state['processes'] and not checkpoint(CANDIDATE/'progress.json',('capture_exited_final_scan_complete',),drain_started):raise ValueError('candidate_checkpoint_unverified')
+  state.pop('drain_started',None);state['phase']='static_start';save(state);return 'drained'
  if phase=='static_start':
   if OWNER['static'].exists():raise ValueError('static_owner_stop_present')
   if not no_matching_processes() or not free_locks() or not static_child_clear():return 'waiting_for_quiescence'
@@ -381,10 +383,35 @@ def step(state,now=None):
  if phase=='done':return 'done'
  raise ValueError('invalid_phase')
 
+def extend_paused_drain(expected_journal,expected_stop,now=None):
+ """Extend a stopped coordinator's drain while retaining its original freshness bound.
+
+ Caller holds the coordinator's control and worker locks. No marker, process,
+ source checkpoint, or shared phase lock is changed by this operation.
+ """
+ if any(not isinstance(x,str) or not re.fullmatch(r'[a-f0-9]{64}',x) for x in (expected_journal,expected_stop)):raise ValueError('expected_hash_invalid')
+ if not STOP.exists() or digest(STOP)!=expected_stop or strict_json(read(STOP,4096))!={'requested':True}:raise ValueError('coordinator_stop_mismatch')
+ if digest(JOURNAL)!=expected_journal:raise ValueError('journal_changed')
+ state=load()
+ if state['phase']!='draining' or state['launching'] is not None or 'static' in state['processes']:raise ValueError('not_paused_in_drain')
+ if any(path.exists() for path in OWNER.values()):raise ValueError('owner_stop_present')
+ for path in PAUSES.values():
+  if not path.exists() or strict_json(read(path,4096))!=owned_marker(state['token']):raise ValueError('pause_ownership_unverified')
+ verify_queues(state)
+ now=time.time() if now is None else now
+ if not isinstance(now,(int,float)) or isinstance(now,bool) or not math.isfinite(now) or not 0<=now<4102444800-DRAIN_SECONDS:raise ValueError('invalid_time')
+ origin=state.get('drain_started',state['deadline']-DRAIN_SECONDS)
+ if now<origin-60:raise ValueError('clock_regressed')
+ new_deadline=now+DRAIN_SECONDS
+ if new_deadline<=state['deadline']:raise ValueError('extension_not_needed')
+ if digest(JOURNAL)!=expected_journal or digest(STOP)!=expected_stop:raise ValueError('recovery_inputs_changed')
+ state['drain_started']=origin;state['deadline']=new_deadline;save(state)
+ return {'status':'drain_extended','original_drain_started':origin,'deadline':new_deadline,'coordinator_stop_preserved':True}
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True)
- for flag in ('prepare','work','status','stop','resume'):g.add_argument('--'+flag,action='store_true')
- p.add_argument('--roles',nargs='*',choices=ROLE_ORDER);a=p.parse_args()
+ for flag in ('prepare','work','status','stop','resume','extend-drain'):g.add_argument('--'+flag,action='store_true')
+ p.add_argument('--roles',nargs='*',choices=ROLE_ORDER);p.add_argument('--expected-journal-sha256');p.add_argument('--expected-stop-sha256');a=p.parse_args()
  safe(STATE);STATE.mkdir(parents=True,exist_ok=True)
  if a.status:print(json.dumps(load()));return 0
  if a.stop:
@@ -393,6 +420,7 @@ def main():
  with bridge.file_lock(safe(STATE/'control.lock'),wait=0):
   with bridge.file_lock(safe(STATE/'worker.lock'),wait=0):
    if a.prepare:print(json.dumps(prepare(a.roles)));return 0
+   if a.extend_drain:print(json.dumps(extend_paused_drain(a.expected_journal_sha256,a.expected_stop_sha256)));return 0
    if a.resume:STOP.unlink(missing_ok=True)
  if STOP.exists():print('stopped');return 0
  with bridge.file_lock(safe(STATE/'worker.lock'),wait=0):

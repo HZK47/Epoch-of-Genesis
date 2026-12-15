@@ -226,4 +226,41 @@ class Tests(unittest.TestCase):
   m.OWNER['static'].write_text('{"owner":true}')
   with self.assertRaisesRegex(ValueError,'static_owner_stop_present'):m.step(s,1602)
   self.assertTrue(m.OWNER['static'].exists());self.assertNotIn('static',self.launches)
+ def paused_drain(self):
+  s=self.state0();m.step(s,1000);m.step(s,1000);m.step(s,1600);self.stopped_checkpoints();m.STOP.write_text('{"requested":true}')
+  for path in (self.source/'progress.json',self.candidate/'progress.json'):os.utime(path,(1601,1601))
+  return s
+ def test_extend_preserves_original_stopped_checkpoint_freshness(self):
+  s=self.paused_drain();old_deadline=s['deadline'];journal_sha=m.digest(m.JOURNAL);stop_sha=m.digest(m.STOP);old_stop=m.STOP.read_bytes();old_pauses={k:v.read_bytes() for k,v in m.PAUSES.items()}
+  result=m.extend_paused_drain(journal_sha,stop_sha,now=2600);self.assertEqual(result['original_drain_started'],1600);self.assertEqual(result['deadline'],3500);self.assertEqual(m.STOP.read_bytes(),old_stop)
+  self.assertEqual({k:v.read_bytes() for k,v in m.PAUSES.items()},old_pauses);restored=m.load();self.assertEqual(restored['drain_started'],1600);self.assertGreater(restored['deadline'],old_deadline)
+  self.assertEqual(m.step(restored,2601),'drained');self.assertNotIn('drain_started',m.load())
+ def test_extend_rejects_stale_original_checkpoint(self):
+  self.paused_drain();os.utime(self.source/'progress.json',(1599,1599));m.extend_paused_drain(m.digest(m.JOURNAL),m.digest(m.STOP),now=2600)
+  with self.assertRaisesRegex(ValueError,'capture_checkpoint_unverified'):m.step(m.load(),2601)
+ def test_extend_rejects_wrong_journal_or_stop_or_foreign_markers(self):
+  self.paused_drain();before=m.JOURNAL.read_bytes();stop=m.digest(m.STOP)
+  with self.assertRaisesRegex(ValueError,'journal_changed'):m.extend_paused_drain('a'*64,stop,now=2600)
+  with self.assertRaisesRegex(ValueError,'coordinator_stop_mismatch'):m.extend_paused_drain(m.digest(m.JOURNAL),'a'*64,now=2600)
+  m.PAUSES['candidate'].write_text('{"foreign":true}')
+  with self.assertRaisesRegex(ValueError,'pause_ownership_unverified'):m.extend_paused_drain(m.digest(m.JOURNAL),stop,now=2600)
+  self.assertEqual(m.JOURNAL.read_bytes(),before);self.assertTrue(m.STOP.exists())
+ def test_extend_rejects_owner_stop_and_preserves_all_markers(self):
+  self.paused_drain();before=m.JOURNAL.read_bytes();m.OWNER['capture'].write_text('{"requested":true}')
+  with self.assertRaisesRegex(ValueError,'owner_stop_present'):m.extend_paused_drain(m.digest(m.JOURNAL),m.digest(m.STOP),now=2600)
+  self.assertEqual(m.JOURNAL.read_bytes(),before);self.assertTrue(m.STOP.exists());self.assertTrue(m.OWNER['capture'].exists())
+ def test_repeated_extension_keeps_original_start_and_obeys_new_deadline(self):
+  self.paused_drain();m.extend_paused_drain(m.digest(m.JOURNAL),m.digest(m.STOP),now=2600);m.extend_paused_drain(m.digest(m.JOURNAL),m.digest(m.STOP),now=4000)
+  state=m.load();self.assertEqual(state['drain_started'],1600);self.assertEqual(state['deadline'],4900)
+  with self.assertRaisesRegex(ValueError,'producer_drain_timeout'):m.step(state,4901)
+ def test_extension_is_fenced_by_queue_identity(self):
+  self.paused_drain();before=m.JOURNAL.read_bytes();self.sourceq.write_text('{"different":true}')
+  with self.assertRaisesRegex(ValueError,'queue_changed'):m.extend_paused_drain(m.digest(m.JOURNAL),m.digest(m.STOP),now=2600)
+  self.assertEqual(m.JOURNAL.read_bytes(),before)
+ def test_extension_rejects_out_of_range_clock_before_journal_write(self):
+  self.paused_drain();before=m.JOURNAL.read_bytes();stop=m.STOP.read_bytes()
+  for now in (float('nan'),-1,4102444800-m.DRAIN_SECONDS,float('inf')):
+   with self.subTest(now=now):
+    with self.assertRaisesRegex(ValueError,'invalid_time'):m.extend_paused_drain(m.digest(m.JOURNAL),m.digest(m.STOP),now=now)
+    self.assertEqual(m.JOURNAL.read_bytes(),before);self.assertEqual(m.STOP.read_bytes(),stop)
 if __name__=='__main__':unittest.main(verbosity=2)
