@@ -99,3 +99,4 @@ pagination are documented in `docs/agent/MOD_CONTEXT.md`. Unknown means unknown,
    `& $p -I -B .\tools\agent\run_bounded.py --seconds 2400 -- pwsh -NoProfile -File .\tools\toolchain\preflight.ps1 -Full -PythonTag eog-py31317`
 5. Resolve remaining blockers, update this notebook with measured results, then commit and push the
    authorized setup branch. Declare readiness only after all required checks and scope are complete.
+2026-12-15 follow-up: the background coordinator reached its first automatic static phase; the eight-record batch started and its first record completed. Return to research remains unverified. The separately reviewed `tools/agent/static_import_adapter.py` and its eight-case synthetic suite are installed (log .cache/agent/logs/2c292351f92442f588ecef1f580a813c.log); no live canonical import has been verified. Run it only as a separate CLI, preview first, and retain its rights, source and overlay-hash checks.
