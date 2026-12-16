@@ -1173,4 +1173,20 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(again == org.epochsofgenesis.events.RiftTravel.Outcome.ON_COOLDOWN, "the cooldown must block a repeat, got " + again);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void travelBlockRecipesAreLoaded(GameTestHelper helper) {
+        var manager = helper.getLevel().getRecipeManager();
+        StringBuilder missing = new StringBuilder();
+        for (String name : new String[] {"waystone_capacitor", "relay_gate", "rift_anchor"}) {
+            var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", name);
+            var holder = manager.byKey(id);
+            if (holder.isEmpty() || !holder.get().value().getResultItem(helper.getLevel().registryAccess()).is(
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id))) {
+                missing.append(name).append(' ');
+            }
+        }
+        helper.assertTrue(missing.length() == 0, "recipes missing or wrong: " + missing);
+        helper.succeed();
+    }
 }

@@ -184,3 +184,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: a GameTest (47 pass): a second anchor is refused, Era V is refused, Era VI jumps to the anchor and draws exactly 1 GFE from a 2 GFE cell, a repeat is blocked by the cooldown.
 - Not built: cross-dimension test, offline/world-save behaviour, an item or keybind trigger, a recipe, a real texture, config keys for the fee/cooldown, persistence of a lost anchor when the placer logs off.
 - Rollback: delete `RiftAnchor*`, `RiftBlocks`, `RiftTravel` and the registration in `CdgCore`.
+
+## AD-018 Placeholder vanilla-ingredient recipes for the travel blocks (2026-12-16, agent default, not owner-approved)
+
+- Decision: shaped recipes in `data/cdg/recipe/` for the Waystone Capacitor (iron, redstone, redstone block), Relay Gate (crying obsidian, diamond, ender eye) and Rift Anchor (netherite, diamond, a Relay Gate). Vanilla ingredients only, no era gating.
+- Why: the blocks were uncraftable. Real recipes need the final mod set and balance (GAD-009 and the KubeJS recipe pass), which cannot be verified yet.
+- Alternatives: leave them creative-only; use mod ingredients (Powah, Mekanism) whose ids and availability are unconfirmed.
+- Evidence: a GameTest (48 pass) checks all three recipes load with the right result items.
+- Not built: era gating of crafting, gadget and lifeline recipes, mod-based recipes.
+- Rollback: delete the three recipe files.
