@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## PvP opt-in (2026-12-16)
+
+`combat/PvpPolicy.java` plus a hook in `CdgGameplayEvents.onIncomingDamage` cancel player-versus-player damage unless both players have PvP on (`cdg_pvp_opt_in` in persistent data, copied on respawn). 54 unit tests and 13 GameTests pass. Priority order chosen by the agent: team protection, then arena (PvP on), then claimed-land safety, then flags. Not built: the PvP Flag item/toggle, FTB Teams/Chunks and Arena Core facts, PVP-002 combat-log body.
+
 ## Gadget loadout rules (2026-12-16)
 
 `combat/GadgetLoadout.java` (pure, 8 unit tests, 49 total pass) enforces the belt limits (4 slots, 5 Artificer, max 3 defence gadgets) and the no-stacking selection (GAD-001, GAD-003). Remaining for the gadget system: Curios slot types and items, FE draw, per-gadget readiness feeding `GadgetLoadout.active`, persistence, the NeoForge hook calling `GadgetState` before armour, Purifier Coil and Thermal Veil.

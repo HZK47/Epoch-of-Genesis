@@ -137,7 +137,9 @@ public final class CdgRuntimeGameTests {
     public static void playerDamageStartsCombatLock(GameTestHelper helper) {
         ServerPlayer victim = survivalPlayer(helper);
         ServerPlayer attacker = survivalPlayer(helper);
-        helper.getLevel().getServer().setPvpAllowed(true); // the GameTest server starts with PvP off
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(victim, true);
+        CdgGameplayEvents.setPvpOptIn(attacker, true); // the GameTest server starts with PvP off
         afterSpawnProtection(helper, () -> {
             boolean before = CdgGameplayEvents.isInCombatLock(victim);
             victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
@@ -163,6 +165,8 @@ public final class CdgRuntimeGameTests {
         ServerPlayer victim = survivalPlayer(helper);
         ServerPlayer attacker = survivalPlayer(helper);
         helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(victim, true);
+        CdgGameplayEvents.setPvpOptIn(attacker, true);
         afterSpawnProtection(helper, () -> {
             boolean longBefore = teleportCancelled(victim, 100.0D);
             victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
@@ -233,6 +237,8 @@ public final class CdgRuntimeGameTests {
         ServerPlayer victim = survivalPlayer(helper);
         ServerPlayer attacker = survivalPlayer(helper);
         helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(victim, true);
+        CdgGameplayEvents.setPvpOptIn(attacker, true);
         helper.runAfterDelay(SPAWN_PROTECTION_WAIT_TICKS, () -> {
             victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
             boolean lockedAtStart = CdgGameplayEvents.isInCombatLock(victim);
@@ -268,6 +274,28 @@ public final class CdgRuntimeGameTests {
             zombie.discard();
             helper.assertTrue(Math.abs(onPlayer - onMob) < 0.001F, "player took " + onPlayer + " but zombie took " + onMob);
             helper.assertTrue(Math.abs(onMob - 4.0F) < 0.001F, "expected 4.0 for both, saw " + onMob);
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void pvpHitsLandOnlyWhenBothPlayersOptIn(GameTestHelper helper) {
+        ServerPlayer attacker = survivalPlayer(helper);
+        ServerPlayer victim = survivalPlayer(helper);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        afterSpawnProtection(helper, () -> {
+            boolean[][] cases = {{false, false}, {true, false}, {false, true}, {true, true}};
+            float[] landed = new float[4];
+            for (int i = 0; i < cases.length; i++) {
+                CdgGameplayEvents.setPvpOptIn(attacker, cases[i][0]);
+                CdgGameplayEvents.setPvpOptIn(victim, cases[i][1]);
+                landed[i] = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F));
+                victim.invulnerableTime = 0; // hit again at once; the invulnerability window is not under test
+            }
+            release(helper, attacker);
+            release(helper, victim);
+            helper.assertTrue(landed[0] < 0 && landed[1] < 0 && landed[2] < 0, "a hit without both opt-ins must not land: "
+                    + java.util.Arrays.toString(landed));
+            helper.assertTrue(landed[3] > 0, "a hit with both opt-ins must land: " + java.util.Arrays.toString(landed));
         });
     }
 }

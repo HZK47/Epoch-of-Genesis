@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.CombatCaps;
 import org.epochsofgenesis.combat.HealBudget;
+import org.epochsofgenesis.combat.PvpPolicy;
 import org.epochsofgenesis.config.CdgServerConfig;
 import org.epochsofgenesis.travel.CombatLock;
 
@@ -39,6 +40,7 @@ public final class CdgGameplayEvents {
     private static volatile HealBudget heals;
 
     private static final String TIER_KEY = "cdg_armour_ceiling";
+    private static final String PVP_KEY = "cdg_pvp_opt_in";
     private static final ResourceLocation MAX_HEALTH_CAP_ID =
             ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "max_health_cap");
     private static final int MAX_HEALTH_CHECK_INTERVAL_TICKS = 20;
@@ -54,6 +56,15 @@ public final class CdgGameplayEvents {
     public static boolean isInCombatLock(ServerPlayer player) {
         CombatLock l = lock;
         return l != null && l.isLocked(player.getUUID(), player.level().getGameTime());
+    }
+
+    /** PVP-001: whether the player has PvP switched on (stored in persistent data, off by default). */
+    public static boolean isPvpOptedIn(ServerPlayer player) {
+        return player.getPersistentData().getBoolean(PVP_KEY);
+    }
+
+    public static void setPvpOptIn(ServerPlayer player, boolean optedIn) {
+        player.getPersistentData().putBoolean(PVP_KEY, optedIn);
     }
 
     @SubscribeEvent
@@ -76,6 +87,14 @@ public final class CdgGameplayEvents {
         CombatCaps c = caps;
         CombatLock l = lock;
         if (c == null || l == null) {
+            return;
+        }
+        // PVP-001: a player-versus-player hit only lands when the policy allows it. Team, claim and
+        // arena facts are not integrated yet, so only the opt-in flags decide for now.
+        if (event.getEntity() instanceof ServerPlayer target
+                && event.getSource().getEntity() instanceof ServerPlayer attacker && attacker != target
+                && !PvpPolicy.hitLands(PvpPolicy.Context.flagsOnly(isPvpOptedIn(attacker), isPvpOptedIn(target)))) {
+            event.setCanceled(true);
             return;
         }
         event.setAmount((float) c.clampDamage(event.getAmount()));
@@ -113,6 +132,9 @@ public final class CdgGameplayEvents {
         int stored = event.getOriginal().getPersistentData().getInt(TIER_KEY);
         if (stored > 0) {
             event.getEntity().getPersistentData().putInt(TIER_KEY, stored);
+        }
+        if (event.getOriginal().getPersistentData().getBoolean(PVP_KEY)) {
+            event.getEntity().getPersistentData().putBoolean(PVP_KEY, true);
         }
     }
 
