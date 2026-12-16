@@ -67,3 +67,11 @@ Applied to the manifest (agent defaults, each reversible): AD-020 Controlify cli
 Not applied: Small Ships (`ClassNotFoundException net.minecraft.client.gui.components.Renderable` on a dedicated server) and DivineRPG (its Supplementaries compat reads a Moonlight config before the spec is built) are both already at their newest builds per `packwiz update`, so no pin fix exists. Boss Checklist: DivineRPG Addon depends on DivineRPG. Steam 'n' Rails remains the suspect for the Create sequenced-assembly crash. These need either an upstream fix, a different mod, or the owner's call to drop them.
 
 Nothing here has been boot-verified; the server has never printed `Done`.
+
+## Update 6: minimal-set dedicated-server boot PASSED (cdg_core verified loading)
+
+To get real-server evidence without the 7G full pack, the disposable server ran with only `cdg_core` (rebuilt from `dc2b281`'s code), Curios 9.6.1, Waystones 21.1.48, Balm 21.0.68, Architectury 13.0.12 and Cloth Config 15.0.140, at a 3G heap, 240 s window, process-tree cleanup by `run_headless.py`.
+
+- Result: `Done (5.417s)!`, 0 `ERROR` or `Exception` lines (client-dist warnings aside), `Core 0.0.0-bootstrap (cdg_core)` listed, `Curios API: Loaded 12 curio slots` and `Loaded 1 curio entities`, Balm registered `waystones:common` (37 properties).
+- Tier: HEADLESS DEDICATED-SERVER BOOT of the minimal set passed. Not a full-pack result: the full pack still never printed `Done`, and no player joined, no world interaction was driven (no commands were sent), so gameplay behaviour in a real world remains unverified.
+- The full mods folder was restored afterwards (`mods` = the 1,100-jar set, heap back to 7G).
