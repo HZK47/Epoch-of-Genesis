@@ -3841,11 +3841,6 @@ hash = "f2e30a2ca1af7453c2f43ad976252c691440e40e9594a807c608d8a79d50fc11"
 metafile = true
 
 [[files]]
-file = "mods/let-s-do-addon-compat.pw.toml"
-hash = "3295f98eac177d1be2c124d2bae7dffc2362b00a35cbcec4af2222642155af06"
-metafile = true
-
-[[files]]
 file = "mods/let-s-do-addon-corn-expansion.pw.toml"
 hash = "63bde72c5e05a77cdc314e6da7d4a217fb45a702db60923f32d3f5c332c8e1cd"
 metafile = true

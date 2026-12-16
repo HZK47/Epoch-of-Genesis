@@ -243,3 +243,10 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Why: Alshanex's Familiars v5.0 crashed the server boot with `ClassNotFoundException net.alshanex.familiarslib.item.camera.FamiliarPhoto`; a scan of the 1.7.1 jar found no `FamiliarPhoto` class, so the pinned library was too old for the pinned mod.
 - Not verified: the 2.0 jar has not been booted; other mods that use familiarslib (if any) are unchecked. Evidence file: `docs/evidence/boot-triage-20261216.md`.
 - Rollback: `git revert` of this commit.
+
+## AD-024 Remove Let's Do Addon Compat; keep Dramatic Doors (2026-12-16, agent default, not owner-approved)
+
+- Decision: delete `pack/mods/let-s-do-addon-compat.pw.toml` and refresh the index. Dramatic Doors stays.
+- Evidence: the boot's datapack load aborted with `IllegalStateException: Not a JSON Object: null` in `RecipeManager ... $letsdocompat$interceptApply`. The failure persisted after Dramatic Doors was disabled (so it is not the cause) and moved on to the next stage only after the `letsdocompat-neoforge-2.3.1` jar was also disabled. An earlier note in the evidence file that blamed Dramatic Doors is corrected here.
+- Cost: the compat glue between the Let's Do mods and other mods is lost until a fixed build exists.
+- Rollback: `git revert` of this commit.
