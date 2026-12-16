@@ -5,7 +5,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -248,6 +250,24 @@ public final class CdgRuntimeGameTests {
                     helper.succeed();
                 });
             });
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void playersAndMobsTakeTheSameHitWithTheSameGear(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        LivingEntity zombie = helper.spawn(EntityType.ZOMBIE, 0, 1, 0);
+        for (LivingEntity e : new LivingEntity[] {player, zombie}) {
+            e.getAttribute(Attributes.ARMOR).setBaseValue(20.0D);
+            e.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(12.0D);
+        }
+        afterSpawnProtection(helper, () -> {
+            float onPlayer = damageAfterReductions(() -> player.hurt(helper.getLevel().damageSources().cactus(), 10F));
+            float onMob = damageAfterReductions(() -> zombie.hurt(helper.getLevel().damageSources().cactus(), 10F));
+            release(helper, player);
+            zombie.discard();
+            helper.assertTrue(Math.abs(onPlayer - onMob) < 0.001F, "player took " + onPlayer + " but zombie took " + onMob);
+            helper.assertTrue(Math.abs(onMob - 4.0F) < 0.001F, "expected 4.0 for both, saw " + onMob);
         });
     }
 }

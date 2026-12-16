@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## CAP-001 parity (2026-12-16)
+
+Reduction ceilings now cover all living entities (12 headless GameTests pass; evidence file, fifth run). Mob defences are therefore capped at the base 60%; revisit if boss design needs higher mob armour. Next: Waystones adapter (TRV-002/003), then the owner gates (EULA, four unpinned mods).
+
 ## Pins 1,374 of 1,378 (2026-12-16)
 
 AD-003 pinned MineColonies 1.1.1269-1.21.1 (the exact manifest release; 77 MB, hash verified with a 128 MiB cap via `pin_direct.fetch_sha256(limit=...)`) and FTB Library 2101.1.41 (newest in the recorded 2101.1.x line, an agent default). Four manifest mods stay unpinned because every candidate would be a substitution: Decorative Blocks (original has only a 1.20.4 file; the 1.21.1 candidate is the separate Reborn fork), Insignis Nouveau (only a 1.20.1 Forge file), Ranged Pumps (the Modrinth file is not 1.21.1), MineColonies: War 'n Nobility (manifest 1.1.0; candidates 1.1.5 and 1.2.1). These need an owner choice or a sourced 1.21.1 file. The pins from before the installer runs are unchanged: the two installer runs used 1,372 pins; these two are not yet installed. The dragon-victory hook cannot be built yet: realm dragons, summon altars and the victory ledger are Era IV design items (DI-0068 and others) that are not implemented.

@@ -79,9 +79,10 @@ public final class CdgGameplayEvents {
             return;
         }
         event.setAmount((float) c.clampDamage(event.getAmount()));
-        if (event.getEntity() instanceof ServerPlayer defender) {
-            addReductionCaps(event, c, tierOf(defender));
-        }
+        // CAP-001: one ruleset for every living entity; only the stored player tier can differ.
+        CombatCaps.CeilingTier tier = event.getEntity() instanceof ServerPlayer defender
+                ? tierOf(defender) : CombatCaps.CeilingTier.BASE;
+        addReductionCaps(event, c, tier);
         if (event.getEntity() instanceof ServerPlayer victim && isPlayerOrBoss(event.getSource().getEntity())) {
             l.onPlayerOrBossDamage(victim.getUUID(), victim.level().getGameTime());
         }
