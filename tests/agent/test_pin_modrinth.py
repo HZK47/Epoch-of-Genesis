@@ -57,6 +57,11 @@ class PinModrinthTests(unittest.TestCase):
         self.assertIn('hash-format = "sha512"', text)
         self.assertIn("[update.modrinth]", text)
 
+    def test_non_bmp_names_produce_valid_toml(self):
+        import tomllib
+        text = pin.render_pw("Fire \U0001F525 Mod", "a.jar", "both", "https://cdn.modrinth.com/a.jar", "ab", "p1", "v1")
+        self.assertEqual(tomllib.loads(text)["name"], "Fire \U0001F525 Mod")
+
 
 if __name__ == "__main__":
     unittest.main()

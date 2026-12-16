@@ -17,6 +17,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def pack_side(manifest_side: str) -> str:
 
 
 def toml_str(value: str) -> str:
-    return json.dumps(value, ensure_ascii=True)
+    return json.dumps(value, ensure_ascii=False)  # raw UTF-8; ASCII escapes would emit invalid surrogate pairs
 
 
 def render_pw(name: str, filename: str, side: str, url: str, sha512: str, project_id: str, version_id: str) -> str:
@@ -96,6 +97,25 @@ def fetch_version(version_id: str) -> dict:
     raise RuntimeError(f"api_unavailable: {last}")
 
 
+def fetch_version_by_hash(sha512: str) -> dict | None:
+    """Modrinth version containing a file with exactly this SHA-512, or None if unknown (404)."""
+    request = urllib.request.Request(f"https://api.modrinth.com/v2/version_file/{sha512}?algorithm=sha512",
+                                     headers={"User-Agent": USER_AGENT})
+    last: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None
+            last = error
+        except Exception as error:  # noqa: BLE001
+            last = error
+        time.sleep(2 ** attempt)
+    raise RuntimeError(f"api_unavailable: {last}")
+
+
 def sha512_of(path: Path) -> str:
     digest = hashlib.sha512()
     with path.open("rb") as handle:
@@ -110,14 +130,20 @@ def pin_record(record_id: str, records: dict, candidates: dict, manifest_side: s
     if len(good) != 1:
         return {"record_id": record_id, "status": "failed", "reason": f"receipt_candidates={len(good)}"}
     candidate = good[0]
-    ids = ids_from_source(candidate.get("source_url"))
-    if not ids:
-        return {"record_id": record_id, "status": "failed", "reason": "source_not_modrinth_maven"}
-    project_id, version_id = ids
     path = ROOT / candidate["path"]
+    local_size, local_sha512 = path.stat().st_size, sha512_of(path)
+    ids = ids_from_source(candidate.get("source_url"))
+    via = "maven_ids"
     try:
-        entry, reason = verify_version(fetch_version(version_id), version_id, project_id,
-                                       path.stat().st_size, sha512_of(path))
+        if ids:
+            project_id, version_id = ids
+            data = fetch_version(version_id)
+        else:  # downloaded elsewhere: accept only if Modrinth hosts these exact bytes
+            data = fetch_version_by_hash(local_sha512)
+            if data is None:
+                return {"record_id": record_id, "status": "failed", "reason": "not_on_modrinth_by_hash"}
+            project_id, version_id, via = data["project_id"], data["id"], "sha512_lookup"
+        entry, reason = verify_version(data, version_id, project_id, local_size, local_sha512)
     except RuntimeError as error:
         return {"record_id": record_id, "status": "failed", "reason": str(error)}
     if entry is None:
@@ -128,13 +154,13 @@ def pin_record(record_id: str, records: dict, candidates: dict, manifest_side: s
         return {"record_id": record_id, "status": "failed", "reason": f"slug_collision:{target.name}"}
     target.write_text(render_pw(record["name"], entry["filename"], pack_side(manifest_side), entry["url"],
                                 entry["hashes"]["sha512"], project_id, version_id), encoding="utf-8", newline="\n")
-    return {"record_id": record_id, "status": "pinned", "file": target.name, "version_id": version_id}
+    return {"record_id": record_id, "status": "pinned", "file": target.name, "version_id": version_id, "via": via}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("record_ids", nargs="*", help="manifest record IDs such as manifest:000001")
-    parser.add_argument("--all", action="store_true", help="every manifest record with a Modrinth maven source")
+    parser.add_argument("--all", action="store_true", help="every receipt-matched manifest record not already pinned in pack/mods")
     parser.add_argument("--out", default=str(ROOT / ".tmp" / "pins"), help="staging directory inside the project")
     args = parser.parse_args()
     out = Path(args.out).resolve()
@@ -147,9 +173,10 @@ def main() -> int:
         sides = [row["Side"] for row in csv.DictReader(handle)]
     ids = list(args.record_ids)
     if args.all:
+        done = {p.name for p in (ROOT / "pack" / "mods").glob("*.pw.toml")}
         ids = [rid for rid in records if rid.startswith("manifest:")
-               and any(c.get("receipt_matches") and ids_from_source(c.get("source_url"))
-                       for c in candidates.get(rid, []))]
+               and any(c.get("receipt_matches") for c in candidates.get(rid, []))
+               and slug(records[rid]["name"]) + ".pw.toml" not in done]
     if not ids:
         parser.error("give record IDs or --all")
     results = []

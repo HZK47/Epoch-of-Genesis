@@ -1,0 +1,12 @@
+name = "Apothic Equipment"
+filename = "apothic_equipment-1.0.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Xsm9yILO/versions/kUwqnPmp/apothic_equipment-1.0.0-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "e3dde08fbf0b9a4b6336ed613a4aee562c0525492b3ced193b91b30bcd5aa675316757ebf7238348798e370fde0597382127626d278287966373a8460dd6412f"
+
+[update.modrinth]
+mod-id = "Xsm9yILO"
+version = "kUwqnPmp"
