@@ -28,6 +28,7 @@ import org.epochsofgenesis.combat.ExposureRules;
 import org.epochsofgenesis.combat.GadgetState;
 import org.epochsofgenesis.combat.HealBudget;
 import org.epochsofgenesis.combat.PvpPolicy;
+import org.epochsofgenesis.combat.SpeedCaps;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +48,7 @@ public final class CdgGameplayEvents {
     private static volatile CombatLock lock;
     private static volatile HealBudget heals;
     private static volatile ExposureRules exposure;
+    private static volatile SpeedCaps speed;
 
     private static final String TIER_KEY = "cdg_armour_ceiling";
     private static final String PVP_KEY = "cdg_pvp_opt_in";
@@ -65,6 +67,8 @@ public final class CdgGameplayEvents {
     private static final int RESISTANCE_AMPLIFIER = 4;
     private static final Map<UUID, GadgetState> GADGETS = new HashMap<>();
     private static final Map<UUID, int[]> GADGET_TIERS = new HashMap<>();
+    private static final ResourceLocation WALK_SPEED_CAP_ID =
+            ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "walk_speed_cap");
     private static final ResourceLocation MAX_HEALTH_CAP_ID =
             ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "max_health_cap");
     private static final int MAX_HEALTH_CHECK_INTERVAL_TICKS = 20;
@@ -73,7 +77,7 @@ public final class CdgGameplayEvents {
 
     /** True between server start and stop, once config-backed state is built. */
     public static boolean isActive() {
-        return caps != null && lock != null && heals != null && exposure != null;
+        return caps != null && lock != null && heals != null && exposure != null && speed != null;
     }
 
     /** True when the player is currently combat-locked (used by runtime tests and future UI). */
@@ -98,6 +102,7 @@ public final class CdgGameplayEvents {
         lock = new CombatLock(cfg.combatLockConfig());
         heals = new HealBudget(caps);
         exposure = new ExposureRules(cfg.exposureConfig());
+        speed = new SpeedCaps(cfg.speedConfig());
     }
 
     @SubscribeEvent
@@ -108,6 +113,7 @@ public final class CdgGameplayEvents {
         lock = null;
         heals = null;
         exposure = null;
+        speed = null;
     }
 
     @SubscribeEvent
@@ -253,6 +259,33 @@ public final class CdgGameplayEvents {
         return net.neoforged.fml.ModList.get().isLoaded("curios") ? CuriosBelt.worn(player) : List.of();
     }
 
+    /**
+     * CAP-008: walking at most 3x and flying at most 4x vanilla speed. Runs from the per-second player
+     * tick; the walking cap works like the max-health cap (own modifier removed, uncapped value read,
+     * a negative modifier cancels the excess). Gliding speed is not an attribute and is not covered.
+     */
+    public static void capSpeed(ServerPlayer player) {
+        SpeedCaps s = speed;
+        if (s == null) {
+            return;
+        }
+        AttributeInstance walk = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (walk != null) {
+            walk.removeModifier(WALK_SPEED_CAP_ID);
+            double excess = s.walkExcess(walk.getValue());
+            if (excess > 0.0D) {
+                walk.addTransientModifier(new AttributeModifier(WALK_SPEED_CAP_ID, -excess,
+                        AttributeModifier.Operation.ADD_VALUE));
+            }
+        }
+        var abilities = player.getAbilities();
+        float flyCap = (float) s.clampFlySpeed(abilities.getFlyingSpeed());
+        if (flyCap < abilities.getFlyingSpeed()) {
+            abilities.setFlyingSpeed(flyCap);
+            player.onUpdateAbilities();
+        }
+    }
+
     /** DMG-003: the fall-distance part of a mace hit, as vanilla computes it, never more than the hit. */
     private static double maceFallBonus(LivingIncomingDamageEvent event, ServerPlayer wearer) {
         if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player attacker
@@ -320,6 +353,7 @@ public final class CdgGameplayEvents {
         if (health == null) {
             return;
         }
+        capSpeed(player);
         health.removeModifier(MAX_HEALTH_CAP_ID);
         double excess = c.maxHealthExcess(health.getValue());
         if (excess > 0.0D) {

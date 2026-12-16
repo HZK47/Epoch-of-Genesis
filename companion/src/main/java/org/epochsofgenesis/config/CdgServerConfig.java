@@ -3,6 +3,7 @@ package org.epochsofgenesis.config;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.epochsofgenesis.combat.CombatCaps;
 import org.epochsofgenesis.combat.ExposureRules;
+import org.epochsofgenesis.combat.SpeedCaps;
 import org.epochsofgenesis.travel.CombatLock;
 import org.epochsofgenesis.travel.WaystoneTravelRules;
 
@@ -25,7 +26,7 @@ public final class CdgServerConfig {
     private final ModConfigSpec.LongValue feePerBlock, capacitorCapacity;
     private final ModConfigSpec.DoubleValue xpPerBlock;
     private final ModConfigSpec.DoubleValue maxDamage, maxProtection, maxBlock, maxHealth, healFraction;
-    private final ModConfigSpec.DoubleValue glidingProjectileBonus;
+    private final ModConfigSpec.DoubleValue glidingProjectileBonus, walkMultiplier, flightMultiplier;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
     private CdgServerConfig(ModConfigSpec.Builder b) {
@@ -51,6 +52,10 @@ public final class CdgServerConfig {
         b.push("exposure");
         glidingProjectileBonus = b.defineInRange("glidingProjectileBonus",
                 ExposureRules.Config.DEFAULTS.glidingProjectileBonus(), 0.0D, 10.0D);
+        b.pop();
+        b.push("speed");
+        walkMultiplier = b.defineInRange("walkMultiplier", SpeedCaps.Config.DEFAULTS.walkMultiplier(), 1.0D, 100.0D);
+        flightMultiplier = b.defineInRange("flightMultiplier", SpeedCaps.Config.DEFAULTS.flightMultiplier(), 1.0D, 100.0D);
         b.pop();
         b.push("combatLock");
         lockSeconds = b.defineInRange("lockSeconds", c.lockSeconds(), 0, 3_600);
@@ -80,6 +85,11 @@ public final class CdgServerConfig {
     public CombatCaps.Config combatCapsConfig() {
         return new CombatCaps.Config(maxDamage.get(), maxProtection.get(), maxBlock.get(), maxHealth.get(),
                 healFraction.get());
+    }
+
+    /** Current speed ceilings (CAP-008); only valid after the server config has loaded. */
+    public SpeedCaps.Config speedConfig() {
+        return new SpeedCaps.Config(walkMultiplier.get(), flightMultiplier.get());
     }
 
     /** Current exposure settings (PVP-006); only valid after the server config has loaded. */

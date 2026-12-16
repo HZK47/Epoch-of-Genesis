@@ -665,4 +665,26 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(Math.abs(after - 10.0F) < 0.05F, "the penalty ends after 3 s, saw " + after);
         });
     }
+
+    @GameTest(template = "empty")
+    public static void movementAndFlightSpeedAreCapped(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(1.0D);
+        player.getAbilities().setFlyingSpeed(0.5F);
+        CdgGameplayEvents.capSpeed(player);
+        double walk = player.getAttribute(Attributes.MOVEMENT_SPEED).getValue();
+        float fly = player.getAbilities().getFlyingSpeed();
+        // A normal walker is left alone.
+        player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.1D);
+        player.getAbilities().setFlyingSpeed(0.05F);
+        CdgGameplayEvents.capSpeed(player);
+        double normalWalk = player.getAttribute(Attributes.MOVEMENT_SPEED).getValue();
+        float normalFly = player.getAbilities().getFlyingSpeed();
+        release(helper, player);
+        helper.assertTrue(Math.abs(walk - 0.3D) < 1e-6D, "walking must be capped at 0.3, saw " + walk);
+        helper.assertTrue(Math.abs(fly - 0.2F) < 1e-6F, "flying must be capped at 0.2, saw " + fly);
+        helper.assertTrue(Math.abs(normalWalk - 0.1D) < 1e-6D && Math.abs(normalFly - 0.05F) < 1e-6F,
+                "vanilla speeds must be untouched, saw " + normalWalk + " / " + normalFly);
+        helper.succeed();
+    }
 }
