@@ -50,6 +50,12 @@ public final class CdgGameplayEvents {
         return caps != null && lock != null && heals != null;
     }
 
+    /** True when the player is currently combat-locked (used by runtime tests and future UI). */
+    public static boolean isInCombatLock(ServerPlayer player) {
+        CombatLock l = lock;
+        return l != null && l.isLocked(player.getUUID(), player.level().getGameTime());
+    }
+
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
         CdgServerConfig cfg = CdgServerConfig.get();
