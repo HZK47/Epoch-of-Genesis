@@ -516,4 +516,20 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(stillAlive && Math.abs(afterImmune - 10.0F) < 0.01F, "the hit inside the immunity window must do nothing, health " + afterImmune);
         });
     }
+
+    @GameTest(template = "empty")
+    public static void lifelineCooldownSurvivesRespawn(GameTestHelper helper) {
+        ServerPlayer before = survivalPlayer(helper);
+        ServerPlayer after = survivalPlayer(helper);
+        before.getPersistentData().putLong("cdg_lifeline_ready_at", 123_456L);
+        before.getPersistentData().putLong("cdg_immune_until", 99L);
+        CdgGameplayEvents.onClone(new net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone(after, before, true));
+        long ready = after.getPersistentData().getLong("cdg_lifeline_ready_at");
+        long immune = after.getPersistentData().getLong("cdg_immune_until");
+        release(helper, before);
+        release(helper, after);
+        helper.assertTrue(ready == 123_456L, "the Lifeline cooldown must survive death, saw " + ready);
+        helper.assertTrue(immune == 99L, "the immunity stamp must be copied, saw " + immune);
+        helper.succeed();
+    }
 }

@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Lifeline cooldown survives respawn (2026-12-16)
+
+`onClone` copies `cdg_lifeline_ready_at` and `cdg_immune_until`; GameTest `lifelineCooldownSurvivesRespawn` (25/25) fires the clone handler directly. A real death-and-respawn through the server is still untested. The earlier note that respawn persistence was open for these keys is now closed for the handler only.
+
 ## Phoenix Coil and Continuity Anchor (2026-12-16)
 
 `onLethal` now enforces all three Lifelines: FE draw from worn cells, cooldown stamp `cdg_lifeline_ready_at`, Continuity immunity window `cdg_immune_until` checked in the damage handler. 24/24 GameTests. Open: cooldown/immunity keys across respawn (player data is copied only for the PvP key today), Resistance level default V.
