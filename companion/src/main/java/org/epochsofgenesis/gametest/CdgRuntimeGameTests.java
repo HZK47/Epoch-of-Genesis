@@ -583,4 +583,28 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(left == 1_960_000_000, "2% of 2 GFE removed expected, holds " + left);
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void aFullMaceSmashKillsAnEquallyGearedPlayerWithoutGadgets(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        ServerPlayer attacker = survivalPlayer(helper);
+        victim.getAttribute(Attributes.ARMOR).setBaseValue(20.0D);          // full netherite
+        victim.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(12.0D);
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.MACE));
+        attacker.fallDistance = 30.0F; // a full smash from height
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(victim, true);
+        CdgGameplayEvents.setPvpOptIn(attacker, true);
+        afterSpawnProtection(helper, () -> {
+            var source = helper.getLevel().damageSources().playerAttack(attacker);
+            float base = 7.0F; // mace 6 + bare hand 1
+            float bonus = ((net.minecraft.world.item.MaceItem) Items.MACE).getAttackDamageBonus(victim, base, source);
+            victim.hurt(source, base + bonus);
+            boolean dead = !victim.isAlive();
+            release(helper, victim);
+            release(helper, attacker);
+            helper.assertTrue(bonus > 30.0F, "a 30-block smash should add a large bonus, saw " + bonus);
+            helper.assertTrue(dead, "a full smash (" + (base + bonus) + " before armour) must kill full-netherite defences with no gadgets");
+        });
+    }
 }
