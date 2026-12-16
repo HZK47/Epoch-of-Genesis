@@ -318,4 +318,19 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(Math.abs(glidingOther - 8.0F) < 0.001F, "gliding non-projectile expected 8.0, saw " + glidingOther);
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void gadgetLayersRunBeforeArmour(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        victim.getPersistentData().putInt("cdg_gadget_nullifier", 1);
+        victim.getPersistentData().putInt("cdg_gadget_dampener", 3);
+        victim.getAttribute(Attributes.ARMOR).setBaseValue(20.0D);
+        victim.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(12.0D);
+        afterSpawnProtection(helper, () -> {
+            // 1,600 -> Nullifier I cancels 1,000 -> 600 -> Dampener III keeps 40% -> 240 -> vanilla armour (20/12) removes 16% -> 201.6.
+            float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 1600F));
+            release(helper, victim);
+            helper.assertTrue(Math.abs(landed - 201.6F) < 0.05F, "expected 201.6 after Nullifier, Dampener and vanilla armour, saw " + landed);
+        });
+    }
 }

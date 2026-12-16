@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Gadget layers hooked into the damage event (2026-12-16)
+
+`CdgGameplayEvents.applyGadgetLayers` runs `GadgetState` (Nullifier, Dampener, Ward) from player persistent data before the reduction modifiers. New GameTest `gadgetLayersRunBeforeArmour`: 15/15 headless pass. The first draft assumed a flat 60% armour result; the vanilla formula gave 16% at that damage, so the expectation was corrected to 201.6 (code was right). Not built: gadget items that set the tiers, FE draw, Ward trigger (mace fall bonus), Heat display.
+
 ## Relay Gate and Rift Anchor rules (2026-12-16)
 
 `travel/RelayGateRules.java` and `travel/RiftAnchorRules.java` (pure, 5 unit tests, 77 total pass) model TRV-004 and TRV-005. The Relay Gate FE per block (default 2) is a proposed value because the spec delegates it to Mekanism's config. Gate blocks, the Federation Relay, the Rift Anchor item, Flux Networks draw and era gating are unbuilt.

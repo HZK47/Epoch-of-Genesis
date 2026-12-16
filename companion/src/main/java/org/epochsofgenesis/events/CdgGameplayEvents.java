@@ -24,8 +24,12 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.CombatCaps;
 import org.epochsofgenesis.combat.ExposureRules;
+import org.epochsofgenesis.combat.GadgetState;
 import org.epochsofgenesis.combat.HealBudget;
 import org.epochsofgenesis.combat.PvpPolicy;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import org.epochsofgenesis.config.CdgServerConfig;
 import org.epochsofgenesis.travel.CombatLock;
 
@@ -44,6 +48,13 @@ public final class CdgGameplayEvents {
 
     private static final String TIER_KEY = "cdg_armour_ceiling";
     private static final String PVP_KEY = "cdg_pvp_opt_in";
+    // Worn defence gadget tiers (DMG-001/GAD-005). The gadget items will set these; until they exist
+    // nothing does, so no player is affected. Stored in persistent data, 0 or absent means not worn.
+    static final String NULLIFIER_KEY = "cdg_gadget_nullifier";
+    static final String DAMPENER_KEY = "cdg_gadget_dampener";
+    static final String WARD_KEY = "cdg_gadget_ward";
+    private static final Map<UUID, GadgetState> GADGETS = new HashMap<>();
+    private static final Map<UUID, int[]> GADGET_TIERS = new HashMap<>();
     private static final ResourceLocation MAX_HEALTH_CAP_ID =
             ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "max_health_cap");
     private static final int MAX_HEALTH_CHECK_INTERVAL_TICKS = 20;
@@ -82,6 +93,8 @@ public final class CdgGameplayEvents {
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         caps = null;
+        GADGETS.clear();
+        GADGET_TIERS.clear();
         lock = null;
         heals = null;
         exposure = null;
@@ -108,6 +121,9 @@ public final class CdgGameplayEvents {
                     event.getSource().is(DamageTypeTags.IS_PROJECTILE)));
         }
         event.setAmount((float) c.clampDamage(event.getAmount()));
+        if (event.getEntity() instanceof ServerPlayer wearer) {
+            applyGadgetLayers(event, wearer);
+        }
         // CAP-001: one ruleset for every living entity; only the stored player tier can differ.
         CombatCaps.CeilingTier tier = event.getEntity() instanceof ServerPlayer defender
                 ? tierOf(defender) : CombatCaps.CeilingTier.BASE;
@@ -115,6 +131,33 @@ public final class CdgGameplayEvents {
         if (event.getEntity() instanceof ServerPlayer victim && isPlayerOrBoss(event.getSource().getEntity())) {
             l.onPlayerOrBossDamage(victim.getUUID(), victim.level().getGameTime());
         }
+    }
+
+    /**
+     * DMG-001: the gadget layers (Kinetic Ward, Aegis Nullifier, Kinetic Dampener) run before
+     * Protection enchantments and armour, which the reduction modifiers below handle. FE draw is not
+     * modelled yet, and the mace fall bonus is not detected, so the Ward never triggers.
+     */
+    private static void applyGadgetLayers(LivingIncomingDamageEvent event, ServerPlayer wearer) {
+        net.minecraft.nbt.CompoundTag data = wearer.getPersistentData();
+        int nullifier = data.getInt(NULLIFIER_KEY);
+        int dampener = data.getInt(DAMPENER_KEY);
+        boolean ward = data.getBoolean(WARD_KEY);
+        UUID id = wearer.getUUID();
+        if (nullifier <= 0 && dampener <= 0 && !ward) {
+            GADGETS.remove(id);
+            GADGET_TIERS.remove(id);
+            return;
+        }
+        int[] tiers = {nullifier, dampener, ward ? 1 : 0};
+        GadgetState state = GADGETS.get(id);
+        if (state == null || !java.util.Arrays.equals(GADGET_TIERS.get(id), tiers)) {
+            state = new GadgetState(nullifier, dampener, ward);
+            GADGETS.put(id, state);
+            GADGET_TIERS.put(id, tiers);
+        }
+        double fallBonus = 0.0D;
+        event.setAmount((float) state.onHit(wearer.level().getGameTime(), event.getAmount(), fallBonus).remaining());
     }
 
     /**
@@ -221,6 +264,8 @@ public final class CdgGameplayEvents {
         CombatLock l = lock;
         if (l != null) {
             l.forget(event.getEntity().getUUID());
+            GADGETS.remove(event.getEntity().getUUID());
+            GADGET_TIERS.remove(event.getEntity().getUUID());
         }
         HealBudget h = heals;
         if (h != null) {
