@@ -55,6 +55,9 @@ public final class CdgGameplayEvents {
     static final String NULLIFIER_KEY = "cdg_gadget_nullifier";
     static final String DAMPENER_KEY = "cdg_gadget_dampener";
     static final String WARD_KEY = "cdg_gadget_ward";
+    static final String GADGET_PENALTY_KEY = "cdg_gadget_penalty_until";
+    static final double GADGET_PENALTY_FRACTION = 0.15D;
+    static final long GADGET_PENALTY_TICKS = 3L * 20L;
     public static final String LIFELINE_KEY = "cdg_lifeline";
     static final String LIFELINE_READY_KEY = "cdg_lifeline_ready_at";
     static final String IMMUNE_UNTIL_KEY = "cdg_immune_until";
@@ -122,6 +125,11 @@ public final class CdgGameplayEvents {
             event.setCanceled(true);
             return;
         }
+        // GAD-008: for 3 s after a defence gadget fires, its wearer deals 15% less damage.
+        if (event.getSource().getEntity() instanceof ServerPlayer striker
+                && striker.level().getGameTime() < striker.getPersistentData().getLong(GADGET_PENALTY_KEY)) {
+            event.setAmount((float) (event.getAmount() * (1.0D - GADGET_PENALTY_FRACTION)));
+        }
         ExposureRules x = exposure;
         if (x != null) {
             event.setAmount((float) x.adjust(event.getAmount(), event.getEntity().isFallFlying(),
@@ -174,6 +182,9 @@ public final class CdgGameplayEvents {
         List<ItemStack> cells = wornCells(wearer);
         var result = state.onHit(wearer.level().getGameTime(), event.getAmount(), fallBonus, EnergyDraw.available(cells));
         EnergyDraw.draw(cells, result.feCost());
+        if (result.feCost() > 0L) { // a gadget actually fired
+            data.putLong(GADGET_PENALTY_KEY, wearer.level().getGameTime() + GADGET_PENALTY_TICKS);
+        }
         event.setAmount((float) result.remaining());
     }
 

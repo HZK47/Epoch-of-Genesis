@@ -636,4 +636,33 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(calmFirst && calmSecond, "outside combat wind charges are unrestricted");
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void aFiringGadgetCostsTheWearer15PercentOfTheirDamageFor3Seconds(GameTestHelper helper) {
+        ServerPlayer wearer = survivalPlayer(helper);
+        ServerPlayer target = survivalPlayer(helper); // unarmoured, unlike a randomly equipped zombie
+        wearer.getPersistentData().putInt("cdg_gadget_dampener", 1);
+        fundCell(wearer, 2_000_000_000);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(wearer, true);
+        CdgGameplayEvents.setPvpOptIn(target, true);
+        afterSpawnProtection(helper, () -> {
+            var strike = (java.util.function.Supplier<Float>) () -> {
+                target.setHealth(20.0F);
+                target.invulnerableTime = 0;
+                return damageAfterReductions(() -> target.hurt(helper.getLevel().damageSources().playerAttack(wearer), 10.0F));
+            };
+            float before = strike.get();
+            wearer.hurt(helper.getLevel().damageSources().cactus(), 10.0F); // Dampener I fires
+            float during = strike.get();
+            wearer.getPersistentData().putLong("cdg_gadget_penalty_until", 0L); // as if 3 s had passed
+            float after = strike.get();
+            CdgGameplayEvents.setCellsForTests(wearer.getUUID(), null);
+            release(helper, wearer);
+            release(helper, target);
+            helper.assertTrue(Math.abs(before - 10.0F) < 0.05F, "no penalty before a gadget fires, saw " + before);
+            helper.assertTrue(Math.abs(during - 8.5F) < 0.05F, "15% less right after a gadget fires, saw " + during);
+            helper.assertTrue(Math.abs(after - 10.0F) < 0.05F, "the penalty ends after 3 s, saw " + after);
+        });
+    }
 }
