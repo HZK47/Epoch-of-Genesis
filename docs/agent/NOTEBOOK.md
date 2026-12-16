@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Non-Modrinth licence pass (2026-12-16)
+
+`tools/pack/rights_jar_license.py` recorded self-declared JAR licences for 92 CurseForge/direct pins; 35 are All Rights Reserved (installer-only delivery, no grant). See `docs/evidence/rights-nonmodrinth-2026-12-16.md`. Owner/legal decision on ARR mods remains open.
+
 ## War 'n Nobility pinned (2026-12-16)
 
 AD-004 pinned MineColonies: War 'n Nobility 1.2.1 (newest upload; manifest 1.1.0 has no candidate). 1,375 of 1,378 pinned. Remaining unpinned: Decorative Blocks (only a 1.20.4 original; the 1.21.1 candidate is the Reborn fork), Insignis Nouveau (1.20.1 Forge only), Ranged Pumps (not 1.21.1).
