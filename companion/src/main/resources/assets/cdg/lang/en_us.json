@@ -40,5 +40,10 @@
   "cdg.grade.fine": "Fine",
   "cdg.grade.superior": "Superior",
   "cdg.grade.masterwork": "Masterwork",
-  "cdg.era.route_refused": "Route refused: %s"
+  "cdg.era.route_refused": "Route refused: %s",
+  "block.cdg.relay_gate": "Relay Gate",
+  "cdg.relay.era_locked": "Relay Gates open in Era III",
+  "cdg.relay.no_destination": "No other Relay Gate is linked",
+  "cdg.relay.cooling": "Relay Gate cooling down: %s s",
+  "cdg.relay.low_fe": "The Relay Gate needs %s FE"
 }

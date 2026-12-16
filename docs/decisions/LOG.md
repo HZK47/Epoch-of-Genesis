@@ -166,3 +166,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: 3 unit tests (113 total); GameTests (45 pass) unchanged; the command itself is not run in a test.
 - Not built: the quests and scripts that call the command, per-route progress, Assisted/party rules (BOS-001), per-team eras (AD-013).
 - Rollback: delete `EraGates` and the `route` branch of `EraCommand`.
+
+## AD-016 Relay Gate: next-registered-gate cycling, FE from the gate's own buffer (2026-12-16, agent default, not owner-approved)
+
+- Decision: `cdg:relay_gate` (10 MFE buffer, standard energy capability) registers itself in a world list (`cdg_relay_gates`) when placed. Using it sends the player to the next gate in placement order (wrapping), at 2 FE per block (x4 across dimensions) with a 60 s (+60 s across dimensions) per-player cooldown from `RelayGateRules.Config.DEFAULTS`. It opens in Era III (`TravelTiers`).
+- Why: TRV-004 prices the jump but the spec has no gate UI, naming or team ownership yet. Cycling is the smallest working behaviour; the FE rate is the existing unapproved default.
+- Alternatives: named gates with a selection screen; destinations per team (needs FTB Teams and AD-013); an item that stores a destination.
+- Evidence: 2 unit tests (RelayNetwork) and a GameTest (46 pass): refused in Era II; in Era III a 10-block use arrives at the second gate, draws 20 FE, starts a cooldown, and a second use is blocked.
+- Not built: destination choice, ownership/teams, combat lock, a server config for the FE rate, recipe, texture (crying obsidian placeholder), cross-dimension use in a test.
+- Rollback: delete `block/Relay*` and the registration in `CdgCore`.

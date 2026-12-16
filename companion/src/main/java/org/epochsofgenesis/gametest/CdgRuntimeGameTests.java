@@ -1100,4 +1100,39 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(cleared, "an empty hand clears the speed bonus");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void aRelayGateSendsThePlayerToTheNextGateForFe(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int original = data.era();
+        var relay = org.epochsofgenesis.block.RelayBlocks.RELAY_GATE.get();
+        var here = new net.minecraft.core.BlockPos(1, 2, 1);
+        var there = new net.minecraft.core.BlockPos(11, 2, 1);
+        helper.setBlock(here, relay);
+        helper.setBlock(there, relay);
+        var gate = (org.epochsofgenesis.block.RelayGateBlockEntity) helper.getBlockEntity(here);
+        gate.energy().receiveEnergy(1000, false);
+        var hit = new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(here)), net.minecraft.core.Direction.UP, helper.absolutePos(here), false);
+        double startX = player.getX();
+        data.set(2);
+        relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
+        boolean lockedInEra2 = player.getX() == startX && gate.energy().getEnergyStored() == 1000;
+        data.set(3);
+        relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
+        int fe = gate.energy().getEnergyStored();
+        double px = player.getX();
+        long ready = player.getPersistentData().getLong(org.epochsofgenesis.block.RelayGateBlock.READY_KEY);
+        relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
+        int feAfterCooldownBlock = gate.energy().getEnergyStored();
+        data.set(original);
+        release(helper, player);
+        helper.assertTrue(lockedInEra2, "a Relay Gate must not work before Era III");
+        helper.assertTrue(Math.abs(px - (helper.absolutePos(there).getX() + 0.5D)) < 0.01D, "the player should arrive at the second gate, x=" + px);
+        helper.assertTrue(fe == 1000 - 20, "10 blocks at 2 FE should draw 20 FE, left " + fe);
+        helper.assertTrue(ready > 0L, "a cooldown must start");
+        helper.assertTrue(feAfterCooldownBlock == fe, "the cooldown must block a second use");
+        helper.succeed();
+    }
 }

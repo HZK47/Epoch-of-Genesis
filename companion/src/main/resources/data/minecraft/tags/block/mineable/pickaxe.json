@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "cdg:waystone_capacitor"
+    "cdg:waystone_capacitor",
+    "cdg:relay_gate"
   ]
 }
