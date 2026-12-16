@@ -1120,6 +1120,10 @@ public final class CdgRuntimeGameTests {
         relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
         boolean lockedInEra2 = player.getX() == startX && gate.energy().getEnergyStored() == 1000;
         data.set(3);
+        org.epochsofgenesis.events.CdgGameplayEvents.lockForTests(player);
+        relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
+        boolean combatBlocked = player.getX() == startX && gate.energy().getEnergyStored() == 1000;
+        org.epochsofgenesis.events.CdgGameplayEvents.unlockForTests(player);
         relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
         int fe = gate.energy().getEnergyStored();
         double px = player.getX();
@@ -1128,6 +1132,7 @@ public final class CdgRuntimeGameTests {
         int feAfterCooldownBlock = gate.energy().getEnergyStored();
         data.set(original);
         release(helper, player);
+        helper.assertTrue(combatBlocked, "a combat-locked player must not be able to use a Relay Gate");
         helper.assertTrue(lockedInEra2, "a Relay Gate must not work before Era III");
         helper.assertTrue(Math.abs(px - (helper.absolutePos(there).getX() + 0.5D)) < 0.01D, "the player should arrive at the second gate, x=" + px);
         helper.assertTrue(fe == 1000 - 20, "10 blocks at 2 FE should draw 20 FE, left " + fe);

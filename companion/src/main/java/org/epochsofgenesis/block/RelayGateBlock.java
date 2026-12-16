@@ -21,8 +21,7 @@ import org.epochsofgenesis.travel.TravelTiers;
 
 /**
  * Relay Gate (TRV-001, TRV-004): using it sends the player to the next registered gate, drawing FE from this
- * gate's buffer and starting a per-player cooldown. Opens in Era III. The combat lock is not checked yet and
- * the FE rate is the {@link RelayGateRules.Config#DEFAULTS} default, not a config value.
+ * gate's buffer and starting a per-player cooldown. Opens in Era III. A combat-locked player cannot use it. The FE rate is the {@link RelayGateRules.Config#DEFAULTS} default, not a config value.
  */
 public final class RelayGateBlock extends BaseEntityBlock {
     public static final MapCodec<RelayGateBlock> CODEC = simpleCodec(RelayGateBlock::new);
@@ -66,6 +65,10 @@ public final class RelayGateBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server) || !(player instanceof ServerPlayer sp)) {
             return InteractionResult.SUCCESS;
+        }
+        if (org.epochsofgenesis.events.CdgGameplayEvents.isInCombatLock(sp)) {
+            sp.displayClientMessage(Component.translatable("cdg.relay.combat"), true);
+            return InteractionResult.CONSUME;
         }
         int era = EraData.get(server.getServer()).era();
         if (!TravelTiers.available(TravelTiers.Tier.RELAY_GATE, era)) {

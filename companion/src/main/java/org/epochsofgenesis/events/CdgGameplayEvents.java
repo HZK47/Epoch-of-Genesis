@@ -86,6 +86,22 @@ public final class CdgGameplayEvents {
         return l != null && l.isLocked(player.getUUID(), player.level().getGameTime());
     }
 
+    /** Test hook: puts the player into the combat lock as if they had just been hit. */
+    public static void lockForTests(ServerPlayer player) {
+        CombatLock l = lock;
+        if (l != null) {
+            l.onPlayerOrBossDamage(player.getUUID(), player.level().getGameTime());
+        }
+    }
+
+    /** Test hook: clears the player's combat lock. */
+    public static void unlockForTests(ServerPlayer player) {
+        CombatLock l = lock;
+        if (l != null) {
+            l.forget(player.getUUID());
+        }
+    }
+
     /** PVP-001: whether the player has PvP switched on (stored in persistent data, off by default). */
     public static boolean isPvpOptedIn(ServerPlayer player) {
         return player.getPersistentData().getBoolean(PVP_KEY);

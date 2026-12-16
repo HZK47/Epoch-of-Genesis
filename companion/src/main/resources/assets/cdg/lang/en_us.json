@@ -45,5 +45,6 @@
   "cdg.relay.era_locked": "Relay Gates open in Era III",
   "cdg.relay.no_destination": "No other Relay Gate is linked",
   "cdg.relay.cooling": "Relay Gate cooling down: %s s",
-  "cdg.relay.low_fe": "The Relay Gate needs %s FE"
+  "cdg.relay.low_fe": "The Relay Gate needs %s FE",
+  "cdg.relay.combat": "You cannot use a Relay Gate while in combat"
 }
