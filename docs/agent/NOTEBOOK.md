@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Arrival shield model (2026-12-16)
+
+`combat/ArrivalShield.java` (pure, 8 unit tests, 72 total pass) models SHD-001 state. Agent interpretation: login is always shielded; the 15 s combat exception applies only to respawn and dimension change, as the spec words it. The physical effects (immunity, no hitbox, no physics, mob ignore, pickup block) and the player-input hooks are not built.
+
 ## Control effect fading (2026-12-16)
 
 `combat/ControlFade.java` (pure, 7 unit tests, 64 total pass) models PVP-008: first control effect full, next half, then 4 s immunity. Agent interpretations: immunity starts when the halved effect ends; a chain is forgotten when no effect has been active for 4 s; one chain per entity across root, freeze and stun. Not built: the MobEffect hook and the list of which pack effects count as control (mod effect ids are not catalogued).
