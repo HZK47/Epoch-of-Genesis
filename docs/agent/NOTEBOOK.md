@@ -1,4 +1,8 @@
-## Current cleanup checkpoint (2026-12-15)
+## Development checkpoint (2026-12-16): travel cost model
+
+Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/org/epochsofgenesis/travel/` with `WaystoneTravelRulesTest` (6 tests). Verified: `gradlew --offline test` from the activated toolchain, BUILD SUCCESSFUL, 7 tests, 0 failures. Static/unit only; no Minecraft runtime. XP per block (0.05) is an unspecified agent default, not owner-approved; pending a balance decision. Not yet wired to a NeoForge adapter or `cdg-server.toml` (PKG-011). Always run Gradle after `. .\tools\toolchain\activate.ps1 -PythonTag eog-py31317`; otherwise it writes to the global `~/.gradle`. Next: config loader for PKG-011, Waystones adapter, TRV-006 combat lock domain logic.
+
+## Earlier cleanup checkpoint (2026-12-15)
 
 Project `C:\EoG`, branch `task/mod-research-index`, cleanup parent `88fa4ea`; run `git rev-parse HEAD` for the current checkpoint. The original CSV lists, specifications, license, 12 project skills, development tools, download receipts and 2,119 local JAR candidates remain. Generated mod-analysis indexes, reports, discovery caches and 40 historical research checkpoints were removed; mixed historical handoffs and download/rights provenance remain. Local NVIDIA credentials and the NVIDIA/OpenCode integrations were removed. Non-NVIDIA tools deleted in earlier cleanup were restored where identified.
 
