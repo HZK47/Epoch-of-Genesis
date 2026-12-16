@@ -198,3 +198,9 @@ The owner requested deletion of mod-derived analysis and content while retaining
 
 Placeholder vanilla-chain recipes also added for the Gadget Cell, EMP Charge, Lifeline Charm (from a Cracked Lifeline), Phoenix Coil (from a Charm) and Continuity Anchor (from a Coil). Same evidence (GameTest, 48 pass) and rollback. The seven defence gadgets and the Cracked Lifeline (an Evoker drop) still have no recipe.
 Second extension: placeholder recipes for the seven defence gadgets (Aegis Nullifier I-III and Kinetic Dampener I-III as upgrade chains from a vanilla tier I, Kinetic Ward from a Mace). Same GameTest (48 pass) checks all 15 recipes load. Only the Cracked Lifeline (an Evoker drop) has no recipe, as intended.
+
+## AD-019 Placeholder item models with vanilla textures (2026-12-16, agent default, not owner-approved)
+
+- Decision: all 13 pack items (7 defence gadgets, Cracked Lifeline, Charm, Coil, Anchor, EMP Charge, Gadget Cell) get `item/generated` models that reuse a vanilla item texture, so they are not the missing-model cube. Original art is deferred to the texture workflow.
+- Evidence: static check that every referenced vanilla texture exists in the 1.21.1 client resources jar (all 13 item and 3 block models pass). Not verified in a client (runtime client testing was authorized, not yet run).
+- Rollback: delete `assets/cdg/models/item/*.json` for the 13 items.
