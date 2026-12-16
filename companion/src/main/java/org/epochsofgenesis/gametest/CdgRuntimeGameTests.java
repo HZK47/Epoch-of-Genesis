@@ -783,4 +783,66 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(bare < 1e-6D, "taking the enchantment off must remove the bonus, saw " + bare);
         helper.succeed();
     }
+
+    /** A bare-bones interface implementation: answers the given getters, everything else with a default. */
+    @SuppressWarnings("unchecked")
+    private static <T> T stub(Class<T> type, java.util.Map<String, Object> answers) {
+        java.util.Map<String, Object> state = new java.util.HashMap<>(answers);
+        return (T) java.lang.reflect.Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] {type}, (proxy, method, args) -> {
+            if (method.getName().startsWith("set") && args != null && args.length == 1) {
+                state.put("get" + method.getName().substring(3), args[0]); // remember setter values for the getter
+                return proxy;
+            }
+            if (state.containsKey(method.getName())) {
+                return state.get(method.getName());
+            }
+            if (answers.containsKey(method.getName())) {
+                return answers.get(method.getName());
+            }
+            Class<?> r = method.getReturnType();
+            if (r == boolean.class) {
+                return false;
+            }
+            if (r == int.class || r == long.class || r == double.class || r == float.class) {
+                return 0;
+            }
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void waystoneJumpsCostXpAndStartACooldown(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.core.BlockPos far = net.minecraft.core.BlockPos.containing(player.getX() + 1100.0D, player.getY(), player.getZ());
+        var waystone = stub(net.blay09.mods.waystones.api.Waystone.class, java.util.Map.of("getPos", far));
+        var holder = new net.blay09.mods.waystones.api.requirement.WarpRequirement[1];
+        var context = stub(net.blay09.mods.waystones.api.WaystoneTeleportContext.class, java.util.Map.of(
+                "getEntity", player, "getTargetWaystone", waystone, "isDimensionalTeleport", false));
+        var pre = new net.blay09.mods.waystones.api.event.WaystoneTeleportEvent.Pre(context);
+        net.blay09.mods.balm.api.Balm.getEvents().fireEvent(pre);
+        var requirement = pre.getRequirements();
+        boolean priced = requirement instanceof org.epochsofgenesis.travel.WaystoneTravelRequirement;
+        player.giveExperiencePoints(100);
+        boolean canBefore = priced && requirement.canAfford(player);
+        if (priced) {
+            requirement.consume(player);
+        }
+        int xpAfter = player.totalExperience;
+        boolean canDuringCooldown = priced && requirement.canAfford(player);
+        long ready = player.getPersistentData().getLong(org.epochsofgenesis.travel.WaystoneTravelRequirement.READY_KEY);
+        long now = player.level().getGameTime();
+        if (priced) {
+            requirement.rollback(player);
+        }
+        int xpRolledBack = player.totalExperience;
+        boolean canAfterRollback = priced && requirement.canAfford(player);
+        release(helper, player);
+        helper.assertTrue(priced, "the adapter must attach the pack's requirement, saw " + requirement);
+        helper.assertTrue(canBefore, "a player with 100 XP can afford a 55 point jump");
+        helper.assertTrue(xpAfter == 45, "1,100 blocks at 0.05 XP per block should cost 55 points, left " + xpAfter);
+        helper.assertTrue(!canDuringCooldown, "the cooldown must block the next jump");
+        helper.assertTrue(ready - now == 140L * 20L, "cooldown should be 30 + 110 = 140 s, saw " + (ready - now) + " ticks");
+        helper.assertTrue(xpRolledBack == 100 && canAfterRollback, "a rollback must give back the XP and the cooldown, XP " + xpRolledBack);
+        helper.succeed();
+    }
 }

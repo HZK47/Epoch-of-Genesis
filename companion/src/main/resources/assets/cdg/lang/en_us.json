@@ -24,5 +24,8 @@
   "enchantment.level.20": "XX",
   "enchantment.cdg.resonant": "Resonant",
   "enchantment.cdg.phoenix_bond": "Phoenix Bond",
-  "enchantment.cdg.anchored": "Anchored"
+  "enchantment.cdg.anchored": "Anchored",
+  "cdg.waystone.xp_cost": "Experience: %s points",
+  "cdg.waystone.cooldown": "Cooldown after the jump: %s s",
+  "cdg.waystone.on_cooldown": "Still cooling down: %s s"
 }

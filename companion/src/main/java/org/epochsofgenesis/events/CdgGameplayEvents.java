@@ -390,7 +390,7 @@ public final class CdgGameplayEvents {
             event.getEntity().getPersistentData().putBoolean(PVP_KEY, true);
         }
         // Lifeline cooldown and immunity are absolute game times: dying must not reset them (LIF-002).
-        for (String key : new String[] {LIFELINE_READY_KEY, IMMUNE_UNTIL_KEY}) {
+        for (String key : new String[] {LIFELINE_READY_KEY, IMMUNE_UNTIL_KEY, org.epochsofgenesis.travel.WaystoneTravelRequirement.READY_KEY}) {
             long stamp = event.getOriginal().getPersistentData().getLong(key);
             if (stamp > 0L) {
                 event.getEntity().getPersistentData().putLong(key, stamp);
