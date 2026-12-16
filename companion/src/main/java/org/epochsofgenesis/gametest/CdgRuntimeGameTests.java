@@ -333,4 +333,22 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(Math.abs(landed - 201.6F) < 0.05F, "expected 201.6 after Nullifier, Dampener and vanilla armour, saw " + landed);
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void wardHalvesOnlyTheMaceFallBonus(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        ServerPlayer attacker = survivalPlayer(helper);
+        victim.getPersistentData().putBoolean("cdg_gadget_ward", true);
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.MACE));
+        attacker.fallDistance = 20.0F; // vanilla mace bonus at 20 blocks: 12 + 10 + 12 = 34
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(victim, true);
+        CdgGameplayEvents.setPvpOptIn(attacker, true);
+        afterSpawnProtection(helper, () -> {
+            float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 100F));
+            release(helper, victim);
+            release(helper, attacker);
+            helper.assertTrue(Math.abs(landed - 83.0F) < 0.05F, "expected 100 - 34/2 = 83 with the Ward, saw " + landed);
+        });
+    }
 }

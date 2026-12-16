@@ -156,8 +156,18 @@ public final class CdgGameplayEvents {
             GADGETS.put(id, state);
             GADGET_TIERS.put(id, tiers);
         }
-        double fallBonus = 0.0D;
+        double fallBonus = maceFallBonus(event, wearer);
         event.setAmount((float) state.onHit(wearer.level().getGameTime(), event.getAmount(), fallBonus).remaining());
+    }
+
+    /** DMG-003: the fall-distance part of a mace hit, as vanilla computes it, never more than the hit. */
+    private static double maceFallBonus(LivingIncomingDamageEvent event, ServerPlayer wearer) {
+        if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player attacker
+                && attacker.getMainHandItem().getItem() instanceof net.minecraft.world.item.MaceItem mace) {
+            double bonus = mace.getAttackDamageBonus(wearer, event.getAmount(), event.getSource());
+            return Math.max(0.0D, Math.min(bonus, event.getAmount()));
+        }
+        return 0.0D;
     }
 
     /**
