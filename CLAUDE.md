@@ -9,6 +9,10 @@ The imported root policy is canonical. If the import is unavailable, read `AGENT
 
 Use available project tools for appropriately scoped work and verify delegated results.
 
+## Model and effort routing
+
+Use only these five combinations: Haiku low, Haiku medium, Sonnet medium, Opus medium, and Opus high. Default to Sonnet medium as coordinator. Delegate routine, bounded analysis to Haiku low or medium; use Sonnet medium for harder implementation and integration; reserve Opus medium or high for difficult decisions or reviews. Never use NVIDIA/Nemotron/OpenCode agents. Verify effective model and effort when possible; if settings or account access prevent an allowed combination, do not silently use a disallowed one.
+
 ## Change impact and modularity
 
 Before changing a shared function or data contract, trace its callers, imports, event or mixin hooks, configuration, persisted data and relevant tests. Keep a concise impact map with file and line references; mark dynamic or unlisted dependencies unknown. Verify affected integrations and preserve clear module boundaries.

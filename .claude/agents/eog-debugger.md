@@ -4,7 +4,7 @@ description: Investigate difficult failures and integration issues using evidenc
 tools: Read, Glob, Grep, Bash, PowerShell, Edit, Write
 disallowedTools: Agent
 model: claude-sonnet-5-5
-effort: high
+effort: medium
 maxTurns: 30
 ---
 

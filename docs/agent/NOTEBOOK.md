@@ -2,7 +2,7 @@
 
 Project `C:\EoG`, branch `task/mod-research-index`, cleanup parent `88fa4ea`; run `git rev-parse HEAD` for the current checkpoint. The original CSV lists, specifications, license, 12 project skills, development tools, download receipts and 2,119 local JAR candidates remain. Generated mod-analysis indexes, reports, discovery caches and 40 historical research checkpoints were removed; mixed historical handoffs and download/rights provenance remain. Local NVIDIA credentials and the NVIDIA/OpenCode integrations were removed. Non-NVIDIA tools deleted in earlier cleanup were restored where identified.
 
-Guidance review: read only this current checkpoint by default, use the retained local skills and targeted search, and do not resume removed NVIDIA or research workflows. Minecraft runtime testing remains prohibited until the owner explicitly authorizes it. Historical material below is not current instruction.
+Guidance review: read only this current checkpoint by default, use the retained local skills and targeted search, and do not resume removed NVIDIA or research workflows. Use only Haiku low/medium, Sonnet medium, or Opus medium/high; the fresh-shell development preflight and 17 engineering configuration tests passed after this routing change. Minecraft runtime testing remains prohibited until the owner explicitly authorizes it. Historical material below is not current instruction.
 
 From PowerShell, start Claude with `Set-Location C:\EoG` then `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\start-claude.ps1`. This runs scoped development preflight first. To check without launching Claude: `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\toolchain\preflight.ps1 -Development`.
 

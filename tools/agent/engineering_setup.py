@@ -26,7 +26,7 @@ AGENTS={
  'eog-explorer':('claude-haiku-5-5','low',True),
  'eog-routine-worker':('claude-haiku-5-5','medium',False),
  'eog-developer':('claude-sonnet-5-5','medium',False),
- 'eog-debugger':('claude-sonnet-5-5','high',False),
+ 'eog-debugger':('claude-sonnet-5-5','medium',False),
  'eog-reviewer':('claude-sonnet-5-5','medium',True),
  'eog-specialist':('claude-opus-5-5','high',True),
 }
