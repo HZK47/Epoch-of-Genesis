@@ -43,3 +43,11 @@ With the root causes above disabled in the disposable server only (Lithium, Quad
 - Let's Do Compat's recipe hook (`letsdocompat ... interceptApply`) threw `Not a JSON Object: null`; disabling it moves the failure on.
 - Datapack load then fails with `IndexOutOfBoundsException` in Create `SequencedRecipe.initFromSequencedAssembly` (a sequenced-assembly step recipe with no ingredients). A static scan of every non-held mod jar found no sequenced-assembly recipe with an empty step, and `kubejs`/`datapacks` hold none, so the recipe is not yet identified. Next: add a debug mixin-free probe (run with `-Dlog4j` recipe-id logging) or bisect the Create add-ons.
 - Still never printed `Done`. `cdg_core` untested in the full pack.
+
+## Update 3: the Create sequenced-assembly failure is in group A
+
+- Disabling TFMG and Create Optical (the only non-core step types) did **not** change the failure.
+- Disabling group A (Steam 'n' Rails, Modular Golems, Create Food, Delightful Creators, Garnished; 5 jars, the five biggest sequenced-assembly providers) in the disposable server let the datapack load pass the failure: `RecipeManager: Loaded 158555 recipes`. So the offending recipe is in one of those five. A static scan found no empty step in their JSON, so the fault is probably a recipe whose ingredient is dropped at load (a tag or item from a mod that is not present). Next: disable them one at a time, or log the recipe id.
+- The server runs for these steps took longer than 420 s at 7G (recipe generation alone: Sawmill 20 s, 44,752 recipes); a full boot needs a window of at least 900 s.
+- A 900 s boot attempt was stopped by the system for low memory (about 13 GB was free before and after; the 7G server plus the Windows commit load is too heavy while other tools run). Its orphan was stopped by PID. Not restarted.
+- The server still has never printed `Done`; `cdg_core` remains untested in the full pack.
