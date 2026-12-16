@@ -2011,6 +2011,11 @@ hash = "245368e69d40f642bdcfa1440be4efafeb2ba144f6758b105ce226f55d99f40e"
 metafile = true
 
 [[files]]
+file = "mods/deeper-and-darker-spellbooks.pw.toml"
+hash = "a87178646d5d5138a57398df1ff65fe6fc277e35f3284085d0d5ea8a49f42d10"
+metafile = true
+
+[[files]]
 file = "mods/deeper-and-darker.pw.toml"
 hash = "72f9da5103e96543833a3379dcb4cad4354d64c7a92c264356c89e2d76ce65fb"
 metafile = true
@@ -3943,6 +3948,11 @@ metafile = true
 [[files]]
 file = "mods/llama-steeds.pw.toml"
 hash = "8854f269b316818012c925c27c9d30cb47b03d34f1cd353effe3669e2c52905e"
+metafile = true
+
+[[files]]
+file = "mods/lne-wizards-add-on.pw.toml"
+hash = "069fab36fd7f0d62c2bc6548afe9eb5d4d2a696fbd1a37ece155dbcef119cc1b"
 metafile = true
 
 [[files]]
@@ -6263,6 +6273,11 @@ metafile = true
 [[files]]
 file = "mods/trading-post.pw.toml"
 hash = "cbac5bb5db3684a8456a51f753965ebe379acb4e13616c7d0a0cf493547965e2"
+metafile = true
+
+[[files]]
+file = "mods/trail-tales-delight.pw.toml"
+hash = "97861d34e616f879183348e73ee3777cf721c53506790c0ea5f5422f8430817f"
 metafile = true
 
 [[files]]

@@ -28,7 +28,7 @@ FIELDS = ["mod", "project_id", "version_id", "side", "license_id", "license_name
 def classify(license_id: str, held: bool) -> tuple[str, str]:
     """Return (review, reason). 'hold' blocks, 'review' needs a decision, 'ok' needs none for direct download."""
     if held:
-        return "hold", "record is under the project rights hold (docs/research/artifact-rights-hold.json)"
+        return "hold", "research-read hold stays (agents do not read contents); OD-011 permits installer-only shipping"
     if not license_id:
         return "review", "no licence reported by provider"
     if license_id.startswith("LicenseRef-All-Rights-Reserved"):
@@ -59,7 +59,7 @@ def build_rows(pins: list[dict], projects: dict[str, dict], held: set[str]) -> l
                 "project_url": f"https://www.curseforge.com/projects/{pin['project_id']}",
                 "delivery": "direct download via the public CurseForge download endpoint at install time; no JAR bundled",
                 "review": "review",
-                "review_reason": "CurseForge licence and third-party distribution flag not visible without an API key",
+                "review_reason": "OD-010 allows installer fetch; licence and third-party distribution flag unverified (no API key)",
             })
             continue
         if pin.get("provider") == "direct":

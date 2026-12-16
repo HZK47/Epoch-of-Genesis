@@ -13,6 +13,10 @@
 | OD-007 | Publishing platforms: GitHub only | Publish exclusively to the authorized GitHub repository and its Releases. CurseForge/Modrinth may be upstream dependency sources or supported import formats, not publishing destinations. |
 | OD-008 | Supported languages: English first, Brazilian Portuguese second | Canonical source language `en_us`; second localization `pt_br`. Externalize text from the start, use English fallback, track translation completeness. |
 | OD-009 | English only for this scope | Use English for documentation, prompts, agent output, code/comments, tests/logs, asset names and game text. Ship `en_us` only and defer `pt_br`; externalize localization keys. OD-009 supersedes the second-language portion of OD-008. Preserve proper names and upstream historical evidence. This decision is not implementation or testing evidence. |
+| OD-010 | CurseForge-sourced pins: allow, review later (2026-12-16) | The installer may fetch the 64 CurseForge-pinned mods through the public CurseForge download endpoint. Their licence and third-party-distribution flags remain unverified (no API key) and stay marked review in the rights matrix and release notes. |
+| OD-011 | Rights-held mods: ship installer-only (2026-12-16) | Incendium Legacy, Nullscape, Structory, Structory: Towers and Terralith may ship as installer-downloaded mods like the others: never bundled, and the research-read hold (agents do not read their contents) stays in force. |
+| OD-012 | Same-day version ties: newest upload (2026-12-16) | For Deeper and Darker: Spellbooks, Trail&Tales Delight and LNE Wizards Add-On, pin the most recently uploaded file and record it as a decision-log entry. |
+| OD-013 | Runtime testing authorized: headless server and client (2026-12-16) | Minecraft runtime testing is authorized for disposable root-local worlds, with finite timeouts, bounded heap and process-tree cleanup; both a headless dedicated server and a client boot are allowed. This supersedes the AGENTS.md prohibition for those runs only. Record exact commands and results; claim no more than what ran. |
 
 ## Scope of override
 

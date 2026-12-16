@@ -50,3 +50,12 @@ The owner directs one Minecraft-like texture guide for items, blocks, fluids and
 ## Owner cleanup clarification — 2026-12-16 UTC
 
 The owner requested deletion of mod-derived analysis and content while retaining the downloaded mod JARs, project skills and useful development/linkage tools. The owner also authorized deletion of the local NVIDIA credentials. Download identities, source/checksum receipts, rights holds, original specifications and Git history remain preserved. Earlier research and integration checkpoints are historical and must not be recreated automatically.
+
+## AD-002 — same-day Modrinth version ties
+
+- Provenance: owner decision OD-012 (2026-12-16).
+- Requirements: PKG-003. Files: pack/mods/deeper-and-darker-spellbooks.pw.toml, trail-tales-delight.pw.toml, lne-wizards-add-on.pw.toml.
+- Context: each project had two Modrinth files with the manifest's recorded version and publish date.
+- Chosen: newest upload by full timestamp: Deeper and Darker: Spellbooks `oBllvIgO` (ver.b), Trail&Tales Delight `t7NVzCoW` ([1.3support] build), LNE Wizards Add-On `CGYUAAJK`.
+- Evidence: Modrinth API timestamps, URLs live, SHA-512 from the provider. Not compared with a local JAR and not run.
+- Rollback: delete the three .pw.toml files and run `packwiz refresh`, or repin the other file.
