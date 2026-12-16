@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Control effect fading (2026-12-16)
+
+`combat/ControlFade.java` (pure, 7 unit tests, 64 total pass) models PVP-008: first control effect full, next half, then 4 s immunity. Agent interpretations: immunity starts when the halved effect ends; a chain is forgotten when no effect has been active for 4 s; one chain per entity across root, freeze and stun. Not built: the MobEffect hook and the list of which pack effects count as control (mod effect ids are not catalogued).
+
 ## Gliding exposure (2026-12-16)
 
 `combat/ExposureRules.java` with the `[exposure] glidingProjectileBonus` config (default 0.25) is applied in `onIncomingDamage` before the clamp (PVP-006). 57 unit tests and 14 GameTests pass. Next pure-logic candidates: PVP-008 control-effect fading, PVP-005 wind-charge sharing of the mobility cooldown, PVP-007 jetpack overheat (needs the jetpack mod).
