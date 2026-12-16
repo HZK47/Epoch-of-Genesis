@@ -25,3 +25,11 @@ No world was created; nothing about Curios slots, waystones, loot, villagers or 
 1. Decide the pack conflicts above (agent default: keep content mods, drop performance mods Lithium/ModernFix-class first).
 2. Re-run `python tools/agent/boot_triage.py` after each manifest change until the server prints `Done`.
 3. Then verify `cdg_core` in the full pack and generate configs for ENC-003.
+
+## Update: registry-stage root causes (later rounds)
+
+- Copper Age Backport duplicates content that another backport mod also registers (`minecraft:copper_chest`, `copper_golem`, copper armor material, `copper_fire_flame`): `Adding duplicate key ... to registry`. Most of the 23-mod registry-stage failures were `unbound value` fallout from this. Agent default for the test server: disable Copper Age Backport and keep Vanilla Backport. Pack decision still pending.
+- Alshanex Familiars: `ClassNotFoundException net.alshanex.familiarslib.item.camera.FamiliarPhoto` (library class missing).
+- Controlify and Small Ships load client-only classes on a dedicated server; they belong in the client pack only.
+- DivineRPG's Supplementaries compat reads a config before it is built (`Cannot get config value before spec is built`).
+- A final re-run was stopped by the system for low memory; its orphaned server process was stopped by PID. The boot has still never reached `Done`, so the result remains HEADLESS BOOT FAILED.
