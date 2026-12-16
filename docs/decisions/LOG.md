@@ -204,3 +204,7 @@ Second extension: placeholder recipes for the seven defence gadgets (Aegis Nulli
 - Decision: all 13 pack items (7 defence gadgets, Cracked Lifeline, Charm, Coil, Anchor, EMP Charge, Gadget Cell) get `item/generated` models that reuse a vanilla item texture, so they are not the missing-model cube. Original art is deferred to the texture workflow.
 - Evidence: static check that every referenced vanilla texture exists in the 1.21.1 client resources jar (all 13 item and 3 block models pass). Not verified in a client (runtime client testing was authorized, not yet run).
 - Rollback: delete `assets/cdg/models/item/*.json` for the 13 items.
+
+### AD-019 update (2026-12-16)
+
+Original 16x16 textures now exist for all 13 items, drawn from seven hand-made ASCII templates (shield, coil, plate, heart, orb, cell, charge) with per-item palettes; `tools/pack/make_item_textures.py` regenerates them (standard library only, no third-party art) and the item models now reference `cdg:item/<name>`. Reviewed on a native and 8x nearest-neighbour contact sheet only; no in-client check. Tiers of a gadget differ by colour, not shape. The three block models still use vanilla textures.
