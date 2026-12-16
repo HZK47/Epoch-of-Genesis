@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Gadget loadout rules (2026-12-16)
+
+`combat/GadgetLoadout.java` (pure, 8 unit tests, 49 total pass) enforces the belt limits (4 slots, 5 Artificer, max 3 defence gadgets) and the no-stacking selection (GAD-001, GAD-003). Remaining for the gadget system: Curios slot types and items, FE draw, per-gadget readiness feeding `GadgetLoadout.active`, persistence, the NeoForge hook calling `GadgetState` before armour, Purifier Coil and Thermal Veil.
+
 ## Gadget state model (2026-12-16)
 
 `combat/GadgetState.java` (pure, 6 unit tests, 41 total pass) holds per-player Heat (limit 100, vents 5/s, 8 s shutdown), the Nullifier per-minute budget window and the Ward's 30 s recharge around `DamageLayers`, tick-based and deterministic. Interpretations (agent, not owner-approved): Heat keeps venting during shutdown; the hit that fills the meter is still defended; the budget window starts at the first spend and lasts 60 s. GAD-003 (no stacking), GAD-001 slots, FE draw, items, persistence and the NeoForge hook remain unbuilt.
