@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Waystone Capacitor (2026-12-16)
+
+`block/CapacitorBlocks`, `WaystoneCapacitorBlock`, `WaystoneCapacitorBlockEntity` (1 MFE, block energy capability), `WaystoneTravelRequirement` now draws FE; resources: blockstate, block/item model (placeholder texture), loot table, pickaxe tag, lang. GameTests 38/38. AD-012.
+
 ## Waystones adapter (2026-12-16)
 
 `travel/WaystonesAdapter` (registered at common setup when Waystones is loaded) and `travel/WaystoneTravelRequirement` price jumps with `WaystoneTravelRules`; Waystones and Balm are now `compileOnly` too. GameTest `waystoneJumpsCostXpAndStartACooldown` fires a real Balm `Pre` event on `java.lang.reflect.Proxy` stubs (36/36). Open: real waystone blocks and teleports, FE capacitor (TRV-003), Era III gate, the XP rate decision.

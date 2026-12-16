@@ -800,6 +800,9 @@ public final class CdgRuntimeGameTests {
                 return answers.get(method.getName());
             }
             Class<?> r = method.getReturnType();
+            if (r == java.util.Optional.class) {
+                return java.util.Optional.empty();
+            }
             if (r == boolean.class) {
                 return false;
             }
@@ -843,6 +846,66 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!canDuringCooldown, "the cooldown must block the next jump");
         helper.assertTrue(ready - now == 140L * 20L, "cooldown should be 30 + 110 = 140 s, saw " + (ready - now) + " ticks");
         helper.assertTrue(xpRolledBack == 100 && canAfterRollback, "a rollback must give back the XP and the cooldown, XP " + xpRolledBack);
+        helper.succeed();
+    }
+
+    private static net.blay09.mods.waystones.api.event.WaystoneTeleportEvent.Pre jumpFrom(GameTestHelper helper, ServerPlayer player,
+            net.minecraft.core.BlockPos origin) {
+        net.minecraft.core.BlockPos far = net.minecraft.core.BlockPos.containing(player.getX() + 1100.0D, player.getY(), player.getZ());
+        var target = stub(net.blay09.mods.waystones.api.Waystone.class, java.util.Map.of("getPos", far));
+        var from = stub(net.blay09.mods.waystones.api.Waystone.class, java.util.Map.of("getPos", origin));
+        var context = stub(net.blay09.mods.waystones.api.WaystoneTeleportContext.class, java.util.Map.of(
+                "getEntity", player, "getTargetWaystone", target, "isDimensionalTeleport", false,
+                "getFromWaystone", java.util.Optional.of(from)));
+        var pre = new net.blay09.mods.waystones.api.event.WaystoneTeleportEvent.Pre(context);
+        net.blay09.mods.balm.api.Balm.getEvents().fireEvent(pre);
+        return pre;
+    }
+
+    @GameTest(template = "empty")
+    public static void aCapacitorUnderTheWaystonePaysTwoFePerBlock(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var originRel = new net.minecraft.core.BlockPos(1, 3, 1);
+        helper.setBlock(originRel.below(), org.epochsofgenesis.block.CapacitorBlocks.WAYSTONE_CAPACITOR.get());
+        var capacitorEntity = (org.epochsofgenesis.block.WaystoneCapacitorBlockEntity) helper.getBlockEntity(originRel.below());
+        capacitorEntity.energy().receiveEnergy(5_000_000, false); // fills to its 1 MFE capacity
+        int full = capacitorEntity.energy().getEnergyStored();
+        var pre = jumpFrom(helper, player, helper.absolutePos(originRel));
+        player.giveExperiencePoints(100);
+        var requirement = pre.getRequirements();
+        boolean afford = requirement != null && requirement.canAfford(player);
+        if (requirement != null) {
+            requirement.consume(player);
+        }
+        int left = capacitorEntity.energy().getEnergyStored();
+        boolean affordAgain = requirement.canAfford(player); // the cooldown also blocks, so test rollback next
+        requirement.rollback(player);
+        int restored = capacitorEntity.energy().getEnergyStored();
+        release(helper, player);
+        helper.assertTrue(full == 1_000_000, "a capacitor holds 1 MFE, saw " + full);
+        helper.assertTrue(afford, "a full capacitor must pay for a 1,100 block jump");
+        helper.assertTrue(left == 1_000_000 - 2_200, "1,100 blocks at 2 FE should draw 2,200 FE, left " + left);
+        helper.assertTrue(!affordAgain, "the cooldown must block an immediate second jump");
+        helper.assertTrue(restored == 1_000_000, "a rollback must refund the FE, saw " + restored);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aDryOrMissingCapacitorRefusesTheWarp(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        ServerPlayer bare = survivalPlayer(helper);
+        var originRel = new net.minecraft.core.BlockPos(1, 3, 1);
+        helper.setBlock(originRel.below(), org.epochsofgenesis.block.CapacitorBlocks.WAYSTONE_CAPACITOR.get());
+        player.giveExperiencePoints(100);
+        bare.giveExperiencePoints(100);
+        var dry = jumpFrom(helper, player, helper.absolutePos(originRel)).getRequirements();
+        var none = jumpFrom(helper, bare, helper.absolutePos(new net.minecraft.core.BlockPos(3, 3, 3))).getRequirements();
+        boolean dryRefuses = !dry.canAfford(player);
+        boolean noneRefuses = !none.canAfford(bare);
+        release(helper, player);
+        release(helper, bare);
+        helper.assertTrue(dryRefuses, "an empty capacitor must refuse the warp");
+        helper.assertTrue(noneRefuses, "a waystone with no capacitor beneath it must refuse the warp (AD-012)");
         helper.succeed();
     }
 }

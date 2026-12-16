@@ -15,6 +15,7 @@ public final class CdgCore {
 
     public CdgCore(IEventBus modBus, ModContainer container) {
         GadgetItems.register(modBus);
+        org.epochsofgenesis.block.CapacitorBlocks.register(modBus);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent setup) -> setup.enqueueWork(() -> {
             if (net.neoforged.fml.ModList.get().isLoaded("waystones")) {
                 org.epochsofgenesis.travel.WaystonesAdapter.register();

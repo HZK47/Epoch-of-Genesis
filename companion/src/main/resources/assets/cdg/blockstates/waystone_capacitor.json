@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "cdg:block/waystone_capacitor"
+    }
+  }
+}

@@ -130,3 +130,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: unit tests (90) and GameTest (35 pass): 5 still seconds at V give 0.5, moving resets, removing the item clears it.
 - Not covered: real-player movement jitter against the 0.2-block threshold, vehicles, knockback resistance from other sources beyond vanilla's 1.0 clamp.
 - Rollback: delete `data/cdg/enchantment/anchored.json` and `anchoredTick`.
+
+## AD-012 Waystone Capacitor semantics (2026-12-16, agent default, not owner-approved)
+
+- Decision: a jump that starts at a waystone draws its FE (2 FE per block, rounded up) from the Waystone Capacitor in the block directly beneath that waystone, found through the standard block energy capability; an empty capacitor or no capacitor refuses the warp. Jumps with no origin waystone (warp items used in the field) are not charged FE by this adapter. The capacitor holds 1,000,000 FE (1 MFE) and the pack block is `cdg:waystone_capacitor` (placeholder texture).
+- Why: TRV-003 says the capacitor "powers waystones", is "placed under a waystone" and "a dry capacitor refuses the warp", but does not say what a waystone with no capacitor does or whether field warp items pay. The strict reading makes the capacitor required, so FE travel cost always has a payer.
+- Alternatives: a waystone without a capacitor works free (weaker; makes the capacitor optional); field warp items drawing FE from a personal battery (needs an origin and a battery that do not exist yet).
+- Evidence: GameTests (38 pass): a placed capacitor holds 1 MFE; a 1,100-block jump draws exactly 2,200 FE; a rollback refunds it; an empty capacitor and a missing capacitor each refuse the warp.
+- Not verified: real waystone blocks, charging the capacitor with Powah/Mekanism/Flux Networks, a real block texture and model, break/placement in survival, the capacitor staying linked after a waystone moves.
+- Rollback: pass `needsCapacitor = false` in `WaystonesAdapter.onPre`.

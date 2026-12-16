@@ -5,6 +5,8 @@ import net.blay09.mods.waystones.api.Waystone;
 import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.epochsofgenesis.config.CdgServerConfig;
 
 /**
@@ -29,8 +31,20 @@ public final class WaystonesAdapter {
         }
         WaystoneTravelRules.Cost cost = new WaystoneTravelRules(CdgServerConfig.get().waystoneConfig())
                 .price(horizontalDistance(player, target.getPos()), event.getContext().isDimensionalTeleport());
-        event.setRequirements(new WaystoneTravelRequirement(
-                cost.xpPoints(), cost.cooldownSeconds() * 20L, event.getRequirements()));
+        IEnergyStorage capacitor = capacitorUnderOrigin(player, event.getContext());
+        // A jump that starts at a waystone needs a capacitor beneath it (AD-012); jumps with no origin
+        // waystone (warp items used in the field) are not charged FE here.
+        boolean needsCapacitor = event.getContext().getFromWaystone().isPresent();
+        event.setRequirements(new WaystoneTravelRequirement(cost.xpPoints(), cost.cooldownSeconds() * 20L,
+                needsCapacitor ? cost.feCost() : 0L, capacitor, event.getRequirements()));
+    }
+
+    private static IEnergyStorage capacitorUnderOrigin(ServerPlayer player,
+            net.blay09.mods.waystones.api.WaystoneTeleportContext context) {
+        return context.getFromWaystone()
+                .map(origin -> player.serverLevel().getCapability(Capabilities.EnergyStorage.BLOCK,
+                        origin.getPos().below(), null))
+                .orElse(null);
     }
 
     private static double horizontalDistance(ServerPlayer player, BlockPos target) {
