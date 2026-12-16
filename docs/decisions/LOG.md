@@ -213,3 +213,9 @@ Block textures: original 16x16 faces for the Waystone Capacitor, Relay Gate and 
 ### AD-016 update (2026-12-16): destination choice
 
 A Relay Gate now remembers a selected destination (index into the world gate list, saved with the block): sneak-use cycles to the next gate other than itself and shows its coordinates and dimension; a normal use goes to the selection, or to the next registered gate when nothing valid is selected. Evidence: 4 more RelayNetwork unit tests (118 total) and a GameTest (49 pass): a fresh gate has no selection, sneak-use selects another gate, a normal use arrives at it. Not built: gate names, a selection screen, ownership/teams. The selection is by list index, so it can point at a different gate after other gates are placed or removed.
+
+## AD-020 Controlify is client-only (2026-12-16, agent default, not owner-approved)
+
+- Decision: `pack/mods/controlify-controller-support.pw.toml` side changed from `both` to `client`. A dedicated-server boot failed on it with client-only class loads; a controller-input mod has no server role.
+- Not applied (still open, see `docs/evidence/boot-triage-20261216.md`): Lithium vs Biomancy, Quad and its dependents, Copper Age Backport vs Vanilla Backport, Alshanex Familiars library class, Dramatic Doors recipe hook, wrong-loader jars. These remove or replace content, so they stay documented, not silently applied.
+- Rollback: set `side = "both"` again.
