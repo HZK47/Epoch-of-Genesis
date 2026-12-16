@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Production-style start reached the EULA gate (2026-12-16)
+
+NeoForge 21.1.268 server (`tools/toolchain/lock.json` now pins the installer) with the pack minus 6 set-aside jars started to Mojang's EULA prompt with 0 FATAL (stopped by the agent, `eula=false` untouched). Owner decisions listed in `docs/evidence/pack-load-2026-12-16.md`: two missing libraries (Kaleidoscope End, Quality API), Biomancy vs NERB, Bits 'n' Bobs vs TFMG 1.2.0, Malfu Combat Animation invalid version, Structory: Towers file. Beyond this point only the owner accepting the EULA unlocks further evidence (mod construction, registries, world load, mixins like Lithium's).
+
 ## Loader check down to 2 libraries (2026-12-16)
 
 AD-006: Create: Chemistry 1.2.0 (1.3.0 needs NeoForge at most 21.1.248; 248 breaks 57 other mods, measured) and War 'n Nobility 1.1.5 (1.2.1 needs fyrdnfealty). The loader now reports only kaleidoscope_lib (Kaleidoscope End) and silver_lib (Quality API) missing, plus the Structory: Towers file with no mod descriptor. Next: source those two libraries (CurseForge) or pick alternatives for Kaleidoscope End and Quality API; decide Structory: Towers placement (datapack variant exists); then rerun the loop and, once the loader passes, let the GameTest server initialise the mods.

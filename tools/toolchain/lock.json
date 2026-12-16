@@ -116,5 +116,17 @@
     "source": "existing host Node.js",
     "license": "MIT and component licenses",
     "location": "host; PATH"
+  },
+  "neoforge_server_installer": {
+    "required": false,
+    "version": "21.1.268",
+    "filename": "neoforge-21.1.268-installer.jar",
+    "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar",
+    "sha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
+    "sha1": "616fbe33217edd12e7a74b0264176efa831a1cdd",
+    "verification": "SHA-256 and SHA-1 match the checksums published next to the file on maven.neoforged.net",
+    "license": "LGPL-2.1-only",
+    "location": ".tools/downloads",
+    "use": "production-style server install in .tmp/prod-server (OD-013); run with --installServer"
   }
 }
