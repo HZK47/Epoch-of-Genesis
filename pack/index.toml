@@ -2926,6 +2926,11 @@ hash = "f94a3ec6caa62893949be537091057cbce2b78c693c5708c8f1651e76fa5b74b"
 metafile = true
 
 [[files]]
+file = "mods/ftb-library.pw.toml"
+hash = "fd147f0f707d8b8981e1fcb8391cc5182e257622b9d3ffb590db3b79d85399e4"
+metafile = true
+
+[[files]]
 file = "mods/ftb-quests.pw.toml"
 hash = "2e489fc760335ae7a103742419b90ca16e3d61f5cb3450bb70703d567d0cd897"
 metafile = true
@@ -4258,6 +4263,11 @@ metafile = true
 [[files]]
 file = "mods/minecolonies-war-n-taxes.pw.toml"
 hash = "9ec45ce5c071f314394233dfc3ea70bc64e63d0d5e08dca1d67afad698f12fbe"
+metafile = true
+
+[[files]]
+file = "mods/minecolonies.pw.toml"
+hash = "e0e2779018c613e0c32303954a1d1ed9e69fc41eff291ac302ea0d014e9fc247"
 metafile = true
 
 [[files]]

@@ -66,7 +66,7 @@ def choose_candidate(cands: list[dict], build: str) -> tuple[dict | None, str]:
     return (same[0], "") if len(same) == 1 else (None, "multiple_candidates_version_unmatched")
 
 
-def fetch_sha256(url: str) -> tuple[str | None, str]:
+def fetch_sha256(url: str, limit: int = MAX_BYTES) -> tuple[str | None, str]:
     digest, total = hashlib.sha256(), 0
     try:
         request = urllib.request.Request(url, headers={"User-Agent": pin.USER_AGENT})
@@ -75,7 +75,7 @@ def fetch_sha256(url: str) -> tuple[str | None, str]:
                 return None, "unexpected_redirect_host"
             for block in iter(lambda: response.read(1 << 20), b""):
                 total += len(block)
-                if total > MAX_BYTES:
+                if total > limit:
                     return None, "exceeds_size_limit"
                 digest.update(block)
     except Exception as caught:  # noqa: BLE001

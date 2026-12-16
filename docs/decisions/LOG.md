@@ -59,3 +59,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Chosen: newest upload by full timestamp: Deeper and Darker: Spellbooks `oBllvIgO` (ver.b), Trail&Tales Delight `t7NVzCoW` ([1.3support] build), LNE Wizards Add-On `CGYUAAJK`.
 - Evidence: Modrinth API timestamps, URLs live, SHA-512 from the provider. Not compared with a local JAR and not run.
 - Rollback: delete the three .pw.toml files and run `packwiz refresh`, or repin the other file.
+
+## AD-003 — MineColonies and FTB Library pins
+
+- Provenance: agent decision (2026-12-16); NOT owner-approved.
+- Requirements: PKG-003. Files: pack/mods/minecolonies.pw.toml, pack/mods/ftb-library.pw.toml.
+- MineColonies: the manifest records `1.1.1269-1.21.1`; two local candidates exist (1.1.1269 and snapshot 1.1.1445). Pinned the exact recorded release, from the official ldtteam Maven, SHA-256 equal to the local candidate (downloaded and compared).
+- FTB Library: the manifest records only a `2101.1.x line (2101.1.28 seen in packs)`; candidates 2101.1.28 (catalog only), 2101.1.35, 2101.1.41. Chose the newest in the recorded line, 2101.1.41, from maven.ftb.dev, SHA-256 equal to the local candidate. Alternative: 2101.1.35 or 2101.1.28 if compatibility with the other pinned FTB mods requires it.
+- Evidence: hash match by full download; URLs live. Not run in a game; FTB mod-to-mod compatibility is untested.
+- Rollback: delete the two .pw.toml files and run `packwiz refresh`, or repin a different candidate.

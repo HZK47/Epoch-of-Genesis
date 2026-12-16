@@ -1,0 +1,8 @@
+name = "MineColonies"
+filename = "minecolonies-1.1.1269-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://ldtteam.jfrog.io/ldtteam/modding/com/ldtteam/minecolonies/1.1.1269-1.21.1/minecolonies-1.1.1269-1.21.1.jar"
+hash-format = "sha256"
+hash = "56064c63615e55b33649ce8a1fde5a6092640547c7c771ed08eb036426df428b"
