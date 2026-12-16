@@ -450,4 +450,70 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(left == 500_000, "an unpaid hit must not draw FE, holds " + left);
         });
     }
+
+    private static void wear(ServerPlayer player, net.minecraft.world.item.Item lifeline) {
+        org.epochsofgenesis.events.GadgetSync.applyLifeline(player, java.util.List.of(new ItemStack(lifeline)));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void phoenixCoilRevivesPaysFeAndThenCoolsDown(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        wear(victim, org.epochsofgenesis.item.GadgetItems.PHOENIX_COIL.get());
+        ItemStack cell = fundCell(victim, 5_000_000);
+        afterSpawnProtection(helper, () -> {
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F);
+            boolean first = victim.isAlive();
+            float health = victim.getHealth();
+            boolean resistant = victim.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+            int left = cell.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), -1);
+            victim.removeAllEffects();
+            victim.invulnerableTime = 0;
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F);
+            boolean secondDied = !victim.isAlive();
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            helper.assertTrue(first, "the Phoenix Coil must revive the first death");
+            helper.assertTrue(Math.abs(health - 8.0F) < 0.01F, "4 hearts expected, saw " + health);
+            helper.assertTrue(resistant, "2 seconds of Resistance expected");
+            helper.assertTrue(left == 3_000_000, "the revive must cost 2,000,000 FE, cell holds " + left);
+            helper.assertTrue(secondDied, "a second death inside the 10-minute cooldown must kill");
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void phoenixCoilWithoutFeDoesNotRevive(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        wear(victim, org.epochsofgenesis.item.GadgetItems.PHOENIX_COIL.get());
+        fundCell(victim, 1_000_000);
+        afterSpawnProtection(helper, () -> {
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F);
+            boolean dead = !victim.isAlive();
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            helper.assertTrue(dead, "an unpaid Phoenix Coil must not revive");
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void continuityAnchorHealsHalfClearsEffectsAndGivesImmunity(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        wear(victim, org.epochsofgenesis.item.GadgetItems.CONTINUITY_ANCHOR.get());
+        fundCell(victim, 2_000_000_000);
+        victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 600));
+        afterSpawnProtection(helper, () -> {
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F);
+            boolean alive = victim.isAlive();
+            float health = victim.getHealth();
+            boolean cleansed = !victim.hasEffect(net.minecraft.world.effect.MobEffects.POISON);
+            victim.invulnerableTime = 0;
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F); // inside the 3 s immunity window
+            float afterImmune = victim.getHealth();
+            boolean stillAlive = victim.isAlive();
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            helper.assertTrue(alive && Math.abs(health - 10.0F) < 0.01F, "half of 20 = 10 health expected, saw " + health);
+            helper.assertTrue(cleansed, "effects must be cleared");
+            helper.assertTrue(stillAlive && Math.abs(afterImmune - 10.0F) < 0.01F, "the hit inside the immunity window must do nothing, health " + afterImmune);
+        });
+    }
 }

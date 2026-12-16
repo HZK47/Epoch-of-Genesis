@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "cdg:lifeline_charm"
+    "cdg:lifeline_charm",
+    "cdg:phoenix_coil",
+    "cdg:continuity_anchor"
   ]
 }

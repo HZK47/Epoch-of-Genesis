@@ -56,6 +56,10 @@ public final class CdgGameplayEvents {
     static final String DAMPENER_KEY = "cdg_gadget_dampener";
     static final String WARD_KEY = "cdg_gadget_ward";
     public static final String LIFELINE_KEY = "cdg_lifeline";
+    static final String LIFELINE_READY_KEY = "cdg_lifeline_ready_at";
+    static final String IMMUNE_UNTIL_KEY = "cdg_immune_until";
+    /** Resistance level after a Phoenix Coil revive; the spec gives only the duration (2 s). Agent default: V, full immunity. */
+    private static final int RESISTANCE_AMPLIFIER = 4;
     private static final Map<UUID, GadgetState> GADGETS = new HashMap<>();
     private static final Map<UUID, int[]> GADGET_TIERS = new HashMap<>();
     private static final ResourceLocation MAX_HEALTH_CAP_ID =
@@ -143,6 +147,10 @@ public final class CdgGameplayEvents {
      */
     private static void applyGadgetLayers(LivingIncomingDamageEvent event, ServerPlayer wearer) {
         net.minecraft.nbt.CompoundTag data = wearer.getPersistentData();
+        if (wearer.level().getGameTime() < data.getLong(IMMUNE_UNTIL_KEY)) {
+            event.setCanceled(true); // Continuity Anchor immunity window
+            return;
+        }
         int nullifier = data.getInt(NULLIFIER_KEY);
         int dampener = data.getInt(DAMPENER_KEY);
         boolean ward = data.getBoolean(WARD_KEY);
@@ -173,17 +181,41 @@ public final class CdgGameplayEvents {
      */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
     public static void onLethal(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)
-                || player.getPersistentData().getInt(LIFELINE_KEY) != org.epochsofgenesis.combat.LifelineRules.CHARM) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        var revive = org.epochsofgenesis.combat.LifelineRules.forTier(
-                org.epochsofgenesis.combat.LifelineRules.CHARM, player.getMaxHealth());
+        net.minecraft.nbt.CompoundTag data = player.getPersistentData();
+        int tier = data.getInt(LIFELINE_KEY);
+        var revive = org.epochsofgenesis.combat.LifelineRules.forTier(tier, player.getMaxHealth());
+        if (revive == null) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        List<ItemStack> cells = wornCells(player);
+        if (revive.feCost() > 0L) { // Phoenix Coil and Continuity Anchor: cooldown and FE gate (AD-007 applies)
+            if (now < data.getLong(LIFELINE_READY_KEY) || EnergyDraw.available(cells) < revive.feCost()) {
+                return;
+            }
+            EnergyDraw.draw(cells, revive.feCost());
+            data.putLong(LIFELINE_READY_KEY, now + revive.cooldownTicks());
+        }
         event.setCanceled(true);
+        if (revive.clearsEffects()) {
+            player.removeAllEffects();
+        }
         player.setHealth((float) revive.healthPoints());
-        player.getPersistentData().putInt(LIFELINE_KEY, 0);
-        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
-            CuriosBelt.consumeCharm(player);
+        if (revive.resistanceTicks() > 0) {
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, revive.resistanceTicks(), RESISTANCE_AMPLIFIER));
+        }
+        if (revive.immunityTicks() > 0) {
+            data.putLong(IMMUNE_UNTIL_KEY, now + revive.immunityTicks());
+        }
+        if (revive.consumedOnUse()) {
+            data.putInt(LIFELINE_KEY, 0);
+            if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+                CuriosBelt.consumeCharm(player);
+            }
         }
     }
 

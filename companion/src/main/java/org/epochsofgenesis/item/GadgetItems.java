@@ -25,6 +25,8 @@ public final class GadgetItems {
 
     /** Dropped by Evokers in place of the Totem of Undying (LIF-001). Crafting uses are not defined yet. */
     public static final DeferredItem<Item> CRACKED_LIFELINE = gadget("cracked_lifeline", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> PHOENIX_COIL = gadget("phoenix_coil", Rarity.RARE);
+    public static final DeferredItem<Item> CONTINUITY_ANCHOR = gadget("continuity_anchor", Rarity.EPIC);
     public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
 
     private GadgetItems() {}
@@ -61,6 +63,12 @@ public final class GadgetItems {
 
     /** Lifeline tier of an item (LIF-002), 0 when it is not a Lifeline. */
     public static int lifelineTier(Item item) {
+        if (item == CONTINUITY_ANCHOR.get()) {
+            return org.epochsofgenesis.combat.LifelineRules.CONTINUITY_ANCHOR;
+        }
+        if (item == PHOENIX_COIL.get()) {
+            return org.epochsofgenesis.combat.LifelineRules.PHOENIX_COIL;
+        }
         return item == LIFELINE_CHARM.get() ? org.epochsofgenesis.combat.LifelineRules.CHARM : 0;
     }
 
