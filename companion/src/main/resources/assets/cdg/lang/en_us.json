@@ -39,5 +39,6 @@
   "cdg.grade.common": "Common",
   "cdg.grade.fine": "Fine",
   "cdg.grade.superior": "Superior",
-  "cdg.grade.masterwork": "Masterwork"
+  "cdg.grade.masterwork": "Masterwork",
+  "cdg.era.route_refused": "Route refused: %s"
 }

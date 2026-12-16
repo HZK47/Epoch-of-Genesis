@@ -23,6 +23,22 @@ public final class EraCommand {
                             ctx.getSource().sendSuccess(() -> Component.translatable("cdg.era.current", era), false);
                             return era;
                         }))
+                        .then(Commands.literal("route").then(Commands.argument("route",
+                                com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .suggests((ctx, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        EraGates.routes(), builder))
+                                .executes(ctx -> {
+                            String route = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "route");
+                            EraData data = EraData.get(ctx.getSource().getServer());
+                            EraGates.Outcome outcome = EraGates.complete(data.era(), route);
+                            if (outcome.accepted()) {
+                                data.advanceTo(outcome.era());
+                                ctx.getSource().sendSuccess(() -> Component.translatable("cdg.era.set", outcome.era()), true);
+                                return outcome.era();
+                            }
+                            ctx.getSource().sendFailure(Component.translatable("cdg.era.route_refused", outcome.reason()));
+                            return 0;
+                        })))
                         .then(Commands.literal("set").then(Commands.argument("era",
                                 IntegerArgumentType.integer(EraRules.FIRST, EraRules.LAST)).executes(ctx -> {
                             int era = IntegerArgumentType.getInteger(ctx, "era");

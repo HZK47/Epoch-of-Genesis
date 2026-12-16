@@ -157,3 +157,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: 3 + 2 unit tests (110 pure total) and a GameTest (45 pass): level 0 adds nothing, level 50 adds 25%, one real hit earns 1 XP.
 - Not built: attack speed and cooldown bonuses, the unlocked abilities, the shield-block bonus, spears/daggers/bows/crossbows/shields families, real training dummies.
 - Rollback: delete `ProficiencyEvents` and the clone copy.
+
+## AD-015 Era gates are completed by named routes, not detected by the pack (2026-12-16, agent default, not owner-approved)
+
+- Decision: `EraGates` defines named routes per gate (at least two per era, from RTE-001's text). `/cdg era route <id>` (permission level 2) completes one, advancing the world only from the previous era; unknown, repeated or skipping routes are refused. Quests (FTB Quests reward commands), KubeJS or an administrator call it.
+- Why: RTE-001's routes depend on Create, colony, magic, boss and Tokamak events that are not wired to the pack. A route command is the narrowest integration point every one of those systems can already use.
+- Alternatives: pack-side detection per mod event (large, unverified APIs); one route per gate (violates RTE-001).
+- Evidence: 3 unit tests (113 total); GameTests (45 pass) unchanged; the command itself is not run in a test.
+- Not built: the quests and scripts that call the command, per-route progress, Assisted/party rules (BOS-001), per-team eras (AD-013).
+- Rollback: delete `EraGates` and the `route` branch of `EraCommand`.
