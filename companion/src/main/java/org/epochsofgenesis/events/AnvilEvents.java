@@ -38,6 +38,26 @@ public final class AnvilEvents {
         clampToTier(event.getEnchantedItem(), tier);
     }
 
+    /** Villagers sell vanilla-maximum enchantments only (ENC-002): wraps every listing of every profession. */
+    @SubscribeEvent
+    public static void onVillagerTrades(net.neoforged.neoforge.event.village.VillagerTradesEvent event) {
+        for (var list : event.getTrades().values()) {
+            list.replaceAll(AnvilEvents::capVillagerListing);
+        }
+    }
+
+    /** A listing that returns the original offer with its result clamped to the vanilla Anvil ceiling. */
+    public static net.minecraft.world.entity.npc.VillagerTrades.ItemListing capVillagerListing(
+            net.minecraft.world.entity.npc.VillagerTrades.ItemListing original) {
+        return (trader, random) -> {
+            net.minecraft.world.item.trading.MerchantOffer offer = original.getOffer(trader, random);
+            if (offer != null) {
+                clampToTier(offer.getResult(), AnvilTiers.ANVIL);
+            }
+            return offer;
+        };
+    }
+
     /** Lowers every vanilla-namespace enchantment on the stack to the tier's ceiling. */
     public static void clampToTier(ItemStack stack, int tier) {
         EnchantmentHelper.updateEnchantments(stack, mutable -> {

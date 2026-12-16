@@ -991,4 +991,18 @@ public final class CdgRuntimeGameTests {
                 "table ceilings should be 5 / 7 / 10 in Eras I / II / III, saw " + java.util.Arrays.toString(levels));
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void villagersSellVanillaMaximumBooks(GameTestHelper helper) {
+        ItemStack book = withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK), "sharpness", 12);
+        net.minecraft.world.entity.npc.VillagerTrades.ItemListing raw = (trader, random) ->
+                new net.minecraft.world.item.trading.MerchantOffer(
+                        new net.minecraft.world.item.trading.ItemCost(net.minecraft.world.item.Items.EMERALD, 20), book, 1, 1, 0.0F);
+        var wrapped = org.epochsofgenesis.events.AnvilEvents.capVillagerListing(raw);
+        var offer = wrapped.getOffer(null, helper.getLevel().getRandom());
+        int level = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(offer.getResult()).entrySet().stream()
+                .mapToInt(e -> e.getIntValue()).max().orElse(0);
+        helper.assertTrue(level == 5, "a villager book must be capped at Sharpness V, saw " + level);
+        helper.succeed();
+    }
 }
