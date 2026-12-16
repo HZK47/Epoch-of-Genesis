@@ -236,3 +236,10 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Alternatives: pin other builds (none known for Quad); keep and accept a failing boot.
 - Rollback: `git revert` of this commit.
 - Still open: Dramatic Doors and Let's Do Compat recipe hook, Steam 'n' Rails sequenced-assembly recipes, Alshanex Familiars library class, Small Ships and DivineRPG.
+
+## AD-023 Update familiarslib 1.7.1 to 2.0 (2026-12-16, agent default, not owner-approved)
+
+- Decision: `packwiz update familiarslib` moved the pin from `familiarslib-1.21.1-1.7.1.jar` to `familiarslib-1.21.1-2.0.jar` (Modrinth version `9bQAzzox`, hash from packwiz).
+- Why: Alshanex's Familiars v5.0 crashed the server boot with `ClassNotFoundException net.alshanex.familiarslib.item.camera.FamiliarPhoto`; a scan of the 1.7.1 jar found no `FamiliarPhoto` class, so the pinned library was too old for the pinned mod.
+- Not verified: the 2.0 jar has not been booted; other mods that use familiarslib (if any) are unchecked. Evidence file: `docs/evidence/boot-triage-20261216.md`.
+- Rollback: `git revert` of this commit.

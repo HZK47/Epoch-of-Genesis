@@ -2632,7 +2632,7 @@ metafile = true
 
 [[files]]
 file = "mods/familiarslib.pw.toml"
-hash = "c3598fbfd464924e34f7ca480583decf0141b08af498432dd36f9f07966a0acb"
+hash = "f59a5d28c796ad0f4e263d261710632954ca887cba5a892c3487c3480889ff5f"
 metafile = true
 
 [[files]]
