@@ -148,3 +148,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: unit tests (93) and a GameTest (39 pass): the same cross-dimension jump is refused in Era II and allowed in Era III.
 - Not built: the gates themselves (two routes each, RTE-001), per-team or per-player state, a player-facing era display, Rift Anchor's Era VI gate.
 - Rollback: delete the `progression` package and `eraLocked` in the adapter.
+
+## AD-014 Weapon proficiency XP and curve (2026-12-16, agent default, not owner-approved)
+
+- Decision: each hit with a sword, axe or mace earns 1 XP in that family; total XP for level L is 25 * L * (L + 1) / 2 (level 50 = 31,875 hits); armor stands stand in for training dummies and stop at level 10; the level adds +0.5% damage per level through a LivingIncomingDamageEvent handler at low priority. XP is saved in player persistent data (`cdg_proficiency`) and copied on clone.
+- Why: PRF-001 gives per-level effects and unlocks but no XP source or curve. Hits are the simplest observable signal.
+- Alternatives: kills only; Project MMO skill XP; level curve by era.
+- Evidence: 3 + 2 unit tests (110 pure total) and a GameTest (45 pass): level 0 adds nothing, level 50 adds 25%, one real hit earns 1 XP.
+- Not built: attack speed and cooldown bonuses, the unlocked abilities, the shield-block bonus, spears/daggers/bows/crossbows/shields families, real training dummies.
+- Rollback: delete `ProficiencyEvents` and the clone copy.

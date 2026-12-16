@@ -396,6 +396,10 @@ public final class CdgGameplayEvents {
                 event.getEntity().getPersistentData().putLong(key, stamp);
             }
         }
+        if (event.getOriginal().getPersistentData().contains("cdg_proficiency")) {
+            event.getEntity().getPersistentData().put("cdg_proficiency",
+                    event.getOriginal().getPersistentData().getCompound("cdg_proficiency").copy());
+        }
     }
 
     /**

@@ -15,6 +15,26 @@ public final class ProficiencyRules {
 
     public enum Unlock { SWORD_RIPOSTE, MACE_AIR_BRAKE, DAGGER_VANISH }
 
+    /** Agent default AD-014: total XP to reach a level is 25 * level * (level + 1) / 2 (level 50 = 31,875). */
+    public static long xpForLevel(int level) {
+        int l = clamp(level);
+        return 25L * l * (l + 1) / 2;
+    }
+
+    public static int levelForXp(long xp) {
+        int level = 0;
+        while (level < MAX_LEVEL && xp >= xpForLevel(level + 1)) {
+            level++;
+        }
+        return level;
+    }
+
+    /** XP after a gain: never above what the ceiling level needs, never lowered. */
+    public static long gain(long xp, long amount, boolean realOpponent) {
+        long cap = xpForLevel(ceilingFor(realOpponent));
+        return xp >= cap ? xp : Math.min(cap, xp + Math.max(0, amount));
+    }
+
     private ProficiencyRules() {}
 
     public static int clamp(int level) {

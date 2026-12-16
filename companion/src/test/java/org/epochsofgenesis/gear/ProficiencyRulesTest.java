@@ -32,4 +32,24 @@ class ProficiencyRulesTest {
         assertEquals(10, ProficiencyRules.ceilingFor(false));
         assertEquals(50, ProficiencyRules.ceilingFor(true));
     }
+
+    @Test
+    void levelsFollowTheDefaultXpCurve() {
+        assertEquals(0, ProficiencyRules.levelForXp(24));
+        assertEquals(1, ProficiencyRules.levelForXp(25));
+        assertEquals(50, ProficiencyRules.levelForXp(31_875));
+        assertEquals(50, ProficiencyRules.levelForXp(1_000_000));
+        for (int level = 0; level <= 50; level++) {
+            assertEquals(level, ProficiencyRules.levelForXp(ProficiencyRules.xpForLevel(level)));
+        }
+    }
+
+    @Test
+    void dummiesNeverGiveMoreThanLevelTen() {
+        long cap = ProficiencyRules.xpForLevel(10);
+        assertEquals(cap, ProficiencyRules.gain(cap - 1, 50, false));
+        assertEquals(cap, ProficiencyRules.gain(cap, 5, false));
+        assertEquals(cap + 5, ProficiencyRules.gain(cap, 5, true));
+        assertEquals(ProficiencyRules.xpForLevel(50), ProficiencyRules.gain(ProficiencyRules.xpForLevel(50) - 1, 9, true));
+    }
 }

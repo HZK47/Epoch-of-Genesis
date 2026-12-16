@@ -1062,4 +1062,31 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(crudeDamage == -0.10, "a Crude sword should carry -10% damage, saw " + crudeDamage);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void proficiencyAddsDamageAndEarnsXp(GameTestHelper helper) {
+        ServerPlayer attacker = survivalPlayer(helper);
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 2, 2);
+        var family = org.epochsofgenesis.gear.ProficiencyRules.Family.SWORD;
+        float[] amounts = new float[2];
+        long[] levels = {0L, org.epochsofgenesis.gear.ProficiencyRules.xpForLevel(50)};
+        for (int i = 0; i < 2; i++) {
+            org.epochsofgenesis.events.ProficiencyEvents.setXp(attacker, family, levels[i]);
+            var incoming = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(
+                    zombie, new net.neoforged.neoforge.common.damagesource.DamageContainer(
+                            helper.getLevel().damageSources().playerAttack(attacker), 10.0F));
+            org.epochsofgenesis.events.ProficiencyEvents.onIncoming(incoming);
+            amounts[i] = incoming.getAmount();
+        }
+        org.epochsofgenesis.events.ProficiencyEvents.setXp(attacker, family, 0L);
+        org.epochsofgenesis.events.ProficiencyEvents.onDamaged(new net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post(
+                zombie, new net.neoforged.neoforge.common.damagesource.DamageContainer(helper.getLevel().damageSources().playerAttack(attacker), 5.0F)));
+        long earned = org.epochsofgenesis.events.ProficiencyEvents.xp(attacker, family);
+        release(helper, attacker);
+        helper.assertTrue(Math.abs(amounts[0] - 10.0F) < 0.001F, "level 0 adds nothing, saw " + amounts[0]);
+        helper.assertTrue(Math.abs(amounts[1] - 12.5F) < 0.001F, "level 50 adds 25%, saw " + amounts[1]);
+        helper.assertTrue(earned == 1L, "one real hit earns 1 XP, saw " + earned);
+        helper.succeed();
+    }
 }
