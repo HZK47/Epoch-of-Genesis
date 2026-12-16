@@ -687,4 +687,31 @@ public final class CdgRuntimeGameTests {
                 "vanilla speeds must be untouched, saw " + normalWalk + " / " + normalFly);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void enchantmentLevelCapsFollowTheTable(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        java.util.Map<String, Integer> expected = new java.util.LinkedHashMap<>();
+        for (String name : new String[] {"sharpness", "protection", "efficiency", "power", "sweeping_edge", "fire_aspect"}) {
+            expected.put(name, 20);
+        }
+        expected.put("unbreaking", 10);
+        expected.put("breach", 6);
+        for (String name : new String[] {"fortune", "looting", "thorns", "riptide", "knockback", "respiration"}) {
+            expected.put(name, 5);
+        }
+        for (String name : new String[] {"mending", "silk_touch", "infinity", "channeling"}) {
+            expected.put(name, 1);
+        }
+        StringBuilder wrong = new StringBuilder();
+        expected.forEach((name, level) -> {
+            var holder = registry.getHolder(net.minecraft.resources.ResourceLocation.withDefaultNamespace(name));
+            int actual = holder.map(h -> h.value().getMaxLevel()).orElse(-1);
+            if (actual != level) {
+                wrong.append(name).append(" expected ").append(level).append(" saw ").append(actual).append("; ");
+            }
+        });
+        helper.assertTrue(wrong.length() == 0, "enchantment caps differ from the table: " + wrong);
+        helper.succeed();
+    }
 }

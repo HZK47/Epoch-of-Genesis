@@ -11,5 +11,15 @@
   "item.cdg.gadget_cell": "Gadget Cell",
   "item.cdg.phoenix_coil": "Phoenix Coil",
   "item.cdg.continuity_anchor": "Continuity Anchor",
-  "item.cdg.emp_charge": "EMP Charge"
+  "item.cdg.emp_charge": "EMP Charge",
+  "enchantment.level.11": "XI",
+  "enchantment.level.12": "XII",
+  "enchantment.level.13": "XIII",
+  "enchantment.level.14": "XIV",
+  "enchantment.level.15": "XV",
+  "enchantment.level.16": "XVI",
+  "enchantment.level.17": "XVII",
+  "enchantment.level.18": "XVIII",
+  "enchantment.level.19": "XIX",
+  "enchantment.level.20": "XX"
 }

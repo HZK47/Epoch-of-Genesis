@@ -105,3 +105,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Why: GAD-007 says "25% of every gadget battery" without saying of capacity or of charge; capacity gives a predictable counter that does not shrink as cells empty. Alternative: percent of current charge (never fully drains).
 - Evidence: GameTests (27 pass): EMP drains a cell 2 GFE to 1.5 GFE within 6 blocks, leaves a cell 40 blocks away and the user's own untouched; an iron-axe hit takes 2%.
 - Rollback: change `GadgetCounters.drainFraction` to scale by the current charge.
+
+## AD-009 Enchantment cap classification (2026-12-16, agent default, not owner-approved)
+
+- Decision: `cdg_core` overrides 33 of the 42 vanilla enchantment definitions. Unbreaking X, Breach VI; the 15 named enchantments (Fortune, Looting, Luck of the Sea, Lure, Quick Charge, Wind Burst, Riptide, Knockback, Punch, Depth Strider, Soul Speed, Swift Sneak, Frost Walker, Respiration, Thorns) V; the nine single-level enchantments stay I; every remaining multi-level vanilla enchantment is treated as "evenly growing" and set to XX: Protection, Fire/Blast/Projectile Protection, Feather Falling, Sharpness, Smite, Bane of Arthropods, Efficiency, Power, Density, Impaling, Fire Aspect, Loyalty, Piercing, Sweeping Edge.
+- Why: ENC-001's table names the exceptions and says "XX for evenly growing enchantments" without listing them; Fire Aspect, Loyalty, Piercing and Sweeping Edge are the judgement calls (growth per level is even, but the effect scales oddly: fire duration, return speed, crossbow arrows, sweep damage).
+- Alternatives: keep those four at vanilla (smaller surprise, but breaks the "XX" rule's plain reading).
+- Evidence: GameTest (32 pass) reads the loaded enchantment registry: Sharpness 20, Unbreaking 10, Breach 6, Looting 5, Mending 1, and others as listed. Roman numerals XI-XX added to `en_us`.
+- Not covered: other mods' enchantments (to be reviewed one by one), whether every vanilla effect formula scales sensibly past its vanilla level, the unique pack enchantments (ENC-004), anvil gating (ANV-001/ENC-002).
+- Rollback: delete the files under `companion/src/main/resources/data/minecraft/enchantment/`.
