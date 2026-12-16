@@ -1,28 +1,32 @@
 package org.epochsofgenesis.events;
 
+import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.epochsofgenesis.item.GadgetItems;
 
 /**
  * Derives the worn-gadget tier keys that the damage event reads from what a player carries (GAD-003:
- * of two gadgets of one kind only the strongest counts). Interim rule until the Curios belt exists:
- * the whole inventory counts. Runs once per second per player, a 41-slot scan.
+ * of two gadgets of one kind only the strongest counts). Only gadgets worn in the 4-slot
+ * Curios gadget belt count. Runs once per second per player.
  */
 public final class GadgetSync {
     static final String SYNCED_KEY = "cdg_gadget_synced";
 
     private GadgetSync() {}
 
+    /** Per-second entry point: reads the Curios belt and applies its tiers. */
     public static void sync(ServerPlayer player) {
+        apply(player, CuriosBelt.worn(player));
+    }
+
+    /** Applies the tier keys for the given worn stacks (GAD-003: the strongest of each kind counts). */
+    public static void apply(ServerPlayer player, List<ItemStack> worn) {
         int nullifier = 0;
         int dampener = 0;
         boolean ward = false;
-        Inventory inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            ItemStack stack = inventory.getItem(slot);
+        for (ItemStack stack : worn) {
             if (stack.isEmpty()) {
                 continue;
             }

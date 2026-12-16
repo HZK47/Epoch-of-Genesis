@@ -353,22 +353,22 @@ public final class CdgRuntimeGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
-    public static void carriedGadgetsSetTiersAndOnlyTheStrongestCounts(GameTestHelper helper) {
+    public static void wornGadgetsSetTiersAndOnlyTheStrongestCounts(GameTestHelper helper) {
         ServerPlayer victim = survivalPlayer(helper);
-        victim.getInventory().add(new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_1.get()));
-        victim.getInventory().add(new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_2.get()));
-        victim.getInventory().add(new ItemStack(org.epochsofgenesis.item.GadgetItems.KINETIC_DAMPENER_1.get()));
-        org.epochsofgenesis.events.GadgetSync.sync(victim);
-        helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 2, "strongest Nullifier (II) must count");
+        java.util.List<ItemStack> worn = java.util.List.of(
+                new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_1.get()),
+                new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_2.get()),
+                new ItemStack(org.epochsofgenesis.item.GadgetItems.KINETIC_DAMPENER_1.get()));
+        org.epochsofgenesis.events.GadgetSync.apply(victim, worn);
+        helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 2, "strongest worn Nullifier (II) must count");
         helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_dampener") == 1, "Dampener I must count");
         afterSpawnProtection(helper, () -> {
             // 1,000 -> Nullifier II cancels all 1,000 of it (budget 10,000) -> 0.
             float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 1000F));
-            victim.getInventory().clearContent();
-            org.epochsofgenesis.events.GadgetSync.sync(victim);
+            org.epochsofgenesis.events.GadgetSync.apply(victim, java.util.List.of());
             release(helper, victim);
             helper.assertTrue(landed < 0.01F, "Nullifier II should cancel a 1,000 hit entirely, saw " + landed);
-            helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 0, "dropping the gadgets must clear the tier");
+            helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 0, "taking the gadgets off must clear the tier");
         });
     }
 }

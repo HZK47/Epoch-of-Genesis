@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "cdg:aegis_nullifier_1",
+    "cdg:aegis_nullifier_2",
+    "cdg:aegis_nullifier_3",
+    "cdg:kinetic_dampener_1",
+    "cdg:kinetic_dampener_2",
+    "cdg:kinetic_dampener_3",
+    "cdg:kinetic_ward"
+  ]
+}

@@ -47,6 +47,7 @@ neoForge {
     }
 }
 dependencies {
+    compileOnly 'maven.modrinth:curios:8lywiRts'    // Curios API 9.6.1, pack/mods/curios.pw.toml
     runtimeOnly 'maven.modrinth:balm:b9HO7oBA'      // Balm 21.0.68, pack/mods/balm.pw.toml
     runtimeOnly 'maven.modrinth:waystones:EpHwPiaA' // Waystones 21.1.48, pack/mods/waystones.pw.toml
     testImplementation platform('org.junit:junit-bom:5.12.2')

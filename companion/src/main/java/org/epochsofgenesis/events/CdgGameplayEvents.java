@@ -207,7 +207,8 @@ public final class CdgGameplayEvents {
      */
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer carrier && carrier.tickCount % MAX_HEALTH_CHECK_INTERVAL_TICKS == 0) {
+        if (event.getEntity() instanceof ServerPlayer carrier && carrier.tickCount % MAX_HEALTH_CHECK_INTERVAL_TICKS == 0
+                && net.neoforged.fml.ModList.get().isLoaded("curios")) {
             GadgetSync.sync(carrier);
         }
         CombatCaps c = caps;

@@ -21,3 +21,10 @@ type="required"
 versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.cdg_core]]
+modId="curios"
+type="optional"
+versionRange="[9.6.1,)"
+ordering="AFTER"
+side="BOTH"
