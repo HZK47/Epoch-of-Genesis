@@ -1366,11 +1366,6 @@ hash = "adfdfaaa8a402872384b53eeb335460a1b5b9bc55c25b3b7a6a59503f49b84ef"
 metafile = true
 
 [[files]]
-file = "mods/copper-age-backport.pw.toml"
-hash = "c2db620bd75750bed024405c30373564c7100585e35dc4811758206df34d5544"
-metafile = true
-
-[[files]]
 file = "mods/copycats-aeronautics-weight.pw.toml"
 hash = "99df517877c679532a3bf5175c98c075482dc7e8cf7d76820c144650d4e28d0e"
 metafile = true
@@ -3961,11 +3956,6 @@ hash = "fabd0471e9f424dab37a468296fb6a909b750eaeac57cf20c73e3255cd997b85"
 metafile = true
 
 [[files]]
-file = "mods/lithium.pw.toml"
-hash = "e7c9483821dda4813a830a2c05b36730dfc7bfaf0d6fe0df78e33621b117b47b"
-metafile = true
-
-[[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "e73ef95e450c2dec3364011df3717c89d5c11d3f71aa915b634e030ab7429061"
 metafile = true
@@ -4468,16 +4458,6 @@ metafile = true
 [[files]]
 file = "mods/more-bows-and-arrows.pw.toml"
 hash = "7e94a9bbd4b573faa0f6698ae8ad6fa6d7548b9b88ff4a24a7d939e186d403e0"
-metafile = true
-
-[[files]]
-file = "mods/more-chests-variants-mcv.pw.toml"
-hash = "2fa8813b8e4c2a3f52e930f7cf6ba4a2ddbc65b94039224de8ac5e216520ee11"
-metafile = true
-
-[[files]]
-file = "mods/more-crafting-tables-mct.pw.toml"
-hash = "fb046ab6f5cef56bdbde4fb42d3e9d7d9a1dadbfc08fd95d7a24f14739adc54a"
 metafile = true
 
 [[files]]
@@ -5203,11 +5183,6 @@ metafile = true
 [[files]]
 file = "mods/pyrotechnic-elytra.pw.toml"
 hash = "21bb8a8fa532d44bd6b290e7bec1aff2695d465fc19050cdeb8e0ef561271919"
-metafile = true
-
-[[files]]
-file = "mods/quad.pw.toml"
-hash = "0bb2f7c7b9758fc3e7e450439af309b42e3529266efdf0869a18a2bb8f43db69"
 metafile = true
 
 [[files]]

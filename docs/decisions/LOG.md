@@ -227,3 +227,12 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Alternatives: keep and wait for NeoForge builds (none known); client-only flag (does not help, the client loader rejects them too).
 - Rollback: `git revert` of this commit restores the three `.pw.toml` files and the index.
 - Not changed: every other conflict in the evidence file (Lithium vs Biomancy, Quad, backports, Dramatic Doors, Steam 'n' Rails) stays documented, since those remove working content.
+
+## AD-022 Remove five mods that crash the server boot (2026-12-16, agent default, not owner-approved)
+
+- Decision: delete `lithium`, `copper-age-backport`, `quad`, `more-chests-variants-mcv` and `more-crafting-tables-mct` from `pack/mods/` and refresh the packwiz index.
+- Evidence (`docs/evidence/boot-triage-20261216.md`): Lithium 0.15.4's `@Overwrite` of `FlowingFluid.canPassThrough` cannot narrow the protected access Biomancy's access transformer sets (mixin apply error at boot). Copper Age Backport registers `minecraft:copper_chest`, `copper_golem`, copper armor material and `copper_fire_flame` that Vanilla Backport already registers (duplicate registry keys, which caused a cascade of 20+ mod failures). Quad 1.2.9 declares Minecraft `[1.21,1.21.1)` and its `MinecartFurnaceMixin` finds no target on 1.21.1; More Chests Variants and More Crafting Tables require Quad.
+- Choices: Biomancy kept over Lithium because it is gameplay content, Lithium is a performance optimisation; Vanilla Backport kept over Copper Age Backport (smaller conflict surface).
+- Alternatives: pin other builds (none known for Quad); keep and accept a failing boot.
+- Rollback: `git revert` of this commit.
+- Still open: Dramatic Doors and Let's Do Compat recipe hook, Steam 'n' Rails sequenced-assembly recipes, Alshanex Familiars library class, Small Ships and DivineRPG.
