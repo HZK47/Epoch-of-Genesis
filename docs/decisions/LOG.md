@@ -90,3 +90,11 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Create: Chemistry: the manifest records 1.3.0, which the loader rejects (NeoForge range 21.1.200-21.1.248 vs the pack's 21.1.268). Alternatives measured: NeoForge 21.1.248 makes 57 other mods fail (they need 21.1.265+). Chose 1.2.0 (range 21.1.200+). Cost: an older Create: Chemistry. Alternative: drop the mod, or wait for a build with a wider range.
 - War 'n Nobility: 1.2.1 (AD-004) needs the unavailable `fyrdnfealty`; 1.1.5 does not, and is closer to the manifest's 1.1.0. Chose 1.1.5.
 - Rollback: repin the previous files from Git history (create-chemistry.pw.toml, minecolonies-war-n-nobility.pw.toml).
+
+## AD-007 Gadget FE draw: all or nothing, 2 GFE cells (2026-12-16, agent default, not owner-approved)
+
+- Decision: defence gadgets draw FE from worn Gadget Cells and act only if the worn cells hold the hit's whole FE cost; otherwise the hit passes through untouched with no budget, Heat or recharge used. Cell capacity is 2,000,000,000 FE (the largest an int-based IEnergyStorage holds).
+- Why: the spec says gadgets draw FE and the next takes over when one is out of FE, but not what a partially funded hit does; a half-applied layer would corrupt the budget and Heat state. Capacity: the spec calls battery capacities a proposal to set in balance.
+- Alternatives: partial protection up to the available FE (rejected: needs rollback of state, complex); a smaller cell (rejected: one Nullifier I hit costs 1 GFE).
+- Evidence: unit tests (84) and GameTests (21): a funded Nullifier I pays exactly 1,000,000,000 FE; a 500,000 FE cell leaves a 1,000 hit untouched and unspent.
+- Rollback: `GadgetState.onHit` with `availableFe = Long.MAX_VALUE` restores unmetered behaviour; owner may set capacity and rule in balance.

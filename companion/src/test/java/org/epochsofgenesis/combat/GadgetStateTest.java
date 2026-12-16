@@ -71,4 +71,28 @@ class GadgetStateTest {
         // Ward 15 + Nullifier 10 + Dampener 2.
         assertEquals(27.0D, g.heat(0), EPS);
     }
+
+    @Test
+    void anUnderfundedHitPassesThroughAndChangesNothing() {
+        GadgetState state = new GadgetState(1, 3, false);
+        // 1,000 cancelled by Nullifier I costs 1,000 MFE; 100 FE cannot pay it.
+        DamageLayers.Result broke = state.onHit(0, 1_000.0D, 0.0D, 100L);
+        org.junit.jupiter.api.Assertions.assertEquals(1_000.0D, broke.remaining(), 1e-9);
+        org.junit.jupiter.api.Assertions.assertEquals(0L, broke.feCost());
+        org.junit.jupiter.api.Assertions.assertEquals(1_000.0D, state.nullifierBudgetLeft(0), 1e-9);
+        org.junit.jupiter.api.Assertions.assertEquals(0.0D, state.heat(0), 1e-9);
+        // The same hit with enough FE then works in full, so nothing was spent by the refused one.
+        DamageLayers.Result funded = state.onHit(1, 1_000.0D, 0.0D, Long.MAX_VALUE);
+        org.junit.jupiter.api.Assertions.assertTrue(funded.remaining() < 1_000.0D);
+        org.junit.jupiter.api.Assertions.assertTrue(funded.feCost() > 0L);
+    }
+
+    @Test
+    void fundedHitsBehaveLikeBefore() {
+        GadgetState a = new GadgetState(2, 2, true);
+        GadgetState b = new GadgetState(2, 2, true);
+        DamageLayers.Result x = a.onHit(5, 500.0D, 100.0D);
+        DamageLayers.Result y = b.onHit(5, 500.0D, 100.0D, Long.MAX_VALUE);
+        org.junit.jupiter.api.Assertions.assertEquals(x, y);
+    }
 }

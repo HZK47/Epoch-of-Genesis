@@ -35,12 +35,25 @@ public final class GadgetState {
 
     /** Run one hit through the worn gadgets at {@code tick} and update Heat, budget and recharge. */
     public DamageLayers.Result onHit(long tick, double damage, double fallBonus) {
+        return onHit(tick, damage, fallBonus, Long.MAX_VALUE);
+    }
+
+    /**
+     * Same, but the gadgets only act if {@code availableFe} covers the hit's whole FE cost (GAD-004,
+     * agent default AD-007: all or nothing). An underfunded hit passes through untouched and changes no
+     * budget, recharge or Heat, so a spare gadget or a recharged cell can take over on the next hit.
+     */
+    public DamageLayers.Result onHit(long tick, double damage, double fallBonus, long availableFe) {
         vent(tick);
+        DamageLayers.Result none = DamageLayers.apply(new DamageLayers.Hit(damage, fallBonus, false, 0.0D, 0));
         if (tick < shutdownUntil) {
-            return DamageLayers.apply(new DamageLayers.Hit(damage, fallBonus, false, 0.0D, 0));
+            return none;
         }
         DamageLayers.Result result = DamageLayers.apply(new DamageLayers.Hit(damage, fallBonus,
                 wardWorn && tick >= wardReadyAt, nullifierBudgetLeft(tick), dampenerTier));
+        if (result.feCost() > availableFe) {
+            return none;
+        }
         if (result.wardUsed()) {
             wardReadyAt = tick + WARD_RECHARGE_TICKS;
         }

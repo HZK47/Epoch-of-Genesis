@@ -60,6 +60,14 @@ public final class CdgRuntimeGameTests {
 
     /** Mock server player in survival mode; discarded by {@link #release}. */
     @SuppressWarnings("removal")
+    /** Gives the player a Gadget Cell holding {@code fe}, standing in for the Curios belt in GameTests. */
+    private static ItemStack fundCell(ServerPlayer player, int fe) {
+        ItemStack cell = new ItemStack(org.epochsofgenesis.item.GadgetCells.GADGET_CELL.get());
+        cell.set(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), fe);
+        CdgGameplayEvents.setCellsForTests(player.getUUID(), java.util.List.of(cell));
+        return cell;
+    }
+
     private static ServerPlayer survivalPlayer(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         player.setGameMode(GameType.SURVIVAL);
@@ -323,6 +331,7 @@ public final class CdgRuntimeGameTests {
     public static void gadgetLayersRunBeforeArmour(GameTestHelper helper) {
         ServerPlayer victim = survivalPlayer(helper);
         victim.getPersistentData().putInt("cdg_gadget_nullifier", 1);
+        fundCell(victim, 2_000_000_000);
         victim.getPersistentData().putInt("cdg_gadget_dampener", 3);
         victim.getAttribute(Attributes.ARMOR).setBaseValue(20.0D);
         victim.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(12.0D);
@@ -339,6 +348,7 @@ public final class CdgRuntimeGameTests {
         ServerPlayer victim = survivalPlayer(helper);
         ServerPlayer attacker = survivalPlayer(helper);
         victim.getPersistentData().putBoolean("cdg_gadget_ward", true);
+        fundCell(victim, 2_000_000_000);
         attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.MACE));
         attacker.fallDistance = 20.0F; // vanilla mace bonus at 20 blocks: 12 + 10 + 12 = 34
         helper.getLevel().getServer().setPvpAllowed(true);
@@ -360,6 +370,7 @@ public final class CdgRuntimeGameTests {
                 new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_2.get()),
                 new ItemStack(org.epochsofgenesis.item.GadgetItems.KINETIC_DAMPENER_1.get()));
         org.epochsofgenesis.events.GadgetSync.apply(victim, worn);
+        fundCell(victim, 2_000_000_000);
         helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 2, "strongest worn Nullifier (II) must count");
         helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_dampener") == 1, "Dampener I must count");
         afterSpawnProtection(helper, () -> {
@@ -407,5 +418,36 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(lifeline, "an Evoker must drop a Cracked Lifeline, drops: " + drops);
         helper.assertTrue(!totem, "an Evoker must not drop a Totem of Undying");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void gadgetsDrawFeFromTheWornCell(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        victim.getPersistentData().putInt("cdg_gadget_nullifier", 1);
+        ItemStack cell = fundCell(victim, 2_000_000_000);
+        afterSpawnProtection(helper, () -> {
+            // Nullifier I cancels 1,000 points at 1 MFE each = 1,000,000,000 FE.
+            float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 1000F));
+            int left = cell.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), -1);
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            helper.assertTrue(landed < 0.01F, "a funded Nullifier I cancels the hit, saw " + landed);
+            helper.assertTrue(left == 1_000_000_000, "the cell should have paid 1,000,000,000 FE, holds " + left);
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void anEmptyCellLeavesTheHitUntouched(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        victim.getPersistentData().putInt("cdg_gadget_nullifier", 1);
+        ItemStack cell = fundCell(victim, 500_000);
+        afterSpawnProtection(helper, () -> {
+            float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 1000F));
+            int left = cell.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), -1);
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            helper.assertTrue(Math.abs(landed - 1000.0F) < 0.05F, "an underfunded gadget must not act, saw " + landed);
+            helper.assertTrue(left == 500_000, "an unpaid hit must not draw FE, holds " + left);
+        });
     }
 }

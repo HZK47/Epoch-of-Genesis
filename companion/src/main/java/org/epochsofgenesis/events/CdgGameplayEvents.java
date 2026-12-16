@@ -3,6 +3,7 @@ package org.epochsofgenesis.events;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -28,6 +29,7 @@ import org.epochsofgenesis.combat.GadgetState;
 import org.epochsofgenesis.combat.HealBudget;
 import org.epochsofgenesis.combat.PvpPolicy;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.epochsofgenesis.config.CdgServerConfig;
@@ -158,7 +160,10 @@ public final class CdgGameplayEvents {
             GADGET_TIERS.put(id, tiers);
         }
         double fallBonus = maceFallBonus(event, wearer);
-        event.setAmount((float) state.onHit(wearer.level().getGameTime(), event.getAmount(), fallBonus).remaining());
+        List<ItemStack> cells = wornCells(wearer);
+        var result = state.onHit(wearer.level().getGameTime(), event.getAmount(), fallBonus, EnergyDraw.available(cells));
+        EnergyDraw.draw(cells, result.feCost());
+        event.setAmount((float) result.remaining());
     }
 
     /**
@@ -180,6 +185,26 @@ public final class CdgGameplayEvents {
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
             CuriosBelt.consumeCharm(player);
         }
+    }
+
+    private static final Map<UUID, List<ItemStack>> CELL_OVERRIDES = new HashMap<>();
+
+    /** GameTest hook: stands in for the Curios belt cells of one player; pass null to remove. */
+    public static void setCellsForTests(UUID player, List<ItemStack> cells) {
+        if (cells == null) {
+            CELL_OVERRIDES.remove(player);
+        } else {
+            CELL_OVERRIDES.put(player, cells);
+        }
+    }
+
+    /** FE sources worn in the gadget belt (GAD-004); none without Curios. */
+    private static List<ItemStack> wornCells(ServerPlayer player) {
+        List<ItemStack> override = CELL_OVERRIDES.get(player.getUUID());
+        if (override != null) {
+            return override;
+        }
+        return net.neoforged.fml.ModList.get().isLoaded("curios") ? CuriosBelt.worn(player) : List.of();
     }
 
     /** DMG-003: the fall-distance part of a mace hit, as vanilla computes it, never more than the hit. */
