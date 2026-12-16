@@ -6,6 +6,7 @@ import org.epochsofgenesis.combat.ExposureRules;
 import org.epochsofgenesis.combat.SpeedCaps;
 import org.epochsofgenesis.travel.CombatLock;
 import org.epochsofgenesis.travel.RelayGateRules;
+import org.epochsofgenesis.travel.RiftAnchorRules;
 import org.epochsofgenesis.travel.WaystoneTravelRules;
 
 /**
@@ -28,7 +29,8 @@ public final class CdgServerConfig {
     private final ModConfigSpec.DoubleValue xpPerBlock;
     private final ModConfigSpec.DoubleValue maxDamage, maxProtection, maxBlock, maxHealth, healFraction;
     private final ModConfigSpec.DoubleValue glidingProjectileBonus, walkMultiplier, flightMultiplier;
-    private final ModConfigSpec.LongValue relayFePerBlock;
+    private final ModConfigSpec.LongValue relayFePerBlock, riftFee, riftCooldownTicks;
+    private final ModConfigSpec.IntValue riftAnchors;
     private final ModConfigSpec.IntValue relayDimensionMultiplier, relayCooldown, relayDimensionPenalty;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
@@ -51,6 +53,12 @@ public final class CdgServerConfig {
         relayDimensionMultiplier = b.defineInRange("crossDimensionMultiplier", r.crossDimensionMultiplier(), 1, 1_000);
         relayCooldown = b.defineInRange("baseCooldownSeconds", r.baseCooldownSeconds(), 0, 86_400);
         relayDimensionPenalty = b.defineInRange("dimensionPenaltySeconds", r.dimensionPenaltySeconds(), 0, 86_400);
+        b.pop();
+        RiftAnchorRules.Config ra = RiftAnchorRules.Config.DEFAULTS;
+        b.push("rift_anchor");
+        riftFee = b.defineInRange("feePerJump", ra.feePerJump(), 0L, 2_000_000_000L);
+        riftCooldownTicks = b.defineInRange("cooldownTicks", ra.cooldownTicks(), 0L, 100_000_000L);
+        riftAnchors = b.defineInRange("maxAnchorsPerPlayer", ra.maxAnchorsPerPlayer(), 1, 16);
         b.pop();
         b.push("caps");
         maxDamage = b.defineInRange("maxDamagePerHit", k.maxDamagePerHit(), 1.0D, 1.0E12D);
@@ -89,6 +97,11 @@ public final class CdgServerConfig {
     public RelayGateRules.Config relayConfig() {
         return new RelayGateRules.Config(relayFePerBlock.get(), relayDimensionMultiplier.get(), relayCooldown.get(),
                 relayDimensionPenalty.get());
+    }
+
+    /** Current Rift Anchor settings; only valid after the server config has loaded. */
+    public RiftAnchorRules.Config riftConfig() {
+        return new RiftAnchorRules.Config(riftFee.get(), riftCooldownTicks.get(), riftAnchors.get());
     }
 
     /** Current combat lock settings; throws IllegalArgumentException if the cross-field rule is violated. */

@@ -51,7 +51,7 @@ public final class RiftTravel {
         if (target == null) {
             return Outcome.NO_ANCHOR;
         }
-        RiftAnchorRules.Config config = RiftAnchorRules.Config.DEFAULTS;
+        RiftAnchorRules.Config config = org.epochsofgenesis.config.CdgServerConfig.get().riftConfig();
         long now = player.level().getGameTime();
         if (now < player.getPersistentData().getLong(READY_KEY)) {
             return Outcome.ON_COOLDOWN;
