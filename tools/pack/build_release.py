@@ -65,7 +65,8 @@ java -jar {boot['filename']} --bootstrap-no-update --bootstrap-main-jar {inst['f
 def readme(side: str, version: str, source_sha: str) -> str:
     return (f"Epochs of Genesis {version} ({side})\nSource commit: {source_sha}\nStatus: {TIER}\n\n"
             "Requires Java 21. Run install.sh (Linux/macOS) or install.ps1 (Windows) in an empty game folder.\n"
-            "Mods are downloaded from their providers and hash-verified at install time; none are bundled.\n"
+            "Third-party mods are downloaded from their providers and hash-verified at install time; none are bundled.\n"
+            "mods/ holds only the project's own MIT-licensed companion mod (cdg_core), if present.\n"
             "This package has not been run: boot, side filtering and the installer command are unverified.\n")
 
 
