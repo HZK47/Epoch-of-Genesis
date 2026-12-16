@@ -5,6 +5,7 @@ import org.epochsofgenesis.combat.CombatCaps;
 import org.epochsofgenesis.combat.ExposureRules;
 import org.epochsofgenesis.combat.SpeedCaps;
 import org.epochsofgenesis.travel.CombatLock;
+import org.epochsofgenesis.travel.RelayGateRules;
 import org.epochsofgenesis.travel.WaystoneTravelRules;
 
 /**
@@ -27,6 +28,8 @@ public final class CdgServerConfig {
     private final ModConfigSpec.DoubleValue xpPerBlock;
     private final ModConfigSpec.DoubleValue maxDamage, maxProtection, maxBlock, maxHealth, healFraction;
     private final ModConfigSpec.DoubleValue glidingProjectileBonus, walkMultiplier, flightMultiplier;
+    private final ModConfigSpec.LongValue relayFePerBlock;
+    private final ModConfigSpec.IntValue relayDimensionMultiplier, relayCooldown, relayDimensionPenalty;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
     private CdgServerConfig(ModConfigSpec.Builder b) {
@@ -41,6 +44,13 @@ public final class CdgServerConfig {
         feePerBlock = b.defineInRange("feePerBlock", w.feePerBlock(), 0L, 1_000_000_000L);
         xpPerBlock = b.defineInRange("xpPointsPerBlock", w.xpPointsPerBlock(), 0.0D, 1_000.0D);
         capacitorCapacity = b.defineInRange("capacitorCapacityFe", w.capacitorCapacityFe(), 0L, Long.MAX_VALUE / 4);
+        b.pop();
+        RelayGateRules.Config r = RelayGateRules.Config.DEFAULTS;
+        b.push("relay_gate");
+        relayFePerBlock = b.defineInRange("fePerBlock", r.fePerBlock(), 0L, 1_000_000_000L);
+        relayDimensionMultiplier = b.defineInRange("crossDimensionMultiplier", r.crossDimensionMultiplier(), 1, 1_000);
+        relayCooldown = b.defineInRange("baseCooldownSeconds", r.baseCooldownSeconds(), 0, 86_400);
+        relayDimensionPenalty = b.defineInRange("dimensionPenaltySeconds", r.dimensionPenaltySeconds(), 0, 86_400);
         b.pop();
         b.push("caps");
         maxDamage = b.defineInRange("maxDamagePerHit", k.maxDamagePerHit(), 1.0D, 1.0E12D);
@@ -73,6 +83,12 @@ public final class CdgServerConfig {
     public WaystoneTravelRules.Config waystoneConfig() {
         return new WaystoneTravelRules.Config(baseCooldown.get(), secondsPerTenBlocks.get(), freeRadius.get(),
                 dimensionPenalty.get(), feePerBlock.get(), xpPerBlock.get(), capacitorCapacity.get());
+    }
+
+    /** Current Relay Gate settings; only valid after the server config has loaded. */
+    public RelayGateRules.Config relayConfig() {
+        return new RelayGateRules.Config(relayFePerBlock.get(), relayDimensionMultiplier.get(), relayCooldown.get(),
+                relayDimensionPenalty.get());
     }
 
     /** Current combat lock settings; throws IllegalArgumentException if the cross-field rule is violated. */

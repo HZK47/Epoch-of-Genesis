@@ -21,7 +21,7 @@ import org.epochsofgenesis.travel.TravelTiers;
 
 /**
  * Relay Gate (TRV-001, TRV-004): using it sends the player to the next registered gate, drawing FE from this
- * gate's buffer and starting a per-player cooldown. Opens in Era III. A combat-locked player cannot use it. The FE rate is the {@link RelayGateRules.Config#DEFAULTS} default, not a config value.
+ * gate's buffer and starting a per-player cooldown. Opens in Era III. A combat-locked player cannot use it. Prices come from the server config section {@code relay_gate}.
  */
 public final class RelayGateBlock extends BaseEntityBlock {
     public static final MapCodec<RelayGateBlock> CODEC = simpleCodec(RelayGateBlock::new);
@@ -90,7 +90,7 @@ public final class RelayGateBlock extends BaseEntityBlock {
         boolean crossDimension = !target.dimension().equals(level.dimension());
         double dx = pos.getX() - target.pos().getX();
         double dz = pos.getZ() - target.pos().getZ();
-        var cost = new RelayGateRules(RelayGateRules.Config.DEFAULTS).price(Math.sqrt(dx * dx + dz * dz), crossDimension);
+        var cost = new RelayGateRules(org.epochsofgenesis.config.CdgServerConfig.get().relayConfig()).price(Math.sqrt(dx * dx + dz * dz), crossDimension);
         long now = level.getGameTime();
         long ready = sp.getPersistentData().getLong(READY_KEY);
         if (now < ready) {
