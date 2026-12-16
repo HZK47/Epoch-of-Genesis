@@ -83,3 +83,10 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - FTB Teams 2101.1.12 and FTB Quests 2101.1.41 replace 2101.1.9 and 2101.1.33 (required minimums 2101.1.10 and 2101.1.37-40).
 - Eight library mods added as dependency pins (not in the manifest): dragonlib, kambrik, libx, runiclib, hellions-api, integrated-api, industrial-foregoing-souls, familiarslib. Each version was chosen to satisfy the range the loader printed; for lower-bound-only ranges a version at or just above the bound was used. Licences: GPL-3.0-or-later, MPL-2.0, Apache-2.0, LicenseRef-AZURUNE-License (custom, needs review), AGPL-3.0-only (two), MIT (two).
 - Rollback: delete the pin files listed in docs/evidence/dependency-pins.csv and restore the three repinned files from Git, then `packwiz refresh`.
+
+## AD-006 — Create: Chemistry 1.2.0 and War 'n Nobility 1.1.5
+
+- Provenance: agent decision (2026-12-16); NOT owner-approved. Requirements PKG-003, PKG-005. Evidence: docs/evidence/pack-load-2026-12-16.md.
+- Create: Chemistry: the manifest records 1.3.0, which the loader rejects (NeoForge range 21.1.200-21.1.248 vs the pack's 21.1.268). Alternatives measured: NeoForge 21.1.248 makes 57 other mods fail (they need 21.1.265+). Chose 1.2.0 (range 21.1.200+). Cost: an older Create: Chemistry. Alternative: drop the mod, or wait for a build with a wider range.
+- War 'n Nobility: 1.2.1 (AD-004) needs the unavailable `fyrdnfealty`; 1.1.5 does not, and is closer to the manifest's 1.1.0. Chose 1.1.5.
+- Rollback: repin the previous files from Git history (create-chemistry.pw.toml, minecolonies-war-n-nobility.pw.toml).

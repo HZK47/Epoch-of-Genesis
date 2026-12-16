@@ -1,12 +1,12 @@
 name = "MineColonies: War 'n Nobility"
-filename = "warnnobility-neoforge-1.2.1-1.21.1-java21.jar"
+filename = "warnnobility-neoforge-1.1.5-1.21.1-java21.jar"
 side = "both"
 
 [download]
-url = "https://www.curseforge.com/api/v1/mods/1580789/files/10062956/download"
+url = "https://www.curseforge.com/api/v1/mods/1580789/files/9560861/download"
 hash-format = "sha256"
-hash = "a1a232629ae8f8d76a9adcf8c579c6136640dee6a92b478b4cf6cfb71cdd5630"
+hash = "8383c8ef081cc9fb35eb64dd4dbccbefa29d54601235a3c17e3983a84ad1f131"
 
 [update.curseforge]
-file-id = 10062956
+file-id = 9560861
 project-id = 1580789

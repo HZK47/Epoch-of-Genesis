@@ -1497,7 +1497,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-chemistry.pw.toml"
-hash = "15e04b98fd0d26514e3118aba46ff3aebaced524f2e1dd76e88bcc0d80c6679a"
+hash = "5875c58c24a9aaca2d415c9240330fe4a5c1242dafa9453e5c6e8342e125b04d"
 metafile = true
 
 [[files]]
@@ -4297,7 +4297,7 @@ metafile = true
 
 [[files]]
 file = "mods/minecolonies-war-n-nobility.pw.toml"
-hash = "9cae3d8401891c6286690a50ebd087c3e9b7da85ead60aedffbeaae2e6dbdbe1"
+hash = "458c413e454f28fab74ecca0119112e7a03b8fd5b3dffa9e38714b3b6b8385a9"
 metafile = true
 
 [[files]]

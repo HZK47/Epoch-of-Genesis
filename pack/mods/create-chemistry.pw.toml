@@ -1,12 +1,12 @@
 name = "Create: Chemistry"
-filename = "createchemistry-1.3.0.jar"
+filename = "createchemistry-1.2.0.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/9GHpcCjV/versions/UixsaJrT/createchemistry-1.3.0.jar"
+url = "https://cdn.modrinth.com/data/9GHpcCjV/versions/e3jbqiKL/createchemistry-1.2.0.jar"
 hash-format = "sha512"
-hash = "31820f8d79e15e043562ca2bbf2fcd599956da4a832a3c57630e459e5c3894dc2e995dd52b76ce2263469f643df22a675ba9cf29541cbd676096e6b496550a7a"
+hash = "0488fb14bf56bd8a0f94b1f164644afe7d9671cf976ca948254679ba963b12e55c7b5d80400af88d26bf3512acd9ca45ca010e396447cb29ffd2e42d6c494384"
 
 [update.modrinth]
 mod-id = "9GHpcCjV"
-version = "UixsaJrT"
+version = "e3jbqiKL"
