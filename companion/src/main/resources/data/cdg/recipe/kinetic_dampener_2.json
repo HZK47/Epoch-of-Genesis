@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DHD",
+    "HKH",
+    "DHD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "H": {
+      "item": "minecraft:honey_block"
+    },
+    "K": {
+      "item": "cdg:kinetic_dampener_1"
+    }
+  },
+  "result": {
+    "id": "cdg:kinetic_dampener_2",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DID",
+    "INI",
+    "DID"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "N": {
+      "item": "cdg:aegis_nullifier_1"
+    }
+  },
+  "result": {
+    "id": "cdg:aegis_nullifier_2",
+    "count": 1
+  }
+}

@@ -197,3 +197,4 @@ The owner requested deletion of mod-derived analysis and content while retaining
 ### AD-018 extension (2026-12-16)
 
 Placeholder vanilla-chain recipes also added for the Gadget Cell, EMP Charge, Lifeline Charm (from a Cracked Lifeline), Phoenix Coil (from a Charm) and Continuity Anchor (from a Coil). Same evidence (GameTest, 48 pass) and rollback. The seven defence gadgets and the Cracked Lifeline (an Evoker drop) still have no recipe.
+Second extension: placeholder recipes for the seven defence gadgets (Aegis Nullifier I-III and Kinetic Dampener I-III as upgrade chains from a vanilla tier I, Kinetic Ward from a Mace). Same GameTest (48 pass) checks all 15 recipes load. Only the Cracked Lifeline (an Evoker drop) has no recipe, as intended.

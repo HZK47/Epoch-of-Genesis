@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NDN",
+    "DKD",
+    "NDN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "K": {
+      "item": "cdg:kinetic_dampener_2"
+    }
+  },
+  "result": {
+    "id": "cdg:kinetic_dampener_3",
+    "count": 1
+  }
+}
