@@ -1,6 +1,7 @@
 package org.epochsofgenesis.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import org.epochsofgenesis.combat.CombatCaps;
 import org.epochsofgenesis.travel.CombatLock;
 import org.epochsofgenesis.travel.WaystoneTravelRules;
 
@@ -22,11 +23,13 @@ public final class CdgServerConfig {
     private final ModConfigSpec.IntValue baseCooldown, secondsPerTenBlocks, freeRadius, dimensionPenalty;
     private final ModConfigSpec.LongValue feePerBlock, capacitorCapacity;
     private final ModConfigSpec.DoubleValue xpPerBlock;
+    private final ModConfigSpec.DoubleValue maxDamage, maxProtection, maxBlock, maxHealth, healFraction;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
     private CdgServerConfig(ModConfigSpec.Builder b) {
         WaystoneTravelRules.Config w = WaystoneTravelRules.Config.DEFAULTS;
         CombatLock.Config c = CombatLock.Config.DEFAULTS;
+        CombatCaps.Config k = CombatCaps.Config.DEFAULTS;
         b.push("waystones");
         baseCooldown = b.defineInRange("baseCooldownSeconds", w.baseCooldownSeconds(), 0, 86_400);
         secondsPerTenBlocks = b.defineInRange("secondsPerTenBlocks", w.secondsPerTenBlocks(), 0, 3_600);
@@ -35,6 +38,13 @@ public final class CdgServerConfig {
         feePerBlock = b.defineInRange("feePerBlock", w.feePerBlock(), 0L, 1_000_000_000L);
         xpPerBlock = b.defineInRange("xpPointsPerBlock", w.xpPointsPerBlock(), 0.0D, 1_000.0D);
         capacitorCapacity = b.defineInRange("capacitorCapacityFe", w.capacitorCapacityFe(), 0L, Long.MAX_VALUE / 4);
+        b.pop();
+        b.push("caps");
+        maxDamage = b.defineInRange("maxDamagePerHit", k.maxDamagePerHit(), 1.0D, 1.0E12D);
+        maxProtection = b.defineInRange("maxProtection", k.maxProtection(), 0.0D, 1.0D);
+        maxBlock = b.defineInRange("maxBlockWithoutNullifier", k.maxBlockWithoutNullifier(), 0.0D, 1.0D);
+        maxHealth = b.defineInRange("maxHealth", k.maxHealth(), 1.0D, 1_000_000.0D);
+        healFraction = b.defineInRange("maxHealPerSecondFraction", k.maxHealPerSecondFraction(), 0.0D, 1.0D);
         b.pop();
         b.push("combatLock");
         lockSeconds = b.defineInRange("lockSeconds", c.lockSeconds(), 0, 3_600);
@@ -58,5 +68,11 @@ public final class CdgServerConfig {
     public CombatLock.Config combatLockConfig() {
         return new CombatLock.Config(lockSeconds.get(), maxFreeTeleport.get(), mobilityMax.get(),
                 mobilityCooldown.get());
+    }
+
+    /** Current combat caps; only valid after the server config has loaded. */
+    public CombatCaps.Config combatCapsConfig() {
+        return new CombatCaps.Config(maxDamage.get(), maxProtection.get(), maxBlock.get(), maxHealth.get(),
+                healFraction.get());
     }
 }
