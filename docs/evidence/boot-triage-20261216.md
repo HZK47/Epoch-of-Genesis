@@ -59,3 +59,11 @@ Ingredient shapes in the five group-A mods' sequenced-assembly steps (scan of th
 - Delightful Creators `mushroom_rice.json`: a `children`-compound ingredient (2 steps), a secondary suspect.
 - The rest of the shapes (`item`, `tag`, fluid) are normal Create forms.
 - Next run (needs free memory): disable Steam 'n' Rails alone and boot; if it passes, record the pack decision (drop, pin another build, or patch via datapack override).
+
+## Update 5: decisions applied and what remains
+
+Applied to the manifest (agent defaults, each reversible): AD-020 Controlify client-only; AD-021 three wrong-loader mods removed; AD-022 Lithium, Copper Age Backport, Quad, More Chests Variants, More Crafting Tables removed; AD-023 familiarslib 1.7.1 to 2.0; AD-024 Let's Do Addon Compat removed (Dramatic Doors kept: the earlier suspicion was wrong, the failure persisted without it).
+
+Not applied: Small Ships (`ClassNotFoundException net.minecraft.client.gui.components.Renderable` on a dedicated server) and DivineRPG (its Supplementaries compat reads a Moonlight config before the spec is built) are both already at their newest builds per `packwiz update`, so no pin fix exists. Boss Checklist: DivineRPG Addon depends on DivineRPG. Steam 'n' Rails remains the suspect for the Create sequenced-assembly crash. These need either an upstream fix, a different mod, or the owner's call to drop them.
+
+Nothing here has been boot-verified; the server has never printed `Done`.
