@@ -6,7 +6,7 @@ license="MIT"
 modId="cdg_core"
 version="0.0.0-bootstrap"
 displayName="Epochs of Genesis Core"
-description="Bootstrap scaffold only; no gameplay content."
+description="Pack-system rules for Epochs of Genesis: travel costs, combat lock and combat caps. Early development; values live in config/cdg-server.toml."
 
 [[dependencies.cdg_core]]
 modId="neoforge"

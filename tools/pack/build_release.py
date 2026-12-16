@@ -69,23 +69,27 @@ def readme(side: str, version: str, source_sha: str) -> str:
             "This package has not been run: boot, side filtering and the installer command are unverified.\n")
 
 
-def build_zip(files: dict[str, str], executable: frozenset[str] = frozenset()) -> bytes:
+def build_zip(files: dict[str, str], executable: frozenset[str] = frozenset(),
+              binaries: dict[str, bytes] | None = None) -> bytes:
     buffer = io.BytesIO()
+    entries = {name: (text.replace("\r\n", "\n") if name.endswith(".sh") else text).encode("utf-8")
+               for name, text in files.items()}
+    entries.update(binaries or {})
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-        for name in sorted(files):
+        for name in sorted(entries):
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (0o755 if name in executable else 0o644) << 16
-            archive.writestr(info, files[name].replace("\r\n", "\n").encode("utf-8") if name.endswith(".sh")
-                             else files[name].encode("utf-8"))
+            archive.writestr(info, entries[name])
     return buffer.getvalue()
 
 
-def build_side(side: str, version: str, source_sha: str, boot: dict, inst: dict) -> bytes:
+def build_side(side: str, version: str, source_sha: str, boot: dict, inst: dict,
+               companion: tuple[str, bytes] | None = None) -> bytes:
     url = pack_url(source_sha)
     files = {"install.sh": bash_script(side, url, boot, inst), "install.ps1": powershell_script(side, url, boot, inst),
              "README.txt": readme(side, version, source_sha)}
-    return build_zip(files, frozenset({"install.sh"}))
+    return build_zip(files, frozenset({"install.sh"}), {f"mods/{companion[0]}": companion[1]} if companion else None)
 
 
 def git(*args: str) -> str:
@@ -99,6 +103,7 @@ def digest(data: bytes) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", default=str(ROOT / ".tmp" / "release"))
+    parser.add_argument("--companion-jar", help="built cdg_core jar under companion/build/libs to include in both ZIPs")
     args = parser.parse_args()
     out = Path(args.out).resolve()
     if not out.is_relative_to(ROOT) or out == (ROOT / "releases" / "latest").resolve():
@@ -109,10 +114,16 @@ def main() -> int:
     lock = json.loads((ROOT / "tools/toolchain/lock.json").read_text(encoding="utf-8"))
     boot, inst = lock["packwiz_installer_bootstrap"], lock["packwiz_installer"]
     version = tomllib.loads((ROOT / "pack/pack.toml").read_text(encoding="utf-8"))["version"]
+    companion = None
+    if args.companion_jar:
+        jar = Path(args.companion_jar).resolve()
+        if not jar.is_relative_to((ROOT / "companion" / "build" / "libs").resolve()) or jar.suffix != ".jar":
+            parser.error("--companion-jar must be a jar under companion/build/libs")
+        companion = (jar.name, jar.read_bytes())
     out.mkdir(parents=True, exist_ok=True)
     sizes = {}
     for side, name in (("client", "client.zip"), ("server", "server.zip")):
-        data = build_side(side, version, source_sha, boot, inst)
+        data = build_side(side, version, source_sha, boot, inst, companion)
         (out / name).write_bytes(data)
         sizes[name] = {"sha256": digest(data), "size_bytes": len(data)}
     manifest = {
@@ -120,6 +131,7 @@ def main() -> int:
         "pack_toml_sha256": digest((ROOT / "pack/pack.toml").read_bytes()),
         "pack_index_sha256": digest((ROOT / "pack/index.toml").read_bytes()),
         "installer": {"bootstrap": boot["sha256"], "installer": inst["sha256"]},
+        "companion_jar": {"name": companion[0], "sha256": digest(companion[1])} if companion else None,
         "artifacts": sizes, "promotable": False,
         "promotion_blockers": ["runtime validation not run", "rights decisions open", "9 manifest mods unpinned"],
     }

@@ -44,3 +44,5 @@ tasks.named('runServer', JavaExec) { standardInput = System.in }
 tasks.named('runGameTestServer', JavaExec) { standardInput = System.in }
 tasks.named('test', Test) { useJUnitPlatform() }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// Byte-reproducible jars so release ZIPs are stable for a given source commit.
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }

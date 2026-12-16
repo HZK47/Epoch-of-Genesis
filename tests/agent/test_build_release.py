@@ -44,6 +44,13 @@ class BuildReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             self.assertNotIn(b"\r", archive.read("install.sh"))
 
+    def test_companion_jar_is_included_under_mods(self):
+        data = br.build_side("server", "1.0", SHA, BOOT, INST, ("cdg_core.jar", b"JARBYTES"))
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            self.assertEqual(archive.read("mods/cdg_core.jar"), b"JARBYTES")
+            self.assertIn("install.sh", archive.namelist())
+        self.assertEqual(data, br.build_side("server", "1.0", SHA, BOOT, INST, ("cdg_core.jar", b"JARBYTES")))
+
 
 if __name__ == "__main__":
     unittest.main()
