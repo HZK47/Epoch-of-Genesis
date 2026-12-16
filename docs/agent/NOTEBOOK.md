@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Full-pack loader check (2026-12-16)
+
+First whole-pack runtime evidence: the GameTest server loaded the installed set and the NeoForge loader refused it (pre-loading only). Fixed by AD-005 (MineColonies 1.1.1445, FTB Teams 2101.1.12, FTB Quests 2101.1.41, 8 library pins via `tools/pack/pin_dependency.py`). Four unmet dependencies and one invalid file remain: fyrdnfealty (War 'n Nobility 1.2.1), kaleidoscope_lib, silver_lib (sources unknown, not on Modrinth), Create Chemistry's NeoForge cap 21.1.248 vs pack 21.1.268 (owner decision), and Structory: Towers 1.0.17 (no mod descriptor; datapack variant exists). Earlier 'dependency audit clean' claims are corrected in the evidence. The 25 s loop to repeat: `EOG_HEADLESS_STAGE=full1 EOG_HEADLESS_HEAP=8g` GameTest server plus `tools/pack/load_report.py <log>`; the full1 mods folder is a disposable copy of the installed server mods.
+
 ## Arrival shield model (2026-12-16)
 
 `combat/ArrivalShield.java` (pure, 8 unit tests, 72 total pass) models SHD-001 state. Agent interpretation: login is always shielded; the 15 s combat exception applies only to respawn and dimension change, as the spec words it. The physical effects (immunity, no hitbox, no physics, mob ignore, pickup block) and the player-input hooks are not built.

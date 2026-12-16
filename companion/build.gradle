@@ -19,6 +19,11 @@ def headlessStage = providers.environmentVariable('EOG_HEADLESS_STAGE').orElse('
 if (!(headlessStage ==~ /[A-Za-z0-9_-]{1,64}/)) {
     throw new GradleException('EOG_HEADLESS_STAGE must contain only letters, digits, underscore or hyphen')
 }
+// Bounded heap for headless runs; override with EOG_HEADLESS_HEAP (for example 8g) for large mod sets.
+def headlessHeap = providers.environmentVariable('EOG_HEADLESS_HEAP').orElse('2g').get()
+if (!(headlessHeap ==~ /[1-9][0-9]?g/) || headlessHeap.replace('g', '').toInteger() > 12) {
+    throw new GradleException('EOG_HEADLESS_HEAP must be 1g to 12g')
+}
 def headlessRoot = rootProject.file("../.tmp/headless/${headlessStage}")
 neoForge {
     version = project.neo_version
@@ -27,7 +32,7 @@ neoForge {
     runs {
         configureEach {
             jvmArgument '-Xms512m'
-            jvmArgument '-Xmx2g'
+            jvmArgument "-Xmx${headlessHeap}"
         }
         server {
             server()

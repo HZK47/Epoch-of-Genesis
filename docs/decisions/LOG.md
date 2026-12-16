@@ -75,3 +75,11 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - The manifest records 1.1.0 for NeoForge 1.21.1, which has no local candidate. Candidates 1.1.5 and 1.2.1 are the same mod (modId warnnobility), both declaring Minecraft [1.21.1,1.22) and NeoForge [21.1,). Chose the newest upload, 1.2.1 (AD-002 rule), CurseForge file 10062956, SHA-256 verified by download.
 - Alternative: 1.1.5 (closer to the recorded version). Rollback: delete the pin and run `packwiz refresh`, or repin.
 - Evidence: hash match; mods.toml read for loader and game range. Not run in a game; compatibility with the pinned MineColonies 1.1.1269 is untested (it requires minecolonies versionRange `*`).
+
+## AD-005 — Pins changed after the full-pack loader check
+
+- Provenance: agent decision (2026-12-16); NOT owner-approved. Requirements PKG-003, PKG-005, PKG-006. Evidence: docs/evidence/pack-load-2026-12-16.md.
+- MineColonies: replaces the 1.1.1269 release (AD-003) with 1.1.1445-1.21.1-snapshot, because the loader showed mods that need 1.1.1411 or newer (Voyager, MineColonies Compatibility and others). Departs from the manifest's recorded build; alternative is dropping those mods.
+- FTB Teams 2101.1.12 and FTB Quests 2101.1.41 replace 2101.1.9 and 2101.1.33 (required minimums 2101.1.10 and 2101.1.37-40).
+- Eight library mods added as dependency pins (not in the manifest): dragonlib, kambrik, libx, runiclib, hellions-api, integrated-api, industrial-foregoing-souls, familiarslib. Each version was chosen to satisfy the range the loader printed; for lower-bound-only ranges a version at or just above the bound was used. Licences: GPL-3.0-or-later, MPL-2.0, Apache-2.0, LicenseRef-AZURUNE-License (custom, needs review), AGPL-3.0-only (two), MIT (two).
+- Rollback: delete the pin files listed in docs/evidence/dependency-pins.csv and restore the three repinned files from Git, then `packwiz refresh`.
