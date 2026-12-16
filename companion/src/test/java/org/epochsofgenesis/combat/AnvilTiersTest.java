@@ -40,4 +40,12 @@ class AnvilTiersTest {
     void unknownTiersAreRejected() {
         assertThrows(IllegalArgumentException.class, () -> AnvilTiers.cap("sharpness", 20, 4));
     }
+
+    @Test
+    void theTableFollowsTheEraAnvilTier() {
+        assertEquals(AnvilTiers.ANVIL, AnvilTiers.tableTier(1));
+        assertEquals(AnvilTiers.REINFORCED, AnvilTiers.tableTier(2));
+        assertEquals(AnvilTiers.ARCANE, AnvilTiers.tableTier(3));
+        assertEquals(AnvilTiers.ARCANE, AnvilTiers.tableTier(8));
+    }
 }

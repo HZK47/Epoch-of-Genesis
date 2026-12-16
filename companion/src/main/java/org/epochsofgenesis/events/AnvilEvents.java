@@ -28,6 +28,31 @@ public final class AnvilEvents {
         }
     }
 
+    /** After a table enchant, lowers any level above the world era's table ceiling (ENC-002). */
+    @SubscribeEvent
+    public static void onTableEnchant(net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent event) {
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)) {
+            return;
+        }
+        int tier = AnvilTiers.tableTier(org.epochsofgenesis.progression.EraData.get(player.server).era());
+        clampToTier(event.getEnchantedItem(), tier);
+    }
+
+    /** Lowers every vanilla-namespace enchantment on the stack to the tier's ceiling. */
+    public static void clampToTier(ItemStack stack, int tier) {
+        EnchantmentHelper.updateEnchantments(stack, mutable -> {
+            for (Holder<Enchantment> enchantment : Set.copyOf(mutable.keySet())) {
+                String path = enchantment.unwrapKey()
+                        .filter(k -> "minecraft".equals(k.location().getNamespace()))
+                        .map(k -> k.location().getPath()).orElse("");
+                int cap = AnvilTiers.cap(path, enchantment.value().getMaxLevel(), tier);
+                if (mutable.getLevel(enchantment) > cap) {
+                    mutable.set(enchantment, cap);
+                }
+            }
+        });
+    }
+
     /** True when merging {@code right} onto {@code left} would give any enchantment more than the tier allows. */
     public static boolean exceedsCeiling(ItemStack left, ItemStack right, int tier) {
         ItemEnchantments onRight = EnchantmentHelper.getEnchantmentsForCrafting(right);

@@ -969,4 +969,26 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(allowedLevel == 5, "Sharpness IV + IV should still give V, saw " + allowedLevel);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void theEnchantingTableFollowsTheEraCeiling(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int original = data.era();
+        int[] levels = new int[3];
+        int[] eras = {1, 2, 3};
+        for (int i = 0; i < 3; i++) {
+            data.set(eras[i]);
+            ItemStack sword = withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), "sharpness", 12);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+                    new net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent(player, sword, java.util.List.of()));
+            levels[i] = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(sword).entrySet().stream()
+                    .mapToInt(e -> e.getIntValue()).max().orElse(0);
+        }
+        data.set(original);
+        release(helper, player);
+        helper.assertTrue(levels[0] == 5 && levels[1] == 7 && levels[2] == 10,
+                "table ceilings should be 5 / 7 / 10 in Eras I / II / III, saw " + java.util.Arrays.toString(levels));
+        helper.succeed();
+    }
 }

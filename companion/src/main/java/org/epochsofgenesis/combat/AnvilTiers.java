@@ -52,6 +52,14 @@ public final class AnvilTiers {
         return Math.min(registryMax, tierCap);
     }
 
+    /** The ceiling tier of the enchanting table in a world era (ENC-002): never above that era's anvil tier. */
+    public static int tableTier(int era) {
+        if (era <= 1) {
+            return ANVIL;
+        }
+        return era == 2 ? REINFORCED : ARCANE;
+    }
+
     /** Level an anvil gives when {@code incoming} is merged onto an item already holding {@code existing}. */
     public static int merged(int existing, int incoming) {
         if (existing == incoming) {
