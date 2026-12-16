@@ -3,7 +3,7 @@ filename = "warnnobility-neoforge-1.2.1-1.21.1-java21.jar"
 side = "both"
 
 [download]
-url = "https://mediafilez.forgecdn.net/files/10062/956/warnnobility-neoforge-1.2.1-1.21.1-java21.jar"
+url = "https://www.curseforge.com/api/v1/mods/1580789/files/10062956/download"
 hash-format = "sha256"
 hash = "a1a232629ae8f8d76a9adcf8c579c6136640dee6a92b478b4cf6cfb71cdd5630"
 
