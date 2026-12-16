@@ -11,7 +11,18 @@ public final class UniqueEnchantRules {
     /** Phoenix Bond: share of Lifeline cooldown removed per level (V = 25%, the spec's figure). */
     public static final double PHOENIX_BOND_PER_LEVEL = 0.05D;
 
+    /** Anchored: knockback resistance gained per level per second spent standing still. */
+    public static final double ANCHORED_PER_LEVEL_PER_SECOND = 0.02D;
+    /** Anchored stops growing after this many still seconds (V reaches full resistance at 10 s). */
+    public static final int ANCHORED_MAX_SECONDS = 10;
+
     private UniqueEnchantRules() {}
+
+    /** Anchored: knockback resistance (0 to 1) after {@code stillSeconds} without moving. */
+    public static double anchoredResistance(int level, int stillSeconds) {
+        int seconds = Math.max(0, Math.min(stillSeconds, ANCHORED_MAX_SECONDS));
+        return Math.min(1.0D, ANCHORED_PER_LEVEL_PER_SECOND * clampLevel(level) * seconds);
+    }
 
     public static long resonantFe(int level) {
         return RESONANT_FE_PER_LEVEL * clampLevel(level);

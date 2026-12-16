@@ -21,4 +21,14 @@ class UniqueEnchantRulesTest {
         assertEquals(11_400L, UniqueEnchantRules.phoenixBondCooldown(12_000L, 1));
         assertEquals(9_000L, UniqueEnchantRules.phoenixBondCooldown(12_000L, 50)); // capped at V
     }
+
+    @Test
+    void anchoredGrowsWhileStillAndCapsAtTenSeconds() {
+        assertEquals(0.0D, UniqueEnchantRules.anchoredResistance(5, 0), 1e-12);
+        assertEquals(0.5D, UniqueEnchantRules.anchoredResistance(5, 5), 1e-12);
+        assertEquals(1.0D, UniqueEnchantRules.anchoredResistance(5, 10), 1e-12);
+        assertEquals(1.0D, UniqueEnchantRules.anchoredResistance(5, 600), 1e-12); // time cap
+        assertEquals(0.2D, UniqueEnchantRules.anchoredResistance(1, 10), 1e-12);
+        assertEquals(0.0D, UniqueEnchantRules.anchoredResistance(0, 10), 1e-12);
+    }
 }

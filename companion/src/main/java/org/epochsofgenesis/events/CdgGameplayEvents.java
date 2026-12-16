@@ -313,6 +313,43 @@ public final class CdgGameplayEvents {
                         .getItemEnchantmentLevel(holder, stack)).orElse(0);
     }
 
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> ANCHORED =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "anchored"));
+    private static final ResourceLocation ANCHORED_MODIFIER_ID =
+            ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "anchored_knockback_resistance");
+    private static final double ANCHORED_STILL_BLOCKS = 0.2D;
+    private static final Map<UUID, Object[]> ANCHOR_STATE = new HashMap<>();
+
+    /**
+     * ENC-004 Anchored: called once a second per player. Standing still (moved under 0.2 blocks since
+     * the last second) grows knockback resistance; moving resets it.
+     */
+    public static void anchoredTick(ServerPlayer player) {
+        int level = enchantLevel(player, player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS), ANCHORED);
+        AttributeInstance resistance = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (resistance == null) {
+            return;
+        }
+        resistance.removeModifier(ANCHORED_MODIFIER_ID);
+        if (level <= 0) {
+            ANCHOR_STATE.remove(player.getUUID());
+            return;
+        }
+        net.minecraft.world.phys.Vec3 now = player.position();
+        Object[] state = ANCHOR_STATE.get(player.getUUID());
+        int still = 0;
+        if (state != null && ((net.minecraft.world.phys.Vec3) state[0]).distanceTo(now) <= ANCHORED_STILL_BLOCKS) {
+            still = (Integer) state[1] + 1;
+        }
+        ANCHOR_STATE.put(player.getUUID(), new Object[] {now, still});
+        double bonus = org.epochsofgenesis.combat.UniqueEnchantRules.anchoredResistance(level, still);
+        if (bonus > 0.0D) {
+            resistance.addTransientModifier(new AttributeModifier(ANCHORED_MODIFIER_ID, bonus,
+                    AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
     /** DMG-003: the fall-distance part of a mace hit, as vanilla computes it, never more than the hit. */
     private static double maceFallBonus(LivingIncomingDamageEvent event, ServerPlayer wearer) {
         if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player attacker
@@ -381,6 +418,7 @@ public final class CdgGameplayEvents {
             return;
         }
         capSpeed(player);
+        anchoredTick(player);
         health.removeModifier(MAX_HEALTH_CAP_ID);
         double excess = c.maxHealthExcess(health.getValue());
         if (excess > 0.0D) {
@@ -463,6 +501,7 @@ public final class CdgGameplayEvents {
         if (l != null) {
             l.forget(event.getEntity().getUUID());
             GADGETS.remove(event.getEntity().getUUID());
+            ANCHOR_STATE.remove(event.getEntity().getUUID());
             GADGET_TIERS.remove(event.getEntity().getUUID());
         }
         HealBudget h = heals;

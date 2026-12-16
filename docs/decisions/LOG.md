@@ -122,3 +122,11 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: unit tests (89) and GameTests (34): Resonant III adds exactly 60,000,000 FE per hit; Phoenix Bond V turns a 12,000-tick Phoenix Coil cooldown into 9,000.
 - Not built: Realmbound, Anchored, Cartographer's, Oathkeeper; loot placement; the chance of a hit charging more than once through multi-hit weapons.
 - Rollback: remove `data/cdg/enchantment/` and the two handlers in `CdgGameplayEvents`.
+
+## AD-011 Anchored enchantment values (2026-12-16, agent default, not owner-approved)
+
+- Decision: Anchored goes on leggings (max V, found-only like the other unique enchantments). Standing still (under 0.2 blocks moved per second) adds 2% knockback resistance per level per second, capped at 10 seconds, so V reaches full (1.0) resistance after 10 still seconds; moving resets it; the bonus is a transient attribute modifier.
+- Why: ENC-004 gives the idea ("knockback resistance that grows while standing still") and calls the values a proposal; the slot is not stated, and legs fit a stance theme (alternatives: boots, chestplate).
+- Evidence: unit tests (90) and GameTest (35 pass): 5 still seconds at V give 0.5, moving resets, removing the item clears it.
+- Not covered: real-player movement jitter against the 0.2-block threshold, vehicles, knockback resistance from other sources beyond vanilla's 1.0 clamp.
+- Rollback: delete `data/cdg/enchantment/anchored.json` and `anchoredTick`.

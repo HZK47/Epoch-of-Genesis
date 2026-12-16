@@ -762,4 +762,25 @@ public final class CdgRuntimeGameTests {
                     + " chest=" + chest + " enchantments=" + chest.getEnchantments());
         });
     }
+
+    @GameTest(template = "empty")
+    public static void anchoredResistanceGrowsWhileStillAndResetsOnMoving(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        player.setItemSlot(EquipmentSlot.LEGS, enchanted(helper, Items.IRON_LEGGINGS, "anchored", 5));
+        for (int second = 0; second < 6; second++) {
+            CdgGameplayEvents.anchoredTick(player); // first call only records the position
+        }
+        double still = player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        player.setPos(player.getX() + 5.0D, player.getY(), player.getZ());
+        CdgGameplayEvents.anchoredTick(player);
+        double moved = player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        player.setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
+        CdgGameplayEvents.anchoredTick(player);
+        double bare = player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        release(helper, player);
+        helper.assertTrue(Math.abs(still - 0.5D) < 1e-6D, "5 still seconds at level V should give 0.5, saw " + still);
+        helper.assertTrue(moved < 1e-6D, "moving must reset the bonus, saw " + moved);
+        helper.assertTrue(bare < 1e-6D, "taking the enchantment off must remove the bonus, saw " + bare);
+        helper.succeed();
+    }
 }
