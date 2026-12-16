@@ -2,6 +2,8 @@
 
 Project `C:\EoG`, branch `task/mod-research-index`, cleanup parent `88fa4ea`; run `git rev-parse HEAD` for the current checkpoint. The original CSV lists, specifications, license, 12 project skills, development tools, download receipts and 2,119 local JAR candidates remain. Generated mod-analysis indexes, reports, discovery caches and 40 historical research checkpoints were removed; mixed historical handoffs and download/rights provenance remain. Local NVIDIA credentials and the NVIDIA/OpenCode integrations were removed. Non-NVIDIA tools deleted in earlier cleanup were restored where identified.
 
+Guidance review: read only this current checkpoint by default, use the retained local skills and targeted search, and do not resume removed NVIDIA or research workflows. Minecraft runtime testing remains prohibited until the owner explicitly authorizes it. Historical material below is not current instruction.
+
 From PowerShell, start Claude with `Set-Location C:\EoG` then `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\start-claude.ps1`. This runs scoped development preflight first. To check without launching Claude: `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\toolchain\preflight.ps1 -Development`.
 
 The fresh-shell development preflight passed again before the cleanup commit: Python 3.13.17 and SQLite FTS5, Java 21, Node, Git, Claude CLI, Go, Packwiz, pinned wrapper/installer hashes, 12 skill copies, JDT language server, focused tool tests, and cached offline NeoForge `compileJava test`. Full historical preflight, Claude authentication/model access, mod versions/compatibility, and game behavior were not verified. Separate process timeout and shard tests passed.
@@ -47,7 +49,7 @@ $p='.\.tools\python-local\installs\eog-py31317\venv\Scripts\python.exe'
 
 The repair command is only needed if the wrapper requires repair; it builds offline using pinned Go.
 Activated Packwiz defaults to project-local cache and configuration. Explicit caller flags can override.
-The texture workflow and the two appearances are in `skills/eog-textures/STYLE_GUIDE.md`.
+The current Minecraft-like texture workflow is in `skills/eog-textures/STYLE_GUIDE.md`.
 
 ## Research checkpoints
 
