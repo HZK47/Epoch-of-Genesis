@@ -14,7 +14,7 @@ Source snapshot: 13 December 2026; owner policy update OD-001–009, including t
 - Cross-mod research on demand: `spec/csv/atlas_mods.csv`, `atlas_connections.csv`, `atlas_dependencies.csv`, `atlas_system_members.csv`, `gaps.csv`, `mod_changes.csv`, `glossary.csv`. Do not ingest all rows every session.
 - `spec/README.md` retains the original handoff with a supersession notice and describes the original paths/Excel files; the curated CSV exports are present here, the redundant workbooks and historical review are not. Retrieve original archive only if workbook-specific metadata is needed.
 
-For mod-specific research, `research/mod-index.jsonl` consolidates source rows and relationships. Use `python tools/agent/mod_index.py find "MOD NAME" --summary` for concise matches, then query the exact record ID for full evidence. `research/mod-index-unresolved.jsonl` lists references that could not be joined safely; `research/mod-index.sources.json` records source hashes and data gaps. The index is historical research, not an approved mod lockfile.
+For mod download lookup, use `python tools/agent/mod_downloads.py search NAME` and `detail RECORD_ID`. The original lists and download receipts remain authoritative for their own scope; downloaded candidates are not an approved pack lockfile.
 
 ## Task packet and evidence
 

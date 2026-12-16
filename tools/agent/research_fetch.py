@@ -1,6 +1,6 @@
 """Fetch one explicitly identified research candidate; never install or execute it."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, tempfile, time, urllib.request, zipfile
+import argparse, csv, hashlib, json, os, re, tempfile, time, urllib.request, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -29,10 +29,18 @@ def check_spec(spec, root):
     if not re.fullmatch(r'[0-9a-f]{64}', spec['sha256']):
         raise ValueError('Expected lowercase SHA-256 hex')
     https_url(spec['url']); https_url(spec['checksum_source'])
-    with (root / 'docs/research/mod-index.jsonl').open(encoding='utf-8') as f:
-        record = next((r for r in map(json.loads, f) if r['record_id'] == spec['record_id']), None)
-    if record is None or record['name'] != spec['name']:
-        raise ValueError('Identity does not match current index')
+    group, number = spec['record_id'].split(':')
+    files = {'manifest': 'mod_manifest.csv', 'excluded': 'mods_excluded.csv', 'reserve': 'mods_reserve.csv'}
+    ordinal = int(number)
+    if ordinal < 1:
+        raise ValueError('Invalid record ID')
+    with (root / 'docs/spec/csv' / files[group]).open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)) or 'Mod' not in reader.fieldnames:
+            raise ValueError('Invalid source list')
+        record = next((row for index, row in enumerate(reader, 1) if index == ordinal), None)
+    if record is None or record.get('Mod') != spec['name']:
+        raise ValueError('Identity does not match source list')
     known=[]
     for name in ('artifact-catalog.jsonl','artifact-acquisition-backlog.jsonl'):
         with (root/'docs/research'/name).open(encoding='utf-8') as handle:

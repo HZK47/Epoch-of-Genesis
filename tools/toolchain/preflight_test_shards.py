@@ -123,7 +123,7 @@ def run_agent_shards(root, python_exec, stop_tree, *, timeout=120, poll_seconds=
                     except (OSError,ValueError):pipe_error.set()
                 try:
                     if os.name=='nt':
-                        from nvidia_bridge_process import Job
+                        from windows_job import Job
                         bootstrap=("import subprocess,sys; token=sys.stdin.buffer.read(1); "
                                    "token==b'X' or sys.exit(125); "
                                    "sys.exit(subprocess.call(sys.argv[1:],stdin=subprocess.DEVNULL))")

@@ -1,9 +1,0 @@
-# Excluded crop, decoration and chemistry research
-
-All five entries remain excluded and unselected. No JAR was fetched or executed; project-name matches without original links remain provisional.
-
-The [Croptopia creator page](https://www.curseforge.com/minecraft/mc-mods/croptopia) describes EpheroLib requirements for 3.0.0+, optional Patchouli guidebook support, wild harvest, fruit saplings and 4.2.0+ sheared leaf behavior. The [file listing](https://www.curseforge.com/minecraft/mc-mods/croptopia/files/all?page=1&pageSize=20&version=1.21.1) distinguishes NeoForge 4.2.4 from the same-number Fabric build. [Issue 729](https://github.com/ExcessiveAmountsOfZombies/Croptopia/issues/729) reports an empty c:oats ingredient for 4.2.4 in a multi-mod 1.21.1 NeoForge pack. [Issue 749](https://github.com/ExcessiveAmountsOfZombies/Croptopia/issues/749) separately reports affected oatmeal and rhubarb-crisp recipes without a build number. Neither report establishes a proven cause or behavior under a different pack's merged tags.
-
-[Conquest Reforged's creator page](https://www.curseforge.com/minecraft/mc-mods/conquest-reforged) labels its rendering-companion dependency table for Minecraft 1.20.1; its [1.21.1 NeoForge candidate page](https://modrinth.com/project/s93iojuG/version/Pxjx5XLk) does not publish the same exact-release companion details. Do not promote the older table into mandatory dependencies for the target build without verification.
-
-[Decocraft's project notes](https://modrinth.com/mod/decocraft) distinguish the historical 1.12.2 PTRLib requirement from later versions and say upcoming themed packs have release-specific requirements. The matching-name [Pharmacology page](https://www.curseforge.com/minecraft/mc-mods/pharmacology) describes chemistry, material processing and geological oil generation; its source-less identity and version-specific data remain unconfirmed.

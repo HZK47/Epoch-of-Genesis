@@ -1,3 +1,5 @@
+> **Current cleanup notice (2026-12-16):** The owner requested removal of mod analysis and the NVIDIA/OpenCode integrations. The index and several generated reports have been removed; original mod lists, downloaded JARs, download receipts and rights holds are retained. The owner subsequently authorized removal of the local NVIDIA credentials, which were deleted. The historical content below may refer to deleted tools or files and must not be treated as current instructions. Some remaining analysis and historical guidance were not removed because automatic approval review blocked broader deletion.
+
 # Mod research index
 
 `mod-index.jsonl` contains one record for every row of the supplied research lists: 1,378 manifest candidates, 619 excluded-list entries and 219 reserve-list entries. These are historical research categories, not proof a mod is installed, approved, compatible or legally redistributable. Different entries with the same name remain separate. Source text is retained in full; a blank field means unknown or undocumented, not that a mod has no features or dependencies.

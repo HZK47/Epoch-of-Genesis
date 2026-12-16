@@ -1,4 +1,4 @@
-param([switch]$Full,[string]$PythonTag)
+param([switch]$Full,[switch]$Development,[string]$PythonTag)
 if ($MyInvocation.InvocationName -eq '.') { throw 'Run preflight.ps1 as a script, not dot-sourced.' }
 $ErrorActionPreference = 'Stop'
 $names=@('JAVA_HOME','GRADLE_USER_HOME','GOPATH','GOMODCACHE','GOCACHE','CONTEXT_MODE_DATA_DIR','GOBIN','GOTOOLCHAIN','GOENV','TEMP','TMP','PATH','VIRTUAL_ENV','PYTHONHOME','PYTHONPATH','PYTHONPYCACHEPREFIX','PYTHONUSERBASE')
@@ -15,6 +15,7 @@ try {
     }
     $arguments=@((Join-Path $PSScriptRoot 'preflight.py'))
     if ($Full) { $arguments += '--full' }
+    if ($Development) { $arguments += '--development' }
     if ($PSBoundParameters.ContainsKey('PythonTag')) { $arguments += @('--python-tag',$PythonTag) }
     & $python @arguments
     $result=$LASTEXITCODE

@@ -40,3 +40,13 @@ The owner requested two selectable appearances: a distinct, original EOG resourc
 ## AD-001 — mod research index identity
 
 2026-12-13 UTC; agent decision for research retrieval, not an owner approval of mods. Keep one record per original manifest, excluded or reserve source row rather than merging names: several identical names have different provider links, and one duplicate lacks enough identity evidence. Join the atlas within its manifest scope and other ledgers only on unique exact names; store uncertain targets in an unresolved report. Optional design-text matches are lexical leads, explicitly unverified. Preserve original fields and LF-canonical source fingerprints. Rebuild from the original CSVs if matching rules or inputs change; a later verified project identifier can support a documented reconciliation. No installation, license, compatibility or gameplay status was changed.
+
+
+## Owner texture direction update — 2026-12-16 UTC
+
+The owner directs one Minecraft-like texture guide for items, blocks, fluids and other assets. This supersedes the earlier requirement for a distinct EOG-specific visual style and the earlier ingot examples as mandatory direction. Preserve the historical entries above; use skills/eog-textures/STYLE_GUIDE.md for current direction. The existing optional-pack and installed-resource fallback plan remains; no artwork or runtime verification was performed by this documentation update.
+
+
+## Owner cleanup clarification — 2026-12-16 UTC
+
+The owner requested deletion of mod-derived analysis and content while retaining the downloaded mod JARs, project skills and useful development/linkage tools. The owner also authorized deletion of the local NVIDIA credentials. Download identities, source/checksum receipts, rights holds, original specifications and Git history remain preserved. Earlier research and integration checkpoints are historical and must not be recreated automatically.

@@ -1,5 +1,0 @@
-# Supplementaries: copper-torch resources and conditional ordering
-
-The [4.1.4 server report](https://github.com/MehVahdJukaar/Supplementaries/issues/2216) describes two recipe parse errors with Vanilla Backport when the copper torch item was missing; this was not a minimal reproduction. The hash-pinned 4.1.6 candidate has an item-existence condition on both recipe files, while their advancement files lack that same condition. Run python tools/agent/supplementaries_copper_probe.py --check. This does not establish effective registry state, datapack priority or runtime handling.
-
-A separate [startup report](https://github.com/MehVahdJukaar/Supplementaries/issues/2227) describes an ordering cycle with Supplementaries 4.1.5, Quark 4.1-489, Biolith 3.0.14 and Wetland Whimsy 2.1.1. Wetland Whimsy is not established as a selected mod in this index; the Supplementaries and Quark candidates here have different version labels. Assess the actual full selected graph including nested mods and optional ordering before changing any pack decisions. No Minecraft runtime was launched.

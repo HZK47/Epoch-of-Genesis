@@ -78,8 +78,11 @@ def project_tests(python_exec, python_tag):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true', help='Resolve and run build checks; network may be required')
+    parser.add_argument('--development', action='store_true', help='Check retained development tools and offline compilation; does not run the full historical suite')
     parser.add_argument('--python-tag', help='Use an explicitly provisioned project-local interpreter')
     args = parser.parse_args()
+    if args.full and args.development:
+        parser.error('--full and --development cannot be combined')
     if args.python_tag is not None:
         from selected_python import select
         selected = select(ROOT, args.python_tag)
@@ -106,23 +109,31 @@ def main():
     check('Skill copies', lambda: command([sys.executable, str(ROOT/'tools/agent/sync_skills.py'), '--check']))
     check('Claude engineering settings', lambda: command([sys.executable, str(ROOT/'tools/agent/engineering_setup.py'), '--check'], timeout=60))
     check('Java language server distribution', lambda: command([sys.executable, str(ROOT/'tools/claude-jdtls-plugin/install_jdtls.py'), '--verify'], timeout=90))
-    check('Project test shards', lambda: project_tests(python_exec, args.python_tag))
+    if args.development:
+        for directory, name in [('tests/agent','test_engineering_setup.py'), ('tests/agent','test_mod_downloads.py'), ('tests/agent','test_pixel_workflow.py'), ('tests/research_fetch','test_fetch.py')]:
+            check('Development tests: '+name, lambda directory=directory, name=name: command([python_exec, '-I', '-B', '-m', 'unittest', 'discover', '-s', directory, '-p', name, '-v'], timeout=120))
+        check('Companion offline compile and tests', lambda: command([sys.executable, str(ROOT/'tools/agent/run_bounded.py'), '--seconds', '1200', '--cwd', 'companion', '--', 'cmd', '/d', '/c', 'gradlew.bat', '--offline', '--no-daemon', '--console=plain', 'compileJava', 'test'], timeout=1250))
+    else:
+        check('Project test shards', lambda: project_tests(python_exec, args.python_tag))
     # Do not claim the entire contract passes merely because local commands exist.
     if args.full:
         check('Companion compile and pure tests', lambda: command([sys.executable, str(ROOT/'tools/agent/run_bounded.py'), '--seconds', '1200', '--cwd', 'companion', '--', 'cmd', '/d', '/c', 'gradlew.bat', '--no-daemon', '--console=plain', 'compileJava', 'test'], timeout=1250))
         check('Packwiz fixture refresh and export', pack_fixture)
         check('Packwiz installer and licensed acquisition fixture', lambda: command([sys.executable,str(ROOT/'tools/toolchain/installer_fixture.py')],timeout=180))
-    else:
+    elif not args.development:
         results.append({'check':'Full dependency and fixture verification', 'status':'BLOCKED', 'detail':'Run preflight.ps1 -Full; full checks can access the network.'})
     # Cross-workflow checks are maintained as an explicit, reviewable ledger.
     # Mark a check PASS only after its evidence is recorded in READINESS.md.
-    ledger=json.loads((ROOT/'tools/toolchain/readiness.json').read_text(encoding='utf-8'))
-    for item in ledger['checks']:
-        if item.get('status') not in ('PASS','FAIL','BLOCKED') or not item.get('detail'):
-            raise RuntimeError('Invalid readiness ledger entry')
-        results.append(item)
+    if not args.development:
+        ledger=json.loads((ROOT/'tools/toolchain/readiness.json').read_text(encoding='utf-8'))
+        for item in ledger['checks']:
+            if item.get('status') not in ('PASS','FAIL','BLOCKED') or not item.get('detail'):
+                raise RuntimeError('Invalid readiness ledger entry')
+            results.append(item)
+    else:
+        print('Development checks only: full historical test suite, mod compatibility, and in-game behavior are not verified.')
     report={'timestamp_utc':datetime.now(timezone.utc).isoformat(), 'results':results}
-    output=ROOT/'.cache/toolchain/preflight.json'; output.parent.mkdir(parents=True,exist_ok=True)
+    output=ROOT/('.cache/toolchain/development-preflight.json' if args.development else '.cache/toolchain/preflight.json'); output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     for item in results: print(item['status'], item['check'], '-', item['detail'])
     print('Evidence:', output.relative_to(ROOT))

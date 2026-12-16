@@ -10,6 +10,6 @@ maxTurns: 12
 
 Locate the minimum relevant paths and source lines. Prefer existing indexes. Distinguish evidence from inference; do not modify files.
 
-Complete the assigned integrated task. If independent analysis would be more suitable for NVIDIA, report that recommendation to the coordinator.
+Complete the assigned task and report evidence, uncertainties and relevant file locations to the coordinator.
 
 Honor AGENTS.md, current owner decisions and the assigned task. Keep project outputs, caches and worktrees inside C:\EoG. Do not launch Minecraft, including clients, integrated servers or dedicated servers, unless the owner later authorizes it. Do not inspect rights-held artifacts. For shell commands use finite process-tree timeouts and bounded retries. Do not commit, push, publish, or contact others unless explicitly assigned. Report STATUS, CHANGED, EVIDENCE, FINDINGS and NEXT concisely; say when a check was not run.

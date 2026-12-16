@@ -24,7 +24,7 @@
     {
       "name": "eog-mod-audit",
       "path": "skills/eog-mod-audit/SKILL.md",
-      "sha256_lf": "76fe885c6d0e5f13e19ff0dc0cfbc4cb5e6a5cd3979fd386da165f204dee6b1b"
+      "sha256_lf": "747f152505fa70da1281cfe20dedd380ce40dfa5f4065d39aa031650449a1d7d"
     },
     {
       "name": "eog-neoforge-build",
@@ -34,7 +34,7 @@
     {
       "name": "eog-orchestrate",
       "path": "skills/eog-orchestrate/SKILL.md",
-      "sha256_lf": "0759df3cceca7f7e1f637f9891187cc168de119ea1df2949899d4591f3ad4f49"
+      "sha256_lf": "d180f7658880419dd7e45029d1117cb7fc496a326d427162b2a35c2ffbfebf5c"
     },
     {
       "name": "eog-pack-data",
@@ -54,15 +54,11 @@
     {
       "name": "eog-textures",
       "path": "skills/eog-textures/SKILL.md",
-      "sha256_lf": "a75fb17740708317b60ab766e550db3299a08c26498738fa4c75eb2eb75f84e3",
+      "sha256_lf": "d3cd81fa416d655df129d23a71dc7e917346d4fc98e38eee2ceeff597433f3dc",
       "supporting_files": [
         {
           "path": "skills/eog-textures/STYLE_GUIDE.md",
-          "sha256_lf": "e8778aaf4ee7cdd10a1aeb31c3e9f7c9cb4c90b3cf64997d13f884c1151a90ea"
-        },
-        {
-          "path": "skills/eog-textures/WORKFLOW.md",
-          "sha256_lf": "fcafc4e410fcc7f00be8a6f3620cbd7e453237384feeabce89b267f2f6d16800"
+          "sha256_lf": "12f0b6ebb096e2b235b342bbfa4377e637a8f2259dba971736a36f13301d5a40"
         }
       ]
     },

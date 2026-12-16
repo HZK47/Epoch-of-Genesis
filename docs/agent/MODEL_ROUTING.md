@@ -1,3 +1,5 @@
+> **Current cleanup note (2026-12-16):** The former NVIDIA/OpenCode integrations and mod-analysis index have been removed at the owner's request. The material below is historical where it refers to those integrations or removed research; use docs/research/DOWNLOADS.md and the current project skill files instead.
+
 # Model routing and evidence
 
 The owner prefers NVIDIA Nemotron 3 Ultra as the default for delegated analysis, and Claude Haiku only when integration with Claude Code is crucial. Use the NVIDIA MCP tools where the task fits their documented capabilities. The main Claude session remains the coordinator, verifies evidence, uses its tools, and selects an appropriate fallback if NVIDIA fails. This routing expresses the owner's cost preference; it is not a claim that either provider is free or universally superior. Check actual account pricing and limits.

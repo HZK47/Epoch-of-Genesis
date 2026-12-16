@@ -1,3 +1,17 @@
+## Current cleanup checkpoint (2026-12-15)
+
+Project `C:\EoG`, branch `task/mod-research-index`, cleanup parent `88fa4ea`; run `git rev-parse HEAD` for the current checkpoint. The original CSV lists, specifications, license, 12 project skills, development tools, download receipts and 2,119 local JAR candidates remain. Generated mod-analysis indexes, reports and discovery caches were removed; historical guidance, checkpoints and download/rights provenance remain. Local NVIDIA credentials and the NVIDIA/OpenCode integrations were removed. Non-NVIDIA tools deleted in earlier cleanup were restored where identified.
+
+From PowerShell, start Claude with `Set-Location C:\EoG` then `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\toolchain\start-claude.ps1`. This runs scoped development preflight first. To check without launching Claude: `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\toolchain\preflight.ps1 -Development`.
+
+The fresh-shell development preflight passed again before the cleanup commit: Python 3.13.17 and SQLite FTS5, Java 21, Node, Git, Claude CLI, Go, Packwiz, pinned wrapper/installer hashes, 12 skill copies, JDT language server, focused tool tests, and cached offline NeoForge `compileJava test`. Full historical preflight, Claude authentication/model access, mod versions/compatibility, and game behavior were not verified. Separate process timeout and shard tests passed.
+
+Use `python tools/agent/mod_downloads.py search NAME` or `detail manifest:000001`. Filename/receipt/catalog inventory found a local candidate for all 1,378 manifest rows, but versions, hashes, rights, and loader compatibility have not been fully validated; the pack index has not been assembled. Resolve the desired 1.21.1 NeoForge files, especially original Decorative Blocks and Insignis Nouveau, without silently replacing or deleting owner-selected mods. Read `docs/research/DOWNLOADS.md` for download and provenance details. Do not assume a local candidate is a compatible selected release.
+
+---
+
+> **Current cleanup notice (2026-12-16):** The owner requested removal of mod analysis and the NVIDIA/OpenCode integrations. The index and several generated reports have been removed; original mod lists, downloaded JARs, download receipts and rights holds are retained. The owner subsequently authorized removal of the local NVIDIA credentials, which were deleted. The historical content below may refer to deleted tools or files and must not be treated as current instructions. Some remaining analysis and historical guidance were not removed because automatic approval review blocked broader deletion.
+
 # Successor notebook
 
 Checkpoint: 2026-12-15 13:59 -03:00. Project `C:\EoG`, branch `task/mod-research-index`,
