@@ -121,6 +121,11 @@ hash = "5b6c186ade4cf1e72bbf4e22d0f7ac10ee1b146bad72a126af3004e37a5a23f7"
 metafile = true
 
 [[files]]
+file = "mods/advanced-peripherals.pw.toml"
+hash = "7d34563f187af7972015f87f36f906dbfe38acb6dd9f99dffae562899bc78949"
+metafile = true
+
+[[files]]
 file = "mods/advancedae.pw.toml"
 hash = "1970787ad2a3cece55815b0032f5af9bb8978b2ea02248fce0db4d60d32785e1"
 metafile = true
@@ -291,6 +296,11 @@ hash = "5c6fef2e9896fa809b7e5c279f3db64d064ed521f148b966e8dd77cd305211e3"
 metafile = true
 
 [[files]]
+file = "mods/applied-energistics-2.pw.toml"
+hash = "b22753e3b08410e3e2ee832d8259aa2c293bb81b5409ff2ea1806efb7ae16249"
+metafile = true
+
+[[files]]
 file = "mods/applied-extended-crafting.pw.toml"
 hash = "cfe90c927ca4e5a5845db68af750797e59c8e4688d8412d31392fd462792b8eb"
 metafile = true
@@ -333,6 +343,11 @@ metafile = true
 [[files]]
 file = "mods/archers-rpg-series.pw.toml"
 hash = "6d48597d4b34f48efb28acb63a496d753e2cd9ba7ba08de4821aa25e85aeb20f"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "c92e267b20cfa100ee167fb9ba77089ae254c997c036e4ced561a90239400eb9"
 metafile = true
 
 [[files]]
@@ -403,6 +418,11 @@ metafile = true
 [[files]]
 file = "mods/ars-elemancy.pw.toml"
 hash = "84a2619be86336cd484d0cd1121dd255e099ddf54468658b4200b40f43a2af81"
+metafile = true
+
+[[files]]
+file = "mods/ars-nergistique.pw.toml"
+hash = "f05fec7291e2061643f724f2b7499918220b5b78789f4d06d5a8963e44f3d15a"
 metafile = true
 
 [[files]]
@@ -946,6 +966,11 @@ hash = "2a12f40b8d0ddcfecef112fa7d04437d548e7371a88c2e568d049c5ac4fab666"
 metafile = true
 
 [[files]]
+file = "mods/cc-tweaked.pw.toml"
+hash = "85d52ea15ab9b35a8c98ced43bb3f345ab6baa8fa36de4c70ff698c748d41adb"
+metafile = true
+
+[[files]]
 file = "mods/cerbon-s-api.pw.toml"
 hash = "dc4e8cf1e194a0de8f7cd4cbc5c5fb2e50cfcc06aca5f3b17dce7b4c00d2fbbe"
 metafile = true
@@ -1311,6 +1336,11 @@ hash = "6fa1ab4cc6cc565b6d351616e740b09b6a6937aeabdc094a99394d2817667ade"
 metafile = true
 
 [[files]]
+file = "mods/create-chemistry.pw.toml"
+hash = "15e04b98fd0d26514e3118aba46ff3aebaced524f2e1dd76e88bcc0d80c6679a"
+metafile = true
+
+[[files]]
 file = "mods/create-circuits.pw.toml"
 hash = "2ef6f344015fa8bcdaf02503cf80524b3ee78a76756fc514a225862d27cb0b2b"
 metafile = true
@@ -1618,6 +1648,11 @@ metafile = true
 [[files]]
 file = "mods/create-vibrant-vaults.pw.toml"
 hash = "19f93b51b17144a2e4dccdaf7f11c38fc2f2a8937190c2f791a4a14d4cc6bab9"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "067a87c37ba756516d5461b9c356130bbfa91a69b835f8e3738e218f9a5ed707"
 metafile = true
 
 [[files]]
@@ -2736,6 +2771,11 @@ hash = "de418c840ec0e040286039a262aeeef44a052c4feca5279ee227da17377ae4a8"
 metafile = true
 
 [[files]]
+file = "mods/glodium.pw.toml"
+hash = "445663ef4e9dbcd9c03b9e3b2216c19a51832914dd6888ef8158e7a5fa37814f"
+metafile = true
+
+[[files]]
 file = "mods/glowing-torchflower.pw.toml"
 hash = "bde172446f131f748defd673c92379b337be79319f3e298443de82ee6eec7d97"
 metafile = true
@@ -3286,6 +3326,11 @@ hash = "5d8d22d9ea067bdf31dae5d12e54fda3c78e8de4fe5e3db4a7e53dd0e8ea1667"
 metafile = true
 
 [[files]]
+file = "mods/just-enough-items-jei.pw.toml"
+hash = "3406b3e3a3ec4c33130569822931c67de8bd4078969d4e065e13fe5205e2123e"
+metafile = true
+
+[[files]]
 file = "mods/just-enough-resources-jer.pw.toml"
 hash = "3486b42e117d97268dfe0519cf5d1359df3082e25afc17626376c1252ce43dc9"
 metafile = true
@@ -3386,6 +3431,11 @@ hash = "e83e25327def2a57040c78ff0f7871474a5a9e751fad96c8eb44230f68b5cc5d"
 metafile = true
 
 [[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "3282215d6fdebe679b796a387d006897daefe91b70d0ceb61da46680abeeb4fb"
+metafile = true
+
+[[files]]
 file = "mods/krypton-reno.pw.toml"
 hash = "9f449302cf3f041ed34d54e7d9a5e27ad1e1b8b3be01d301433618b3e7740fa2"
 metafile = true
@@ -3408,6 +3458,11 @@ metafile = true
 [[files]]
 file = "mods/kubejs-mekanism.pw.toml"
 hash = "a07f7f784fad90c322860e23066fded1092f7358e3d36167d7fee3a2e8b2c9bd"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "4afde45f2c8e5f281f6631255e1124239d0b473998cec9c37d60d5069efbeac4"
 metafile = true
 
 [[files]]
@@ -3871,6 +3926,11 @@ hash = "da97f1baca71b103e173441dc29fddc0ceb34dce0a5b6ba417518802902af4ef"
 metafile = true
 
 [[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "d89de9b4cd7fd49170ecae0c0105ab94db7e972795b19e39dca05b891fa1c237"
+metafile = true
+
+[[files]]
 file = "mods/midnightlib.pw.toml"
 hash = "195763951eaf1202cca06e6b8cf2b53d5c1bcc8ccfd7086a860b3f851ded13b7"
 metafile = true
@@ -4231,6 +4291,11 @@ hash = "7223630a95a1613ea16a0a0c5a8c27463618401de6baf20aa3c58f02b438b9d0"
 metafile = true
 
 [[files]]
+file = "mods/netherportalfix.pw.toml"
+hash = "1e14386d715566592657db40c029b3fcca8dc5819a20f51d6ad75c2def8a1e37"
+metafile = true
+
+[[files]]
 file = "mods/network-protocol-disconnect.pw.toml"
 hash = "19ad7a9064d98c8abd518b73e049bdcd6e2612a0bc7e766a003c4e973cf7b93f"
 metafile = true
@@ -4483,6 +4548,11 @@ metafile = true
 [[files]]
 file = "mods/passable-foliage.pw.toml"
 hash = "465613f46c4c54d5a1bc826cebee40a6ba42c3e0115387cdf6f7654e1c4273ab"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "bf69f4953eb16f1a28316df6e9b20beab4b326acef6b1593c0feef18de4912f9"
 metafile = true
 
 [[files]]
@@ -5333,6 +5403,11 @@ metafile = true
 [[files]]
 file = "mods/sodium-shadowy-path-blocks-sspb.pw.toml"
 hash = "c12282aaf663b66dbccf1f7482932d4a74661a219619034a3da9f3ee3d3dd4f3"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "99d635fa857af14ad43e09f3b78dd69dea4719ff3e6e5f6cc563a1eb9fb45926"
 metafile = true
 
 [[files]]
