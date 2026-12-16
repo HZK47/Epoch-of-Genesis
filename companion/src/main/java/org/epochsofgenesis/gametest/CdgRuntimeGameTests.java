@@ -607,4 +607,33 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(dead, "a full smash (" + (base + bonus) + " before armour) must kill full-netherite defences with no gadgets");
         });
     }
+
+    private static boolean launchWindCharge(GameTestHelper helper, ServerPlayer player) {
+        var charge = new net.minecraft.world.entity.projectile.windcharge.WindCharge(
+                player, helper.getLevel(), player.getX(), player.getEyeY(), player.getZ());
+        return helper.getLevel().addFreshEntity(charge);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void windChargesShareTheMobilityCooldownOnlyInCombat(GameTestHelper helper) {
+        ServerPlayer fighter = survivalPlayer(helper);
+        ServerPlayer foe = survivalPlayer(helper);
+        ServerPlayer calm = survivalPlayer(helper);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(fighter, true);
+        CdgGameplayEvents.setPvpOptIn(foe, true);
+        afterSpawnProtection(helper, () -> {
+            fighter.hurt(helper.getLevel().damageSources().playerAttack(foe), 1.0F); // starts the combat lock
+            boolean first = launchWindCharge(helper, fighter);
+            boolean second = launchWindCharge(helper, fighter);
+            boolean calmFirst = launchWindCharge(helper, calm);
+            boolean calmSecond = launchWindCharge(helper, calm);
+            release(helper, fighter);
+            release(helper, foe);
+            release(helper, calm);
+            helper.assertTrue(first, "the first wind charge in combat is allowed");
+            helper.assertTrue(!second, "a second wind charge inside the 3 s cooldown must be refused in combat");
+            helper.assertTrue(calmFirst && calmSecond, "outside combat wind charges are unrestricted");
+        });
+    }
 }

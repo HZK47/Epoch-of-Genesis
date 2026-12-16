@@ -350,6 +350,29 @@ public final class CdgGameplayEvents {
         }
     }
 
+    /**
+     * PVP-005: in combat, wind charges share the 3 s mobility cooldown with dashes and blinks. Outside
+     * combat they are unrestricted. A refused charge is not spawned.
+     */
+    @SubscribeEvent
+    public static void onWindChargeLaunch(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        CombatLock l = lock;
+        if (l == null || event.getLevel().isClientSide()
+                || !(event.getEntity() instanceof net.minecraft.world.entity.projectile.windcharge.AbstractWindCharge charge)
+                || !(charge.getOwner() instanceof ServerPlayer player)) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        if (!l.isLocked(player.getUUID(), now)) {
+            return;
+        }
+        if (l.evaluate(player.getUUID(), 0.0D, false, now) == CombatLock.Verdict.ALLOWED) {
+            l.commitMobility(player.getUUID(), 0.0D, false, now);
+        } else {
+            event.setCanceled(true);
+        }
+    }
+
     @SubscribeEvent
     public static void onDimensionTravel(EntityTravelToDimensionEvent event) {
         CombatLock l = lock;

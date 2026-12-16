@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Wind charges share the mobility cooldown in combat (2026-12-16)
+
+`onWindChargeLaunch` (EntityJoinLevelEvent) for PVP-005; GameTest `windChargesShareTheMobilityCooldownOnlyInCombat` (29/29). Mod dashes are an open integration point; the refused charge item is not refunded.
+
 ## Mace smash vs full netherite (2026-12-16)
 
 GameTest `aFullMaceSmashKillsAnEquallyGearedPlayerWithoutGadgets` (28/28) is partial PVP-003 evidence only; Protection-enchanted armour under the 60% ceiling is the likely hard case and is untested.
