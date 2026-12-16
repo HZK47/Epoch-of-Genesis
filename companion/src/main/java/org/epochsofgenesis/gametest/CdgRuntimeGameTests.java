@@ -225,4 +225,29 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(Math.abs(landed - 5.0F) < 0.001F, "expected 5.0 after the 50% Protection cap, saw " + landed);
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void combatLockExpiresAfterFifteenSeconds(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        ServerPlayer attacker = survivalPlayer(helper);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        helper.runAfterDelay(SPAWN_PROTECTION_WAIT_TICKS, () -> {
+            victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
+            boolean lockedAtStart = CdgGameplayEvents.isInCombatLock(victim);
+            helper.runAfterDelay(290, () -> {
+                boolean stillLocked = CdgGameplayEvents.isInCombatLock(victim);
+                helper.runAfterDelay(20, () -> {
+                    boolean expired = !CdgGameplayEvents.isInCombatLock(victim);
+                    boolean longTeleportAllowed = !teleportCancelled(victim, 100.0D);
+                    release(helper, victim);
+                    release(helper, attacker);
+                    helper.assertTrue(lockedAtStart, "victim must be locked right after damage");
+                    helper.assertTrue(stillLocked, "victim must still be locked 290 ticks (14.5 s) later");
+                    helper.assertTrue(expired, "lock must have expired 310 ticks (15.5 s) after damage");
+                    helper.assertTrue(longTeleportAllowed, "a long teleport must be allowed again after expiry");
+                    helper.succeed();
+                });
+            });
+        });
+    }
 }
