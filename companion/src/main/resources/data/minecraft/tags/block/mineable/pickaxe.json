@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "cdg:waystone_capacitor",
-    "cdg:relay_gate"
+    "cdg:relay_gate",
+    "cdg:rift_anchor"
   ]
 }

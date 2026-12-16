@@ -1140,4 +1140,37 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(feAfterCooldownBlock == fe, "the cooldown must block a second use");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void aRiftAnchorReturnsItsOwnerForOneGigaFe(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int original = data.era();
+        var anchorBlock = org.epochsofgenesis.block.RiftBlocks.RIFT_ANCHOR.get();
+        var first = new net.minecraft.core.BlockPos(11, 2, 1);
+        var second = new net.minecraft.core.BlockPos(11, 2, 5);
+        helper.setBlock(first, anchorBlock);
+        anchorBlock.setPlacedBy(helper.getLevel(), helper.absolutePos(first), anchorBlock.defaultBlockState(), player, ItemStack.EMPTY);
+        helper.setBlock(second, anchorBlock);
+        anchorBlock.setPlacedBy(helper.getLevel(), helper.absolutePos(second), anchorBlock.defaultBlockState(), player, ItemStack.EMPTY);
+        boolean secondRefused = helper.getLevel().getBlockState(helper.absolutePos(second)).isAir();
+        ItemStack cell = fundCell(player, 2_000_000_000);
+        double startX = player.getX();
+        data.set(5);
+        var era5 = org.epochsofgenesis.events.RiftTravel.jump(player);
+        data.set(6);
+        var jumped = org.epochsofgenesis.events.RiftTravel.jump(player);
+        double arrivedX = player.getX();
+        int left = storedFe(cell);
+        var again = org.epochsofgenesis.events.RiftTravel.jump(player);
+        data.set(original);
+        release(helper, player);
+        helper.assertTrue(secondRefused, "a second anchor must be refused");
+        helper.assertTrue(era5 == org.epochsofgenesis.events.RiftTravel.Outcome.ERA_LOCKED, "Era V must refuse, got " + era5);
+        helper.assertTrue(jumped == org.epochsofgenesis.events.RiftTravel.Outcome.JUMPED, "Era VI should jump, got " + jumped);
+        helper.assertTrue(Math.abs(arrivedX - (helper.absolutePos(first).getX() + 0.5D)) < 0.01D, "should arrive at the first anchor, x=" + arrivedX + " from " + startX);
+        helper.assertTrue(left == 1_000_000_000, "a jump costs 1 GFE, cell left " + left);
+        helper.assertTrue(again == org.epochsofgenesis.events.RiftTravel.Outcome.ON_COOLDOWN, "the cooldown must block a repeat, got " + again);
+        helper.succeed();
+    }
 }

@@ -175,3 +175,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: 2 unit tests (RelayNetwork) and a GameTest (46 pass): refused in Era II; in Era III a 10-block use arrives at the second gate, draws 20 FE, starts a cooldown, and a second use is blocked.
 - Not built: destination choice, ownership/teams, combat lock, a server config for the FE rate, recipe, texture (crying obsidian placeholder), cross-dimension use in a test.
 - Rollback: delete `block/Relay*` and the registration in `CdgCore`.
+
+## AD-017 Rift Anchor: placed block plus /cdg rift (2026-12-16, agent default, not owner-approved)
+
+- Decision: `cdg:rift_anchor` registers the placer's one anchor (saved `cdg_rift_anchors`); a second placement is refused and the block returned. `/cdg rift` (any player) returns its owner to the anchor from any dimension in Era VI for 1,000,000,000 FE drawn from worn Gadget Cells, with a 10-minute per-player cooldown (`RiftAnchorRules.Config.DEFAULTS`), refused while combat-locked.
+- Why: TRV-005 states the cost, cooldown and one-per-player limit but not how the jump is started. A command is the smallest trigger that needs no UI or item.
+- Alternatives: an item that triggers the jump; using the block itself (only works when standing at it).
+- Evidence: a GameTest (47 pass): a second anchor is refused, Era V is refused, Era VI jumps to the anchor and draws exactly 1 GFE from a 2 GFE cell, a repeat is blocked by the cooldown.
+- Not built: cross-dimension test, offline/world-save behaviour, an item or keybind trigger, a recipe, a real texture, config keys for the fee/cooldown, persistence of a lost anchor when the placer logs off.
+- Rollback: delete `RiftAnchor*`, `RiftBlocks`, `RiftTravel` and the registration in `CdgCore`.

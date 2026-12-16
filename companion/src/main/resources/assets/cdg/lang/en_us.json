@@ -46,5 +46,12 @@
   "cdg.relay.no_destination": "No other Relay Gate is linked",
   "cdg.relay.cooling": "Relay Gate cooling down: %s s",
   "cdg.relay.low_fe": "The Relay Gate needs %s FE",
-  "cdg.relay.combat": "You cannot use a Relay Gate while in combat"
+  "cdg.relay.combat": "You cannot use a Relay Gate while in combat",
+  "block.cdg.rift_anchor": "Rift Anchor",
+  "cdg.rift.second_anchor": "You already have a Rift Anchor; the block was returned",
+  "cdg.rift.era_locked": "Rift Anchors open in Era VI",
+  "cdg.rift.in_combat": "You cannot use a Rift Anchor while in combat",
+  "cdg.rift.no_anchor": "You have no Rift Anchor",
+  "cdg.rift.on_cooldown": "Your Rift Anchor is cooling down",
+  "cdg.rift.not_enough_fe": "Your gadget cells hold too little FE for a rift jump"
 }

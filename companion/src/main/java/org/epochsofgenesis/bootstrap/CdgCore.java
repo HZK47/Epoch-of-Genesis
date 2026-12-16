@@ -15,6 +15,7 @@ public final class CdgCore {
 
     public CdgCore(IEventBus modBus, ModContainer container) {
         GadgetItems.register(modBus);
+        org.epochsofgenesis.block.RiftBlocks.register(modBus);
         org.epochsofgenesis.block.RelayBlocks.register(modBus);
         org.epochsofgenesis.gear.GradeComponents.register(modBus);
         org.epochsofgenesis.events.LootModifiers.register(modBus);
