@@ -20,7 +20,7 @@ import org.epochsofgenesis.travel.RelayNetwork;
 import org.epochsofgenesis.travel.TravelTiers;
 
 /**
- * Relay Gate (TRV-001, TRV-004): using it sends the player to the next registered gate, drawing FE from this
+ * Relay Gate (TRV-001, TRV-004): using it sends the player to the selected gate (sneak-use cycles the selection; by default the next registered gate), drawing FE from this
  * gate's buffer and starting a per-player cooldown. Opens in Era III. A combat-locked player cannot use it. Prices come from the server config section {@code relay_gate}.
  */
 public final class RelayGateBlock extends BaseEntityBlock {
@@ -77,7 +77,22 @@ public final class RelayGateBlock extends BaseEntityBlock {
         }
         RelayGateData.Gate here = new RelayGateData.Gate(level.dimension(), pos.immutable());
         List<RelayGateData.Gate> gates = RelayGateData.get(server.getServer()).gates();
-        int next = RelayNetwork.next(gates, here);
+        if (!(level.getBlockEntity(pos) instanceof RelayGateBlockEntity selector)) {
+            return InteractionResult.CONSUME;
+        }
+        if (sp.isShiftKeyDown()) {
+            int cycled = RelayNetwork.cycle(gates, here, selector.selected());
+            if (cycled < 0) {
+                sp.displayClientMessage(Component.translatable("cdg.relay.no_destination"), true);
+            } else {
+                selector.select(cycled);
+                var at = gates.get(cycled);
+                sp.displayClientMessage(Component.translatable("cdg.relay.selected",
+                        at.pos().getX(), at.pos().getY(), at.pos().getZ(), at.dimension().location().toString()), true);
+            }
+            return InteractionResult.CONSUME;
+        }
+        int next = RelayNetwork.choose(gates, here, selector.selected());
         if (next < 0) {
             sp.displayClientMessage(Component.translatable("cdg.relay.no_destination"), true);
             return InteractionResult.CONSUME;

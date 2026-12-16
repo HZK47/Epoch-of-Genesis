@@ -1189,4 +1189,39 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(missing.length() == 0, "recipes missing or wrong: " + missing);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void aRelayGateRemembersItsSelectedDestination(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int original = data.era();
+        var relay = org.epochsofgenesis.block.RelayBlocks.RELAY_GATE.get();
+        var here = new net.minecraft.core.BlockPos(1, 2, 3);
+        var near = new net.minecraft.core.BlockPos(5, 2, 3);
+        var far = new net.minecraft.core.BlockPos(9, 2, 3);
+        helper.setBlock(here, relay);
+        helper.setBlock(near, relay);
+        helper.setBlock(far, relay);
+        var gates = org.epochsofgenesis.block.RelayGateData.get(helper.getLevel().getServer()).gates();
+        var thisGate = new org.epochsofgenesis.block.RelayGateData.Gate(helper.getLevel().dimension(), helper.absolutePos(here));
+        var hit = new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(here)), net.minecraft.core.Direction.UP, helper.absolutePos(here), false);
+        var entity = (org.epochsofgenesis.block.RelayGateBlockEntity) helper.getBlockEntity(here);
+        entity.energy().receiveEnergy(10_000, false);
+        data.set(3);
+        int before = entity.selected();
+        player.setShiftKeyDown(true);
+        relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
+        player.setShiftKeyDown(false);
+        int chosen = entity.selected();
+        relay.defaultBlockState().useWithoutItem(helper.getLevel(), player, hit);
+        double arrivedX = player.getX();
+        var expected = gates.get(chosen).pos();
+        data.set(original);
+        release(helper, player);
+        helper.assertTrue(before == -1, "a fresh gate has no selection, saw " + before);
+        helper.assertTrue(chosen >= 0 && !gates.get(chosen).equals(thisGate), "sneak-use must select another gate, saw " + chosen);
+        helper.assertTrue(Math.abs(arrivedX - (expected.getX() + 0.5D)) < 0.01D, "should arrive at the selected gate " + expected + ", x=" + arrivedX);
+        helper.succeed();
+    }
 }

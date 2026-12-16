@@ -11,6 +11,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 public final class RelayGateBlockEntity extends BlockEntity {
     public static final int CAPACITY_FE = 10_000_000;
     private int stored;
+    private int selected = -1;
     private final IEnergyStorage energy = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
@@ -57,6 +58,16 @@ public final class RelayGateBlockEntity extends BlockEntity {
         super(RelayBlocks.RELAY_ENTITY.get(), pos, state);
     }
 
+    /** Index of the chosen destination in the world's gate list, or -1 for "the next gate". */
+    public int selected() {
+        return selected;
+    }
+
+    public void select(int index) {
+        selected = index;
+        setChanged();
+    }
+
     public IEnergyStorage energy() {
         return energy;
     }
@@ -65,11 +76,13 @@ public final class RelayGateBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("energy", stored);
+        tag.putInt("selected", selected);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         stored = Math.max(0, Math.min(tag.getInt("energy"), CAPACITY_FE));
+        selected = tag.contains("selected") ? tag.getInt("selected") : -1;
     }
 }

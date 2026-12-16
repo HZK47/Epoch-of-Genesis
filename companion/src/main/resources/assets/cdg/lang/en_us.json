@@ -53,5 +53,6 @@
   "cdg.rift.in_combat": "You cannot use a Rift Anchor while in combat",
   "cdg.rift.no_anchor": "You have no Rift Anchor",
   "cdg.rift.on_cooldown": "Your Rift Anchor is cooling down",
-  "cdg.rift.not_enough_fe": "Your gadget cells hold too little FE for a rift jump"
+  "cdg.rift.not_enough_fe": "Your gadget cells hold too little FE for a rift jump",
+  "cdg.relay.selected": "Destination: %s, %s, %s in %s"
 }
