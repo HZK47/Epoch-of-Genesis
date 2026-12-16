@@ -45,6 +45,11 @@ public final class CdgGameplayEvents {
 
     private CdgGameplayEvents() {}
 
+    /** True between server start and stop, once config-backed state is built. */
+    public static boolean isActive() {
+        return caps != null && lock != null && heals != null;
+    }
+
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
         CdgServerConfig cfg = CdgServerConfig.get();
