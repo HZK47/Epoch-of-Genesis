@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BFB",
+    "FCF",
+    "BFB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "F": {
+      "item": "minecraft:fire_charge"
+    },
+    "C": {
+      "item": "cdg:lifeline_charm"
+    }
+  },
+  "result": {
+    "id": "cdg:phoenix_coil",
+    "count": 1
+  }
+}

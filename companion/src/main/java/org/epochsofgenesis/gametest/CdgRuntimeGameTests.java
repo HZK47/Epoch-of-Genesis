@@ -1178,7 +1178,7 @@ public final class CdgRuntimeGameTests {
     public static void travelBlockRecipesAreLoaded(GameTestHelper helper) {
         var manager = helper.getLevel().getRecipeManager();
         StringBuilder missing = new StringBuilder();
-        for (String name : new String[] {"waystone_capacitor", "relay_gate", "rift_anchor"}) {
+        for (String name : new String[] {"waystone_capacitor", "relay_gate", "rift_anchor", "gadget_cell", "emp_charge", "lifeline_charm", "phoenix_coil", "continuity_anchor"}) {
             var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", name);
             var holder = manager.byKey(id);
             if (holder.isEmpty() || !holder.get().value().getResultItem(helper.getLevel().registryAccess()).is(
