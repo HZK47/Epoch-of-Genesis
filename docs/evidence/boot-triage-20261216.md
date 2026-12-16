@@ -33,3 +33,13 @@ No world was created; nothing about Curios slots, waystones, loot, villagers or 
 - Controlify and Small Ships load client-only classes on a dedicated server; they belong in the client pack only.
 - DivineRPG's Supplementaries compat reads a config before it is built (`Cannot get config value before spec is built`).
 - A final re-run was stopped by the system for low memory; its orphaned server process was stopped by PID. The boot has still never reached `Done`, so the result remains HEADLESS BOOT FAILED.
+
+## Update 2: mod loading now passes; datapack load still fails
+
+With the root causes above disabled in the disposable server only (Lithium, Quad, More Chest Variants, More Crafting Tables, Dramatic Doors, Let's Do Compat, the three wrong-loader jars, Copper Age Backport, Alshanex Familiars, Controlify, Small Ships):
+
+- Mod construction and registry phases **pass** (no `has failed to load`).
+- At 5G heap the datapack load ran out of memory (`OutOfMemoryError: Java heap space`). 7G got past that; the pack needs at least about 7G on a server.
+- Let's Do Compat's recipe hook (`letsdocompat ... interceptApply`) threw `Not a JSON Object: null`; disabling it moves the failure on.
+- Datapack load then fails with `IndexOutOfBoundsException` in Create `SequencedRecipe.initFromSequencedAssembly` (a sequenced-assembly step recipe with no ingredients). A static scan of every non-held mod jar found no sequenced-assembly recipe with an empty step, and `kubejs`/`datapacks` hold none, so the recipe is not yet identified. Next: add a debug mixin-free probe (run with `-Dlog4j` recipe-id logging) or bisect the Create add-ons.
+- Still never printed `Done`. `cdg_core` untested in the full pack.
