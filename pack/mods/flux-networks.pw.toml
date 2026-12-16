@@ -1,0 +1,12 @@
+name = "Flux Networks"
+filename = "FluxNetworks-1.21.1-8.0.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/248020/files/6089446/download"
+hash-format = "sha256"
+hash = "29e511b2d76f85bd247aa213a92bb059ecc037fcc3fed82baffcff97b638d3a6"
+
+[update.curseforge]
+file-id = 6089446
+project-id = 248020

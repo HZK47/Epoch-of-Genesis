@@ -1,0 +1,12 @@
+name = "Stylecolonies"
+filename = "stylecolonies-1.15.68-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/827507/files/9447179/download"
+hash-format = "sha256"
+hash = "c5a6075394a7e83b26f843e266f17762272b640ba5e7cff0f0d1860f058e3b62"
+
+[update.curseforge]
+file-id = 9447179
+project-id = 827507

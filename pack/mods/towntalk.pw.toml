@@ -1,0 +1,12 @@
+name = "TownTalk"
+filename = "towntalk-1.2.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/900364/files/5653504/download"
+hash-format = "sha256"
+hash = "98139f54cc0f6f4be6d7fa8927cd170df8b14545ae04643436dbd48517589eb4"
+
+[update.curseforge]
+file-id = 5653504
+project-id = 900364

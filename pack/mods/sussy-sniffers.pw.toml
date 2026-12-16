@@ -1,0 +1,12 @@
+name = "Sussy Sniffers"
+filename = "sussysniffers-1.21.1-0.1.3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1083346/files/6679817/download"
+hash-format = "sha256"
+hash = "66acf51a7278bdd9a168e8fd846eddd5db7afb99d3a70d6d74b51ec9b0e42a44"
+
+[update.curseforge]
+file-id = 6679817
+project-id = 1083346

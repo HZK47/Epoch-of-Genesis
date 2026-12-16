@@ -1,0 +1,12 @@
+name = "ColoniesCreate"
+filename = "coloniescreate-1.2.4.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1814496/files/9884333/download"
+hash-format = "sha256"
+hash = "3bc3befa4a58c690a7899e98d7edb8cde31824e716a9a3faec45bbf9ce652679"
+
+[update.curseforge]
+file-id = 9884333
+project-id = 1814496

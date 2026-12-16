@@ -1,0 +1,12 @@
+name = "Connectivity"
+filename = "connectivity-1.21.1-7.7.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/470193/files/9008904/download"
+hash-format = "sha256"
+hash = "d2f7cecb93199139c4ff783161c4b9ec106589f72bb3febe85349178e7547cf3"
+
+[update.curseforge]
+file-id = 9008904
+project-id = 470193

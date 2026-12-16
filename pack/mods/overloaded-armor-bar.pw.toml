@@ -1,0 +1,12 @@
+name = "Overloaded Armor Bar"
+filename = "overloadedarmorbar-neoforge-1.21-2.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/314002/files/5537850/download"
+hash-format = "sha256"
+hash = "d9c809d62e4dac5e2dabfd6c672bbe47e89e41f680d0937aa59e49f7f65ff405"
+
+[update.curseforge]
+file-id = 5537850
+project-id = 314002

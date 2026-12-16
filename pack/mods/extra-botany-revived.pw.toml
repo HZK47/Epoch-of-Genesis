@@ -1,0 +1,12 @@
+name = "Extra Botany Revived"
+filename = "ExtraBotany-1.21.1-1.0.4-NeoForge.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1764698/files/9599226/download"
+hash-format = "sha256"
+hash = "d0554b57149b46beaefe38f11d20ded9b93dbbc954d4deb2939fd2f58cb19dad"
+
+[update.curseforge]
+file-id = 9599226
+project-id = 1764698

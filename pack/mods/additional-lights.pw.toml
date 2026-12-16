@@ -1,0 +1,12 @@
+name = "Additional Lights"
+filename = "additional_lights-neoforge-1.21-2.1.10.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/384991/files/6841545/download"
+hash-format = "sha256"
+hash = "e0d704e18893e2d035b12d6ad6e353c83085db18c2243f9e87c556e669a31246"
+
+[update.curseforge]
+file-id = 6841545
+project-id = 384991

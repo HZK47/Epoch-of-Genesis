@@ -1,0 +1,12 @@
+name = "AE2 JEI Integration"
+filename = "ae2jeiintegration-1.2.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1074338/files/7727898/download"
+hash-format = "sha256"
+hash = "2989c5d762d3f14a58b4db6519daaff81e719dff3445a2b39328948ac23e548b"
+
+[update.curseforge]
+file-id = 7727898
+project-id = 1074338

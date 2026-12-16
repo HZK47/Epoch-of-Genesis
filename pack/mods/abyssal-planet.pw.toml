@@ -1,0 +1,12 @@
+name = "Abyssal Planet"
+filename = "abyssalplanet-0.2.9-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1612574/files/9874466/download"
+hash-format = "sha256"
+hash = "a78be49c248a73ba575dcc0e54a35d49401f745f3d3c842bed2f15268edf0315"
+
+[update.curseforge]
+file-id = 9874466
+project-id = 1612574

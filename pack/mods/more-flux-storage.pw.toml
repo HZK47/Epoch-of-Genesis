@@ -1,0 +1,12 @@
+name = "More Flux Storage"
+filename = "more_flux_storage-1.21.1-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1492345/files/8392634/download"
+hash-format = "sha256"
+hash = "859a67e94f8c09f980724e2661cb96576ddf5c034251a646d22b65ad63187744"
+
+[update.curseforge]
+file-id = 8392634
+project-id = 1492345

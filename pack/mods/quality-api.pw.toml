@@ -1,0 +1,12 @@
+name = "Quality API"
+filename = "quality_api-1.9.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1686305/files/9921193/download"
+hash-format = "sha256"
+hash = "1a5bb98adcc892bf60f26d56bc941a354153f000c0f455445f71712980bd5bec"
+
+[update.curseforge]
+file-id = 9921193
+project-id = 1686305

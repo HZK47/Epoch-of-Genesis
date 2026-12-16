@@ -1,0 +1,12 @@
+name = "ChemLib NeoHaul"
+filename = "chemlib-1.21.1-2.0.19.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1546158/files/8104942/download"
+hash-format = "sha256"
+hash = "0d32da483a4966647c4c180de09a55fabc44d84efc9335b21aabba51e0d75d38"
+
+[update.curseforge]
+file-id = 8104942
+project-id = 1546158

@@ -1,0 +1,12 @@
+name = "Cobblegen Galore"
+filename = "cobblegengalore-1.21.1-0.2.9.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1108467/files/8523192/download"
+hash-format = "sha256"
+hash = "06f2969117c1b79c3114f3cc695f736e78ccab54dc5f8ce81cd585283da42ba2"
+
+[update.curseforge]
+file-id = 8523192
+project-id = 1108467

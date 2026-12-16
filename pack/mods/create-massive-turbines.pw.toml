@@ -1,0 +1,12 @@
+name = "Create: Massive Turbines"
+filename = "create_massive_turbines-1.0.2-NeoForge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1820834/files/9756000/download"
+hash-format = "sha256"
+hash = "d05e2aa60b28e4517828bf482446a3e73b02f37e26ecdd9c9b87d30142c3fa98"
+
+[update.curseforge]
+file-id = 9756000
+project-id = 1820834

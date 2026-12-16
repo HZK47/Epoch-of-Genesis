@@ -1,0 +1,12 @@
+name = "Camol"
+filename = "camol-1.21.1-0.4.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1214396/files/9019881/download"
+hash-format = "sha256"
+hash = "246a1b691681fd5da4ee89e55442a1891b2c5bae6aed059ac69b91d4fdf3580b"
+
+[update.curseforge]
+file-id = 9019881
+project-id = 1214396

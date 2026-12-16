@@ -1,0 +1,12 @@
+name = "Compact Machines"
+filename = "compactmachines-neoforge-7.0.81.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/224218/files/7621553/download"
+hash-format = "sha256"
+hash = "3518f73228c6eae5829ac087e8644a8b06c8a3b494b9f411958b8d33771eade5"
+
+[update.curseforge]
+file-id = 7621553
+project-id = 224218

@@ -1,0 +1,12 @@
+name = "Soulplied Energistics"
+filename = "soulplied_energistics-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1143614/files/8333758/download"
+hash-format = "sha256"
+hash = "a28a2a088141817ed18a034a07dc36a9659119d8a2fba0ea7d7ee6bdfe4a8699"
+
+[update.curseforge]
+file-id = 8333758
+project-id = 1143614

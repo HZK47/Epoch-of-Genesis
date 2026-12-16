@@ -1,0 +1,12 @@
+name = "Apotheosis x Iron's Spellbooks Compat"
+filename = "irons_apothic-2.2.6.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1244863/files/8984247/download"
+hash-format = "sha256"
+hash = "6b1db875e123cd662d502edea769d7132b6b72404a5135aa734f6b752c5a3143"
+
+[update.curseforge]
+file-id = 8984247
+project-id = 1244863

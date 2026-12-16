@@ -1,0 +1,12 @@
+name = "XyCraft: World"
+filename = "xycraft_world-0.7.53.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/653789/files/6872532/download"
+hash-format = "sha256"
+hash = "b62397bb7d8cadf5bf34b4b57b45ac1fab055f5cf4e3f13559746508fc856606"
+
+[update.curseforge]
+file-id = 6872532
+project-id = 653789

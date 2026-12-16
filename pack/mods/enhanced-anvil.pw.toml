@@ -1,0 +1,12 @@
+name = "Enhanced Anvil"
+filename = "enhancedanvil-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1697996/files/8913554/download"
+hash-format = "sha256"
+hash = "f9636089a96c0e0ed27ef0e10370fcd2cb962ddde7415b85d680507b4d50f4de"
+
+[update.curseforge]
+file-id = 8913554
+project-id = 1697996

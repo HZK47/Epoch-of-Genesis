@@ -1,0 +1,12 @@
+name = "Roots Classic"
+filename = "RootsClassic-1.21.1-1.5.10.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/295780/files/8860609/download"
+hash-format = "sha256"
+hash = "29d8a909126a93947197ab4b7b8c0bfa779b0f0eeeb0068423254ffb9631c7dc"
+
+[update.curseforge]
+file-id = 8860609
+project-id = 295780

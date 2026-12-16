@@ -1,0 +1,12 @@
+name = "ConnectedTexturesMod"
+filename = "CTM-1.21-1.2.1+3.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/267602/files/5587515/download"
+hash-format = "sha256"
+hash = "bf1bfdf13a7fd8d9f0521b9ef9466e57dabfebaa54d972563bcb0f379c4c8b35"
+
+[update.curseforge]
+file-id = 5587515
+project-id = 267602

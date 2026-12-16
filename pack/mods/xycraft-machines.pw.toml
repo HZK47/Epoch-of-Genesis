@@ -1,0 +1,12 @@
+name = "XyCraft: Machines"
+filename = "xycraft_machines-0.7.53.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/653791/files/6872530/download"
+hash-format = "sha256"
+hash = "51e82887cf9b09654e3e34b230e8ff5532db624a9dd1f5c7dfa01c4841b7ffef"
+
+[update.curseforge]
+file-id = 6872530
+project-id = 653791

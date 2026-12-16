@@ -1,0 +1,12 @@
+name = "Azeotrope"
+filename = "azeotrope-3.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1673624/files/10189711/download"
+hash-format = "sha256"
+hash = "5593559694e224578f7d6a7e2a7be7b841421032247d4397a2cb6010eeb54e80"
+
+[update.curseforge]
+file-id = 10189711
+project-id = 1673624

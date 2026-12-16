@@ -1,0 +1,12 @@
+name = "Dyenamics and Friends"
+filename = "dyenamicsandfriends-1.21.1-2.2.2.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/709617/files/7204108/download"
+hash-format = "sha256"
+hash = "c9797951ec4773d885cad8e15944374d9e33a43102cfafdb883a71d142a3510f"
+
+[update.curseforge]
+file-id = 7204108
+project-id = 709617

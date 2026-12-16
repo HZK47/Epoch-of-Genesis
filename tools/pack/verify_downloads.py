@@ -2,7 +2,7 @@
 
 Reads pack/mods/*.pw.toml. Phase 1 sends a bounded HEAD request per URL (status must be 200).
 Phase 2 downloads the --sample smallest-by-reported-size files into a project-local directory and
-compares SHA-512. Only https://cdn.modrinth.com/ URLs are contacted. Nothing is written to pack/.
+compares SHA-512. Only https://cdn.modrinth.com/ and the public CurseForge download endpoint are contacted. Nothing is written to pack/.
 Report: .tmp/download-check.json (override with --out).
 """
 from __future__ import annotations
@@ -20,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 USER_AGENT = "epochs-of-genesis-pack-tooling"
-ALLOWED_PREFIX = "https://cdn.modrinth.com/"
+ALLOWED_PREFIXES = ("https://cdn.modrinth.com/", "https://www.curseforge.com/api/v1/mods/")
+ALLOWED_PREFIX = ALLOWED_PREFIXES[0]  # kept for callers and tests
 MAX_BYTES = 64 * 1024 * 1024
 
 
@@ -43,8 +44,8 @@ def head(url: str) -> tuple[int | None, int | None, str]:
     return None, None, error
 
 
-def download_sha512(url: str, limit: int = MAX_BYTES) -> tuple[str | None, str]:
-    digest = hashlib.sha512()
+def download_sha512(url: str, limit: int = MAX_BYTES, algorithm: str = "sha512") -> tuple[str | None, str]:
+    digest = hashlib.new(algorithm)
     total = 0
     try:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -80,7 +81,7 @@ def main() -> int:
     if not out.is_relative_to(ROOT):
         parser.error("--out must stay inside the project root")
     pins = load_pins(Path(args.mods))
-    problems = [p["file"] for p in pins if not p["url"].startswith(ALLOWED_PREFIX) or p["hash_format"] != "sha512"]
+    problems = [p["file"] for p in pins if not p["url"].startswith(ALLOWED_PREFIXES) or p["hash_format"] not in ("sha512", "sha256")]
     pins = [p for p in pins if p["file"] not in problems]
     with ThreadPoolExecutor(max_workers=max(1, min(args.workers, 16))) as pool:
         heads = list(pool.map(lambda p: head(p["url"]), pins))
@@ -93,7 +94,7 @@ def main() -> int:
     sample = live[: max(0, args.sample)]
     mismatches = []
     for pin in sample:
-        digest, error = download_sha512(pin["url"])
+        digest, error = download_sha512(pin["url"], algorithm=pin["hash_format"])
         if digest != pin["hash"]:
             mismatches.append({"file": pin["file"], "error": error or "hash_mismatch"})
     report = {"pins": len(pins), "rejected_before_network": problems, "dead_urls": dead,

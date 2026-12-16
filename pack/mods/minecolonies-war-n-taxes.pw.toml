@@ -1,0 +1,12 @@
+name = "Minecolonies: War 'N Taxes"
+filename = "WarNTaxes-NeoForge-5.1.2.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1129258/files/9661491/download"
+hash-format = "sha256"
+hash = "535f388ffe91111a09fd29338c702583155aea7fe4ba21c2cf7e7eaaf20710a2"
+
+[update.curseforge]
+file-id = 9661491
+project-id = 1129258

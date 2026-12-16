@@ -1,0 +1,12 @@
+name = "Spice of Life: Carrot Edition"
+filename = "solcarrot-1.21.1-1.16.6.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/277616/files/7374098/download"
+hash-format = "sha256"
+hash = "ae3e73a08c8373fbee639b2feaf21c2e08caf9e4a44f8dfa610f44a5143f2fd1"
+
+[update.curseforge]
+file-id = 7374098
+project-id = 277616

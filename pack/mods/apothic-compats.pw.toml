@@ -1,0 +1,12 @@
+name = "Apothic Compats"
+filename = "apothic_compats-0.2.6.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1188699/files/9620253/download"
+hash-format = "sha256"
+hash = "078b1a1c5739a916abd555c18b736e7ff25622ea45ff9e5d2727feade4d17d2a"
+
+[update.curseforge]
+file-id = 9620253
+project-id = 1188699

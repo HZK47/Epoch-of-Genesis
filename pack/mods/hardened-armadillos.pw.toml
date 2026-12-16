@@ -1,0 +1,12 @@
+name = "Hardened Armadillos"
+filename = "hardenedarmadillos-1.21.1-0.2.0.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/1001266/files/5939448/download"
+hash-format = "sha256"
+hash = "28f4b2cdb77e6b938527c7417f66000c49eef8e1830315bbc0b41b03b2695dc5"
+
+[update.curseforge]
+file-id = 5939448
+project-id = 1001266

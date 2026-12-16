@@ -1,0 +1,12 @@
+name = "Mob Grinding Utils"
+filename = "mob_grinding_utils-1.1.10+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/254241/files/6804869/download"
+hash-format = "sha256"
+hash = "9781e7a5cffc53a9b2879160aef0d39a7e416d7f4b5805240ca03eaff5f4ed06"
+
+[update.curseforge]
+file-id = 6804869
+project-id = 254241

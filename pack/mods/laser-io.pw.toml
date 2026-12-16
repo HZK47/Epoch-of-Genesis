@@ -1,0 +1,12 @@
+name = "Laser IO"
+filename = "laserio-1.9.11.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/626839/files/5730007/download"
+hash-format = "sha256"
+hash = "03e8537d75bc2f4ced2fc214d3409753e684d1056ee63b26db7a2b9e199ef4df"
+
+[update.curseforge]
+file-id = 5730007
+project-id = 626839

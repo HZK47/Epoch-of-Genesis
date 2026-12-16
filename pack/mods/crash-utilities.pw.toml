@@ -1,0 +1,12 @@
+name = "Crash Utilities"
+filename = "crashutilities-9.0.4.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/371813/files/5993450/download"
+hash-format = "sha256"
+hash = "67a47d02f7f7c8b291e920416eb96242bd48f0cbc50f947adb439c4212ea39f9"
+
+[update.curseforge]
+file-id = 5993450
+project-id = 371813

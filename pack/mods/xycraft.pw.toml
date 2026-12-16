@@ -1,0 +1,12 @@
+name = "XyCraft"
+filename = "xycraft_core-0.7.53-all.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/653786/files/6872525/download"
+hash-format = "sha256"
+hash = "0ae977880a244157c79fea6fad10b6cef788cf65f8fefa62809665a155aed256"
+
+[update.curseforge]
+file-id = 6872525
+project-id = 653786

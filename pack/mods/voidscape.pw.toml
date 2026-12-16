@@ -1,0 +1,12 @@
+name = "Voidscape"
+filename = "Voidscape-1.21.1-1.9.581.jar"
+side = "both"
+
+[download]
+url = "https://www.curseforge.com/api/v1/mods/251730/files/7256305/download"
+hash-format = "sha256"
+hash = "f6198eb3c061bc5825fac6a3c36806449c23f7ca493488e17729365ada2c9f93"
+
+[update.curseforge]
+file-id = 7256305
+project-id = 251730
