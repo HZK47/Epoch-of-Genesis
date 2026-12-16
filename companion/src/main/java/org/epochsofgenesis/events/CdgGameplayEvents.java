@@ -9,12 +9,14 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.CombatCaps;
+import org.epochsofgenesis.combat.HealBudget;
 import org.epochsofgenesis.config.CdgServerConfig;
 import org.epochsofgenesis.travel.CombatLock;
 
@@ -28,6 +30,7 @@ import org.epochsofgenesis.travel.CombatLock;
 public final class CdgGameplayEvents {
     private static volatile CombatCaps caps;
     private static volatile CombatLock lock;
+    private static volatile HealBudget heals;
 
     private CdgGameplayEvents() {}
 
@@ -36,12 +39,14 @@ public final class CdgGameplayEvents {
         CdgServerConfig cfg = CdgServerConfig.get();
         caps = new CombatCaps(cfg.combatCapsConfig());
         lock = new CombatLock(cfg.combatLockConfig());
+        heals = new HealBudget(caps);
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         caps = null;
         lock = null;
+        heals = null;
     }
 
     @SubscribeEvent
@@ -54,6 +59,23 @@ public final class CdgGameplayEvents {
         event.setAmount((float) c.clampDamage(event.getAmount()));
         if (event.getEntity() instanceof ServerPlayer victim && isPlayerOrBoss(event.getSource().getEntity())) {
             l.onPlayerOrBossDamage(victim.getUUID(), victim.level().getGameTime());
+        }
+    }
+
+    /** CAP-007. Lifeline revives set health directly and never raise this event. */
+    @SubscribeEvent
+    public static void onHeal(LivingHealEvent event) {
+        HealBudget h = heals;
+        LivingEntity entity = event.getEntity();
+        if (h == null || entity.level().isClientSide()) {
+            return;
+        }
+        float allowed = (float) h.apply(entity.getUUID(), event.getAmount(), entity.getMaxHealth(),
+                entity.level().getGameTime());
+        if (allowed <= 0.0F) {
+            event.setCanceled(true);
+        } else {
+            event.setAmount(allowed);
         }
     }
 
@@ -90,6 +112,10 @@ public final class CdgGameplayEvents {
         CombatLock l = lock;
         if (l != null) {
             l.forget(event.getEntity().getUUID());
+        }
+        HealBudget h = heals;
+        if (h != null) {
+            h.forget(event.getEntity().getUUID());
         }
     }
 
