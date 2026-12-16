@@ -746,11 +746,6 @@ hash = "66f71388dd6e63b6d8965c92819cb1b93be9a4840b5aec6a029b48f1ab28b9fc"
 metafile = true
 
 [[files]]
-file = "mods/better-combat-particle.pw.toml"
-hash = "6e21dcb7e5fcb5e5d4a5e29532a37f5a5f2a9145b41b922c0160430f8c2fbb2e"
-metafile = true
-
-[[files]]
 file = "mods/better-combat.pw.toml"
 hash = "c67761705a03c2787d6cc30fadba1f56bd2c7e5896031a24d6ec33e47eb0ae9f"
 metafile = true
@@ -898,11 +893,6 @@ metafile = true
 [[files]]
 file = "mods/blur.pw.toml"
 hash = "b0f25442d7efc25aabad3ab9d90a23f09152ad47f9cbe1b070538bf26faab9a9"
-metafile = true
-
-[[files]]
-file = "mods/boat-break-fix.pw.toml"
-hash = "5ce0bea241a93af19408382209eddb9816c2b8880b38118d543296407ee303b6"
 metafile = true
 
 [[files]]
@@ -1362,7 +1352,7 @@ metafile = true
 
 [[files]]
 file = "mods/controlify-controller-support.pw.toml"
-hash = "6841938fc9584692cae4cbde8f93c00d4dd19b9afa1d14c08ee9c7eca3a4a056"
+hash = "d2dbc83ae5a612acff8c3944e158f328d40611e9be6938038966e2ae84556004"
 metafile = true
 
 [[files]]
@@ -6428,11 +6418,6 @@ metafile = true
 [[files]]
 file = "mods/txnilib.pw.toml"
 hash = "8e0325d36c5bd12125aa6fedf6d056a35098661738df926077e75ec35c30a78b"
-metafile = true
-
-[[files]]
-file = "mods/typewriter-day-counter.pw.toml"
-hash = "c5fbd44428eebec5abbf691cf84f35984d588172224f7da775f48ee09bed7d2a"
 metafile = true
 
 [[files]]

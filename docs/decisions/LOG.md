@@ -219,3 +219,11 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Decision: `pack/mods/controlify-controller-support.pw.toml` side changed from `both` to `client`. A dedicated-server boot failed on it with client-only class loads; a controller-input mod has no server role.
 - Not applied (still open, see `docs/evidence/boot-triage-20261216.md`): Lithium vs Biomancy, Quad and its dependents, Copper Age Backport vs Vanilla Backport, Alshanex Familiars library class, Dramatic Doors recipe hook, wrong-loader jars. These remove or replace content, so they stay documented, not silently applied.
 - Rollback: set `side = "both"` again.
+
+## AD-021 Remove three mods the loader rejects (2026-12-16, agent default, not owner-approved)
+
+- Decision: delete `better-combat-particle`, `boat-break-fix` and `typewriter-day-counter` from `pack/mods/` and refresh `pack/index.toml` with packwiz.
+- Why: the first full server boot (`docs/evidence/boot-triage-20261216.md`) rejected them at load: `bc_particle` is a Fabric mod; `BoatBreakFix-Universal-1.0.2` and `vr_typewriter_daycounter_v1.2` are "for Minecraft Forge or an older version of NeoForge". They cannot load under any configuration on NeoForge 21.1.268, so they were never working content. The owner asked the agent to decide ordinary questions itself.
+- Alternatives: keep and wait for NeoForge builds (none known); client-only flag (does not help, the client loader rejects them too).
+- Rollback: `git revert` of this commit restores the three `.pw.toml` files and the index.
+- Not changed: every other conflict in the evidence file (Lithium vs Biomancy, Quad, backports, Dramatic Doors, Steam 'n' Rails) stays documented, since those remove working content.
