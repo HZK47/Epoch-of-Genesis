@@ -23,6 +23,8 @@ public final class GadgetItems {
     public static final DeferredItem<Item> KINETIC_DAMPENER_3 = gadget("kinetic_dampener_3", Rarity.EPIC);
     public static final DeferredItem<Item> KINETIC_WARD = gadget("kinetic_ward", Rarity.RARE);
 
+    /** Dropped by Evokers in place of the Totem of Undying (LIF-001). Crafting uses are not defined yet. */
+    public static final DeferredItem<Item> CRACKED_LIFELINE = gadget("cracked_lifeline", Rarity.UNCOMMON);
     public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
 
     private GadgetItems() {}

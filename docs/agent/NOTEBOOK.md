@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Evoker loot and a lang-file repair (2026-12-16)
+
+`data/minecraft/loot_table/entities/evoker.json` (vanilla table from the 1.21.1 server jar, Totem swapped for `cdg:cracked_lifeline`); GameTest `evokerDropsCrackedLifelineNotTotem`: 19/19 pass. **Repair:** commit `4b56020` shipped an empty `assets/cdg/lang/en_us.json` because an earlier script opened the file for writing before reading it (truncating it); the file is rewritten with all 9 entries. Lesson: read first, then write, and check committed file sizes.
+
 ## Lifeline Charm (2026-12-16)
 
 `combat/LifelineRules` (5 unit tests, 82 total) models LIF-002 tiers; `onLethal` in `CdgGameplayEvents` cancels one lethal hit for a worn Charm (GameTest `lifelineCharmPreventsExactlyOneDeath`, 18/18). LIF-001 (remove the Totem of Undying; Cracked Lifeline from Evokers) is KubeJS/LootJS work, not started.

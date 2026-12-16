@@ -390,4 +390,22 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(dead, "the second lethal hit must kill (single use)");
         });
     }
+
+    @GameTest(template = "empty")
+    public static void evokerDropsCrackedLifelineNotTotem(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var evoker = helper.spawn(net.minecraft.world.entity.EntityType.EVOKER, 2, 2, 2);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, evoker)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, evoker.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+        var table = level.getServer().reloadableRegistries().getLootTable(evoker.getLootTable());
+        var drops = table.getRandomItems(params);
+        boolean lifeline = drops.stream().anyMatch(stack -> stack.is(org.epochsofgenesis.item.GadgetItems.CRACKED_LIFELINE.get()));
+        boolean totem = drops.stream().anyMatch(stack -> stack.is(Items.TOTEM_OF_UNDYING));
+        helper.assertTrue(lifeline, "an Evoker must drop a Cracked Lifeline, drops: " + drops);
+        helper.assertTrue(!totem, "an Evoker must not drop a Totem of Undying");
+        helper.succeed();
+    }
 }
