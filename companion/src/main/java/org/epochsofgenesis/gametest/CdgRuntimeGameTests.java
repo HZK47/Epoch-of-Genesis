@@ -47,6 +47,8 @@ public final class CdgRuntimeGameTests {
                 "combat lock config differs from defaults: " + config.combatLockConfig());
         helper.assertTrue(config.combatCapsConfig().equals(CombatCaps.Config.DEFAULTS),
                 "combat caps config differs from defaults: " + config.combatCapsConfig());
+        helper.assertTrue(config.exposureConfig().equals(org.epochsofgenesis.combat.ExposureRules.Config.DEFAULTS),
+                "exposure config differs from defaults: " + config.exposureConfig());
         helper.succeed();
     }
 
@@ -296,6 +298,24 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(landed[0] < 0 && landed[1] < 0 && landed[2] < 0, "a hit without both opt-ins must not land: "
                     + java.util.Arrays.toString(landed));
             helper.assertTrue(landed[3] > 0, "a hit with both opt-ins must land: " + java.util.Arrays.toString(landed));
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void glidingPlayersTakeMoreProjectileDamage(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        afterSpawnProtection(helper, () -> {
+            var projectile = helper.getLevel().damageSources().thrown(null, null);
+            float grounded = damageAfterReductions(() -> victim.hurt(projectile, 8.0F));
+            victim.invulnerableTime = 0;
+            victim.startFallFlying();
+            float gliding = damageAfterReductions(() -> victim.hurt(projectile, 8.0F));
+            victim.invulnerableTime = 0;
+            float glidingOther = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 8.0F));
+            release(helper, victim);
+            helper.assertTrue(Math.abs(grounded - 8.0F) < 0.001F, "grounded projectile expected 8.0, saw " + grounded);
+            helper.assertTrue(Math.abs(gliding - 10.0F) < 0.001F, "gliding projectile expected 10.0, saw " + gliding);
+            helper.assertTrue(Math.abs(glidingOther - 8.0F) < 0.001F, "gliding non-projectile expected 8.0, saw " + glidingOther);
         });
     }
 }

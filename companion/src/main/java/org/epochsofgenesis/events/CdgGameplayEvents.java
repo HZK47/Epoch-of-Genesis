@@ -1,6 +1,7 @@
 package org.epochsofgenesis.events;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.CombatCaps;
+import org.epochsofgenesis.combat.ExposureRules;
 import org.epochsofgenesis.combat.HealBudget;
 import org.epochsofgenesis.combat.PvpPolicy;
 import org.epochsofgenesis.config.CdgServerConfig;
@@ -38,6 +40,7 @@ public final class CdgGameplayEvents {
     private static volatile CombatCaps caps;
     private static volatile CombatLock lock;
     private static volatile HealBudget heals;
+    private static volatile ExposureRules exposure;
 
     private static final String TIER_KEY = "cdg_armour_ceiling";
     private static final String PVP_KEY = "cdg_pvp_opt_in";
@@ -49,7 +52,7 @@ public final class CdgGameplayEvents {
 
     /** True between server start and stop, once config-backed state is built. */
     public static boolean isActive() {
-        return caps != null && lock != null && heals != null;
+        return caps != null && lock != null && heals != null && exposure != null;
     }
 
     /** True when the player is currently combat-locked (used by runtime tests and future UI). */
@@ -73,6 +76,7 @@ public final class CdgGameplayEvents {
         caps = new CombatCaps(cfg.combatCapsConfig());
         lock = new CombatLock(cfg.combatLockConfig());
         heals = new HealBudget(caps);
+        exposure = new ExposureRules(cfg.exposureConfig());
     }
 
     @SubscribeEvent
@@ -80,6 +84,7 @@ public final class CdgGameplayEvents {
         caps = null;
         lock = null;
         heals = null;
+        exposure = null;
     }
 
     @SubscribeEvent
@@ -96,6 +101,11 @@ public final class CdgGameplayEvents {
                 && !PvpPolicy.hitLands(PvpPolicy.Context.flagsOnly(isPvpOptedIn(attacker), isPvpOptedIn(target)))) {
             event.setCanceled(true);
             return;
+        }
+        ExposureRules x = exposure;
+        if (x != null) {
+            event.setAmount((float) x.adjust(event.getAmount(), event.getEntity().isFallFlying(),
+                    event.getSource().is(DamageTypeTags.IS_PROJECTILE)));
         }
         event.setAmount((float) c.clampDamage(event.getAmount()));
         // CAP-001: one ruleset for every living entity; only the stored player tier can differ.

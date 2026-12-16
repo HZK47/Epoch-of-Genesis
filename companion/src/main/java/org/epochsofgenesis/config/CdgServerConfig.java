@@ -2,6 +2,7 @@ package org.epochsofgenesis.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.epochsofgenesis.combat.CombatCaps;
+import org.epochsofgenesis.combat.ExposureRules;
 import org.epochsofgenesis.travel.CombatLock;
 import org.epochsofgenesis.travel.WaystoneTravelRules;
 
@@ -24,6 +25,7 @@ public final class CdgServerConfig {
     private final ModConfigSpec.LongValue feePerBlock, capacitorCapacity;
     private final ModConfigSpec.DoubleValue xpPerBlock;
     private final ModConfigSpec.DoubleValue maxDamage, maxProtection, maxBlock, maxHealth, healFraction;
+    private final ModConfigSpec.DoubleValue glidingProjectileBonus;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
     private CdgServerConfig(ModConfigSpec.Builder b) {
@@ -45,6 +47,10 @@ public final class CdgServerConfig {
         maxBlock = b.defineInRange("maxBlockWithoutNullifier", k.maxBlockWithoutNullifier(), 0.0D, 1.0D);
         maxHealth = b.defineInRange("maxHealth", k.maxHealth(), 1.0D, 1_000_000.0D);
         healFraction = b.defineInRange("maxHealPerSecondFraction", k.maxHealPerSecondFraction(), 0.0D, 1.0D);
+        b.pop();
+        b.push("exposure");
+        glidingProjectileBonus = b.defineInRange("glidingProjectileBonus",
+                ExposureRules.Config.DEFAULTS.glidingProjectileBonus(), 0.0D, 10.0D);
         b.pop();
         b.push("combatLock");
         lockSeconds = b.defineInRange("lockSeconds", c.lockSeconds(), 0, 3_600);
@@ -74,5 +80,10 @@ public final class CdgServerConfig {
     public CombatCaps.Config combatCapsConfig() {
         return new CombatCaps.Config(maxDamage.get(), maxProtection.get(), maxBlock.get(), maxHealth.get(),
                 healFraction.get());
+    }
+
+    /** Current exposure settings (PVP-006); only valid after the server config has loaded. */
+    public ExposureRules.Config exposureConfig() {
+        return new ExposureRules.Config(glidingProjectileBonus.get());
     }
 }
