@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Gadget state model (2026-12-16)
+
+`combat/GadgetState.java` (pure, 6 unit tests, 41 total pass) holds per-player Heat (limit 100, vents 5/s, 8 s shutdown), the Nullifier per-minute budget window and the Ward's 30 s recharge around `DamageLayers`, tick-based and deterministic. Interpretations (agent, not owner-approved): Heat keeps venting during shutdown; the hit that fills the meter is still defended; the budget window starts at the first spend and lasts 60 s. GAD-003 (no stacking), GAD-001 slots, FE draw, items, persistence and the NeoForge hook remain unbuilt.
+
 ## Damage layers model (2026-12-16)
 
 `combat/DamageLayers.java` (pure, 8 unit tests, 35 total pass) models Kinetic Ward, Aegis Nullifier and Kinetic Dampener with FE and Heat costs, and reproduces the DMG-002 worked example including the 24/96 endings via `CombatCaps`. Interpretation recorded: the Nullifier cancels up to its remaining per-minute budget of points (partial, as the example needs); costs use the spec numbers as code constants that must move to validated config with the gadget content. Not built: the NeoForge hook that runs these layers before armour, per-player budgets/recharge/Heat state, mace fall-bonus detection, the gadget items.
