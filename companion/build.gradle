@@ -6,7 +6,14 @@ group = 'org.epochsofgenesis'
 version = '0.0.0-bootstrap'
 base { archivesName = 'cdg_core' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    // Pinned to the same file versions as pack/mods; used only so GameTests run with the real mods loaded.
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
 // Run directories are isolated beneath the project and never chosen from arbitrary paths.
 def headlessStage = providers.environmentVariable('EOG_HEADLESS_STAGE').orElse('unconfigured').get()
 if (!(headlessStage ==~ /[A-Za-z0-9_-]{1,64}/)) {
@@ -35,6 +42,8 @@ neoForge {
     }
 }
 dependencies {
+    runtimeOnly 'maven.modrinth:balm:b9HO7oBA'      // Balm 21.0.68, pack/mods/balm.pw.toml
+    runtimeOnly 'maven.modrinth:waystones:EpHwPiaA' // Waystones 21.1.48, pack/mods/waystones.pw.toml
     testImplementation platform('org.junit:junit-bom:5.12.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

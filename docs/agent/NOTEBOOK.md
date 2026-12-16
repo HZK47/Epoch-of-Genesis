@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Real mods in GameTests (2026-12-16)
+
+`companion/build.gradle` now adds Balm 21.0.68 and Waystones 21.1.48 as `runtimeOnly` from Modrinth Maven (same files as the pack pins), so GameTests run with the real mods; the 12 tests still pass. Waystones' native `warpRequirements` DSL is recorded in `docs/evidence/waystones-config-schema-2026-12-16.md`; no pack config was written because its cooldown syntax is unverified. TRV-003 needs a Capacitor block and an Era III state that do not exist.
+
 ## CAP-001 parity (2026-12-16)
 
 Reduction ceilings now cover all living entities (12 headless GameTests pass; evidence file, fifth run). Mob defences are therefore capped at the base 60%; revisit if boss design needs higher mob armour. Next: Waystones adapter (TRV-002/003), then the owner gates (EULA, four unpinned mods).
