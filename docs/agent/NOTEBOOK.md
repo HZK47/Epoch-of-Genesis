@@ -8,7 +8,7 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 ## Server installer verified (2026-12-16)
 
-The staged server ZIP's installer ran in a disposable folder: 148 s, 1,140 mods downloaded and hash-verified by packwiz-installer, 232 client-only mods skipped, 0 failures, `cdg_core` included (evidence: `docs/evidence/installer-server-2026-12-16.md`). This also confirms the installer flags (`--bootstrap-no-update --bootstrap-main-jar -g -s server`). `build_release.py` pending/blocker lists updated. The next step is a dedicated-server boot with `.tmp/install-server`, which needs `eula.txt` accepted by the owner (not done), then a client install and boot. Also possible without the EULA: a bounded server start that stops at the EULA prompt proves nothing beyond that, so skip it.
+The staged server ZIP's installer ran in a disposable folder: 148 s, 1,140 mods downloaded and hash-verified by packwiz-installer, 232 client-only mods skipped, 0 failures, `cdg_core` included (evidence: `docs/evidence/installer-server-2026-12-16.md`). This also confirms the installer flags (`--bootstrap-no-update --bootstrap-main-jar -g -s server`). `build_release.py` pending/blocker lists updated. The client path also ran: 1,372 downloaded, 0 skipped or failed, 288 s. The next step is a dedicated-server boot with `.tmp/install-server`, which needs `eula.txt` accepted by the owner (not done), then a client install and boot. Also possible without the EULA: a bounded server start that stops at the EULA prompt proves nothing beyond that, so skip it.
 
 ## 10 headless GameTests pass (2026-12-16)
 
