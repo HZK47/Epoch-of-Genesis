@@ -1083,10 +1083,21 @@ public final class CdgRuntimeGameTests {
         org.epochsofgenesis.events.ProficiencyEvents.onDamaged(new net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post(
                 zombie, new net.neoforged.neoforge.common.damagesource.DamageContainer(helper.getLevel().damageSources().playerAttack(attacker), 5.0F)));
         long earned = org.epochsofgenesis.events.ProficiencyEvents.xp(attacker, family);
+        org.epochsofgenesis.events.ProficiencyEvents.setXp(attacker, family, org.epochsofgenesis.gear.ProficiencyRules.xpForLevel(50));
+        org.epochsofgenesis.events.ProficiencyEvents.applySpeed(attacker);
+        var speedModifier = attacker.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED)
+                .getModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "proficiency_speed"));
+        double speedBonus = speedModifier == null ? -1.0 : speedModifier.amount();
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        org.epochsofgenesis.events.ProficiencyEvents.applySpeed(attacker);
+        boolean cleared = attacker.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED)
+                .getModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "proficiency_speed")) == null;
         release(helper, attacker);
         helper.assertTrue(Math.abs(amounts[0] - 10.0F) < 0.001F, "level 0 adds nothing, saw " + amounts[0]);
         helper.assertTrue(Math.abs(amounts[1] - 12.5F) < 0.001F, "level 50 adds 25%, saw " + amounts[1]);
         helper.assertTrue(earned == 1L, "one real hit earns 1 XP, saw " + earned);
+        helper.assertTrue(Math.abs(speedBonus - 0.15) < 1e-9, "level 50 adds 15% attack speed, saw " + speedBonus);
+        helper.assertTrue(cleared, "an empty hand clears the speed bonus");
         helper.succeed();
     }
 }

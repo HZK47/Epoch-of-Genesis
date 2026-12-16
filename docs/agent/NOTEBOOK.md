@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Gear: ceilings, grades, proficiency (2026-12-16)
+
+Commits 2dd5159..: villager trades and loot clamped to era ceilings (ENC-002, `AnvilEvents`, `LootEnchantCeiling`), pure `GradeRules` and applied grades (`GradeEvents`, `cdg:grade` component: durability, weapon damage/speed, tooltip), pure `ProficiencyRules` plus `ProficiencyEvents` (hit XP, damage and attack speed; AD-014). GameTests 45/45, unit tests 110 at last full run. Open: grade cooldown modifier and Smithing level, proficiency abilities, real crafting/loot/villager runs (EULA).
+
 ## Enchanting table era ceiling (2026-12-16)
 
 `AnvilEvents.onTableEnchant` clamps table results to `AnvilTiers.tableTier(era)`; unit 99, GameTests 41/41 (event fired directly, real table unverified). ENC-002.

@@ -18,7 +18,7 @@ import org.epochsofgenesis.gear.ProficiencyRules.Family;
 
 /**
  * Weapon proficiency (PRF-001, PRF-002, AD-014): hits with a family weapon earn XP (1 per hit; armor stands
- * stand in for training dummies and stop at level 10) and the level adds damage. Attack speed, ability
+ * stand in for training dummies and stop at level 10) and the level adds damage and attack speed. Ability
  * cooldown, unlocked abilities and the shield-block bonus are not applied.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
@@ -48,6 +48,36 @@ public final class ProficiencyEvents {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         all.putLong(family.name(), xp);
         player.getPersistentData().put(KEY, all);
+    }
+
+    private static final net.minecraft.resources.ResourceLocation SPEED_ID =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "proficiency_speed");
+
+    /** Sets (or clears) the attack-speed bonus of the held weapon's family; call about once a second. */
+    public static void applySpeed(ServerPlayer player) {
+        var attribute = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
+        if (attribute == null) {
+            return;
+        }
+        Family family = familyOf(player.getMainHandItem());
+        double bonus = family == null ? 0.0
+                : ProficiencyRules.attackSpeedBonus(ProficiencyRules.levelForXp(xp(player, family)));
+        var current = attribute.getModifier(SPEED_ID);
+        if (current != null && Math.abs(current.amount() - bonus) < 1e-9) {
+            return;
+        }
+        attribute.removeModifier(SPEED_ID);
+        if (bonus > 0.0) {
+            attribute.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SPEED_ID, bonus,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0) {
+            applySpeed(player);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
