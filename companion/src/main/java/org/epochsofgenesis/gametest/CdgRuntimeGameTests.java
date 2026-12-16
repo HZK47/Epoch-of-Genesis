@@ -1051,6 +1051,15 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(maxNow == Math.round(base * 0.75F), "Crude durability is -25%: " + base + " -> " + maxNow);
         helper.assertTrue(stillGraded != null && stillGraded.grade().equals("CRUDE"), "the grade must persist");
         helper.assertTrue(notGear == null, "non-damageable items are not graded");
+        var shield = org.epochsofgenesis.events.GradeEvents.grade(new ItemStack(net.minecraft.world.item.Items.SHIELD), "Maker", 0, top);
+        helper.assertTrue(shield == null, "shields carry no attribute modifiers and are not graded");
+        double crudeDamage = 0;
+        for (var entry : sword.getAttributeModifiers().modifiers()) {
+            if (entry.modifier().id().getPath().equals("grade_damage")) {
+                crudeDamage = entry.modifier().amount();
+            }
+        }
+        helper.assertTrue(crudeDamage == -0.10, "a Crude sword should carry -10% damage, saw " + crudeDamage);
         helper.succeed();
     }
 }

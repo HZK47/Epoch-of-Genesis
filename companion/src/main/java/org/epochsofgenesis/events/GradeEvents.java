@@ -16,7 +16,8 @@ import org.epochsofgenesis.gear.GradeRules;
 import org.epochsofgenesis.gear.GradeRules.Grade;
 
 /**
- * Grades items a player crafts (GRD-001, GRD-002) and shows the grade. Only durability is applied so far;
+ * Grades weapons, tools and armour a player crafts (GRD-001, GRD-002) and shows the grade. Durability,
+ * attack damage and attack speed are applied (armour only durability); cooldown is not;
  * the Smithing level is 0 until Project MMO is read, and machine/colony makers are not yet detectable.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
@@ -43,14 +44,44 @@ public final class GradeEvents {
 
     /** Grades a damageable stack once; returns the grade, or null when the stack is not gear or already graded. */
     public static Grade grade(ItemStack stack, String maker, int smithing, RandomGenerator random) {
-        if (!stack.isDamageableItem() || stack.has(GradeComponents.GRADE.get())) {
+        // Weapons, tools and armour only: damageable items that carry attribute modifiers of their own.
+        if (!stack.isDamageableItem() || stack.has(GradeComponents.GRADE.get())
+                || stack.getAttributeModifiers().modifiers().isEmpty()) {
             return null;
         }
         Grade grade = GradeRules.roll(GradeRules.Maker.PLAYER, smithing, random);
         stack.set(GradeComponents.GRADE.get(), new Graded(grade.name(), maker));
         int base = stack.getMaxDamage();
         stack.set(DataComponents.MAX_DAMAGE, Math.max(1, (int) Math.round(base * (1.0 + grade.durability))));
+        applyAttributeScaling(stack, grade);
         return grade;
+    }
+
+    /** Scales attack damage and attack speed of weapons and tools by the grade (cooldown not applied). */
+    private static void applyAttributeScaling(ItemStack stack, Grade grade) {
+        if (grade.damage == 0.0 && grade.speed == 0.0) {
+            return;
+        }
+        var modifiers = stack.getAttributeModifiers();
+        var builder = net.minecraft.world.item.component.ItemAttributeModifiers.builder();
+        boolean mainHandDamage = false;
+        for (var entry : modifiers.modifiers()) {
+            builder.add(entry.attribute(), entry.modifier(), entry.slot());
+            mainHandDamage |= entry.attribute().is(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        }
+        if (mainHandDamage) {
+            builder.add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "grade_damage"),
+                            grade.damage, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND);
+            builder.add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED,
+                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "grade_speed"),
+                            grade.speed, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND);
+        }
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, builder.build());
     }
 
     @SubscribeEvent
