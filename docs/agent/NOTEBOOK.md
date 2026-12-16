@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Anvil Tier I enforcement (2026-12-16)
+
+`combat/AnvilTiers` (pure) + `events/AnvilEvents` cancel anvil results above vanilla maximums; GameTests 40/40, unit tests 98. Higher-tier anvils unbuilt.
+
 ## World era foundation (2026-12-16)
 
 `progression/EraRules` (3 unit tests, 93 total), `EraData` (SavedData `cdg_era`), `EraCommand` (`/cdg era get|set`), Waystones adapter refuses cross-dimension jumps before Era III; GameTests 39/39. AD-013. The gates that advance the era (RTE-001) are unbuilt.

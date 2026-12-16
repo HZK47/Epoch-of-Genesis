@@ -1,0 +1,52 @@
+package org.epochsofgenesis.events;
+
+import java.util.Set;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import org.epochsofgenesis.bootstrap.CdgCore;
+import org.epochsofgenesis.combat.AnvilTiers;
+
+/**
+ * Enforces the vanilla Anvil's enchantment ceiling (ANV-001, Tier I). AD-009 raised registry maximums,
+ * so vanilla merging would otherwise reach them; a result above the Anvil ceiling is refused. Higher
+ * anvil tiers do not exist yet.
+ */
+@EventBusSubscriber(modid = CdgCore.MOD_ID)
+public final class AnvilEvents {
+    private AnvilEvents() {}
+
+    @SubscribeEvent
+    public static void onAnvilUpdate(AnvilUpdateEvent event) {
+        if (exceedsCeiling(event.getLeft(), event.getRight(), AnvilTiers.ANVIL)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** True when merging {@code right} onto {@code left} would give any enchantment more than the tier allows. */
+    public static boolean exceedsCeiling(ItemStack left, ItemStack right, int tier) {
+        ItemEnchantments onRight = EnchantmentHelper.getEnchantmentsForCrafting(right);
+        if (onRight.isEmpty()) {
+            return false;
+        }
+        ItemEnchantments onLeft = EnchantmentHelper.getEnchantmentsForCrafting(left);
+        Set<Holder<Enchantment>> keys = onRight.keySet();
+        for (Holder<Enchantment> enchantment : keys) {
+            int incoming = onRight.getLevel(enchantment);
+            int result = AnvilTiers.merged(onLeft.getLevel(enchantment), incoming);
+            String path = enchantment.unwrapKey()
+                    .filter(k -> "minecraft".equals(k.location().getNamespace()))
+                    .map(k -> k.location().getPath()).orElse("");
+            int cap = AnvilTiers.cap(path, enchantment.value().getMaxLevel(), tier);
+            if (result > cap) {
+                return true;
+            }
+        }
+        return false;
+    }
+}

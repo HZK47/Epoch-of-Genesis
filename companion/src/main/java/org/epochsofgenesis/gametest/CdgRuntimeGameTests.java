@@ -934,4 +934,39 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(era3, "a cross-dimension jump must be allowed in Era III");
         helper.succeed();
     }
+
+    private static ItemStack withEnchant(GameTestHelper helper, ItemStack stack, String enchantment, int level) {
+        var holder = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
+                        net.minecraft.resources.ResourceLocation.withDefaultNamespace(enchantment)));
+        net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(stack, mutable -> mutable.set(holder, level));
+        return stack;
+    }
+
+    private static ItemStack anvilResult(GameTestHelper helper, ServerPlayer player, ItemStack left, ItemStack right) {
+        var menu = new net.minecraft.world.inventory.AnvilMenu(0, player.getInventory(),
+                net.minecraft.world.inventory.ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1))));
+        menu.getSlot(0).set(left);
+        menu.getSlot(1).set(right);
+        menu.slotsChanged(menu.getSlot(0).container);
+        return menu.getSlot(2).getItem().copy();
+    }
+
+    @GameTest(template = "empty")
+    public static void theAnvilStopsAtVanillaMaximums(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        player.experienceLevel = 100;
+        ItemStack tooHigh = anvilResult(helper, player,
+                withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), "sharpness", 5),
+                withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK), "sharpness", 5));
+        ItemStack allowed = anvilResult(helper, player,
+                withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), "sharpness", 4),
+                withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK), "sharpness", 4));
+        int allowedLevel = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(allowed).entrySet().stream()
+                .mapToInt(e -> e.getIntValue()).max().orElse(0);
+        release(helper, player);
+        helper.assertTrue(tooHigh.isEmpty(), "Sharpness V + V must be refused by the vanilla anvil, got " + tooHigh);
+        helper.assertTrue(allowedLevel == 5, "Sharpness IV + IV should still give V, saw " + allowedLevel);
+        helper.succeed();
+    }
 }
