@@ -33,5 +33,11 @@
   "cdg.waystone.no_capacitor": "No Waystone Capacitor under this waystone (needs %s FE)",
   "cdg.era.current": "The world is in Era %s",
   "cdg.era.set": "The world is now in Era %s",
-  "cdg.waystone.era_locked": "Cross-dimension warps open in Era III"
+  "cdg.waystone.era_locked": "Cross-dimension warps open in Era III",
+  "cdg.grade.line": "%s, made by %s",
+  "cdg.grade.crude": "Crude",
+  "cdg.grade.common": "Common",
+  "cdg.grade.fine": "Fine",
+  "cdg.grade.superior": "Superior",
+  "cdg.grade.masterwork": "Masterwork"
 }

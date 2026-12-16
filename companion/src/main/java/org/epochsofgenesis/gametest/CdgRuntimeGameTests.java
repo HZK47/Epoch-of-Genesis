@@ -1029,4 +1029,28 @@ public final class CdgRuntimeGameTests {
                 "loot ceilings should be 10 / 15 / 20 in Eras II / IV / VI, saw " + java.util.Arrays.toString(levels));
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void craftedGearGetsAPermanentGradeThatKeepsThroughRepair(GameTestHelper helper) {
+        ItemStack sword = new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+        int base = sword.getMaxDamage();
+        java.util.random.RandomGenerator top = new java.util.random.RandomGenerator() {
+            @Override public long nextLong() { return 0; }
+            @Override public double nextDouble() { return 0.0; } // Crude at Smithing 0
+        };
+        var grade = org.epochsofgenesis.events.GradeEvents.grade(sword, "Maker", 0, top);
+        var again = org.epochsofgenesis.events.GradeEvents.grade(sword, "Other", 50, top);
+        var graded = sword.get(org.epochsofgenesis.gear.GradeComponents.GRADE.get());
+        int maxNow = sword.getMaxDamage();
+        sword.setDamageValue(50);
+        sword.setDamageValue(0); // a repair keeps the component
+        var stillGraded = sword.get(org.epochsofgenesis.gear.GradeComponents.GRADE.get());
+        var notGear = org.epochsofgenesis.events.GradeEvents.grade(new ItemStack(net.minecraft.world.item.Items.STICK), "Maker", 0, top);
+        helper.assertTrue(grade == org.epochsofgenesis.gear.GradeRules.Grade.CRUDE, "expected Crude, got " + grade);
+        helper.assertTrue(again == null && graded.maker().equals("Maker"), "a graded item must not be re-graded");
+        helper.assertTrue(maxNow == Math.round(base * 0.75F), "Crude durability is -25%: " + base + " -> " + maxNow);
+        helper.assertTrue(stillGraded != null && stillGraded.grade().equals("CRUDE"), "the grade must persist");
+        helper.assertTrue(notGear == null, "non-damageable items are not graded");
+        helper.succeed();
+    }
 }
