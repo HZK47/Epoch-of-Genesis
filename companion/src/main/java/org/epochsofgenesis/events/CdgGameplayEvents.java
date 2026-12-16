@@ -53,6 +53,7 @@ public final class CdgGameplayEvents {
     static final String NULLIFIER_KEY = "cdg_gadget_nullifier";
     static final String DAMPENER_KEY = "cdg_gadget_dampener";
     static final String WARD_KEY = "cdg_gadget_ward";
+    public static final String LIFELINE_KEY = "cdg_lifeline";
     private static final Map<UUID, GadgetState> GADGETS = new HashMap<>();
     private static final Map<UUID, int[]> GADGET_TIERS = new HashMap<>();
     private static final ResourceLocation MAX_HEALTH_CAP_ID =
@@ -158,6 +159,27 @@ public final class CdgGameplayEvents {
         }
         double fallBonus = maceFallBonus(event, wearer);
         event.setAmount((float) state.onHit(wearer.level().getGameTime(), event.getAmount(), fallBonus).remaining());
+    }
+
+    /**
+     * LIF-002: a worn Lifeline Charm prevents one death and leaves 2 hearts. Phoenix Coil and
+     * Continuity Anchor are modelled in {@code LifelineRules} but not enforced: they need FE draw and
+     * per-player cooldowns first.
+     */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void onLethal(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)
+                || player.getPersistentData().getInt(LIFELINE_KEY) != org.epochsofgenesis.combat.LifelineRules.CHARM) {
+            return;
+        }
+        var revive = org.epochsofgenesis.combat.LifelineRules.forTier(
+                org.epochsofgenesis.combat.LifelineRules.CHARM, player.getMaxHealth());
+        event.setCanceled(true);
+        player.setHealth((float) revive.healthPoints());
+        player.getPersistentData().putInt(LIFELINE_KEY, 0);
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            CuriosBelt.consumeCharm(player);
+        }
     }
 
     /** DMG-003: the fall-distance part of a mace hit, as vanilla computes it, never more than the hit. */

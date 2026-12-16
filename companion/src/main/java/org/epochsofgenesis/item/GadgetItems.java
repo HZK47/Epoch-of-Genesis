@@ -23,6 +23,8 @@ public final class GadgetItems {
     public static final DeferredItem<Item> KINETIC_DAMPENER_3 = gadget("kinetic_dampener_3", Rarity.EPIC);
     public static final DeferredItem<Item> KINETIC_WARD = gadget("kinetic_ward", Rarity.RARE);
 
+    public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
+
     private GadgetItems() {}
 
     private static DeferredItem<Item> gadget(String name, Rarity rarity) {
@@ -53,6 +55,11 @@ public final class GadgetItems {
             return 2;
         }
         return item == KINETIC_DAMPENER_1.get() ? 1 : 0;
+    }
+
+    /** Lifeline tier of an item (LIF-002), 0 when it is not a Lifeline. */
+    public static int lifelineTier(Item item) {
+        return item == LIFELINE_CHARM.get() ? org.epochsofgenesis.combat.LifelineRules.CHARM : 0;
     }
 
     public static boolean isWard(Item item) {

@@ -19,6 +19,18 @@ public final class GadgetSync {
     /** Per-second entry point: reads the Curios belt and applies its tiers. */
     public static void sync(ServerPlayer player) {
         apply(player, CuriosBelt.worn(player));
+        applyLifeline(player, CuriosBelt.lifeline(player));
+    }
+
+    /** Sets the Lifeline tier key from the lifeline slot (LIF-002: only the strongest works). */
+    public static void applyLifeline(ServerPlayer player, List<ItemStack> worn) {
+        int tier = 0;
+        for (ItemStack stack : worn) {
+            if (!stack.isEmpty()) {
+                tier = org.epochsofgenesis.combat.LifelineRules.strongest(tier, GadgetItems.lifelineTier(stack.getItem()));
+            }
+        }
+        player.getPersistentData().putInt(CdgGameplayEvents.LIFELINE_KEY, tier);
     }
 
     /** Applies the tier keys for the given worn stacks (GAD-003: the strongest of each kind counts). */

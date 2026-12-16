@@ -371,4 +371,23 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 0, "taking the gadgets off must clear the tier");
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void lifelineCharmPreventsExactlyOneDeath(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        org.epochsofgenesis.events.GadgetSync.applyLifeline(victim,
+                java.util.List.of(new ItemStack(org.epochsofgenesis.item.GadgetItems.LIFELINE_CHARM.get())));
+        helper.assertTrue(victim.getPersistentData().getInt("cdg_lifeline") == 1, "a worn charm must set the Lifeline tier");
+        afterSpawnProtection(helper, () -> {
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F);
+            helper.assertTrue(victim.isAlive(), "the Charm must prevent the first death");
+            helper.assertTrue(Math.abs(victim.getHealth() - 4.0F) < 0.01F, "2 hearts expected, saw " + victim.getHealth());
+            helper.assertTrue(victim.getPersistentData().getInt("cdg_lifeline") == 0, "the single-use Charm must be spent");
+            victim.invulnerableTime = 0;
+            victim.hurt(helper.getLevel().damageSources().cactus(), 1000F);
+            boolean dead = !victim.isAlive();
+            release(helper, victim);
+            helper.assertTrue(dead, "the second lethal hit must kill (single use)");
+        });
+    }
 }

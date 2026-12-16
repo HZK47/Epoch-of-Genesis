@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Lifeline Charm (2026-12-16)
+
+`combat/LifelineRules` (5 unit tests, 82 total) models LIF-002 tiers; `onLethal` in `CdgGameplayEvents` cancels one lethal hit for a worn Charm (GameTest `lifelineCharmPreventsExactlyOneDeath`, 18/18). LIF-001 (remove the Totem of Undying; Cracked Lifeline from Evokers) is KubeJS/LootJS work, not started.
+
 ## Curios belt wiring (2026-12-16)
 
 Slots `cdg:gadget_belt` (4) and `cdg:lifeline` (1) defined as datapack JSON, item tag `curios:gadget_belt`, `CuriosBelt` reads them, `GadgetSync.apply` is the testable tier logic. Curios is compile-only and declared as an optional dependency (the pack pins it); a required dependency or runtime Curios breaks the GameTest server because mock players cannot receive `curios:sync_data`. **Runtime-unverified:** slot sizes, validators and belt reading wait for a real pack boot (EULA). The Gradle cache needed one online resolve for `maven.modrinth:curios:8lywiRts`.
