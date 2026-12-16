@@ -1,0 +1,62 @@
+package org.epochsofgenesis.config;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+import org.epochsofgenesis.travel.CombatLock;
+import org.epochsofgenesis.travel.WaystoneTravelRules;
+
+/**
+ * Adapter exposing pack balance numbers as {@code config/cdg-server.toml} (PKG-011). Defaults come
+ * from the pure domain records so there is one source of truth; the domain records re-validate
+ * values when a snapshot is taken.
+ */
+public final class CdgServerConfig {
+    public static final ModConfigSpec SPEC;
+    private static final CdgServerConfig INSTANCE;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        INSTANCE = new CdgServerConfig(b);
+        SPEC = b.build();
+    }
+
+    private final ModConfigSpec.IntValue baseCooldown, secondsPerTenBlocks, freeRadius, dimensionPenalty;
+    private final ModConfigSpec.LongValue feePerBlock, capacitorCapacity;
+    private final ModConfigSpec.DoubleValue xpPerBlock;
+    private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
+
+    private CdgServerConfig(ModConfigSpec.Builder b) {
+        WaystoneTravelRules.Config w = WaystoneTravelRules.Config.DEFAULTS;
+        CombatLock.Config c = CombatLock.Config.DEFAULTS;
+        b.push("waystones");
+        baseCooldown = b.defineInRange("baseCooldownSeconds", w.baseCooldownSeconds(), 0, 86_400);
+        secondsPerTenBlocks = b.defineInRange("secondsPerTenBlocks", w.secondsPerTenBlocks(), 0, 3_600);
+        freeRadius = b.defineInRange("freeRadiusBlocks", w.freeRadiusBlocks(), 0, 30_000_000);
+        dimensionPenalty = b.defineInRange("dimensionPenaltySeconds", w.dimensionPenaltySeconds(), 0, 86_400);
+        feePerBlock = b.defineInRange("feePerBlock", w.feePerBlock(), 0L, 1_000_000_000L);
+        xpPerBlock = b.defineInRange("xpPointsPerBlock", w.xpPointsPerBlock(), 0.0D, 1_000.0D);
+        capacitorCapacity = b.defineInRange("capacitorCapacityFe", w.capacitorCapacityFe(), 0L, Long.MAX_VALUE / 4);
+        b.pop();
+        b.push("combatLock");
+        lockSeconds = b.defineInRange("lockSeconds", c.lockSeconds(), 0, 3_600);
+        maxFreeTeleport = b.defineInRange("maxFreeTeleportBlocks", c.maxFreeTeleportBlocks(), 0, 30_000_000);
+        mobilityMax = b.defineInRange("mobilityMaxBlocks", c.mobilityMaxBlocks(), 0, 30_000_000);
+        mobilityCooldown = b.defineInRange("mobilityCooldownSeconds", c.mobilityCooldownSeconds(), 0, 3_600);
+        b.pop();
+    }
+
+    public static CdgServerConfig get() {
+        return INSTANCE;
+    }
+
+    /** Current waystone settings; only valid after the server config has loaded. */
+    public WaystoneTravelRules.Config waystoneConfig() {
+        return new WaystoneTravelRules.Config(baseCooldown.get(), secondsPerTenBlocks.get(), freeRadius.get(),
+                dimensionPenalty.get(), feePerBlock.get(), xpPerBlock.get(), capacitorCapacity.get());
+    }
+
+    /** Current combat lock settings; throws IllegalArgumentException if the cross-field rule is violated. */
+    public CombatLock.Config combatLockConfig() {
+        return new CombatLock.Config(lockSeconds.get(), maxFreeTeleport.get(), mobilityMax.get(),
+                mobilityCooldown.get());
+    }
+}
