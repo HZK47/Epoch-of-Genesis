@@ -100,6 +100,17 @@ public final class CombatCaps {
     }
 
     /**
+     * CAP-006 helper: how much to subtract from a max health value (computed WITHOUT the cap's own
+     * modifier) so the result is at most the configured limit. Never negative.
+     */
+    public double maxHealthExcess(double uncappedMaxHealth) {
+        if (!(uncappedMaxHealth > config.maxHealth())) {
+            return 0.0D;
+        }
+        return uncappedMaxHealth - config.maxHealth();
+    }
+
+    /**
      * CAP-007: healing and life steal share a per-second budget of 20% of max health. Returns
      * the amount that may be applied given what was already healed in the current second.
      * Lifeline revives set health directly and must not call this.

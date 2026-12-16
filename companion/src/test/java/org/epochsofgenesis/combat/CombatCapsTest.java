@@ -68,6 +68,13 @@ final class CombatCapsTest {
         assertEquals(10D, caps.capEnchantmentReduction(10D, 100D, 100D, CeilingTier.PRIMORDIAL_DRAGON), 1e-9);
     }
 
+    @Test void maxHealthExcessIsSubtractedAboveLimit() {
+        assertEquals(0D, caps.maxHealthExcess(20D));
+        assertEquals(0D, caps.maxHealthExcess(200D));
+        assertEquals(300D, caps.maxHealthExcess(500D));
+        assertEquals(0D, caps.maxHealthExcess(Double.NaN));
+    }
+
     @Test void invalidConfigRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Config(0, 0.5, 0.96, 200, 0.2));
         assertThrows(IllegalArgumentException.class, () -> new Config(1, 1.5, 0.96, 200, 0.2));

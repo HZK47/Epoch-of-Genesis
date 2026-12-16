@@ -1,6 +1,10 @@
 package org.epochsofgenesis.events;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
@@ -14,6 +18,7 @@ import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.CombatCaps;
@@ -34,6 +39,9 @@ public final class CdgGameplayEvents {
     private static volatile HealBudget heals;
 
     private static final String TIER_KEY = "cdg_armour_ceiling";
+    private static final ResourceLocation MAX_HEALTH_CAP_ID =
+            ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "max_health_cap");
+    private static final int MAX_HEALTH_CHECK_INTERVAL_TICKS = 20;
 
     private CdgGameplayEvents() {}
 
@@ -93,6 +101,29 @@ public final class CdgGameplayEvents {
         int stored = event.getOriginal().getPersistentData().getInt(TIER_KEY);
         if (stored > 0) {
             event.getEntity().getPersistentData().putInt(TIER_KEY, stored);
+        }
+    }
+
+    /**
+     * CAP-006. Checked once per second per player (bounded work): the cap's own modifier is removed,
+     * the uncapped value is read, and a negative modifier cancels any excess over the limit.
+     */
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        CombatCaps c = caps;
+        if (c == null || !(event.getEntity() instanceof ServerPlayer player)
+                || player.tickCount % MAX_HEALTH_CHECK_INTERVAL_TICKS != 0) {
+            return;
+        }
+        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
+        if (health == null) {
+            return;
+        }
+        health.removeModifier(MAX_HEALTH_CAP_ID);
+        double excess = c.maxHealthExcess(health.getValue());
+        if (excess > 0.0D) {
+            health.addTransientModifier(new AttributeModifier(MAX_HEALTH_CAP_ID, -excess,
+                    AttributeModifier.Operation.ADD_VALUE));
         }
     }
 
