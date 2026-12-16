@@ -27,12 +27,12 @@ ROOT = Path(__file__).resolve().parents[2]
 REPO = "HZK47/Epoch-of-Genesis"
 TIER = "STATIC VALIDATION ONLY — RUNTIME UNVERIFIED"
 PENDING = ["client boot", "dedicated server boot", "side-flag validation", "installer run", "PKG-005/007 audits"]
-SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")  # SHA-1 or SHA-256 object format
 
 
 def pack_url(source_sha: str) -> str:
     if not SHA_RE.match(source_sha):
-        raise ValueError("source_sha must be a full 40-hex commit id")
+        raise ValueError("source_sha must be a full 40- or 64-hex commit id")
     return f"https://raw.githubusercontent.com/{REPO}/{source_sha}/pack/pack.toml"
 
 

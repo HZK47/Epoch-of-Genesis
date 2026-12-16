@@ -15,6 +15,7 @@ INST = {"filename": "inst.jar", "url": "https://example.test/inst.jar", "sha256"
 class BuildReleaseTests(unittest.TestCase):
     def test_pack_url_requires_full_sha(self):
         self.assertTrue(br.pack_url(SHA).endswith(f"/{SHA}/pack/pack.toml"))
+        self.assertIn("b" * 64, br.pack_url("b" * 64))
         for bad in ("main", "abc123", SHA.upper(), SHA + "0"):
             with self.assertRaises(ValueError):
                 br.pack_url(bad)
