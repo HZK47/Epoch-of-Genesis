@@ -1,0 +1,8 @@
+name = "FTB Filter System"
+filename = "ftb-filter-system-neoforge-21.1.5.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-filter-system-neoforge/21.1.5/ftb-filter-system-neoforge-21.1.5.jar"
+hash-format = "sha256"
+hash = "0d6b9fe2d0d26ed326ed074b18d436d51e2a610042577093b2bba71f895f243b"

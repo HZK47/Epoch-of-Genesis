@@ -1,0 +1,8 @@
+name = "Multi-Piston"
+filename = "multipiston-1.2.51-1.21.1-snapshot.jar"
+side = "both"
+
+[download]
+url = "https://ldtteam.jfrog.io/ldtteam/modding/com/ldtteam/multipiston/1.2.51-1.21.1-snapshot/multipiston-1.2.51-1.21.1-snapshot.jar"
+hash-format = "sha256"
+hash = "d0eafb395fdf1e6962b5cb127f26488124dc7d5008361b164576423820f3782e"

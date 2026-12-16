@@ -1,0 +1,8 @@
+name = "GregLink"
+filename = "GregLink-0.1.0.jar"
+side = "both"
+
+[download]
+url = "https://raw.githubusercontent.com/snwl-qi/GregLink/e85b69c4bf24e80f1e850d929f757f0edefe63cf/build/libs/GregLink-0.1.0.jar"
+hash-format = "sha256"
+hash = "d6f9c15722d363c7314de5242ef84a9f24910c7a0eb87a1a463ed8a9848c60c8"

@@ -1,0 +1,8 @@
+name = "Trade Post for MineColonies"
+filename = "mctradepost-1.08.001-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://raw.githubusercontent.com/armele/mctradepost-retro/0be22f1c82b5c2ac91b37345f8b85fa865a246c4/mctradepost-1.08.001-1.21.1.jar"
+hash-format = "sha256"
+hash = "f0c6f7859fa6a069d617944c19cab9d67af78502b3fcca1a79df30b49620d1ef"

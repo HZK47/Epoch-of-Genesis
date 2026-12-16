@@ -19,7 +19,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "pack"))
 USER_AGENT = "epochs-of-genesis-pack-tooling"
+import pin_direct  # noqa: E402  (direct-URL host allowlist)
+
 ALLOWED_PREFIXES = ("https://cdn.modrinth.com/", "https://www.curseforge.com/api/v1/mods/")
 ALLOWED_PREFIX = ALLOWED_PREFIXES[0]  # kept for callers and tests
 MAX_BYTES = 64 * 1024 * 1024
@@ -81,7 +84,7 @@ def main() -> int:
     if not out.is_relative_to(ROOT):
         parser.error("--out must stay inside the project root")
     pins = load_pins(Path(args.mods))
-    problems = [p["file"] for p in pins if not p["url"].startswith(ALLOWED_PREFIXES) or p["hash_format"] not in ("sha512", "sha256")]
+    problems = [p["file"] for p in pins if not (p["url"].startswith(ALLOWED_PREFIXES) or pin_direct.source_allowed(p["url"])) or p["hash_format"] not in ("sha512", "sha256")]
     pins = [p for p in pins if p["file"] not in problems]
     with ThreadPoolExecutor(max_workers=max(1, min(args.workers, 16))) as pool:
         heads = list(pool.map(lambda p: head(p["url"]), pins))

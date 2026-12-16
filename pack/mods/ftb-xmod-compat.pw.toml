@@ -1,0 +1,8 @@
+name = "FTB XMod Compat"
+filename = "ftb-xmod-compat-neoforge-21.1.15.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-xmod-compat-neoforge/21.1.15/ftb-xmod-compat-neoforge-21.1.15.jar"
+hash-format = "sha256"
+hash = "bd402a6d2dd6e32932e4cd4f8b5df40f08b50253d055da01037775fa2d81ccf5"

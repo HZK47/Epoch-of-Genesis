@@ -1,0 +1,8 @@
+name = "MrCrayfish's Furniture Mod: Refurbished"
+filename = "refurbished_furniture-neoforge-1.21.1-1.0.21-signed.jar"
+side = "both"
+
+[download]
+url = "https://github.com/MrCrayfish/MrCrayfishFurnitureMod-Refurbished/releases/download/v1.21.1-1.0.21/refurbished_furniture-neoforge-1.21.1-1.0.21-signed.jar"
+hash-format = "sha256"
+hash = "24df068ed7ca30ffe82cefa09aa35de2ddbf0cff1fd768bed2fbf1652df3de85"

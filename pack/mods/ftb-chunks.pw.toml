@@ -1,0 +1,8 @@
+name = "FTB Chunks"
+filename = "ftb-chunks-neoforge-2101.1.25.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-chunks-neoforge/2101.1.25/ftb-chunks-neoforge-2101.1.25.jar"
+hash-format = "sha256"
+hash = "9b6d970fbffd59a1ba39f167bd0561390e526e19dcc2055e3acdd4a5292bb25b"

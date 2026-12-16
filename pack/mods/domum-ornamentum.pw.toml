@@ -1,0 +1,8 @@
+name = "Domum Ornamentum"
+filename = "domum-ornamentum-1.0.223-snapshot-main.jar"
+side = "both"
+
+[download]
+url = "https://ldtteam.jfrog.io/ldtteam/modding/com/ldtteam/domum-ornamentum/1.0.223-snapshot/domum-ornamentum-1.0.223-snapshot-main.jar"
+hash-format = "sha256"
+hash = "e208671d86050bd49e48b9524dfa12f1f642efefc8fa31eff88ef24709d31f83"

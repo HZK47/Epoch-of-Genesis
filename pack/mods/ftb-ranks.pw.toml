@@ -1,0 +1,8 @@
+name = "FTB Ranks"
+filename = "ftb-ranks-neoforge-2101.1.5.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ranks-neoforge/2101.1.5/ftb-ranks-neoforge-2101.1.5.jar"
+hash-format = "sha256"
+hash = "c0263094864923125d51f5d44f2e33e87ffade6fa0e421f47ebcc1d45219421c"

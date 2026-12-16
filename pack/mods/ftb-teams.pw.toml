@@ -1,0 +1,8 @@
+name = "FTB Teams"
+filename = "ftb-teams-neoforge-2101.1.9.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/2101.1.9/ftb-teams-neoforge-2101.1.9.jar"
+hash-format = "sha256"
+hash = "c0e4fcb2e349dd24dd3bddb1bcda6c61dad3c1db38e3bf1100e5da9c2753e571"

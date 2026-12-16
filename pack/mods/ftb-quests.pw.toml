@@ -1,0 +1,8 @@
+name = "FTB Quests"
+filename = "ftb-quests-neoforge-2101.1.33.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/2101.1.33/ftb-quests-neoforge-2101.1.33.jar"
+hash-format = "sha256"
+hash = "e2e87e3ff029c09412f5e6484eff96a14c9ad6e026bc8872dff2a9fbef11ec9f"

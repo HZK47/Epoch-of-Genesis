@@ -1,0 +1,8 @@
+name = "Configured"
+filename = "configured-neoforge-1.21.1-2.6.3-signed.jar"
+side = "both"
+
+[download]
+url = "https://github.com/MrCrayfish/Configured/releases/download/v1.21.1-2.6.3/configured-neoforge-1.21.1-2.6.3-signed.jar"
+hash-format = "sha256"
+hash = "421ffd2604b5487cbdb284d1eb5d1cb8a7d28f3ff84d5b4bda25e0a579282a15"

@@ -62,6 +62,15 @@ def build_rows(pins: list[dict], projects: dict[str, dict], held: set[str]) -> l
                 "review_reason": "CurseForge licence and third-party distribution flag not visible without an API key",
             })
             continue
+        if pin.get("provider") == "direct":
+            rows.append({
+                "mod": pin["name"], "project_id": "", "version_id": pin["version_id"], "side": pin["side"],
+                "license_id": "", "license_name": "", "license_url": "", "project_url": "",
+                "delivery": f"direct download from upstream host {pin['project_id']} at install time; no JAR bundled",
+                "review": "review",
+                "review_reason": "upstream host download; licence not reported by a provider API, read upstream terms",
+            })
+            continue
         project = projects.get(pin["project_id"], {})
         lic = project.get("license") or {}
         review, reason = classify(lic.get("id", ""), pin["name"] in held)
@@ -82,10 +91,13 @@ def load_pins(folder: Path) -> list[dict]:
     pins = []
     for file in sorted(folder.glob("*.pw.toml")):
         data = tomllib.loads(file.read_text(encoding="utf-8"))
-        update = data["update"]
+        update = data.get("update", {})
         if "modrinth" in update:
             pins.append({"name": data["name"], "side": data["side"], "provider": "modrinth",
                          "project_id": update["modrinth"]["mod-id"], "version_id": update["modrinth"]["version"]})
+        elif not update:  # direct upstream URL pin (Maven repository or GitHub release)
+            pins.append({"name": data["name"], "side": data["side"], "provider": "direct",
+                         "project_id": data["download"]["url"].split("/")[2], "version_id": data["filename"]})
         elif "curseforge" in update:
             pins.append({"name": data["name"], "side": data["side"], "provider": "curseforge",
                          "project_id": str(update["curseforge"]["project-id"]),
@@ -101,7 +113,7 @@ def main() -> int:
     if not out.is_relative_to(ROOT):
         parser.error("--out must stay inside the project root")
     pins = load_pins(ROOT / "pack" / "mods")
-    projects = {p["id"]: p for p in dep_audit.bulk("projects", sorted({p["project_id"] for p in pins if p.get("provider") != "curseforge"}))}
+    projects = {p["id"]: p for p in dep_audit.bulk("projects", sorted({p["project_id"] for p in pins if p.get("provider", "modrinth") == "modrinth"}))}
     held = held_names(ROOT / "docs/spec/csv/mod_manifest.csv", ROOT / "docs/research/artifact-rights-hold.json")
     rows = build_rows(pins, projects, held)
     out.parent.mkdir(parents=True, exist_ok=True)

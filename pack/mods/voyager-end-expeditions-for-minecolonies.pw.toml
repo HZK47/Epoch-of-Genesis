@@ -1,0 +1,8 @@
+name = "Voyager - End Expeditions for MineColonies"
+filename = "voyager-0.3.5.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Lovkar-Squid/voyager/releases/download/v0.3.5/voyager-0.3.5.jar"
+hash-format = "sha256"
+hash = "6d0cbbdbc53b644480d378744113544a34265a7a8e701ca53ae9eb16accf5235"

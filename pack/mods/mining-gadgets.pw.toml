@@ -1,0 +1,8 @@
+name = "Mining Gadgets"
+filename = "mininggadgets-1.18.8.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Direwolf20-MC/MiningGadgets/releases/download/v1.18.8/mininggadgets-1.18.8.jar"
+hash-format = "sha256"
+hash = "01e1b6064959074388485e03828cffaec3f9a702436efe66c0faa296dde54f91"

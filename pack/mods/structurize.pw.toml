@@ -1,0 +1,8 @@
+name = "Structurize"
+filename = "structurize-1.0.840-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://ldtteam.jfrog.io/ldtteam/modding/com/ldtteam/structurize/1.0.840-1.21.1/structurize-1.0.840-1.21.1.jar"
+hash-format = "sha256"
+hash = "604a4671b401ca40d0ead6547cfbcb58c37efccd1dc88f4d703e064671999e1b"

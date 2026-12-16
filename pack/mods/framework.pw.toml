@@ -1,0 +1,8 @@
+name = "Framework"
+filename = "framework-neoforge-1.21.1-0.13.19-signed.jar"
+side = "both"
+
+[download]
+url = "https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.19/framework-neoforge-1.21.1-0.13.19-signed.jar"
+hash-format = "sha256"
+hash = "5ff7eafbb6c33702de71529c06003929199cdda7cefe9371e42ed90d62adcc95"

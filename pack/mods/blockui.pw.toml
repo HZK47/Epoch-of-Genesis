@@ -1,0 +1,8 @@
+name = "BlockUI"
+filename = "blockui-1.0.199-1.21.1-snapshot.jar"
+side = "both"
+
+[download]
+url = "https://ldtteam.jfrog.io/ldtteam/modding/com/ldtteam/blockui/1.0.199-1.21.1-snapshot/blockui-1.0.199-1.21.1-snapshot.jar"
+hash-format = "sha256"
+hash = "238b2e9fda99620318dfa9197754b3f803fff73f7f711f1065ac900d2e4ee9ef"

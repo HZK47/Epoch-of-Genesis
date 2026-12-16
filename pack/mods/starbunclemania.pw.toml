@@ -1,0 +1,8 @@
+name = "StarbuncleMania"
+filename = "starbunclemania-1.21.1-1.5.9.50.jar"
+side = "both"
+
+[download]
+url = "https://maven.blamejared.com/com/alexthw/starbunclemania/starbunclemania-1.21.1/1.5.9.50/starbunclemania-1.21.1-1.5.9.50.jar"
+hash-format = "sha256"
+hash = "9e77726f026bbcaf2899a917140b8b313abe59fda540fdb9785d0c93b67d0ffc"

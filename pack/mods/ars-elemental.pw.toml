@@ -1,0 +1,8 @@
+name = "Ars Elemental"
+filename = "ars_elemental-1.21.1-0.7.12.1.210.jar"
+side = "both"
+
+[download]
+url = "https://maven.blamejared.com/com/alexthw/ars_elemental/ars_elemental-1.21.1/0.7.12.1.210/ars_elemental-1.21.1-0.7.12.1.210.jar"
+hash-format = "sha256"
+hash = "b1869b3310d35aadd8d388aba5472d517ea453a4c2fedda29310a89e5ed8d6f9"

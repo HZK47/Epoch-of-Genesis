@@ -1,0 +1,8 @@
+name = "Pocket Storage"
+filename = "pocketstorage-1.2.5+1.21.1-b3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Flanks255/pocketstorage/releases/download/v1.2.5.2/pocketstorage-1.2.5%2B1.21.1-b3.jar"
+hash-format = "sha256"
+hash = "4c6e052210d74cf6a7b50ad556233d86e4af5e52f0c5f50b19d96d82c70c8303"
