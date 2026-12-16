@@ -49,6 +49,25 @@ final class CombatCapsTest {
         assertEquals(0D, caps.allowHeal(-5D, 200D, 0D));
     }
 
+    @Test void armourStageStopsAtCeilingOfOriginalDamage() {
+        // original 100: BASE ceiling 60% leaves at least 40. Armour wants to remove 80 of 100.
+        assertEquals(60D, caps.capArmourReduction(80D, 100D, 100D, CeilingTier.BASE), 1e-9);
+        assertEquals(75D, caps.capArmourReduction(80D, 100D, 100D, CeilingTier.REALM_DRAGON), 1e-9);
+        assertEquals(30D, caps.capArmourReduction(30D, 100D, 100D, CeilingTier.BASE), 1e-9);
+        assertEquals(0D, caps.capArmourReduction(10D, 40D, 100D, CeilingTier.BASE), 1e-9);
+        assertEquals(0D, caps.capArmourReduction(-5D, 100D, 100D, CeilingTier.BASE), 1e-9);
+    }
+
+    @Test void enchantmentStageCapsProtectionAndCeiling() {
+        // 100 enters the stage, Protection asks 80: capped at 50% = 50 (ceiling allows 60).
+        assertEquals(50D, caps.capEnchantmentReduction(80D, 100D, 100D, CeilingTier.BASE), 1e-9);
+        // armour already took 40 of 100: 60 enters, floor is 40, headroom 20 < 50% of 60.
+        assertEquals(20D, caps.capEnchantmentReduction(50D, 60D, 100D, CeilingTier.BASE), 1e-9);
+        // already at the floor: nothing more may be removed.
+        assertEquals(0D, caps.capEnchantmentReduction(50D, 40D, 100D, CeilingTier.BASE), 1e-9);
+        assertEquals(10D, caps.capEnchantmentReduction(10D, 100D, 100D, CeilingTier.PRIMORDIAL_DRAGON), 1e-9);
+    }
+
     @Test void invalidConfigRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Config(0, 0.5, 0.96, 200, 0.2));
         assertThrows(IllegalArgumentException.class, () -> new Config(1, 1.5, 0.96, 200, 0.2));

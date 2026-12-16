@@ -7,6 +7,7 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
@@ -31,6 +32,8 @@ public final class CdgGameplayEvents {
     private static volatile CombatCaps caps;
     private static volatile CombatLock lock;
     private static volatile HealBudget heals;
+
+    private static final String TIER_KEY = "cdg_armour_ceiling";
 
     private CdgGameplayEvents() {}
 
@@ -57,8 +60,39 @@ public final class CdgGameplayEvents {
             return;
         }
         event.setAmount((float) c.clampDamage(event.getAmount()));
+        if (event.getEntity() instanceof ServerPlayer defender) {
+            addReductionCaps(event, c, tierOf(defender));
+        }
         if (event.getEntity() instanceof ServerPlayer victim && isPlayerOrBoss(event.getSource().getEntity())) {
             l.onPlayerOrBossDamage(victim.getUUID(), victim.level().getGameTime());
+        }
+    }
+
+    /**
+     * CAP-003/CAP-004. NeoForge applies reductions in the order armour, mob effects, enchantments and
+     * hands each function the reduction in damage points; the damage entering a stage is
+     * {@code container.getNewDamage()} at call time. Runtime behavior is unverified.
+     */
+    private static void addReductionCaps(LivingIncomingDamageEvent event, CombatCaps c, CombatCaps.CeilingTier tier) {
+        final double original = event.getAmount();
+        event.addReductionModifier(DamageContainer.Reduction.ARMOR,
+                (container, reduction) -> (float) c.capArmourReduction(reduction, container.getNewDamage(), original, tier));
+        event.addReductionModifier(DamageContainer.Reduction.ENCHANTMENTS,
+                (container, reduction) -> (float) c.capEnchantmentReduction(reduction, container.getNewDamage(), original, tier));
+    }
+
+    /** Armour Ceiling tier stored per player in persistent data; raising it is not implemented yet. */
+    static CombatCaps.CeilingTier tierOf(ServerPlayer player) {
+        int stored = player.getPersistentData().getInt(TIER_KEY);
+        CombatCaps.CeilingTier[] tiers = CombatCaps.CeilingTier.values();
+        return tiers[Math.max(0, Math.min(stored, tiers.length - 1))];
+    }
+
+    @SubscribeEvent
+    public static void onClone(PlayerEvent.Clone event) {
+        int stored = event.getOriginal().getPersistentData().getInt(TIER_KEY);
+        if (stored > 0) {
+            event.getEntity().getPersistentData().putInt(TIER_KEY, stored);
         }
     }
 

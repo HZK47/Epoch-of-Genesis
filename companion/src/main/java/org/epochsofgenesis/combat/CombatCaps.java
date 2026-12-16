@@ -112,6 +112,30 @@ public final class CombatCaps {
         return Math.min(requested, budget);
     }
 
+    /**
+     * CAP-004 at the armour stage. {@code reduction} is the damage points armour would remove,
+     * {@code remaining} the damage entering the stage and {@code original} the damage before any
+     * reduction. Total reduction from the original may not pass the ceiling.
+     */
+    public double capArmourReduction(double reduction, double remaining, double original, CeilingTier tier) {
+        return Math.max(0.0D, Math.min(reduction, ceilingHeadroom(remaining, original, tier)));
+    }
+
+    /**
+     * CAP-003 and CAP-004 at the enchantment stage. Protection removes at most
+     * {@code maxProtection} of the damage entering the stage, and the running total from the
+     * original damage may not pass the ceiling.
+     */
+    public double capEnchantmentReduction(double reduction, double remaining, double original, CeilingTier tier) {
+        double protectionLimit = Math.max(0.0D, remaining) * config.maxProtection();
+        return Math.max(0.0D, Math.min(reduction, Math.min(protectionLimit, ceilingHeadroom(remaining, original, tier))));
+    }
+
+    private static double ceilingHeadroom(double remaining, double original, CeilingTier tier) {
+        double floor = Math.max(0.0D, original) * (1.0D - tier.reduction());
+        return Math.max(0.0D, remaining - floor);
+    }
+
     private static double clampFraction(double v, double ceiling) {
         if (!(v > 0.0D)) {
             return 0.0D;
