@@ -250,3 +250,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Evidence: the boot's datapack load aborted with `IllegalStateException: Not a JSON Object: null` in `RecipeManager ... $letsdocompat$interceptApply`. The failure persisted after Dramatic Doors was disabled (so it is not the cause) and moved on to the next stage only after the `letsdocompat-neoforge-2.3.1` jar was also disabled. An earlier note in the evidence file that blamed Dramatic Doors is corrected here.
 - Cost: the compat glue between the Let's Do mods and other mods is lost until a fixed build exists.
 - Rollback: `git revert` of this commit.
+
+## AD-025 Two more client-only mods get side=client (2026-12-16, agent default, not owner-approved)
+
+- Decision: `better-advanced-tooltips` and `lan-world-plug-n-play-mcwifipnp` set from `both` to `client` (PKG-004).
+- Evidence: a static scan of every non-held jar's `neoforge.mods.toml` found five whose minecraft and neoforge dependencies are all `side="CLIENT"`: those two plus AppleSkin, Emojiful and Monsters in the Closet. The two changed are pure client features (tooltips, LAN sharing). AppleSkin, Emojiful and Monsters in the Closet stay `both` because they have server-side behaviour (saturation sync, shared emoji data, mob placement) that a client-only flag would drop.
+- Not verified at runtime. Rollback: `git revert` of this commit.

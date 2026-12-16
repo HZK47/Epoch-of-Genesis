@@ -702,7 +702,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
-hash = "4c1a0e9cc671e3f4e5c29922ced59f8f791e52e927eaa2526a01ba6e1cba303b"
+hash = "aa58c4c34267bf4b96ef93885550168fa22da903058c8214fe8a8d7e4054a4ec"
 metafile = true
 
 [[files]]
@@ -3792,7 +3792,7 @@ metafile = true
 
 [[files]]
 file = "mods/lan-world-plug-n-play-mcwifipnp.pw.toml"
-hash = "b067a999cb0fcdca2c0f397a0a6456099a547889ffe2e840176edcc9f6f21e30"
+hash = "ac658c6daae9ffdee682a23551475c3d3183fda4b4fc35b8b71706e36b5e7732"
 metafile = true
 
 [[files]]
