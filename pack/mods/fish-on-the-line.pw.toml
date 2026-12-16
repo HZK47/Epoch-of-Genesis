@@ -1,0 +1,12 @@
+name = "Fish On The Line"
+filename = "fishontheline-1.21.1-3.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/R6PYx1PW/versions/cZy9gPEq/fishontheline-1.21.1-3.6.jar"
+hash-format = "sha512"
+hash = "0e47cb4d6afdd0345b6d1a1728e05dfe31cb8bc1e93174bc1a07c857e31c989ef5b9eb8139e25c4fe3f8248beb7cf5be7c5ed772e9e3833d0cf1599b26b500d9"
+
+[update.modrinth]
+mod-id = "R6PYx1PW"
+version = "cZy9gPEq"

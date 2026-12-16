@@ -1,0 +1,12 @@
+name = "RenderScale"
+filename = "renderscale-2.0.0-beta.1-neoforge+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Va8PJBFX/versions/PrBFeF1E/renderscale-2.0.0-beta.1-neoforge%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "f25ac4acc658a203fe407ae79be260c053de01d18b2e4735a42af60a4605046bdfac732c3df2d0ac309469caf4719d5a42fa1d7fbbda17f696d673fe2783ae0e"
+
+[update.modrinth]
+mod-id = "Va8PJBFX"
+version = "PrBFeF1E"

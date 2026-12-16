@@ -1,0 +1,12 @@
+name = "RFTools Power"
+filename = "rftoolspower-1.21-7.0.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/YWbLuPa1/versions/W48OOADW/rftoolspower-1.21-7.0.9.jar"
+hash-format = "sha512"
+hash = "50a0ea0aea9da3f28bcf875011d9cf5e9fd5e75f73f0f671e2abe327afce3cfad1ea0c351c704d4d85704f4d8f272026383e9b306636bf71d873087970386cfe"
+
+[update.modrinth]
+mod-id = "YWbLuPa1"
+version = "W48OOADW"

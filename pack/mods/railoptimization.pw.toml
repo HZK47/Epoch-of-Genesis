@@ -1,0 +1,12 @@
+name = "RailOptimization"
+filename = "railoptimization-2.5+mc1.21-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QSvN5pBU/versions/UfClcImX/railoptimization-2.5%2Bmc1.21-neoforge.jar"
+hash-format = "sha512"
+hash = "f688c34eba166da10e8c804a54b06cbdca87bd739369083f041b6133cb8b4c37da365eb07039e22a6a53d6341ab0980683068a5ab6d3494a0c174dbaea52a9b4"
+
+[update.modrinth]
+mod-id = "QSvN5pBU"
+version = "UfClcImX"

@@ -1,0 +1,12 @@
+name = "Pufferfish's Attributes"
+filename = "puffish_attributes-0.8.4-1.21-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/FCFcFw09/versions/lUoRvJpE/puffish_attributes-0.8.4-1.21-neoforge.jar"
+hash-format = "sha512"
+hash = "cbf9c8445238f2cb60b5949708ff30e903f2192e54944f0401bbf62518ee451d9707909fb2a9a5345008d51c5c6038e988b9b22039670b6f4ba6695b6396abc0"
+
+[update.modrinth]
+mod-id = "FCFcFw09"
+version = "lUoRvJpE"

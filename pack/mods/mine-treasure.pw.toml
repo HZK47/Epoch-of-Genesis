@@ -1,0 +1,12 @@
+name = "Mine Treasure"
+filename = "mine-treasure-1.4.6-hf01.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/5y2R1ofr/versions/9w50TAPM/mine-treasure-1.4.6-hf01.jar"
+hash-format = "sha512"
+hash = "420a2c91d950c7f0b585cb5f4d01dda87b956fb558c76116d7f90d638813a3edaa2998ca85b031d06bde820e20c6ff4c6506cd63399c6e3f0bf275b5d7008657"
+
+[update.modrinth]
+mod-id = "5y2R1ofr"
+version = "9w50TAPM"

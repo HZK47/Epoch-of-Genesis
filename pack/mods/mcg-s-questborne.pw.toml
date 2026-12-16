@@ -1,0 +1,12 @@
+name = "MCG's Questborne"
+filename = "questborne-neoforge-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KSuFx55e/versions/KGU8Wo3w/questborne-neoforge-1.1.0.jar"
+hash-format = "sha512"
+hash = "b8b577413669501ed402f9d5e4bc3f31a93834b866346d25f58976290b2746b97cef1f106a250c00b6f769a76f1722bd5641efbc63ba4360643a197dc224d037"
+
+[update.modrinth]
+mod-id = "KSuFx55e"
+version = "KGU8Wo3w"

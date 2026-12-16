@@ -1,0 +1,12 @@
+name = "Autochef's Delight"
+filename = "AutochefsDelight-1.21.1-NeoForge-2.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/HY0PMpa3/versions/sZyVqS7M/AutochefsDelight-1.21.1-NeoForge-2.1.1.jar"
+hash-format = "sha512"
+hash = "abdb82f5819720ba9c3bb415a100d39268ef5f8d0590fc88daa1273a088a29a1b6c5ceb3113f0a5dfad25ea5c62f8c4b7488a24c74950fbd46f0eb68d7639783"
+
+[update.modrinth]
+mod-id = "HY0PMpa3"
+version = "sZyVqS7M"

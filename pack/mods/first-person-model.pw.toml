@@ -1,0 +1,12 @@
+name = "First-person Model"
+filename = "firstperson-neoforge-2.8.0-mc1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/H5XMjpHi/versions/UnFqHSAN/firstperson-neoforge-2.8.0-mc1.21.1.jar"
+hash-format = "sha512"
+hash = "518ebe25d8228275a109d10f400434c87b6ff9d66c2aff6eae5d46f6b9f385cb404a9e8d717b9085d4ac3234ce40fa5a0ea9b2a542b01d76f9cf1ee2a9efb887"
+
+[update.modrinth]
+mod-id = "H5XMjpHi"
+version = "UnFqHSAN"

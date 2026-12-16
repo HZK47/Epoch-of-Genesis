@@ -1,0 +1,12 @@
+name = "Blueprint"
+filename = "blueprint-1.21.1-8.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VsM5EDoI/versions/4uSapKaS/blueprint-1.21.1-8.2.2.jar"
+hash-format = "sha512"
+hash = "1cd642062ae6b0a1bea635089cf2da34ecb171b3ce51976600abdf25443a8f72d6c4cc94b8acc14533cd6e1fcc3e31baa69014c2aed7e508bf0979d99db99df3"
+
+[update.modrinth]
+mod-id = "VsM5EDoI"
+version = "4uSapKaS"

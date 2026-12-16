@@ -1,0 +1,12 @@
+name = "Witcher (RPG Series Plus)"
+filename = "witcher-class-mod-neoforge-3.2.2+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4eW1c7Gj/versions/2R1RipuS/witcher-class-mod-neoforge-3.2.2%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "63637c69047c48590eb5b65c504e01823a1f6f124a5bc1f2111823d5cd8d4f1fbc8a279de9a897fa6c2019f733ac398a7d57e118509a7345b2fd30f997ed4949"
+
+[update.modrinth]
+mod-id = "4eW1c7Gj"
+version = "2R1RipuS"

@@ -1,0 +1,12 @@
+name = "Onion Onion"
+filename = "oniononion-3.1.1+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/vC6rKlKN/versions/63lPJNSe/oniononion-3.1.1%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "74cb1d4525f7254c65b7b6ec7492690d441607255f3bdd97fa0a988726dcd073d4a37b142dbd8e5f3f730b26405541b72cfab92b0bd2ef3b6500be1f71472561"
+
+[update.modrinth]
+mod-id = "vC6rKlKN"
+version = "63lPJNSe"

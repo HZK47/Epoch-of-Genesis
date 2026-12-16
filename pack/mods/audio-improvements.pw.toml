@@ -1,0 +1,12 @@
+name = "Audio Improvements"
+filename = "Audio Improvements v2.0.2 (NeoForge 1.21.1).jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/UPd4RNCU/versions/yUIIFJXg/Audio%20Improvements%20v2.0.2%20%28NeoForge%201.21.1%29.jar"
+hash-format = "sha512"
+hash = "8bc0c8e9e178b47715e4aba109b649867ce0f7c15172ad9fdb90e633fdf0f6df09d0104b07c877f891942adc33fa493dbcb1a0de6e8889d1129c9c69ff02dee6"
+
+[update.modrinth]
+mod-id = "UPd4RNCU"
+version = "yUIIFJXg"

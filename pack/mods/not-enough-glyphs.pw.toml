@@ -1,0 +1,12 @@
+name = "Not Enough Glyphs"
+filename = "not_enough_glyphs-1.21.1-4.6.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/WgAFDDv0/versions/6KubeD5s/not_enough_glyphs-1.21.1-4.6.4.jar"
+hash-format = "sha512"
+hash = "a64bbc10b33fbc78cdf23997fef3f8a82827c1da9f811428eb72dc5cf36310e3bde875ab47d74b4d6db7abfa323f707566c5b852f207ba0f28e004dea1c22c22"
+
+[update.modrinth]
+mod-id = "WgAFDDv0"
+version = "6KubeD5s"

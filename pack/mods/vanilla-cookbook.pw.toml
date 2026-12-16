@@ -1,0 +1,12 @@
+name = "Vanilla Cookbook"
+filename = "VanillaCookbook-2.4.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/YWn7nNrm/versions/dbIAhv7P/VanillaCookbook-2.4.1.jar"
+hash-format = "sha512"
+hash = "730cfd27e56db763ca98393b953ff07f937210eb88438763a1f5166add85b3f9b974bd224bdf516dd71ecc394b15943015bb524e1e432f9a110869167aef620b"
+
+[update.modrinth]
+mod-id = "YWn7nNrm"
+version = "dbIAhv7P"

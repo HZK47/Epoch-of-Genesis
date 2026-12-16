@@ -1,0 +1,12 @@
+name = "Transparent"
+filename = "transparent-neoforge-21.1.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/zp4jb9oQ/versions/VPG6hE9S/transparent-neoforge-21.1.0.jar"
+hash-format = "sha512"
+hash = "b65e04a82dc5f20c385debe227688a722fb211755ef2061c9141bf498df4b94977492db598206c46d3833a20856b477a12d3e0391150ed7186ffaf640a6e44e6"
+
+[update.modrinth]
+mod-id = "zp4jb9oQ"
+version = "VPG6hE9S"

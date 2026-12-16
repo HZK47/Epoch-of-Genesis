@@ -1,0 +1,12 @@
+name = "Modular Force Field Systems"
+filename = "modularforcefields-1.21.1-0.6.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/HsXNjsi5/versions/GgVHkwAY/modularforcefields-1.21.1-0.6.1.jar"
+hash-format = "sha512"
+hash = "361a3bef78b4419709a3b41edee5a07d8a9885e2d78d521977829f36a86df9f54cf1960900f96c02d371b1614ef7216c0f5d6df4eaa50bc646622d494d8b2641"
+
+[update.modrinth]
+mod-id = "HsXNjsi5"
+version = "GgVHkwAY"

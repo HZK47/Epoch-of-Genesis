@@ -1,0 +1,12 @@
+name = "Foolproof"
+filename = "foolproof-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QUbgerPk/versions/xIMSGZFm/foolproof-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "6bccbf346b824d59ca9a703ed67f7881c2872c923707cf9c75c655b05b6accf58ceca5a6d349d2098f5ff8ae2ad3d93e3e5b7b2c2019ac0bf4194e61048777db"
+
+[update.modrinth]
+mod-id = "QUbgerPk"
+version = "xIMSGZFm"

@@ -1,0 +1,12 @@
+name = "Custom Machinery Mekanism"
+filename = "CustomMachineryMekanism-1.21.1-1.4.17.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VFxg3xmP/versions/bKaAlXiC/CustomMachineryMekanism-1.21.1-1.4.17.jar"
+hash-format = "sha512"
+hash = "82eb149f19cc7939f64b22ec71deadb4572c2865d905bd8aa22e24c7cbe6de7914714730ed7ac4dddff17cde5d6a3c7d3d3f46cb18ab8025b50a1e94c5849c43"
+
+[update.modrinth]
+mod-id = "VFxg3xmP"
+version = "bKaAlXiC"

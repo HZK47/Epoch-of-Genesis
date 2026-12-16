@@ -1,0 +1,12 @@
+name = "Create:SoftMotion"
+filename = "Create-SoftMotion-1.1.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/BZXBrZRO/versions/ho3sL15L/Create-SoftMotion-1.1.1.jar"
+hash-format = "sha512"
+hash = "aa991b8592aeae01989d85eb4b885be97ed947db96c3ea7b19a837c2b5cf09d640085a8564e11596d7c72cd3a7a65e8fae11310ad41061b25aa8f9dd84cb8891"
+
+[update.modrinth]
+mod-id = "BZXBrZRO"
+version = "ho3sL15L"

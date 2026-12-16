@@ -1,0 +1,12 @@
+name = "Shield Parry"
+filename = "shield-parry-0.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/L8Q2k01z/versions/e0uWCZMl/shield-parry-0.1.0.jar"
+hash-format = "sha512"
+hash = "8f422b2f70dd4ba7cd2c58c8ac9b7f874455173527f65ef0fa86c6115071b93e8ece29fe87360f6c8930410cda810b095dcdf8326f5c0a7e3cc855389ef16835"
+
+[update.modrinth]
+mod-id = "L8Q2k01z"
+version = "e0uWCZMl"

@@ -1,0 +1,12 @@
+name = "Unsafe World Random Access Detector"
+filename = "unsafe-world-random-access-detector-1.1.4+neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MsGuTgPJ/versions/S8Xtmi9v/unsafe-world-random-access-detector-1.1.4%2Bneoforge.jar"
+hash-format = "sha512"
+hash = "8ed9f91c04e088acd15e10428e32a7c5f54f279097c035d6239e3ec0ca867fdb4069044d1ef4bfa2a0244e89eb814b0888e484f346d73fbebf2497bcfdabe309"
+
+[update.modrinth]
+mod-id = "MsGuTgPJ"
+version = "S8Xtmi9v"

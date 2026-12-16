@@ -1,0 +1,12 @@
+name = "Productive Trees"
+filename = "productivetrees-1.21.1-0.7.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BTmup08e/versions/ezdbUBk7/productivetrees-1.21.1-0.7.0.jar"
+hash-format = "sha512"
+hash = "770ff12c0fca548be4829c857f1775ca82bfe7bde9c8f28a8d5eb3fa1432bdaacd1cf987ec2a93dc36becf2dba65f1d7cb25dc28a6aae776015e95f747814181"
+
+[update.modrinth]
+mod-id = "BTmup08e"
+version = "ezdbUBk7"

@@ -1,0 +1,12 @@
+name = "Client Tweaks"
+filename = "clienttweaks-neoforge-1.21.1-21.1.16.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/vPNqo58Q/versions/X7iOs9hR/clienttweaks-neoforge-1.21.1-21.1.16.jar"
+hash-format = "sha512"
+hash = "209bc81dd9c1212f146368a118153ac4741156545b6c74fc956b9a8dc13d6f12b5bc8d15dd452d82144bf018cb4b310c3f56f72b89b9d5f56e13a6e23d8e8cf2"
+
+[update.modrinth]
+mod-id = "vPNqo58Q"
+version = "X7iOs9hR"

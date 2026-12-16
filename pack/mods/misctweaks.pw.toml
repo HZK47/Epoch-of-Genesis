@@ -1,0 +1,12 @@
+name = "MiscTweaks"
+filename = "misctweaks-neoforge-1.5.2+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9sMkzzYU/versions/7RxJgcBA/misctweaks-neoforge-1.5.2%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "1e323c6ff14527d538b823d2ec8facb7274ed3718e482bcaf6ef09b73d9b98fa198fd0b4d2e0c8bf25572819b309ccf5c0601cfc65334394e48bbe72e668c398"
+
+[update.modrinth]
+mod-id = "9sMkzzYU"
+version = "7RxJgcBA"

@@ -1,0 +1,12 @@
+name = "Does It Tick?"
+filename = "does_it_tick-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/vmg6jaPW/versions/QYeTI3M1/does_it_tick-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "93a06ae5b1717a435ccd75b80356fb96826635b4483819a3f3f65fff96c9eb1a7f848646eedef106206dd83a5bb649d8914ae7ce49965bb226d1c0770ef28306"
+
+[update.modrinth]
+mod-id = "vmg6jaPW"
+version = "QYeTI3M1"

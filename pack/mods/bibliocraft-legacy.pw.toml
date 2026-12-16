@@ -1,0 +1,12 @@
+name = "Bibliocraft Legacy"
+filename = "bibliocraft-1.21.1-1.6.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eiXYWB7J/versions/XlDfbWrV/bibliocraft-1.21.1-1.6.6.jar"
+hash-format = "sha512"
+hash = "045809410aff17152d89554a11a78adbdcf5e524c23440f5468690948e557436abce85513e1888c123c080157a3cd8c0e0a3b447e4328280d90ddd096c5af41c"
+
+[update.modrinth]
+mod-id = "eiXYWB7J"
+version = "XlDfbWrV"

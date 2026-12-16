@@ -1,0 +1,12 @@
+name = "Custom Machinery PneumaticCraft"
+filename = "CustomMachineryPneumaticCraft-1.21.1-1.0.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZjxMGJ5S/versions/VxSCPq90/CustomMachineryPneumaticCraft-1.21.1-1.0.7.jar"
+hash-format = "sha512"
+hash = "ac0cf52f6e39bc5036439cf4f232003de2273b426c26938d931cd2c7cba57f1c2f72442019347fe40e4a12bd605a88b1e3cc2f4fcd8645d682d0dca288f2aa61"
+
+[update.modrinth]
+mod-id = "ZjxMGJ5S"
+version = "VxSCPq90"

@@ -1,0 +1,12 @@
+name = "Portals: Relinked"
+filename = "portals_relinked-1.3.2-neoforge+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rrRNbPaY/versions/dK2TmdP8/portals_relinked-1.3.2-neoforge%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "0bb6cce07bf825e2e92460e95c54e50679f6e3c85670d4a2f4430bd0b21c2b2fb5081a1e64f7e3f1393cf5f515c5b38b091f803e99b6c72681a6eabc60c8a3b9"
+
+[update.modrinth]
+mod-id = "rrRNbPaY"
+version = "dK2TmdP8"

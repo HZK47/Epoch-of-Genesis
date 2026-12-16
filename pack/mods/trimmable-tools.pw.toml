@@ -1,0 +1,12 @@
+name = "Trimmable Tools"
+filename = "trimmable-tools-2.1.1-neoforge-21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MJu3fF3K/versions/ywx8hTAR/trimmable-tools-2.1.1-neoforge-21.1.jar"
+hash-format = "sha512"
+hash = "93a692a5e0ffde2b34382885b86ba15049fec94f00e74bffb7bc00c12242766e371c2af81b28f3b9dd8ccad4f8aaf419a6d0b7ee9a07cba2f769e19722bb8df3"
+
+[update.modrinth]
+mod-id = "MJu3fF3K"
+version = "ywx8hTAR"

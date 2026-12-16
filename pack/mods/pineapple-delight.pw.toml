@@ -1,0 +1,12 @@
+name = "Pineapple Delight"
+filename = "pineapple_delight-1.2.0-1.21.1-neoforge-fix.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8wXnuOvg/versions/IGjNHwld/pineapple_delight-1.2.0-1.21.1-neoforge-fix.jar"
+hash-format = "sha512"
+hash = "1c3fdb43501d16bb2bfe2583447013f4d4c24d228cc5d1b2ff9315b60fe511366b5c33f1e63b9f0573f68015bdf4633254e0a6a94ed31a169ff46da5b63ef654"
+
+[update.modrinth]
+mod-id = "8wXnuOvg"
+version = "IGjNHwld"

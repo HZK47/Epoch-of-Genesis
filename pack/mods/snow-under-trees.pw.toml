@@ -1,0 +1,12 @@
+name = "Snow Under Trees"
+filename = "snowundertrees-1.21.1-1.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Q3vyMuj2/versions/OYaUDns6/snowundertrees-1.21.1-1.7.jar"
+hash-format = "sha512"
+hash = "1dfa76b08955af43652732360670b08fb2cb363ab9ac2531d81df16fc86f59f835ef8259fa61bbe86744a7729df6eeea7cb0328da268200f0e2d2ac8b23711d9"
+
+[update.modrinth]
+mod-id = "Q3vyMuj2"
+version = "OYaUDns6"

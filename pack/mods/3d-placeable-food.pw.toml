@@ -1,0 +1,12 @@
+name = "3D Placeable Food"
+filename = "3d_placeable_food-2.4.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MFgnFY8Z/versions/E9Uai99v/3d_placeable_food-2.4.0-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "48fe55d6ed004c4671faa0541258cc479e8ff8569707469ff0e280ffe962a4f186967f6059f0712b38017d2536071c181f275f522d7bd3bf46b6cda4635e3645"
+
+[update.modrinth]
+mod-id = "MFgnFY8Z"
+version = "E9Uai99v"

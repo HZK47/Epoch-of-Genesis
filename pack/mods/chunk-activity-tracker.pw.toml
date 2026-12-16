@@ -1,0 +1,12 @@
+name = "Chunk Activity Tracker"
+filename = "chunkactivitytracker-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BNuR43mM/versions/Iv5iScR1/chunkactivitytracker-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "c825e00e06d1a1ae3d0b1af35707ccf5cceadc4e69e9422b53a0f949ae3be818eedb5d7a5748f48ea0546a9c868f5cb99d8c119fa250772044a4727062e93900"
+
+[update.modrinth]
+mod-id = "BNuR43mM"
+version = "Iv5iScR1"

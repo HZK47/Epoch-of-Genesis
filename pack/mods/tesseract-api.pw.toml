@@ -1,0 +1,12 @@
+name = "Tesseract API"
+filename = "tesseract-api-neoforge-1.12.24-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pHNT1iyc/versions/VFuVFQIE/tesseract-api-neoforge-1.12.24-1.21.1.jar"
+hash-format = "sha512"
+hash = "35682a52f952ded714d9ae472abe735e90b903a9e2538b47c4d7654efcc1061117df75ddeb2e2e38b8f5b609d0cf39153f6c0dbf0dd374d836fb6ab22a0bbd40"
+
+[update.modrinth]
+mod-id = "pHNT1iyc"
+version = "VFuVFQIE"

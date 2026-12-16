@@ -1,0 +1,12 @@
+name = "Jonn's Trophies"
+filename = "trophymanager-1.21.1-3.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pK0Ko6yV/versions/LDR5OsCO/trophymanager-1.21.1-3.1.1.jar"
+hash-format = "sha512"
+hash = "4a86e30530fac88fcd3196f60945e088ab4e74e22848ac31ec716e89419dcf4c8a0232a94694af0f1e2f4a1d7a479e675d975f7c2d65adf8147f19abf8bb205c"
+
+[update.modrinth]
+mod-id = "pK0Ko6yV"
+version = "LDR5OsCO"

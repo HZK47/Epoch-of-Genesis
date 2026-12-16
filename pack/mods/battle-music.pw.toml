@@ -1,0 +1,12 @@
+name = "Battle Music"
+filename = "battlemusic-1.2.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/8HFCp5k3/versions/zv4BvNml/battlemusic-1.2.3.jar"
+hash-format = "sha512"
+hash = "80f4231e433f60380ec2f4cf87efc17389433c82921f4e5c909f534faf9f391db3a7742b534f3ae98cbf9618b24bea474bccdc2ddf56b8d6c64b24dbabe6f89b"
+
+[update.modrinth]
+mod-id = "8HFCp5k3"
+version = "zv4BvNml"

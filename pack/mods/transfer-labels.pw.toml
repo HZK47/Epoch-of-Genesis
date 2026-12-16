@@ -1,0 +1,12 @@
+name = "Transfer Labels"
+filename = "transfer_labels-0.1.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hRrzpz5p/versions/kP9SwaJT/transfer_labels-0.1.9.jar"
+hash-format = "sha512"
+hash = "b4d25ba020ae3a0fba7eeca09d25ca0c43fb90c2fcbb4660b799d57ed3924eae1bf3c4b174b958c2535d39c3465862ddadb1e2a1af3cb100cb6c9c593dc9625f"
+
+[update.modrinth]
+mod-id = "hRrzpz5p"
+version = "kP9SwaJT"

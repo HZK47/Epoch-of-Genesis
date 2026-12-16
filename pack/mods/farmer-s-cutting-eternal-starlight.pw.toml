@@ -1,0 +1,12 @@
+name = "Farmer's Cutting: Eternal Starlight"
+filename = "farmers-cutting-eternal-starlight-1.21.1-2.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/PuIiD6eS/versions/rWs6fRQa/farmers-cutting-eternal-starlight-1.21.1-2.1-neoforge.jar"
+hash-format = "sha512"
+hash = "d17c8d9aa71c63a7d307087ca59cda0117ddcb4fa7a048910948cdb7969b355b1d657c2723d263fa754c3b46663b757f9f0f5dc5d9f7d1db38e79f8895007ab2"
+
+[update.modrinth]
+mod-id = "PuIiD6eS"
+version = "rWs6fRQa"

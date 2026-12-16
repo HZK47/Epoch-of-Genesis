@@ -1,0 +1,12 @@
+name = "Stars Aligned"
+filename = "stars_aligned-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1ILI8Ruf/versions/UPGDImGB/stars_aligned-1.0.0.jar"
+hash-format = "sha512"
+hash = "8e66122d9e857d37cea6d4b8362dc04cf4ceedc265744e913486966d9ecb4bd2b14e5e454ef277ad307fcc0fba89656d75f9c88b6496ebaafdcfede5656efc2e"
+
+[update.modrinth]
+mod-id = "1ILI8Ruf"
+version = "UPGDImGB"

@@ -1,0 +1,12 @@
+name = "Project Red Expansion"
+filename = "ProjectRed-1.21.1-4.23.0-expansion.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/fn5zBLFv/versions/jZQk7LId/ProjectRed-1.21.1-4.23.0-expansion.jar"
+hash-format = "sha512"
+hash = "58c8837b516f35ccafce3f771d03a784d093477ccbdc40f7b50655e90ec10d28381ced2cc4e35965ed872c905d77eca33431a8d4c8435f3670ad60e65631353b"
+
+[update.modrinth]
+mod-id = "fn5zBLFv"
+version = "jZQk7LId"

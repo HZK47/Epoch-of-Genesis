@@ -1,0 +1,12 @@
+name = "Mama's Herbs and Harvest"
+filename = "herbsandharvest-1.21.1-16.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/vTwXWT6w/versions/DnoqxoNa/herbsandharvest-1.21.1-16.jar"
+hash-format = "sha512"
+hash = "878eed69fa090e47b17e758e7430f6c5e159ef275018ea155315585de020f1e89027dae77ee34f22c02924113a18f8ba49db004ec02ae6155effb91c2071b5b9"
+
+[update.modrinth]
+mod-id = "vTwXWT6w"
+version = "DnoqxoNa"

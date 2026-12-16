@@ -1,0 +1,12 @@
+name = "Applied Extended Crafting"
+filename = "applied_extended_crafting-1.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/g2V0EJdS/versions/KZVgzjkn/applied_extended_crafting-1.2.0.jar"
+hash-format = "sha512"
+hash = "61046cd683db6e7e2bbf3f60eb14a4c3c02782a5533aa366e1558343fc44e59537cc9f0fba323fd312321640055266f8266d5c85813cdc444aeae6e7401ac898"
+
+[update.modrinth]
+mod-id = "g2V0EJdS"
+version = "KZVgzjkn"

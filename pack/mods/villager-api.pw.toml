@@ -1,0 +1,12 @@
+name = "Villager API"
+filename = "Villager-API-1.21.1-neoforge-1.26.11.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9Tp2Becg/versions/6MJLQYPj/Villager-API-1.21.1-neoforge-1.26.11.3.jar"
+hash-format = "sha512"
+hash = "7a1e091cf87062ca1210bf80b5d18bb088e3369883d581fbdd98546b3c7bc740d137da5c7a5195131d34526171a134957b5e2c97d61dcbd7c8cc0ee57cb37524"
+
+[update.modrinth]
+mod-id = "9Tp2Becg"
+version = "6MJLQYPj"

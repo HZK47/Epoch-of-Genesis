@@ -1,0 +1,12 @@
+name = "Immersive Convergence"
+filename = "ImmersiveConvergence-1.21.1-2.0.0-b124-release.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qb6tndiJ/versions/vPrsKDa3/ImmersiveConvergence-1.21.1-2.0.0-b124-release.jar"
+hash-format = "sha512"
+hash = "f27e236482787bd622a3521659363bce6758b2751f0237d319f5deb1c3aa32b4a28091d522a1eaf9b411de01fd7afd1af389ee0300475c5f4b4411f6c4e37e60"
+
+[update.modrinth]
+mod-id = "qb6tndiJ"
+version = "vPrsKDa3"

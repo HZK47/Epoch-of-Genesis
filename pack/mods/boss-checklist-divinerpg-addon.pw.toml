@@ -1,0 +1,12 @@
+name = "Boss Checklist DivineRPG Addon"
+filename = "boss_checklist_divinerpg-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/USwVUVyN/versions/dIrKFAa1/boss_checklist_divinerpg-1.0.0.jar"
+hash-format = "sha512"
+hash = "64c7882852746826647ca96512a2a774c6c5e5ee08e8006f16ddb96e7b4dfbe9768c4eec14f5ca0dc0a1a9743d4fbd09976c6c2de2199195f298e4f1c688fc13"
+
+[update.modrinth]
+mod-id = "USwVUVyN"
+version = "dIrKFAa1"

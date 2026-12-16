@@ -1,0 +1,12 @@
+name = "Sodium Leaf Culling"
+filename = "sodium_leaf_culling-2.0.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/M25bkObt/versions/R0HN4YsJ/sodium_leaf_culling-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "125f632af4590ba924ec5759168c781384b1689d46e22cffcbb57494ffa84711df2785c9b51c38840ae39593d956220b734404bb376afd24be261ae0da301f42"
+
+[update.modrinth]
+mod-id = "M25bkObt"
+version = "R0HN4YsJ"

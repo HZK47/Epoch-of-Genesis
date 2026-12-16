@@ -1,0 +1,12 @@
+name = "Wings Of Fire!"
+filename = "Wings Of Fire V1.0 - NeoForge 1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/SZUNJJPJ/versions/Dcq65PMy/Wings%20Of%20Fire%20V1.0%20-%20NeoForge%201.21.1.jar"
+hash-format = "sha512"
+hash = "1a331edf71cb8fd0e2e5c21de9516596918cd23eb4694d8511b15fcc0292a76def471e5bcb20659662d34da4600c8c5355f52e463407332e7f6a384d5404b737"
+
+[update.modrinth]
+mod-id = "SZUNJJPJ"
+version = "Dcq65PMy"

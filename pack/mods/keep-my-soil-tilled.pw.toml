@@ -1,0 +1,12 @@
+name = "Keep My Soil Tilled"
+filename = "keepmysoiltilled-1.21.1-2.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OC5Zubbe/versions/q1Sz4SDE/keepmysoiltilled-1.21.1-2.7.jar"
+hash-format = "sha512"
+hash = "6f2562325bda205e427588418881c7d66f23ec47a6e44d7fd2142f068bfba0a713eea655e929c52c7cde4daf3de0c27b5ad2c95d8f1c84e05fa993468617b4b8"
+
+[update.modrinth]
+mod-id = "OC5Zubbe"
+version = "q1Sz4SDE"

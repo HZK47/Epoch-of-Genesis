@@ -1,0 +1,12 @@
+name = "Custom Machinery"
+filename = "CustomMachinery-neoforge-1.21.1-0.10.80.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OrB5XFtI/versions/LX4iCddv/CustomMachinery-neoforge-1.21.1-0.10.80.jar"
+hash-format = "sha512"
+hash = "25f1295322f983db509afaabb2eb5c89c9f2112791e70b6010d265690a8b24fde7de8bd842ea864be928344062d6adc59446da17d4ac3982065484a3650e5d86"
+
+[update.modrinth]
+mod-id = "OrB5XFtI"
+version = "LX4iCddv"

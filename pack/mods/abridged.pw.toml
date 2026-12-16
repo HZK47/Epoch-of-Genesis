@@ -1,0 +1,12 @@
+name = "Abridged"
+filename = "abridged-2.0.2-neoforge-21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/tb5O1ssC/versions/5Tdb8ziQ/abridged-2.0.2-neoforge-21.1.jar"
+hash-format = "sha512"
+hash = "5bf522ff49f52871ab340dad27c404da91e0aa83fc03e3efb06f8f587f7c74cf8f91a4c57d987275b6cd303420fa363f7ebd11d656911b49554a1bf114455336"
+
+[update.modrinth]
+mod-id = "tb5O1ssC"
+version = "5Tdb8ziQ"

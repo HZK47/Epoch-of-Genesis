@@ -1,0 +1,12 @@
+name = "Eidolon:Repraised"
+filename = "eidolon_repraised-1.21.1-0.5.0.9.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eWX2m1eM/versions/QS9t9EBx/eidolon_repraised-1.21.1-0.5.0.9.jar"
+hash-format = "sha512"
+hash = "7c74f3c78e070b93af02354d2d5d8883956bd790e2eca369227a1ae6d088b92d0f172073b84431db391822ce88f7b6e7cbde5cdc483fde1db812e0c793a422bf"
+
+[update.modrinth]
+mod-id = "eWX2m1eM"
+version = "QS9t9EBx"

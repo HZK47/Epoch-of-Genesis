@@ -1,0 +1,12 @@
+name = "[Let's Do] Beachparty"
+filename = "letsdo-beachparty-neoforge-2.1.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/GyKzAh3l/versions/51YkdlB0/letsdo-beachparty-neoforge-2.1.6.jar"
+hash-format = "sha512"
+hash = "48f70a12b17bf6098479fcda990ca14d9956ad734d9b23e369470c90306b8e3ded3d5d528695052c965690c8444557b9936ade12e50712383d4f24a81d5fc93b"
+
+[update.modrinth]
+mod-id = "GyKzAh3l"
+version = "51YkdlB0"

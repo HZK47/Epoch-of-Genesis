@@ -1,0 +1,12 @@
+name = "FootprintParticle"
+filename = "footprintparticle-0.7.1+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/xZQOoOaY/versions/2V0cTg06/footprintparticle-0.7.1%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "33149a15cb290bd09395c767e058d440ca4a64948260e01e3b0e86f576c550229472210fcf8a025266165b3792522c9810b3729d2372eac0878d7a6dcbd36634"
+
+[update.modrinth]
+mod-id = "xZQOoOaY"
+version = "2V0cTg06"

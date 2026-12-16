@@ -1,0 +1,12 @@
+name = "Oh The Biomes We've Gone"
+filename = "Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/NTi7d3Xc/versions/NRxM0osj/Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar"
+hash-format = "sha512"
+hash = "5cd8e67b1580fd2a29c4303434b1a8ff3b2ac74e27f18ebc6edb362b1c660b69cf081269b82046c741c42831ffdfeefcfb23ea5580dfc845fbdb609e83f935d4"
+
+[update.modrinth]
+mod-id = "NTi7d3Xc"
+version = "NRxM0osj"

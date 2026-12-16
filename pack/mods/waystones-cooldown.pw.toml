@@ -1,0 +1,12 @@
+name = "Waystones Cooldown"
+filename = "waystonescooldown-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QU6X0whW/versions/5T32br37/waystonescooldown-1.1.0.jar"
+hash-format = "sha512"
+hash = "52c6cbe948940d00378f148f0673cdf2f08501dfeaab87e292a1c07eb327951526ff9ea781b4e03d945955a356c53ea257756075986c3d9f9ca58458f187880d"
+
+[update.modrinth]
+mod-id = "QU6X0whW"
+version = "5T32br37"

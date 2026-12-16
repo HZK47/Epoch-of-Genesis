@@ -1,0 +1,12 @@
+name = "PlayerRevive"
+filename = "PlayerRevive_NEOFORGE_v2.1.3_mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ABIMzABM/versions/WkALsK2l/PlayerRevive_NEOFORGE_v2.1.3_mc1.21.1.jar"
+hash-format = "sha512"
+hash = "ef3e117f1c1cddb4d42d506d1d58dca6e058aecad77f53e5626019691abfb224858aa2fe668af5cc0f9f879d311162517c10883379e5fcc7d4578dde0a9e4d97"
+
+[update.modrinth]
+mod-id = "ABIMzABM"
+version = "WkALsK2l"

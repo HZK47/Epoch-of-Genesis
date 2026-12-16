@@ -1,0 +1,12 @@
+name = "ImmersiveMC"
+filename = "immersivemc-1.6.0-beta1-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XJ9is6vj/versions/wh3Cwe8k/immersivemc-1.6.0-beta1-1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "e2460712bfe1b520f1fa4c2eba686485ec1e7ccbaf3299e5d39b489929c913e7d6a5ecb941db14fc53ba3014df4525fee7be6bdd3f8690772822447be4b85da0"
+
+[update.modrinth]
+mod-id = "XJ9is6vj"
+version = "wh3Cwe8k"

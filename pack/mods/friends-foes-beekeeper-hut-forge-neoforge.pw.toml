@@ -1,0 +1,12 @@
+name = "Friends&Foes - Beekeeper Hut (Forge/NeoForge)"
+filename = "beekeeperhut-neoforge-3.0.5+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/K62sN7Sd/versions/JBRizoI6/beekeeperhut-neoforge-3.0.5%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "b8bcae99fd0038a9dd858898ad1394ceba5d969662662a8cd3a5e5e5bcbcde8d9725ff08c30b284dc2b6bc17db2563ac86a8f27366b070897c8fe9e9c79a6ee0"
+
+[update.modrinth]
+mod-id = "K62sN7Sd"
+version = "JBRizoI6"

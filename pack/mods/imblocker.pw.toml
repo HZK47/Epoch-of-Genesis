@@ -1,0 +1,12 @@
+name = "IMBlocker"
+filename = "IMBlocker-5.6.3-neoforge+1.20.6-1.21.8.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/WMDesFsZ/versions/8WsuiiAC/IMBlocker-5.6.3-neoforge%2B1.20.6-1.21.8.jar"
+hash-format = "sha512"
+hash = "6aaeb843bfda278b074dbb99ddb8111d726a44185eebbe44182b7f266f66a2e93e0117b373706c0653abffe0651b043bba64374d0b9d7218f1dd15617c7c4369"
+
+[update.modrinth]
+mod-id = "WMDesFsZ"
+version = "8WsuiiAC"

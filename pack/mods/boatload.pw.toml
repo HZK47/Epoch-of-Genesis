@@ -1,0 +1,12 @@
+name = "Boatload"
+filename = "boatload-1.21.1-6.1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hevpK888/versions/elCE4Vf7/boatload-1.21.1-6.1.2.jar"
+hash-format = "sha512"
+hash = "17d460db07ff879fd92943c0c353ebac127681ea0db8d7bae89db26c11572fc2040d3d059093e4062768a83f55a82fe140ddae1dcc9014abfbd59e0c49ed3b09"
+
+[update.modrinth]
+mod-id = "hevpK888"
+version = "elCE4Vf7"

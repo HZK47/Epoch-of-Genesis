@@ -1,0 +1,12 @@
+name = "Project MMO: Iron's Spells & Spellbooks Compat"
+filename = "pmmo_spellbooks_compat-1.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gGnLhnCP/versions/c6oKs3HC/pmmo_spellbooks_compat-1.0.2.jar"
+hash-format = "sha512"
+hash = "b4298bd786d647df280de41ae8475fbdf8c52cc8863216dc0d71bde50f37b037b20b832ccf284867ec55d1a0bed34e8ced0c477f34ba1aa802949c0c24a9fa46"
+
+[update.modrinth]
+mod-id = "gGnLhnCP"
+version = "c6oKs3HC"

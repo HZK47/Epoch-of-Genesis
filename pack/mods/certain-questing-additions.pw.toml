@@ -1,0 +1,12 @@
+name = "Certain Questing Additions"
+filename = "certain_questing_additions-neoforge-1.2.1.1+mc1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5BPpCYUe/versions/R93tD5x7/certain_questing_additions-neoforge-1.2.1.1%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "78213ac48c7522777e57cc58f23300680bd6e18157ea4e32433b7c4c92a0867223fcbbb0b1edd482cdce264ec3c8acc09d508548c12c81a41423fb46f16c9193"
+
+[update.modrinth]
+mod-id = "5BPpCYUe"
+version = "R93tD5x7"

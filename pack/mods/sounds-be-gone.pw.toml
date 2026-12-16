@@ -1,0 +1,12 @@
+name = "Sounds Be Gone!"
+filename = "soundsbegone-neoforge-1.6.1+mc1.21.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/FOIvwGKz/versions/uJPbdqDy/soundsbegone-neoforge-1.6.1%2Bmc1.21.jar"
+hash-format = "sha512"
+hash = "19dee5d76f4f5a94d8925338470c3504cda3a6e4dbd7545cc032a3f8325787d754eac3ac03961eb221a40d846c8e09eae0a8bd40565e068a19588d39442a52d3"
+
+[update.modrinth]
+mod-id = "FOIvwGKz"
+version = "uJPbdqDy"

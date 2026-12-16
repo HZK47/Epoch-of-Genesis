@@ -1,0 +1,12 @@
+name = "Dynamic RPG Resource Bars"
+filename = "ravens_resource_orbs-neoforge-1.0.4+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/PntTdyYi/versions/OQXt8HqI/ravens_resource_orbs-neoforge-1.0.4%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "7e170aa0dc40127a5eea66f1af322e62744d5db0f3de969d9c812daca2f8fa8f90ce9ee021b656c39c2919346e5f725f248ab1b81142bd28d89dcf286e7b702a"
+
+[update.modrinth]
+mod-id = "PntTdyYi"
+version = "OQXt8HqI"

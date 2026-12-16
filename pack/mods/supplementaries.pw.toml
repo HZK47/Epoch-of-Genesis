@@ -1,0 +1,12 @@
+name = "Supplementaries"
+filename = "supplementaries-1.21.1-4.1.6-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/fFEIiSDQ/versions/VhF1pW23/supplementaries-1.21.1-4.1.6-neoforge.jar"
+hash-format = "sha512"
+hash = "0e9e3a13e6e244f93fd8c991d0123d45c9a8054a37ce943878e4a5a2681e267ce863331f080f20072de1f97c079b3111f3f6701f11c2f0a75272b6a7a98920a5"
+
+[update.modrinth]
+mod-id = "fFEIiSDQ"
+version = "VhF1pW23"

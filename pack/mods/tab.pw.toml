@@ -1,0 +1,12 @@
+name = "TAB"
+filename = "TAB v5.5.1 - 1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gG7VFbG0/versions/y9CxPRiX/TAB%20v5.5.1%20-%201.21.1.jar"
+hash-format = "sha512"
+hash = "95ab256cde98d351c8c2161901ccbddf6779742e469c6831af48f7f4bf41ebd8a8138723573205e1fb93886a66ecb404462de5321cc52b1f3e38f88671ad8f70"
+
+[update.modrinth]
+mod-id = "gG7VFbG0"
+version = "y9CxPRiX"

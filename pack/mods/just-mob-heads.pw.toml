@@ -1,0 +1,12 @@
+name = "Just Mob Heads"
+filename = "justmobheads-1.21.1-9.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jzTUm9hE/versions/B2kIPB5a/justmobheads-1.21.1-9.7.jar"
+hash-format = "sha512"
+hash = "8d590129cc50d2f3885891bcf8e138221aa0943c25917afda37ce8876aee9f5440e1cbce172905879d7003683e5e215bc7aab0b60ef794a019bd7abcec6d67ca"
+
+[update.modrinth]
+mod-id = "jzTUm9hE"
+version = "B2kIPB5a"

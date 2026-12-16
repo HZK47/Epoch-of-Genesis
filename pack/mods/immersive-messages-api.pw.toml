@@ -1,0 +1,12 @@
+name = "Immersive Messages API"
+filename = "immersivemessages-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6xvrmbjn/versions/lBc23PZr/immersivemessages-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "5ed767fc60b1ff3c916011388f74e4dc9c48a89382406f2a3d72da804beeb7fa8958f8e11343a3386ffd706ad81d894fada3b9f46639216d977731f1a9c0553a"
+
+[update.modrinth]
+mod-id = "6xvrmbjn"
+version = "lBc23PZr"

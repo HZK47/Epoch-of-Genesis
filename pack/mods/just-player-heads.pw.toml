@@ -1,0 +1,12 @@
+name = "Just Player Heads"
+filename = "justplayerheads-1.21.1-4.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/YdVBZMNR/versions/osOVp4EJ/justplayerheads-1.21.1-4.5.jar"
+hash-format = "sha512"
+hash = "fbe504297c27ec57c9e25bc620eac9eb23e4c7e888fbeb3f09db532eb637d1dac69772079be4f387cb5c4187baa75589d7263a8ec899b74ca2e771e367973645"
+
+[update.modrinth]
+mod-id = "YdVBZMNR"
+version = "osOVp4EJ"

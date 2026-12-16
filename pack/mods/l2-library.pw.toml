@@ -1,0 +1,12 @@
+name = "L2 Library"
+filename = "l2library-3.0.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4Vh3BQ3F/versions/CqRF7FYB/l2library-3.0.11.jar"
+hash-format = "sha512"
+hash = "ad37f83facd68c7fdd0ecfff64e83ad5f493c205e3776f5b061a09d52f3167d83080b96df4190bf5d1e2b4b9395f24f7efa2662c3aaf76647342dd69e345eb35"
+
+[update.modrinth]
+mod-id = "4Vh3BQ3F"
+version = "CqRF7FYB"

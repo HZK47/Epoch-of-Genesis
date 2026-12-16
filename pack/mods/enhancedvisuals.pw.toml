@@ -1,0 +1,12 @@
+name = "EnhancedVisuals"
+filename = "EnhancedVisuals_NEOFORGE_v1.8.35_mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KjL0jE2w/versions/gBfHa5Px/EnhancedVisuals_NEOFORGE_v1.8.35_mc1.21.1.jar"
+hash-format = "sha512"
+hash = "45fc44e010d60ca5f57a1fe3d4646e275a0b54632e545891e4a269022cbe5f571f0b42f171aafb910ec713e0816e94267058a0aea9de39da64551e73929ea904"
+
+[update.modrinth]
+mod-id = "KjL0jE2w"
+version = "gBfHa5Px"

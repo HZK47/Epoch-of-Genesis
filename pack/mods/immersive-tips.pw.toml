@@ -1,0 +1,12 @@
+name = "Immersive Tips"
+filename = "immersivetips-2.0.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/FyiLzCSu/versions/q898yzJJ/immersivetips-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "e22215c87247aae5a9320a79f8a456602345f4899eaadec78c5dd578c429df0fa84f5f66d19d72481cbf94b41866f490b875036eab339167b65cd357a07f750e"
+
+[update.modrinth]
+mod-id = "FyiLzCSu"
+version = "q898yzJJ"

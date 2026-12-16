@@ -1,0 +1,12 @@
+name = "Horse Powered"
+filename = "horsepowered-2.7.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/cZml36tg/versions/Rgs61n5E/horsepowered-2.7.11.jar"
+hash-format = "sha512"
+hash = "624b789fce6541072d8aa4d373b88a803512e97e68ee8bd69dd014673920534918793c0b96c53f4ddce46860efe23f9108b6d2eac73e1257ca101090fe8f11cd"
+
+[update.modrinth]
+mod-id = "cZml36tg"
+version = "Rgs61n5E"

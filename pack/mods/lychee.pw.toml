@@ -1,0 +1,12 @@
+name = "Lychee"
+filename = "Lychee-1.21.1-NeoForge-6.7.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TdN6LxjM/versions/2BJCZeon/Lychee-1.21.1-NeoForge-6.7.4.jar"
+hash-format = "sha512"
+hash = "5a86ef960adf51fb5b30eec510e776b39abce1a625b5c8f441fc500a01383f4573a299fbea45dde2d1c595002d284bb5c1ecd49275087f109ecf23871b4bfa68"
+
+[update.modrinth]
+mod-id = "TdN6LxjM"
+version = "2BJCZeon"

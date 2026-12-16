@@ -1,0 +1,12 @@
+name = "Goety: Mastery of Magic Addon"
+filename = "goety_mastery_of_magic-2.0.6.1-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4UsR9LBb/versions/gRqIDfB0/goety_mastery_of_magic-2.0.6.1-1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "21c67884211a0c168104235a0d454d81d70568e8bdbc558333d18357bb21685e60ca2b4916b43bbb8c49c7dbbe22c07037419251c4991c59135add0fdf84d766"
+
+[update.modrinth]
+mod-id = "4UsR9LBb"
+version = "gRqIDfB0"

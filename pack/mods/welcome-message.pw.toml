@@ -1,0 +1,12 @@
+name = "Welcome Message"
+filename = "welcomemessage-1.21.1-3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/DMK2eYu7/versions/1uPLBapD/welcomemessage-1.21.1-3.0.jar"
+hash-format = "sha512"
+hash = "11cc669ae324627e4f51291ccb95b1f683d405c78bdccad04a7e19be9503cb93283f4ac8c1ac2530b4457a9951d6715bd5e0ba56a8f50783d88ee4fe599311f1"
+
+[update.modrinth]
+mod-id = "DMK2eYu7"
+version = "1uPLBapD"

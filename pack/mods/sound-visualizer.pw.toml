@@ -1,0 +1,12 @@
+name = "Sound Visualizer"
+filename = "sound_visualizer-1.0.2-neoforge-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/3YC2BK4d/versions/rWi1npp8/sound_visualizer-1.0.2-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "74dce5b823492ac896780c42a28a08f5fd92c9c056822917d8702a8785b492691379af3fdf01a3b6f8d0657e0862973e06c3293e4dd708f06c39483273d5299f"
+
+[update.modrinth]
+mod-id = "3YC2BK4d"
+version = "rWi1npp8"

@@ -1,0 +1,12 @@
+name = "Areas"
+filename = "areas-1.21.1-7.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/NWvsqJ2Z/versions/7M4dbh0D/areas-1.21.1-7.0.jar"
+hash-format = "sha512"
+hash = "0a7b7468f20f15ac5e9b2d323868f057c9d6b53bbcee3230d514ac7bdd051a8a9c06bc6174e995867c84439ec4ac15dbf7991c3a724f6e9452ae14998b4f7c12"
+
+[update.modrinth]
+mod-id = "NWvsqJ2Z"
+version = "7M4dbh0D"

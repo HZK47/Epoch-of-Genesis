@@ -1,0 +1,12 @@
+name = "Hunter's Return"
+filename = "hunters_return-1.21.1-21.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Yt6gmdxW/versions/Obc0OKhQ/hunters_return-1.21.1-21.0.0.jar"
+hash-format = "sha512"
+hash = "adabc2c509b598b2a067fa4dd75827f50094264e67ba89d0db229c900b84e074bc3e297c60e7e181e8cb207051238419eb1fc79e64c14d95961c61a7db0138d7"
+
+[update.modrinth]
+mod-id = "Yt6gmdxW"
+version = "Obc0OKhQ"

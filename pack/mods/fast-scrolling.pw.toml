@@ -1,0 +1,12 @@
+name = "Fast Scrolling"
+filename = "FastScrolling-3.0.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/JZKbCCSk/versions/CpDQAQl9/FastScrolling-3.0.1.jar"
+hash-format = "sha512"
+hash = "03697c224514447d9233bf8fc63713f3767361bec9634cb449e210fd6e23477573a47be4cd362216139cd46b4973be2d67a4f79776e6e738d4a1d908db8ebe10"
+
+[update.modrinth]
+mod-id = "JZKbCCSk"
+version = "CpDQAQl9"

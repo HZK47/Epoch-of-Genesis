@@ -1,0 +1,12 @@
+name = "More Music Discs"
+filename = "morediscs-1.21.1-neoforge-35.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pXYChc1a/versions/c9hn75M4/morediscs-1.21.1-neoforge-35.2.jar"
+hash-format = "sha512"
+hash = "5a104befec9e110425aec1caa83c966ff5532b8fe86efd1f755f28fc4d1898f26af7799d8573bd3a9657cdfc34bd5014da7f44e6a132b63a6b229ff3dcf4232a"
+
+[update.modrinth]
+mod-id = "pXYChc1a"
+version = "c9hn75M4"

@@ -1,0 +1,12 @@
+name = "EnderDrives"
+filename = "enderdrives-neoforge-1.21.1-1.4.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MCTBnpUz/versions/aZB2kUeE/enderdrives-neoforge-1.21.1-1.4.2.jar"
+hash-format = "sha512"
+hash = "e0ac47cf438c4e695e34ad0644e6f8521a23edafec543e4110fab314fa336b88df02ea6c74a2d7c7fe1d7c9d762acc35409afeabda9de59ace6fc7f36294aa26"
+
+[update.modrinth]
+mod-id = "MCTBnpUz"
+version = "aZB2kUeE"

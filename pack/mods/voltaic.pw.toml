@@ -1,0 +1,12 @@
+name = "Voltaic"
+filename = "voltaic-1.21.1-1.2.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kzF5itx6/versions/P6tIRDzD/voltaic-1.21.1-1.2.4.jar"
+hash-format = "sha512"
+hash = "04e0382378bb9328e4102e7fdfef5b559fef20f16df48ce815a3592c03a341c0e660c84f77c7ab579cfb4df3b3f11e44de726ed634e4d1d9eb5cf3fb0f61f51a"
+
+[update.modrinth]
+mod-id = "kzF5itx6"
+version = "P6tIRDzD"

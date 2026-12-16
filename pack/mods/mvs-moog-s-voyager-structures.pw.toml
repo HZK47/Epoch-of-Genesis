@@ -1,0 +1,12 @@
+name = "MVS - Moog's Voyager Structures"
+filename = "MoogsVoyagerStructures-universal-1.21-5.2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OQAgZMH1/versions/HR51fyq3/MoogsVoyagerStructures-universal-1.21-5.2.1.jar"
+hash-format = "sha512"
+hash = "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09"
+
+[update.modrinth]
+mod-id = "OQAgZMH1"
+version = "HR51fyq3"

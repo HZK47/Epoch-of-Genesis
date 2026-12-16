@@ -1,0 +1,12 @@
+name = "KaleidoscopeChineseFood"
+filename = "kaleidoscope_chinesefood-1.2.1-neoforge+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/cuIIkdlx/versions/KLD8lOTr/kaleidoscope_chinesefood-1.2.1-neoforge%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "3bb608a42b255c29efb2742c7eb889dfd880aa3e5f19813871a2257963ba1d9483b3edd68cb7fded0ee38a3511f1562034d6685051e5bdb6bdb76061900806db"
+
+[update.modrinth]
+mod-id = "cuIIkdlx"
+version = "KLD8lOTr"

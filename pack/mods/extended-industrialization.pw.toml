@@ -1,0 +1,12 @@
+name = "Extended Industrialization"
+filename = "extended-industrialization-1.16.5-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CCM0U9YU/versions/5yzbZ1iI/extended-industrialization-1.16.5-1.21.1.jar"
+hash-format = "sha512"
+hash = "5d4adf2a592434be51e563ec67de8be8a328b777ddab595f37ef45c10012e4b6a944233c776171794608cf56e03b43930bfcda7b07ab6180573e844ec8ebb908"
+
+[update.modrinth]
+mod-id = "CCM0U9YU"
+version = "5yzbZ1iI"

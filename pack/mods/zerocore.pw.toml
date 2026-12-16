@@ -1,0 +1,12 @@
+name = "ZeroCore"
+filename = "ZeroCore2-1.21.1-2.4.21.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rHpb85Mf/versions/M5tJMJmD/ZeroCore2-1.21.1-2.4.21.jar"
+hash-format = "sha512"
+hash = "c7cc17ed56eca1c0746b3391506ff207747540466efe7285f9217f08d01f30e140fe1c2b4575b45033c6a3c49267db8cb099f9f04124b5d7004bf2352019eb00"
+
+[update.modrinth]
+mod-id = "rHpb85Mf"
+version = "M5tJMJmD"

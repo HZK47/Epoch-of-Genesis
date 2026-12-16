@@ -1,0 +1,12 @@
+name = "Hexalia"
+filename = "hexalia-1.3.8.3-1.21.1+neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/bkz5C0dQ/versions/ZtxcOhAm/hexalia-1.3.8.3-1.21.1%2Bneoforge.jar"
+hash-format = "sha512"
+hash = "1b34afbee48f9fb0e8bbca047b76fe2c4951127c10ad09a9468068e8abe2fcdd8d5686d4b9ad5d857fae7c7a7d9fdc0d3cb5ea8eace7778c2d029156389bf156"
+
+[update.modrinth]
+mod-id = "bkz5C0dQ"
+version = "ZtxcOhAm"

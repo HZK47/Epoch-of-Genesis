@@ -133,7 +133,8 @@ def pin_record(record_id: str, records: dict, candidates: dict, manifest_side: s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("record_ids", nargs="+", help="manifest record IDs such as manifest:000001")
+    parser.add_argument("record_ids", nargs="*", help="manifest record IDs such as manifest:000001")
+    parser.add_argument("--all", action="store_true", help="every manifest record with a Modrinth maven source")
     parser.add_argument("--out", default=str(ROOT / ".tmp" / "pins"), help="staging directory inside the project")
     args = parser.parse_args()
     out = Path(args.out).resolve()
@@ -144,13 +145,26 @@ def main() -> int:
     records, candidates, _ = mod_downloads.inventory(ROOT)
     with (ROOT / "docs/spec/csv/mod_manifest.csv").open(encoding="utf-8-sig", newline="") as handle:
         sides = [row["Side"] for row in csv.DictReader(handle)]
+    ids = list(args.record_ids)
+    if args.all:
+        ids = [rid for rid in records if rid.startswith("manifest:")
+               and any(c.get("receipt_matches") and ids_from_source(c.get("source_url"))
+                       for c in candidates.get(rid, []))]
+    if not ids:
+        parser.error("give record IDs or --all")
     results = []
-    for record_id in args.record_ids:
+    for record_id in ids:
         if not re.fullmatch(r"manifest:[0-9]{6}", record_id) or record_id not in records:
             results.append({"record_id": record_id, "status": "failed", "reason": "unknown_manifest_record"})
             continue
         results.append(pin_record(record_id, records, candidates, sides[int(record_id[-6:]) - 1], out))
-    print(json.dumps(results, indent=1))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.json").write_text(json.dumps(results, indent=1), encoding="utf-8", newline="\n")
+    counts = {}
+    for r in results:
+        key = r["status"] if r["status"] == "pinned" else "failed:" + r["reason"].split(":")[0]
+        counts[key] = counts.get(key, 0) + 1
+    print(json.dumps(counts, indent=1))
     return 0 if all(r["status"] == "pinned" for r in results) else 1
 
 

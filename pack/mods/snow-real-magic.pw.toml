@@ -1,0 +1,12 @@
+name = "Snow! Real Magic! \u26c4"
+filename = "SnowRealMagic-1.21.1-NeoForge-12.2.8.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/iJNje1E8/versions/zzSKIpOy/SnowRealMagic-1.21.1-NeoForge-12.2.8.jar"
+hash-format = "sha512"
+hash = "a32cedaf09a9a952a8114fd63766105dd7ee510ea263c6083fbf147bb35da46b84b88827355a2719a358c6728382e75744625078698e826c3ac3389cb100d611"
+
+[update.modrinth]
+mod-id = "iJNje1E8"
+version = "zzSKIpOy"

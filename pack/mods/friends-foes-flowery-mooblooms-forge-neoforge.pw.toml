@@ -1,0 +1,12 @@
+name = "Friends&Foes - Flowery Mooblooms (Forge/NeoForge)"
+filename = "flowerymooblooms-neoforge-3.0.4+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/wYtDgIUZ/versions/LNh7Fxw9/flowerymooblooms-neoforge-3.0.4%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "a11e2d8a8a372dfecba1184e7edc6c77e74d1717a95970d5f2374833ddb4ffbd4fa31db6bf529b2176dd1e9a8e27d440cb7209c99d6b9993f7aef692863b3b46"
+
+[update.modrinth]
+mod-id = "wYtDgIUZ"
+version = "LNh7Fxw9"

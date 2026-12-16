@@ -1,0 +1,12 @@
+name = "Early Bedtime"
+filename = "earlybedtime-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/TjcYKx6s/versions/2Bfawbx6/earlybedtime-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "783e344d2f459c4fc8a11a7602dd59c4d0f73847b174ff82e37a05a1f216b87211342efb402881aa40316047d65edc2e31b07282341be86c4b451b5e423390ea"
+
+[update.modrinth]
+mod-id = "TjcYKx6s"
+version = "2Bfawbx6"

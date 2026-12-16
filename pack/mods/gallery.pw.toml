@@ -1,0 +1,12 @@
+name = "Gallery"
+filename = "gallery-1.21.1-2.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EOA6vv83/versions/a6K1hmkR/gallery-1.21.1-2.0.2.jar"
+hash-format = "sha512"
+hash = "5216581f375b0499f937a29dc459e0776f76805730478190d7d6456fca0355602e5bfbd12636b065f190e4b67a42865165a03ad62158142c231bdc66c16587c5"
+
+[update.modrinth]
+mod-id = "EOA6vv83"
+version = "a6K1hmkR"

@@ -1,0 +1,12 @@
+name = "[Let's Do] Farm & Charm"
+filename = "letsdo-farm_and_charm-neoforge-1.1.31.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/HJetCzWo/versions/QP6C55fF/letsdo-farm_and_charm-neoforge-1.1.31.jar"
+hash-format = "sha512"
+hash = "f413a26e2114926995caa44d15a7989c1bb27f158036e4df668d11ce91c22e6c8eab447226f0d57f29bbad0c9d5ac7ae810e14ffac5ea73fcb889df76ab437d6"
+
+[update.modrinth]
+mod-id = "HJetCzWo"
+version = "QP6C55fF"

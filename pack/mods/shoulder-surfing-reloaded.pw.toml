@@ -1,0 +1,12 @@
+name = "Shoulder Surfing Reloaded"
+filename = "ShoulderSurfing-NeoForge-1.21.1-5.4.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/kepjj2sy/versions/3WHToFgZ/ShoulderSurfing-NeoForge-1.21.1-5.4.0.jar"
+hash-format = "sha512"
+hash = "52e5f13afac823f2ff35d4d69ea7a37ffe6ceda62707589fb6c0f36b458d15ca56bcf1ef82ee9b237c90a1dc4616068625f4a2e0d21eb13f117e7c2bda8c6d63"
+
+[update.modrinth]
+mod-id = "kepjj2sy"
+version = "3WHToFgZ"

@@ -1,0 +1,12 @@
+name = "Chat Tools"
+filename = "chattools-v2.4.6+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/pbnlOdwp/versions/QmW3uJNc/chattools-v2.4.6%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "f846bd2f5a73b4f01cb9ae45b4dc82dc86ded14c0e6e38334318403913361ae1627266d7ec0358311fc1cc517f32f0b9d91a1e80f3a2aad111851004e65b2a4d"
+
+[update.modrinth]
+mod-id = "pbnlOdwp"
+version = "QmW3uJNc"

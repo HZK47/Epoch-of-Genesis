@@ -1,0 +1,12 @@
+name = "DropConfirm"
+filename = "drop_confirm-6.2.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/I45rjF2F/versions/FKi482tQ/drop_confirm-6.2.0.jar"
+hash-format = "sha512"
+hash = "80f692d00389383c4071c32952fc8fe27bc1a80b8a36994e8cdb1314939cb292d5bf4692d4b8347f5ea4b11267e16cd4d14a825552fd416b372d976cd3677079"
+
+[update.modrinth]
+mod-id = "I45rjF2F"
+version = "FKi482tQ"

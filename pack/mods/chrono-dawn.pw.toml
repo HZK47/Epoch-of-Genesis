@@ -1,0 +1,12 @@
+name = "Chrono Dawn"
+filename = "chronodawn-0.17.1+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yEsoyNev/versions/Os1cP5Uv/chronodawn-0.17.1%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "aa6b8be003ee55366edec2195460cbcf0938a8bfd0dbe85d805d4ae526c2421aded2f4a5985fa2d5f2b4115a8b7a68f691d151650e60c2b7efc69121e07fbbe6"
+
+[update.modrinth]
+mod-id = "yEsoyNev"
+version = "Os1cP5Uv"

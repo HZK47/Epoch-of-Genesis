@@ -1,0 +1,12 @@
+name = "Moving Elevators"
+filename = "movingelevators-1.4.14-neoforge-mc1.21.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9KZOe6HD/versions/x0pWifWA/movingelevators-1.4.14-neoforge-mc1.21.jar"
+hash-format = "sha512"
+hash = "74d26e03d9e409df7a1f55985e45b8b33988b288ed85f3039a0a2d85fd1d6db16841a8208c03cc95bbf0f6800f2a3dbb8a3701b63f7b5f4b984cd7e7cea56f03"
+
+[update.modrinth]
+mod-id = "9KZOe6HD"
+version = "x0pWifWA"

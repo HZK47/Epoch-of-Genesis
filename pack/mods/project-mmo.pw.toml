@@ -1,0 +1,12 @@
+name = "Project MMO"
+filename = "pmmo-1.21.1-2.10.49.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KFQYC1Uy/versions/y9lNQTJz/pmmo-1.21.1-2.10.49.jar"
+hash-format = "sha512"
+hash = "cf6683acf1e18e4fe84f65ce53b420140f78ebf7a3bdd8eb96ad3177778b75061d87cfa28b81e1ac72615388fabe0c396710dc7baf163e94ff6fe038950ae215"
+
+[update.modrinth]
+mod-id = "KFQYC1Uy"
+version = "y9lNQTJz"

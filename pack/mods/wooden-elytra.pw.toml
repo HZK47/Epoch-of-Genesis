@@ -1,0 +1,12 @@
+name = "Wooden Elytra"
+filename = "wooden_elytra-2.0.2+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/f7DTOZXy/versions/EGIPTp8N/wooden_elytra-2.0.2%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "9d6c2c66e9d37d91c4fefa4d1776dde3564c709b01027d1abb7411a788eec1890204ad9b39db339d300de23a664475d3b85769b7bc5d78769300e678d09d5ffa"
+
+[update.modrinth]
+mod-id = "f7DTOZXy"
+version = "EGIPTp8N"

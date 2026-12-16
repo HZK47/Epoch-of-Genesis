@@ -1,0 +1,12 @@
+name = "RFTools Utility"
+filename = "rftoolsutility-1.21-7.0.16.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7n3HbHSE/versions/IPMV4h70/rftoolsutility-1.21-7.0.16.jar"
+hash-format = "sha512"
+hash = "fc5c63576476aee38121de3eede9aa236ab27040dcdd859bee4b23671d49296a94c11db815bd63af7e0ed84c44bce94499730398134c7d810ec367698457a235"
+
+[update.modrinth]
+mod-id = "7n3HbHSE"
+version = "IPMV4h70"

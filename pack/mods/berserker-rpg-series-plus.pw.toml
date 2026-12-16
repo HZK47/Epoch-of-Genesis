@@ -1,0 +1,12 @@
+name = "Berserker (RPG Series Plus)"
+filename = "berserker_rpg-neoforge-3.2.1+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8hqOZzxM/versions/W5IDK0rr/berserker_rpg-neoforge-3.2.1%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "5f0241b841a2eb798fa280b7f1edc9c5b5f92c3373b4a22b6d188add79fce3fc9cbeadc578251f8fc78997b557575c14f90df2fd3cc15a42fe0c99ae33d430a9"
+
+[update.modrinth]
+mod-id = "8hqOZzxM"
+version = "W5IDK0rr"

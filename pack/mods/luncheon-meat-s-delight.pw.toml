@@ -1,0 +1,12 @@
+name = "Luncheon Meat 'S Delight"
+filename = "luncheon-meat-s-delight-1.0.7-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VOh1tIxx/versions/WB10ysC1/luncheon-meat-s-delight-1.0.7-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "892acfbbe8928aacad81c2f7d6ad0c2887fac16c5dae6de0fd171efd339454e98279a755eb709099a99ec8316c8aa471d40cff20a26c957fb46d6c00b006daed"
+
+[update.modrinth]
+mod-id = "VOh1tIxx"
+version = "WB10ysC1"

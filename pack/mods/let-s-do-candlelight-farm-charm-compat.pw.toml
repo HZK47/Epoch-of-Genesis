@@ -1,0 +1,12 @@
+name = "[Let's Do] Candlelight - Farm&Charm compat"
+filename = "letsdo-candlelight-neoforge-2.1.17.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qwbArkQk/versions/QRGqhTOF/letsdo-candlelight-neoforge-2.1.17.jar"
+hash-format = "sha512"
+hash = "f6faf47d2ed15b648e082afb8240bf6d0536d829372551b4ab78311dc9802f23c8afa0ff6b77495beed2b573138bac3aaa89dfdf58f5996e4983912f02f3c72d"
+
+[update.modrinth]
+mod-id = "qwbArkQk"
+version = "QRGqhTOF"

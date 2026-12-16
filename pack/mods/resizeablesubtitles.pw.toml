@@ -1,0 +1,12 @@
+name = "ResizeableSubtitles"
+filename = "resizeablesubtitles-neoforge-1.21.1-1.1.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/ssABRLvT/versions/YzQkuucp/resizeablesubtitles-neoforge-1.21.1-1.1.1.jar"
+hash-format = "sha512"
+hash = "bdb48a9750655c007bcd37fc495f97c7715e4b85c234db49555cf93db13784bee271c5b0102cd7199a5d5788efe8456b0611a0e0fc98a70d792fa46dfc79dcd5"
+
+[update.modrinth]
+mod-id = "ssABRLvT"
+version = "YzQkuucp"

@@ -1,0 +1,12 @@
+name = "MMV - Moog's Missing Villages"
+filename = "MoogsMissingVillages-universal-1.21-2.3.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/spZb29SD/versions/76of4rYI/MoogsMissingVillages-universal-1.21-2.3.1.jar"
+hash-format = "sha512"
+hash = "040a96f456e01426d3fb5bd98487717f366599b8ec825faede3b26f8d85f8bc3636b73bd8c4817bbb923456e22532b06cfc3cb2bf3b2adc61c1bc1418e5da0d6"
+
+[update.modrinth]
+mod-id = "spZb29SD"
+version = "76of4rYI"

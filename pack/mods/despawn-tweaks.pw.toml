@@ -1,0 +1,12 @@
+name = "Despawn Tweaks"
+filename = "despawntweaks-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ahQrpeXp/versions/J7diBFQ6/despawntweaks-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "56e8fa6fa0cf9dd88dec215a1c81135483ab3de1d489b2c232719087f1ac65e1b8252eb78a049ede900c626f426c11a57f6e1c697cd56f86c08950e9a28dda54"
+
+[update.modrinth]
+mod-id = "ahQrpeXp"
+version = "J7diBFQ6"

@@ -1,0 +1,12 @@
+name = "Fancy Toasts | Better Advancements"
+filename = "fancytoasts-1.6.0-neoforge-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/eUziWqPC/versions/HrhpkAeU/fancytoasts-1.6.0-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "0848e4c8d04e4e45580fe00790332a85fd0d42766fbba183f86a7e268e6aec3d78f183f4cc61f42b09b8852b69d074ccda2649c9522d9bdcd71984c3d27b8445"
+
+[update.modrinth]
+mod-id = "eUziWqPC"
+version = "HrhpkAeU"

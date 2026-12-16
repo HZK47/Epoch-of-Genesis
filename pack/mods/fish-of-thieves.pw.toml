@@ -1,0 +1,12 @@
+name = "Fish of Thieves"
+filename = "fish_of_thieves-mc1.21.1-v21.1.3.2-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BzOTnuqM/versions/SyVZaR4t/fish_of_thieves-mc1.21.1-v21.1.3.2-neoforge.jar"
+hash-format = "sha512"
+hash = "33692657b3714f7507e0b1d4396df3ffcfe8b9188092bf897ce9060ec778767b6db0ad313af1cf2f38d8ed5ed3632f0569038bd0ba3cd1496ab3d4cb36ac33ea"
+
+[update.modrinth]
+mod-id = "BzOTnuqM"
+version = "SyVZaR4t"

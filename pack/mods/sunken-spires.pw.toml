@@ -1,0 +1,12 @@
+name = "Sunken Spires"
+filename = "sunken-spires-1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/annHP7q0/versions/z8rNnW0F/sunken-spires-1.0.jar"
+hash-format = "sha512"
+hash = "eda9cdc9e88690fe56adf451cd6aaa2ef1323bb38b79a2c402635657107509ad3b70dbf36a85cc89148f931a0b2d17287bf821e5ec7c1b01c22296c9df7ca0ff"
+
+[update.modrinth]
+mod-id = "annHP7q0"
+version = "z8rNnW0F"

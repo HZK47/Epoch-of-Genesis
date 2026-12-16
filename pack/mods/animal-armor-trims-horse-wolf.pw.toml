@@ -1,0 +1,12 @@
+name = "Animal Armor Trims - Horse & Wolf"
+filename = "animal_armor_trims-neoforge-1.21.1-2.3.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/YmFaSpcI/versions/6xMuW50v/animal_armor_trims-neoforge-1.21.1-2.3.1.jar"
+hash-format = "sha512"
+hash = "14e1cec2459497e12e1d1ae609ad225c2c1ef09edb9ba8c257e66300c821ca52073d667ed211d1a24965e59ac3eeecf4ec2f3311473da74f5bf3213ae98971a9"
+
+[update.modrinth]
+mod-id = "YmFaSpcI"
+version = "6xMuW50v"

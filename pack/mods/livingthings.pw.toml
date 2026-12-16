@@ -1,0 +1,12 @@
+name = "LivingThings"
+filename = "livingthings-neoforge-1.21.1-2.3.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/UKDLi1GJ/versions/c8AcZP3S/livingthings-neoforge-1.21.1-2.3.2.jar"
+hash-format = "sha512"
+hash = "05e713f49430488a347a61380da279431dbcc1133754023e071f059e1daf3e53bc9d77dbc274c2257a94d150184316567b0b56752bb32e426728c0ec90f220ff"
+
+[update.modrinth]
+mod-id = "UKDLi1GJ"
+version = "c8AcZP3S"

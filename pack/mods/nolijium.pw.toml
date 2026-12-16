@@ -1,0 +1,12 @@
+name = "Nolijium"
+filename = "nolijium-0.5.6.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/KstN3eSL/versions/zbYZJRDt/nolijium-0.5.6.jar"
+hash-format = "sha512"
+hash = "180434401b01bedb219a9e2f350a6b7b6f9ae9749ef2e72961516f0519de249bf6d3caf48f4bb4536706a48e99162f4bcfea18b76cecdba64e791b440ba52ea1"
+
+[update.modrinth]
+mod-id = "KstN3eSL"
+version = "zbYZJRDt"

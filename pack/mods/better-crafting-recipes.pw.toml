@@ -1,0 +1,12 @@
+name = "Better Crafting Recipes"
+filename = "better-crafting-recipes-neoforge-mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3J4LK0So/versions/snhsoETi/better-crafting-recipes-neoforge-mc1.21.1.jar"
+hash-format = "sha512"
+hash = "9b8b9c3bb323b01950df3ed6391ff149efc86b115f2671e9cf5a169a31978533f0f817378bcf6cb44f2ad28331fd85625aa916eb27d82ec5fe627979243b3f5a"
+
+[update.modrinth]
+mod-id = "3J4LK0So"
+version = "snhsoETi"

@@ -1,0 +1,12 @@
+name = "FindMe"
+filename = "findme-3.3.5-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rEuzehyH/versions/wDtgcjdW/findme-3.3.5-neoforge.jar"
+hash-format = "sha512"
+hash = "ff89ef86766eb17cedb14bb636028f1681f3afea190e593defce023e1178b3bb5c3d26b2701ad8edaeaf4d10ceb84c037d84372f60d73e7564380c07275ff092"
+
+[update.modrinth]
+mod-id = "rEuzehyH"
+version = "wDtgcjdW"

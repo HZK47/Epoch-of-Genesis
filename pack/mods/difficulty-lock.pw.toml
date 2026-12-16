@@ -1,0 +1,12 @@
+name = "Difficulty Lock"
+filename = "difficultylock-1.21.1-5.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9yvZtixz/versions/I2PDDQtY/difficultylock-1.21.1-5.3.jar"
+hash-format = "sha512"
+hash = "6538284fd35f80e4ee616e21f5f85e9b8d2b035d8fdfab3cd1233988c4c3889f6d5d74d14d908a378b3a88c01f6ab38a8fee0635c1c0761480f7cd5526a3b4fd"
+
+[update.modrinth]
+mod-id = "9yvZtixz"
+version = "I2PDDQtY"

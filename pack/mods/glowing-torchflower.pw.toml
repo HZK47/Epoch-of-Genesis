@@ -1,0 +1,12 @@
+name = "Glowing Torchflower"
+filename = "glowing-torchflower-neoforge-mc1.21-1.4.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1S4LxcvL/versions/lifkVNq3/glowing-torchflower-neoforge-mc1.21-1.4.2.jar"
+hash-format = "sha512"
+hash = "bbda3be69cc6edc58bc629f6e6c07c427899eba053643facde9061f806ee3674056d3fe9a26ade016f163d8569a12a072523e466c328f8afdf58f37d24751cf7"
+
+[update.modrinth]
+mod-id = "1S4LxcvL"
+version = "lifkVNq3"

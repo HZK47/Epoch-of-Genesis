@@ -1,0 +1,12 @@
+name = "DivineRPG Compatibility"
+filename = "divinerpg_compat-1.0.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LBDJRCEy/versions/tHInJOEI/divinerpg_compat-1.0.5.jar"
+hash-format = "sha512"
+hash = "4d962e610fa28658d23d9b3c3f0de8dee709d4889af602e01cc2c8c716bcbad59309ff4cef3f70881dc1b2cbaa9b99c7dd616ccde742a29c78a5137cc99b8e0f"
+
+[update.modrinth]
+mod-id = "LBDJRCEy"
+version = "tHInJOEI"

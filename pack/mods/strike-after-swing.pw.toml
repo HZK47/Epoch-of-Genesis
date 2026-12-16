@@ -1,0 +1,12 @@
+name = "Strike After Swing"
+filename = "StrikeAfterSwing-neoforge-1.21.1-1.0.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/SS4Ij1nB/versions/y2OlGutn/StrikeAfterSwing-neoforge-1.21.1-1.0.5.jar"
+hash-format = "sha512"
+hash = "bb174d29712ae05078281e6cfd1aaeac3fbacb0485a9404fbb7c40a6d71d8fee29bdc826557846d9806b7e82f7318b289f5bded95b3a3afa974142f75fd02314"
+
+[update.modrinth]
+mod-id = "SS4Ij1nB"
+version = "y2OlGutn"

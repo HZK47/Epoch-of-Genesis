@@ -1,0 +1,12 @@
+name = "Unnamed Desert"
+filename = "u_desert-2.0.3+mc1.21-1.21.11.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ThFWvdF1/versions/Gw6acQkk/u_desert-2.0.3%2Bmc1.21-1.21.11.jar"
+hash-format = "sha512"
+hash = "026e2b85018c5216df62a858de4ece7672152e3d7c6261e1c5831c01504285a417f284cde966903a7b6592a5012e6c837d5be09b9075f9ef2df29bfe036fd21d"
+
+[update.modrinth]
+mod-id = "ThFWvdF1"
+version = "Gw6acQkk"

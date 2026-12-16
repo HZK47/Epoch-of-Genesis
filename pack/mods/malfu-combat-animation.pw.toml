@@ -1,0 +1,12 @@
+name = "Malfu Combat Animation"
+filename = "malfu-combat-animation-3.1-1.21.1+.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LNkOO2Ya/versions/t2YSQBvl/malfu-combat-animation-3.1-1.21.1%2B.jar"
+hash-format = "sha512"
+hash = "54e5a9a9902b32b69d0564a717c49be64cde0b00ca0f0076b7b2c415d166529befe5414cb7acd0298d9d3e1cf39c1e93f2fdac7f8d24767376424dd2a61cf130"
+
+[update.modrinth]
+mod-id = "LNkOO2Ya"
+version = "t2YSQBvl"

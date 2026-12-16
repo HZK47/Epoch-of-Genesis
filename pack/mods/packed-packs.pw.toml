@@ -1,0 +1,12 @@
+name = "Packed Packs"
+filename = "packed_packs-neoforge-2.5.0+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/8Pq6Exn2/versions/UbebVnvw/packed_packs-neoforge-2.5.0%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "c5e17108334cb3ce7773d35ea51ddeee935315dcd525eb53804f87dea3bba32ae0910d242d5dbac60b6a2ca91872376806760c120bb618c54e1a93e13da211c3"
+
+[update.modrinth]
+mod-id = "8Pq6Exn2"
+version = "UbebVnvw"

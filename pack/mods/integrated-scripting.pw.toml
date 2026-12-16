@@ -1,0 +1,12 @@
+name = "Integrated Scripting"
+filename = "integratedscripting-1.21.1-neoforge-1.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uDJkuFRe/versions/fvpDaLUL/integratedscripting-1.21.1-neoforge-1.1.1.jar"
+hash-format = "sha512"
+hash = "c3af02cdb65788a2a5ac5efb23ddad5eeefe8fc454d1486d4293966d82673f1ef66504d62121ab81d8a4dda103ac4b5b2769a04829d25b391c1bf4854aa57e39"
+
+[update.modrinth]
+mod-id = "uDJkuFRe"
+version = "fvpDaLUL"

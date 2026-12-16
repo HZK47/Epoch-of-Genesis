@@ -1,0 +1,12 @@
+name = "Grappling Hook Mod"
+filename = "grapplemod-neoforge-1.21.1-1.21.1-v13.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hGWjTxOA/versions/a6eWmkUI/grapplemod-neoforge-1.21.1-1.21.1-v13.jar"
+hash-format = "sha512"
+hash = "58873ffdabf55172ec634b3e403b9532a28e1756d2482dd1ab85c4ff27ebc821c5ccad2d61834cae1de77a966ce2fc001b4ad70ea5da74f6a848ebc225063c16"
+
+[update.modrinth]
+mod-id = "hGWjTxOA"
+version = "a6eWmkUI"

@@ -1,0 +1,12 @@
+name = "Random Fishing Crates"
+filename = "[1.21.x] Fishing Crates v1.4.5b.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qP4p5QtZ/versions/SjuKvNbq/%5B1.21.x%5D%20Fishing%20Crates%20v1.4.5b.jar"
+hash-format = "sha512"
+hash = "14bd432ea9bd82402c13296446bf49a73094729f816e869fc454c16b78fae2b0d736537972eae2faf43586340c6d3101329352a7986bf7552bb3407769088bc3"
+
+[update.modrinth]
+mod-id = "qP4p5QtZ"
+version = "SjuKvNbq"

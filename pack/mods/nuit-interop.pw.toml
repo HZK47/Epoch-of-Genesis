@@ -1,0 +1,12 @@
+name = "Nuit Interop"
+filename = "nuit-interop-neoforge-1.0.0+mc1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/HpdHOPOp/versions/TaL13eqY/nuit-interop-neoforge-1.0.0%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "fafc2559d9d647ff4a23d2fd0bfe3a0f38cb11e24bfe39ce5944a069335db7a8bfec99fe183f177be9568623f616748f33db9ac06d783976c12c69a821607a13"
+
+[update.modrinth]
+mod-id = "HpdHOPOp"
+version = "TaL13eqY"

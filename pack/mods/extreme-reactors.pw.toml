@@ -1,0 +1,12 @@
+name = "Extreme Reactors"
+filename = "ExtremeReactors2-1.21.1-2.4.28.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/idkvShUy/versions/GddTrpmh/ExtremeReactors2-1.21.1-2.4.28.jar"
+hash-format = "sha512"
+hash = "34084fac35b1d018c65fc9716dc3eebc8ee8cdec1c8c658c4339749acd67b1b447066c6d2998adbf40012c9c208cf4550de58c97e4f20fc9931327d6a491958f"
+
+[update.modrinth]
+mod-id = "idkvShUy"
+version = "GddTrpmh"

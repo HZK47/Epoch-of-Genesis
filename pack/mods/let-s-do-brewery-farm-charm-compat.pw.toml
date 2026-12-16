@@ -1,0 +1,12 @@
+name = "[Let's Do] Brewery - Farm&Charm Compat"
+filename = "letsdo-brewery-neoforge-2.1.15.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/b7NV2plI/versions/8lqtVCng/letsdo-brewery-neoforge-2.1.15.jar"
+hash-format = "sha512"
+hash = "1a3bc29595084aa77dbca274f944cf80ffb07bf3a858278b290f5afb256375e74af7844c0fafd4a1cae191cda7de1dc1cdbdb4a4e86a88c659e5bbc2bb943858"
+
+[update.modrinth]
+mod-id = "b7NV2plI"
+version = "8lqtVCng"

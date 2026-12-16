@@ -1,0 +1,12 @@
+name = "Constant Music"
+filename = "constantmusic-1.1.5-neoforge+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/tvuSEM6E/versions/nbWLIIb4/constantmusic-1.1.5-neoforge%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "7ed53a7bd5f1eaf81d71bf9c2d041de19e5e48e0bfa3170eea5c8c9dddf26055a362eb786aceedea69dfcc85be71ecf76c571d627a92422d8f97ae77ca6c2106"
+
+[update.modrinth]
+mod-id = "tvuSEM6E"
+version = "nbWLIIb4"

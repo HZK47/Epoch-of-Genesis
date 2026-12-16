@@ -1,0 +1,12 @@
+name = "Drippy Loading Screen"
+filename = "drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/v3CYg2V9/versions/izSIyH5o/drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar"
+hash-format = "sha512"
+hash = "b0cf4253aeda467c446ddfe30ba833578b8f470fdb955646b96d68837c788c55976ec60c6922c432a54604f2ac9235d54e1b56dd7942a17de6b6ca38372bb892"
+
+[update.modrinth]
+mod-id = "v3CYg2V9"
+version = "izSIyH5o"

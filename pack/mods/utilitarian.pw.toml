@@ -1,0 +1,12 @@
+name = "Utilitarian"
+filename = "utilitarian-1.21.1-0.13.15.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/odpTfrvd/versions/Oj8BP9pe/utilitarian-1.21.1-0.13.15.jar"
+hash-format = "sha512"
+hash = "a2c61c33df15cd02fed5cce032f76c221e16e8252b078cb7afa83932a3b1ebf3395a921a3a102c161c553d84bc1e849615604355f53ee44b5667286066d2395c"
+
+[update.modrinth]
+mod-id = "odpTfrvd"
+version = "Oj8BP9pe"

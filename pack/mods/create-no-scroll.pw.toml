@@ -1,0 +1,12 @@
+name = "Create: No Scroll"
+filename = "create_no_scroll-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/bItsT3bt/versions/OhVnFVcs/create_no_scroll-1.0.0.jar"
+hash-format = "sha512"
+hash = "8c9c367cc8a78f2c243720513ae9d2be4141d7b43ed6fa30d2573089477a7219436735f9d4d75a4f7303868637795aa8f53532bdea644484b4bf3822348909b4"
+
+[update.modrinth]
+mod-id = "bItsT3bt"
+version = "OhVnFVcs"

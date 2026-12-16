@@ -1,0 +1,12 @@
+name = "Cloud Glass"
+filename = "CloudGlass-1.21.1-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6SJ1bO6n/versions/TF3UjoN5/CloudGlass-1.21.1-1.1.0.jar"
+hash-format = "sha512"
+hash = "ab698d0246978d3691a28c7d3fec7f708697a77d8a48232a6920acf1fecfb197d0521f017cdddbe4f5d414cab5e5c8abe154dbd73053bcc420b79b50da666081"
+
+[update.modrinth]
+mod-id = "6SJ1bO6n"
+version = "TF3UjoN5"

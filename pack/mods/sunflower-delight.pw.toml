@@ -1,0 +1,12 @@
+name = "Sunflower Delight"
+filename = "sunflowerdelight-1.21.1-1.0.2n.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/meomOFXx/versions/f4DimHhG/sunflowerdelight-1.21.1-1.0.2n.jar"
+hash-format = "sha512"
+hash = "81ab1052da1e19a4fa8d3a23457c06a569875ddbe313d9cb326899cc2c42ded50195723c94c0c5bb39a890777cc78320d05e42b73d30dee3d41987800b4eae2e"
+
+[update.modrinth]
+mod-id = "meomOFXx"
+version = "f4DimHhG"

@@ -1,0 +1,12 @@
+name = "Construction Sticks"
+filename = "ConstructionSticks-1.21.1-1.5.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ooyjDLZt/versions/HVUkpyhj/ConstructionSticks-1.21.1-1.5.1.jar"
+hash-format = "sha512"
+hash = "7855bb57fd9c3a006fad3d7d0f34717917aff9d1aa1210352337a51a11479f222e2428d6e09f93ed9e04712c0d5618d2bdb9979d12581209ca25ba97e48544d9"
+
+[update.modrinth]
+mod-id = "ooyjDLZt"
+version = "HVUkpyhj"

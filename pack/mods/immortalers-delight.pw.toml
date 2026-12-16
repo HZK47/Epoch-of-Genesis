@@ -1,0 +1,12 @@
+name = "Immortalers Delight"
+filename = "immortalers_delight-1.21.1-neoforge-1.0.10.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3WqFZ7vw/versions/ltU8uWgl/immortalers_delight-1.21.1-neoforge-1.0.10.jar"
+hash-format = "sha512"
+hash = "6ba0514e60a60e7f284467d84de8e2cb57cc649f1bf977e357be689d0a8c840a2be4f0f21bb1e6fac85333391fecf6ce34816630afea53bd9263d047b4577ea3"
+
+[update.modrinth]
+mod-id = "3WqFZ7vw"
+version = "ltU8uWgl"

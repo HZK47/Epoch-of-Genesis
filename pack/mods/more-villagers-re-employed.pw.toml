@@ -1,0 +1,12 @@
+name = "More Villagers: Re-employed"
+filename = "MoreVillagers-Re-1.21.1-neoforge-1.26.11.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1fOqTPRO/versions/8jkV5gGS/MoreVillagers-Re-1.21.1-neoforge-1.26.11.2.jar"
+hash-format = "sha512"
+hash = "fad36106f50451003635a783bcfaa9de3e6dd99acb05376cf307c82262116c1479469d8f583f4b02e836efcc7ac183b93420a16f6d87e2f564433237a66e1173"
+
+[update.modrinth]
+mod-id = "1fOqTPRO"
+version = "8jkV5gGS"

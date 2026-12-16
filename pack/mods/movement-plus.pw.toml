@@ -1,0 +1,12 @@
+name = "Movement Plus"
+filename = "movement_plus-neoforge-2.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Zg4Gfb1a/versions/SbHnFiMl/movement_plus-neoforge-2.1.0.jar"
+hash-format = "sha512"
+hash = "317c5c35f55a1e428352134d4e804a71e5f9aa13d100970215a07316584d1d9e671ce2e0851850d1098964809e9f414b03b7504843e97c22b8e79756d4bf1c6e"
+
+[update.modrinth]
+mod-id = "Zg4Gfb1a"
+version = "SbHnFiMl"

@@ -1,0 +1,12 @@
+name = "Redirected"
+filename = "redirected-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hhnR8xqU/versions/KIbZmC3Q/redirected-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "05c4df1e915f1e0e4e9ed26677c4e9755a7e7c990477004ebebe452c322d85e32f016b803e0e92f70988ce53c927c4784cb341f1a2b4aa7b1da3b0377d28df13"
+
+[update.modrinth]
+mod-id = "hhnR8xqU"
+version = "KIbZmC3Q"

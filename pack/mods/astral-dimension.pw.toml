@@ -1,0 +1,12 @@
+name = "Astral Dimension"
+filename = "astral_dimension-neoforge-1.21.1-3.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/funkd2Dz/versions/SLn6KPIM/astral_dimension-neoforge-1.21.1-3.1.0.jar"
+hash-format = "sha512"
+hash = "af9930c82c93cc2ed2013baa326d6d0079090fca0c006aab5daacaa8b023b9eae6aaf7d12ee795710e524ab2da3b6eed9d2b23056228a3f814c05929b86dc7e5"
+
+[update.modrinth]
+mod-id = "funkd2Dz"
+version = "SLn6KPIM"

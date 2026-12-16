@@ -1,0 +1,12 @@
+name = "Armortip"
+filename = "armortip-forge-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5stdM2Ky/versions/g7xLxWnc/armortip-forge-1.21.1.jar"
+hash-format = "sha512"
+hash = "c1664d78eef0dfe1e7810876da33e66df1bc23e1f666876934729cf480564bb68fd09050e7c3818732b1377cb543bc2cd660ad242a3bb9a5f2dcc16c1156a5ad"
+
+[update.modrinth]
+mod-id = "5stdM2Ky"
+version = "g7xLxWnc"

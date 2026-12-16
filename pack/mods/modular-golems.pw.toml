@@ -1,0 +1,12 @@
+name = "Modular Golems"
+filename = "modulargolems-3.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gtGDlsAD/versions/fvEChUCI/modulargolems-3.2.2.jar"
+hash-format = "sha512"
+hash = "9de5d8954f0ce830375c3dd2f41f4a80cfc90f7758583591b8dc7a86675caba1c196e35e91a24630fae6cdfe594ca04aeca04f4e666845b045622ea0d7f32be8"
+
+[update.modrinth]
+mod-id = "gtGDlsAD"
+version = "fvEChUCI"

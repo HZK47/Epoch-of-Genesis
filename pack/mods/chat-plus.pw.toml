@@ -1,0 +1,12 @@
+name = "Chat Plus"
+filename = "chatplus-neoforge-2.10.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/cJlZ132G/versions/dUfCG38d/chatplus-neoforge-2.10.0.jar"
+hash-format = "sha512"
+hash = "278dd1723ab322214a71ba46ab81e99307c083b109001f480d3247548cebbc5dfc06897f395a700dffd7dc408dbc4bc49203e1284e9d2324372109d3c670a9f9"
+
+[update.modrinth]
+mod-id = "cJlZ132G"
+version = "dUfCG38d"

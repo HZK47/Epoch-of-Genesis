@@ -1,0 +1,12 @@
+name = "Immersive Technology"
+filename = "MCT-ImmersiveTechnology-1.21.1-3.0.0-b1520-alpha.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/DvaEUke2/versions/NmVBn0kb/MCT-ImmersiveTechnology-1.21.1-3.0.0-b1520-alpha.jar"
+hash-format = "sha512"
+hash = "768fa6cc65866e11dbf29487d1adcf33a8f16aa853bd6a10289214deefa02ded37b1998bd36bdf7115a61f016a1a5dec6ceda297498e9286443a05ccc1759758"
+
+[update.modrinth]
+mod-id = "DvaEUke2"
+version = "NmVBn0kb"

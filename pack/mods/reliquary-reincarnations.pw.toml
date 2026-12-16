@@ -1,0 +1,12 @@
+name = "Reliquary Reincarnations"
+filename = "reliquary-1.21.1-2.0.87.1606.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/fQO83PId/versions/QVuRkPfR/reliquary-1.21.1-2.0.87.1606.jar"
+hash-format = "sha512"
+hash = "284e55322f25add7ae594029b7a6cfb42208041972d44c8efeece3a663604aec392f48bced295df33b503631d74eb773eaf7e6939e4039d259f80f3c0f73e8ba"
+
+[update.modrinth]
+mod-id = "fQO83PId"
+version = "QVuRkPfR"

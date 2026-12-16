@@ -1,0 +1,12 @@
+name = "Eternal Starlight's Delight"
+filename = "eternal_starlight_delight-neoforge-1.5.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/YylITkmH/versions/tzJWMNjM/eternal_starlight_delight-neoforge-1.5.0.jar"
+hash-format = "sha512"
+hash = "38b3bac84f386653e60054b67d428527da9d9f7a105c6caca886cb87034c8b0dc5eb714e9bbcabd552b4e62212b3a5f739a6f6c39d31c30237d0ff7dd73fc887"
+
+[update.modrinth]
+mod-id = "YylITkmH"
+version = "tzJWMNjM"

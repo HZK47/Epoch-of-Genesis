@@ -1,0 +1,12 @@
+name = "Energy Meter"
+filename = "energymeter-neoforge-1.21.1-0.6.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MbejSZ2E/versions/wrLe1pXk/energymeter-neoforge-1.21.1-0.6.0.jar"
+hash-format = "sha512"
+hash = "cad4eca26c779fb5b0b2510a5cdf1d6dc6e3fc67235813eb183839694538ad3db412d2ca5cefe1695ae5aabb9e263660a53b490225098fd277713def229ef3b2"
+
+[update.modrinth]
+mod-id = "MbejSZ2E"
+version = "wrLe1pXk"

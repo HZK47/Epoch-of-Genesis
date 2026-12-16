@@ -1,0 +1,12 @@
+name = "NonUpdate Reloaded"
+filename = "NonUpdateReloaded-2.1.2-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/msrQK89I/versions/bTxYKEgf/NonUpdateReloaded-2.1.2-neoforge.jar"
+hash-format = "sha512"
+hash = "77d1a0abfe6312f1bbcbf928af4bec2c44347591659e74eb4f50381047387a71ee86dd89199027463c08feea80a517e3671b34084ba967f0ce5ec37f345809f5"
+
+[update.modrinth]
+mod-id = "msrQK89I"
+version = "bTxYKEgf"

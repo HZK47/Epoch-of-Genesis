@@ -1,0 +1,12 @@
+name = "Sodium Options Mod Compat"
+filename = "sodium_options_mod_compat-2.0.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Yg1VT27P/versions/tL5tOyfr/sodium_options_mod_compat-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "fb8757fd9d178d5f365f7a26b89fa40efd78eee3dec467617a9657ebf2d9c49d31130e934b1e5c1799f022add892a3a454634cf86ff5897f3e5e3d4c5f91a3a0"
+
+[update.modrinth]
+mod-id = "Yg1VT27P"
+version = "tL5tOyfr"

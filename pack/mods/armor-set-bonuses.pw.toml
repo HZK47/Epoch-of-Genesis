@@ -1,0 +1,12 @@
+name = "Armor Set Bonuses"
+filename = "spacecatasb-neoforge-21.17.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jfBHPmBR/versions/Tmx344uv/spacecatasb-neoforge-21.17.2.jar"
+hash-format = "sha512"
+hash = "056bdffc1b375e3152045231f737c75b35932fad1ddee2e77d8d0b7f36cef22c50d895ea617b1d1ba6b41a0bb700bc922df199d3787e04b5b460a6622b3c32fc"
+
+[update.modrinth]
+mod-id = "jfBHPmBR"
+version = "Tmx344uv"

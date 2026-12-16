@@ -1,0 +1,12 @@
+name = "Tree Tap"
+filename = "treetap-1.21.1-0.4.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lfRXH3hR/versions/u0CJ3Z2s/treetap-1.21.1-0.4.4.jar"
+hash-format = "sha512"
+hash = "cd1da5d8b2ce5f75697532a485780c8766bdeae9bdca4376530387d53e7527e1c0f7c6b78b2107bf795ec297da3c53674f4c2a6b8da5d984b787170682e84f89"
+
+[update.modrinth]
+mod-id = "lfRXH3hR"
+version = "u0CJ3Z2s"

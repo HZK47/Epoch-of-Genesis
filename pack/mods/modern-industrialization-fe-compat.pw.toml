@@ -1,0 +1,12 @@
+name = "Modern industrialization FE compat"
+filename = "mi-fe-compat-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/O8EAew6U/versions/jUirUKUT/mi-fe-compat-1.0.4.jar"
+hash-format = "sha512"
+hash = "b14b848cbe5b9742c2c8282e7cff15826b84bbf3775306c24579c707f32f55958bb0a836682b2215f25faa81d8c90fc92dfd4f5d72a195554cc96858127af1e7"
+
+[update.modrinth]
+mod-id = "O8EAew6U"
+version = "jUirUKUT"

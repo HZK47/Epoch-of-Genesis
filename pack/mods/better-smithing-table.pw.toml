@@ -1,0 +1,12 @@
+name = "Better Smithing Table"
+filename = "better_smithing_table-neoforge-2.2.1+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Vt8TI045/versions/9FahdfLH/better_smithing_table-neoforge-2.2.1%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "cf9289ebc9af92237bb1fbf8e16761279cd449993395114469d3b5a07c7e0ffd3312d1fc1af6a97403204eeee9011583921c8334c7fd69267901e51a07aba58f"
+
+[update.modrinth]
+mod-id = "Vt8TI045"
+version = "9FahdfLH"

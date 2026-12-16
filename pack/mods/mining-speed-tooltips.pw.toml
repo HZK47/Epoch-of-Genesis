@@ -1,0 +1,12 @@
+name = "Mining Speed Tooltips"
+filename = "miningspeedtooltips-2.0.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/aMctJ87u/versions/lePZgPIe/miningspeedtooltips-2.0.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "41534f4b976a4f358173ca14bf6cb3a176beb7ac24a0cd4a54a20ce0dd2cf9cb89c6f8aa6fef8c7a08a1d5c583c66167881c0961dac680dca547d4465091af10"
+
+[update.modrinth]
+mod-id = "aMctJ87u"
+version = "lePZgPIe"

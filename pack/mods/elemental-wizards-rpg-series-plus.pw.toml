@@ -1,0 +1,12 @@
+name = "Elemental Wizards (RPG Series Plus)"
+filename = "elemental_wizards_rpg-neoforge-3.2.3+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/PeZ4h4i0/versions/5zeXxWQc/elemental_wizards_rpg-neoforge-3.2.3%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "cef218234c5254959947e802d380b76dccff7ad303a46afc746f4259e2e85093f7221dd075c8257e0afe17de66c8ce6a23b67cb5c86fe03d08fe1e9bb26d2e6e"
+
+[update.modrinth]
+mod-id = "PeZ4h4i0"
+version = "5zeXxWQc"

@@ -1,0 +1,12 @@
+name = "Loot Journal: Pickup Notifier"
+filename = "loot_journal-7.1.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/OJ6ZYz5L/versions/5QsbbVYz/loot_journal-7.1.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "dcaed1b8b8d21fffead02be97e7d279bd8bf157172df09198828dbecdd63b541b089ea9da2663c2966f3e8682e3607b74b0d09f97a518bc94998121f9fe63f50"
+
+[update.modrinth]
+mod-id = "OJ6ZYz5L"
+version = "5QsbbVYz"
