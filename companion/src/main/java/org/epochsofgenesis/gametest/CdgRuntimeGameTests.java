@@ -351,4 +351,24 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(Math.abs(landed - 83.0F) < 0.05F, "expected 100 - 34/2 = 83 with the Ward, saw " + landed);
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void carriedGadgetsSetTiersAndOnlyTheStrongestCounts(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        victim.getInventory().add(new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_1.get()));
+        victim.getInventory().add(new ItemStack(org.epochsofgenesis.item.GadgetItems.AEGIS_NULLIFIER_2.get()));
+        victim.getInventory().add(new ItemStack(org.epochsofgenesis.item.GadgetItems.KINETIC_DAMPENER_1.get()));
+        org.epochsofgenesis.events.GadgetSync.sync(victim);
+        helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 2, "strongest Nullifier (II) must count");
+        helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_dampener") == 1, "Dampener I must count");
+        afterSpawnProtection(helper, () -> {
+            // 1,000 -> Nullifier II cancels all 1,000 of it (budget 10,000) -> 0.
+            float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 1000F));
+            victim.getInventory().clearContent();
+            org.epochsofgenesis.events.GadgetSync.sync(victim);
+            release(helper, victim);
+            helper.assertTrue(landed < 0.01F, "Nullifier II should cancel a 1,000 hit entirely, saw " + landed);
+            helper.assertTrue(victim.getPersistentData().getInt("cdg_gadget_nullifier") == 0, "dropping the gadgets must clear the tier");
+        });
+    }
 }

@@ -207,6 +207,9 @@ public final class CdgGameplayEvents {
      */
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer carrier && carrier.tickCount % MAX_HEALTH_CHECK_INTERVAL_TICKS == 0) {
+            GadgetSync.sync(carrier);
+        }
         CombatCaps c = caps;
         if (c == null || !(event.getEntity() instanceof ServerPlayer player)
                 || player.tickCount % MAX_HEALTH_CHECK_INTERVAL_TICKS != 0) {

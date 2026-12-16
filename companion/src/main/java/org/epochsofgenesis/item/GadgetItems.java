@@ -1,0 +1,61 @@
+package org.epochsofgenesis.item;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Defence gadget items (GAD-005): Aegis Nullifier I-III, Kinetic Dampener I-III, Kinetic Ward.
+ * Registered in the project's {@code cdg} namespace. Their behaviour lives in the pure combat models
+ * and the damage event; these items only mark what a player carries. Era gating, FE storage, Curios
+ * belt slots and textures are not built yet.
+ */
+public final class GadgetItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("cdg");
+
+    public static final DeferredItem<Item> AEGIS_NULLIFIER_1 = gadget("aegis_nullifier_1", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> AEGIS_NULLIFIER_2 = gadget("aegis_nullifier_2", Rarity.RARE);
+    public static final DeferredItem<Item> AEGIS_NULLIFIER_3 = gadget("aegis_nullifier_3", Rarity.EPIC);
+    public static final DeferredItem<Item> KINETIC_DAMPENER_1 = gadget("kinetic_dampener_1", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> KINETIC_DAMPENER_2 = gadget("kinetic_dampener_2", Rarity.RARE);
+    public static final DeferredItem<Item> KINETIC_DAMPENER_3 = gadget("kinetic_dampener_3", Rarity.EPIC);
+    public static final DeferredItem<Item> KINETIC_WARD = gadget("kinetic_ward", Rarity.RARE);
+
+    private GadgetItems() {}
+
+    private static DeferredItem<Item> gadget(String name, Rarity rarity) {
+        return ITEMS.registerSimpleItem(name, new Item.Properties().stacksTo(1).rarity(rarity));
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+    }
+
+    /** Tier of an Aegis Nullifier item, 0 when the item is not one. */
+    public static int nullifierTier(Item item) {
+        if (item == AEGIS_NULLIFIER_3.get()) {
+            return 3;
+        }
+        if (item == AEGIS_NULLIFIER_2.get()) {
+            return 2;
+        }
+        return item == AEGIS_NULLIFIER_1.get() ? 1 : 0;
+    }
+
+    /** Tier of a Kinetic Dampener item, 0 when the item is not one. */
+    public static int dampenerTier(Item item) {
+        if (item == KINETIC_DAMPENER_3.get()) {
+            return 3;
+        }
+        if (item == KINETIC_DAMPENER_2.get()) {
+            return 2;
+        }
+        return item == KINETIC_DAMPENER_1.get() ? 1 : 0;
+    }
+
+    public static boolean isWard(Item item) {
+        return item == KINETIC_WARD.get();
+    }
+}
