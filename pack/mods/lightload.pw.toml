@@ -1,0 +1,12 @@
+name = "LightLoad"
+filename = "lightload-neo-1.0.1fix.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/yZobr1mx/versions/5YvyCzkd/lightload-neo-1.0.1fix.jar"
+hash-format = "sha512"
+hash = "cd63dc20b05a2887cbe5322dea9832813b6aacb3fb550ef3eb3dd4ebb8529756b29b81efc0e983c4848a0ce3a5d3651e3c16584c08c8998899ad93fe64c78207"
+
+[update.modrinth]
+mod-id = "yZobr1mx"
+version = "5YvyCzkd"

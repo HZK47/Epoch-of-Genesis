@@ -441,6 +441,11 @@ hash = "42acbd8957a077d1bd3356a9d2ab4098c6f29773a07bf165d605dd83f725ed2a"
 metafile = true
 
 [[files]]
+file = "mods/artifacts-crafting.pw.toml"
+hash = "c2c8db3cc846351b78a61c08cf363730596e12f9d1e4abd24eb2bbf89aee6054"
+metafile = true
+
+[[files]]
 file = "mods/artifacts.pw.toml"
 hash = "a8a10cf686f0d06e9792fd70bdfb2226772bcdad148f4b6bd53e77afa5067f90"
 metafile = true
@@ -558,6 +563,11 @@ metafile = true
 [[files]]
 file = "mods/bad-packets.pw.toml"
 hash = "847c5b24d77ac6b25691e9adf334563bccf8433a5f92cd63e51742ae9535c18e"
+metafile = true
+
+[[files]]
+file = "mods/bad-wither-no-cookie-reloaded.pw.toml"
+hash = "97259c4cbc30af3de2195a9d186d48594a56a98493e1bb3f628f5caba5b7cf67"
 metafile = true
 
 [[files]]
@@ -703,6 +713,11 @@ metafile = true
 [[files]]
 file = "mods/better-days.pw.toml"
 hash = "fcb7e2c62f3d14c11d8aa418b1a0ee503016d8d4c08f402ce5578f79bf58962d"
+metafile = true
+
+[[files]]
+file = "mods/better-f1-reborn.pw.toml"
+hash = "7ef91b18708e2c3460cac3acfcc4ddb5b9a94fa8326141011f99ae27b9ed2dca"
 metafile = true
 
 [[files]]
@@ -2276,6 +2291,11 @@ hash = "89f05fa6ec17bb9059e338c207ed0a2c9c5a6d5854912e31b337dec2dacab71f"
 metafile = true
 
 [[files]]
+file = "mods/enhanced-celestials.pw.toml"
+hash = "7069c4cdf3adb216dc9a3927dca3fe22c83b776a6262170bf6dda5c44a49b742"
+metafile = true
+
+[[files]]
 file = "mods/enhancedvisuals.pw.toml"
 hash = "312547141d057ccd26d2cb46e919b6e80d788b58777786d237930b1aad2dd0f6"
 metafile = true
@@ -3221,6 +3241,11 @@ hash = "9cf982051d3bf21ac1ce005df61d85bc055460f678d923240f8fc05992844935"
 metafile = true
 
 [[files]]
+file = "mods/it-takes-a-pillage-continuation.pw.toml"
+hash = "531ccd1119ba3f5f977bde2f9024ecab97129577f1bd7e91bf94c4595297032d"
+metafile = true
+
+[[files]]
 file = "mods/item-borders.pw.toml"
 hash = "3082cacd25021df93473667d69b60e4eaa3e3d8c34dc3065ac535a6067c85f3d"
 metafile = true
@@ -3613,6 +3638,11 @@ metafile = true
 [[files]]
 file = "mods/library-ferret.pw.toml"
 hash = "ee92aa345feb1fd61213331373be30f1f08df43ab8dd888b13b6f0cb5161575d"
+metafile = true
+
+[[files]]
+file = "mods/lightload.pw.toml"
+hash = "54dd36960a2347b851b5b9b05eaa24afbb9a0af8034b08e6f51147f40e2df177"
 metafile = true
 
 [[files]]
@@ -4048,6 +4078,11 @@ metafile = true
 [[files]]
 file = "mods/modular-golems.pw.toml"
 hash = "4b49e30330f487920ea7e01d3e7512c7272fc9d4788828c5bae9aa5902482132"
+metafile = true
+
+[[files]]
+file = "mods/modular-routers.pw.toml"
+hash = "9bf4bfc160e11b81d1daec9e5aa0a77cc4c1d452b286e0aec8fed43d3126a152"
 metafile = true
 
 [[files]]
@@ -5898,6 +5933,11 @@ metafile = true
 [[files]]
 file = "mods/twilight-endgame.pw.toml"
 hash = "4aaec7d47eec7fbebe592f35d7384c417ae1a6eab230e1c3a18bc43bc06e3821"
+metafile = true
+
+[[files]]
+file = "mods/twilight-forest-dungeons-villages.pw.toml"
+hash = "d320e10d9e3d2757818a1de2d4413de0357de9d6db0694a34d381237e7ee8c5d"
 metafile = true
 
 [[files]]

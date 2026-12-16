@@ -33,7 +33,26 @@ def build_token(recorded: str) -> str:
     return recorded.split(" (")[0].strip()
 
 
-def select_version(versions: list[dict], token: str) -> tuple[dict | None, str]:
+def build_date(recorded: str) -> str:
+    """'6.0.10 (2026-04-21)' -> '2026-04-21' ('' when absent)."""
+    match = re.search(r"\((\d{4}-\d{2}-\d{2})\)", recorded)
+    return match.group(1) if match else ""
+
+
+def select_version(versions: list[dict], token: str, date: str = "") -> tuple[dict | None, str]:
+    """Pick one version by recorded build; a recorded publish date breaks exact-match ties only."""
+    chosen, reason = _select(versions, token)
+    if chosen is None and reason == "ambiguous_exact" and date:
+        wanted = norm(token)
+        same_day = [v for v in versions
+                    if norm(v.get("version_number", "")) == wanted and v.get("date_published", "").startswith(date)]
+        if len(same_day) == 1:
+            return same_day[0], ""
+        return None, "ambiguous_same_date" if same_day else "ambiguous_exact"
+    return chosen, reason
+
+
+def _select(versions: list[dict], token: str) -> tuple[dict | None, str]:
     wanted = norm(token)
     if not wanted:
         return None, "no_recorded_build"
@@ -72,7 +91,8 @@ def main() -> int:
         except RuntimeError as error:
             results.append({"record_id": rid, "status": "failed", "reason": str(error)})
             continue
-        chosen, reason = select_version(versions, build_token(row["NeoForge 1.21.1 build"]))  # type: ignore[arg-type]
+        chosen, reason = select_version(versions, build_token(row["NeoForge 1.21.1 build"]),
+                                         build_date(row["NeoForge 1.21.1 build"]))  # type: ignore[arg-type]
         if chosen is None:
             results.append({"record_id": rid, "name": row["Mod"], "status": "failed", "reason": reason})
             continue

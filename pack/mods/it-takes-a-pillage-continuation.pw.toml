@@ -1,0 +1,12 @@
+name = "It Takes a Pillage Continuation"
+filename = "takesapillage-neoforge-1.0.13+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QOJOg1gE/versions/Oha8grb6/takesapillage-neoforge-1.0.13%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "e121f741a8f6e6f3b76fcb7abb08076a48c44e6b566e4b95096615139af6a56dbfeb0b4a49a55e0a1f4d8bb40f78c4ac9fa7408996f4bcedef3d94f5ebb9dbbe"
+
+[update.modrinth]
+mod-id = "QOJOg1gE"
+version = "Oha8grb6"
