@@ -1,13 +1,22 @@
 package org.epochsofgenesis.gametest;
 
 import java.util.function.Consumer;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.epochsofgenesis.bootstrap.CdgCore;
@@ -137,6 +146,83 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(!before, "victim must not be locked before damage");
             helper.assertTrue(after, "victim must be locked after player damage");
             helper.assertTrue(!attackerLocked, "attacker must not be locked");
+        });
+    }
+
+    private static boolean teleportCancelled(ServerPlayer player, double blocks) {
+        EntityTeleportEvent event = new EntityTeleportEvent.TeleportCommand(
+                player, player.getX() + blocks, player.getY(), player.getZ());
+        NeoForge.EVENT_BUS.post(event);
+        return event.isCanceled();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void combatLockBlocksLongTeleportsAndDimensionChanges(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        ServerPlayer attacker = survivalPlayer(helper);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        afterSpawnProtection(helper, () -> {
+            boolean longBefore = teleportCancelled(victim, 100.0D);
+            victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
+            boolean longLocked = teleportCancelled(victim, 100.0D);
+            boolean exactlyAtLimit = teleportCancelled(victim, 64.0D);
+            EntityTravelToDimensionEvent travel = new EntityTravelToDimensionEvent(victim, Level.NETHER);
+            NeoForge.EVENT_BUS.post(travel);
+            release(helper, victim);
+            release(helper, attacker);
+            helper.assertTrue(!longBefore, "a long teleport must be allowed before combat");
+            helper.assertTrue(longLocked, "a 100-block teleport must be cancelled while locked");
+            helper.assertTrue(!exactlyAtLimit, "a 64-block teleport is not longer than the limit");
+            helper.assertTrue(travel.isCanceled(), "a dimension change must be cancelled while locked");
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void mobilityBlinkHasSharedCooldown(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        boolean first = teleportCancelled(player, 5.0D);
+        boolean second = teleportCancelled(player, 3.0D);
+        boolean travelClass = teleportCancelled(player, 30.0D);
+        release(helper, player);
+        helper.assertTrue(!first, "the first short blink must be allowed");
+        helper.assertTrue(second, "a second short blink inside the cooldown must be cancelled");
+        helper.assertTrue(!travelClass, "a 30-block teleport is not mobility and is not on its cooldown");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void maxHealthIsCappedAtTwoHundred(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500.0D);
+        player.tickCount = 0; // the cap runs when tickCount is a multiple of 20
+        CdgGameplayEvents.onPlayerTick(new PlayerTickEvent.Post(player));
+        double capped = player.getMaxHealth();
+        player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0D);
+        CdgGameplayEvents.onPlayerTick(new PlayerTickEvent.Post(player));
+        double restored = player.getMaxHealth();
+        release(helper, player);
+        helper.assertTrue(Math.abs(capped - 200.0D) < 0.001D, "expected 200 after cap, saw " + capped);
+        helper.assertTrue(Math.abs(restored - 20.0D) < 0.001D, "expected the cap to lift at 20, saw " + restored);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void protectionEnchantmentsAreCappedAtFiftyPercent(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        var enchantments = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var protection = enchantments.getOrThrow(Enchantments.PROTECTION);
+        for (var entry : new Object[][] {{EquipmentSlot.HEAD, Items.NETHERITE_HELMET}, {EquipmentSlot.CHEST, Items.NETHERITE_CHESTPLATE},
+                {EquipmentSlot.LEGS, Items.NETHERITE_LEGGINGS}, {EquipmentSlot.FEET, Items.NETHERITE_BOOTS}}) {
+            ItemStack stack = new ItemStack((net.minecraft.world.item.Item) entry[1]);
+            stack.enchant(protection, 4);
+            victim.setItemSlot((EquipmentSlot) entry[0], stack);
+        }
+        afterSpawnProtection(helper, () -> {
+            float landed = damageAfterReductions(() -> victim.hurt(helper.getLevel().damageSources().cactus(), 10F));
+            release(helper, victim);
+            // Four Protection IV pieces stop 64% in vanilla (3.6 left) but the armour attribute is not updated for an
+            // unticked mock player, so only Protection applies here; the 50% cap leaves 5.0.
+            helper.assertTrue(Math.abs(landed - 5.0F) < 0.001F, "expected 5.0 after the 50% Protection cap, saw " + landed);
         });
     }
 }
