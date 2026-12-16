@@ -8,6 +8,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.epochsofgenesis.config.CdgServerConfig;
+import org.epochsofgenesis.progression.EraData;
+import org.epochsofgenesis.progression.EraRules;
 
 /**
  * Connects Waystones to the pure travel rules (TRV-002, TRV-007 for Waystones). Loaded only when
@@ -35,8 +37,10 @@ public final class WaystonesAdapter {
         // A jump that starts at a waystone needs a capacitor beneath it (AD-012); jumps with no origin
         // waystone (warp items used in the field) are not charged FE here.
         boolean needsCapacitor = event.getContext().getFromWaystone().isPresent();
+        boolean eraLocked = event.getContext().isDimensionalTeleport()
+                && !EraRules.reached(EraData.get(player.server).era(), EraRules.DIMENSIONAL_TRAVEL_ERA);
         event.setRequirements(new WaystoneTravelRequirement(cost.xpPoints(), cost.cooldownSeconds() * 20L,
-                needsCapacitor ? cost.feCost() : 0L, capacitor, event.getRequirements()));
+                needsCapacitor ? cost.feCost() : 0L, capacitor, eraLocked, event.getRequirements()));
     }
 
     private static IEnergyStorage capacitorUnderOrigin(ServerPlayer player,

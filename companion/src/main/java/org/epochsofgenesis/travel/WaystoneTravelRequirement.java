@@ -10,13 +10,13 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 /**
  * Waystone jump price (TRV-002, TRV-003): XP by distance, FE drawn from the Waystone Capacitor under
  * the origin waystone, and a per-player cooldown, wrapped around whatever requirement Waystones
- * already built so its own rules still apply. The Era III gate for cross-dimension jumps is not part
- * of this class.
+ * already built so its own rules still apply. Cross-dimension jumps are refused before Era III.
  */
 public final class WaystoneTravelRequirement implements WarpRequirement {
     /** Persistent-data key holding the game tick at which the player may jump again. */
     public static final String READY_KEY = "cdg_waystone_ready_at";
 
+    private final boolean eraLocked;
     private final long feCost;
     private final IEnergyStorage capacitor;
     private final int xpPoints;
@@ -31,7 +31,8 @@ public final class WaystoneTravelRequirement implements WarpRequirement {
      *                  needs FE is then refused: AD-012)
      */
     public WaystoneTravelRequirement(int xpPoints, long cooldownTicks, long feCost, IEnergyStorage capacitor,
-            WarpRequirement inner) {
+            boolean eraLocked, WarpRequirement inner) {
+        this.eraLocked = eraLocked;
         this.feCost = feCost;
         this.capacitor = capacitor;
         this.xpPoints = xpPoints;
@@ -41,7 +42,8 @@ public final class WaystoneTravelRequirement implements WarpRequirement {
 
     @Override
     public boolean canAfford(Player player) {
-        return (inner == null || inner.canAfford(player))
+        return !eraLocked
+                && (inner == null || inner.canAfford(player))
                 && !onCooldown(player)
                 && player.totalExperience >= xpPoints
                 && (feCost <= 0L || (capacitor != null && capacitor.getEnergyStored() >= feCost));
@@ -84,6 +86,9 @@ public final class WaystoneTravelRequirement implements WarpRequirement {
         if (inner != null) {
             inner.appendHoverText(player, tooltip);
         }
+        if (eraLocked) {
+            tooltip.add(Component.translatable("cdg.waystone.era_locked"));
+        }
         if (xpPoints > 0) {
             tooltip.add(Component.translatable("cdg.waystone.xp_cost", xpPoints));
         }
@@ -101,7 +106,7 @@ public final class WaystoneTravelRequirement implements WarpRequirement {
 
     @Override
     public boolean isEmpty() {
-        return xpPoints <= 0 && cooldownTicks <= 0 && feCost <= 0L && (inner == null || inner.isEmpty());
+        return !eraLocked && xpPoints <= 0 && cooldownTicks <= 0 && feCost <= 0L && (inner == null || inner.isEmpty());
     }
 
     private static boolean onCooldown(Player player) {

@@ -908,4 +908,30 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(noneRefuses, "a waystone with no capacitor beneath it must refuse the warp (AD-012)");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void crossDimensionWaystoneJumpsOpenInEraThree(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int original = data.era();
+        net.minecraft.core.BlockPos far = net.minecraft.core.BlockPos.containing(player.getX() + 200.0D, player.getY(), player.getZ());
+        var target = stub(net.blay09.mods.waystones.api.Waystone.class, java.util.Map.of("getPos", far));
+        java.util.function.Supplier<net.blay09.mods.waystones.api.requirement.WarpRequirement> requirementNow = () -> {
+            var context = stub(net.blay09.mods.waystones.api.WaystoneTeleportContext.class, java.util.Map.of(
+                    "getEntity", player, "getTargetWaystone", target, "isDimensionalTeleport", true));
+            var pre = new net.blay09.mods.waystones.api.event.WaystoneTeleportEvent.Pre(context);
+            net.blay09.mods.balm.api.Balm.getEvents().fireEvent(pre);
+            return pre.getRequirements();
+        };
+        player.giveExperiencePoints(500);
+        data.set(2);
+        boolean era2 = requirementNow.get().canAfford(player);
+        data.set(3);
+        boolean era3 = requirementNow.get().canAfford(player);
+        data.set(original);
+        release(helper, player);
+        helper.assertTrue(!era2, "a cross-dimension jump must be refused in Era II");
+        helper.assertTrue(era3, "a cross-dimension jump must be allowed in Era III");
+        helper.succeed();
+    }
 }

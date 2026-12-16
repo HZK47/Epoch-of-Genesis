@@ -30,5 +30,8 @@
   "cdg.waystone.on_cooldown": "Still cooling down: %s s",
   "block.cdg.waystone_capacitor": "Waystone Capacitor",
   "cdg.waystone.fe_cost": "Capacitor charge: %s FE",
-  "cdg.waystone.no_capacitor": "No Waystone Capacitor under this waystone (needs %s FE)"
+  "cdg.waystone.no_capacitor": "No Waystone Capacitor under this waystone (needs %s FE)",
+  "cdg.era.current": "The world is in Era %s",
+  "cdg.era.set": "The world is now in Era %s",
+  "cdg.waystone.era_locked": "Cross-dimension warps open in Era III"
 }

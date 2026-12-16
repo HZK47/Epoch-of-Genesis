@@ -139,3 +139,12 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: GameTests (38 pass): a placed capacitor holds 1 MFE; a 1,100-block jump draws exactly 2,200 FE; a rollback refunds it; an empty capacitor and a missing capacitor each refuse the warp.
 - Not verified: real waystone blocks, charging the capacitor with Powah/Mekanism/Flux Networks, a real block texture and model, break/placement in survival, the capacitor staying linked after a waystone moves.
 - Rollback: pass `needsCapacitor = false` in `WaystonesAdapter.onPre`.
+
+## AD-013 One world-wide era, set by an administrator command for now (2026-12-16, agent default, not owner-approved)
+
+- Decision: the pack tracks one era (1 to 8) per world, saved with the overworld (`cdg_era`). `/cdg era get` and `/cdg era set <1-8>` (permission level 2) read and set it; gates will later call `EraData.advanceTo`, which only raises it. Cross-dimension Waystone jumps are refused before Era III (TRV-001).
+- Why: the spec defines eight eras and gate routes (RTE-001) but not whether the era belongs to a player, a team or the world, and no gate system exists yet. A single world value is the smallest foundation and is easy to widen later.
+- Alternatives: per player (breaks shared bases and waystone use between teammates); per FTB team (needs the team integration that does not exist yet).
+- Evidence: unit tests (93) and a GameTest (39 pass): the same cross-dimension jump is refused in Era II and allowed in Era III.
+- Not built: the gates themselves (two routes each, RTE-001), per-team or per-player state, a player-facing era display, Rift Anchor's Era VI gate.
+- Rollback: delete the `progression` package and `eraLocked` in the adapter.
