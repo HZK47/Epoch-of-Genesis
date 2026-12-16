@@ -60,6 +60,14 @@ public final class AnvilTiers {
         return era == 2 ? REINFORCED : ARCANE;
     }
 
+    /** Ceiling tier of generated loot in a world era (ENC-002): X to Era III, XV in Era IV, XX from Era V. */
+    public static int lootTier(int era) {
+        if (era <= 3) {
+            return ARCANE;
+        }
+        return era == 4 ? DRACONIC : PRIMORDIAL;
+    }
+
     /** Level an anvil gives when {@code incoming} is merged onto an item already holding {@code existing}. */
     public static int merged(int existing, int incoming) {
         if (existing == incoming) {

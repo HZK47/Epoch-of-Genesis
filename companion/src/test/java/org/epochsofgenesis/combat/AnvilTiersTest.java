@@ -48,4 +48,13 @@ class AnvilTiersTest {
         assertEquals(AnvilTiers.ARCANE, AnvilTiers.tableTier(3));
         assertEquals(AnvilTiers.ARCANE, AnvilTiers.tableTier(8));
     }
+
+    @Test
+    void lootCeilingGrowsWithTheEra() {
+        assertEquals(AnvilTiers.ARCANE, AnvilTiers.lootTier(1));
+        assertEquals(AnvilTiers.ARCANE, AnvilTiers.lootTier(3));
+        assertEquals(AnvilTiers.DRACONIC, AnvilTiers.lootTier(4));
+        assertEquals(AnvilTiers.PRIMORDIAL, AnvilTiers.lootTier(5));
+        assertEquals(AnvilTiers.PRIMORDIAL, AnvilTiers.lootTier(8));
+    }
 }

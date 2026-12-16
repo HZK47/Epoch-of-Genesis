@@ -1005,4 +1005,28 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(level == 5, "a villager book must be capped at Sharpness V, saw " + level);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void lootEnchantmentsFollowTheEraCeiling(GameTestHelper helper) {
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int original = data.era();
+        var context = new net.minecraft.world.level.storage.loot.LootContext.Builder(
+                new net.minecraft.world.level.storage.loot.LootParams.Builder(helper.getLevel())
+                        .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.EMPTY)).create(java.util.Optional.empty());
+        int[] eras = {2, 4, 6};
+        int[] levels = new int[3];
+        for (int i = 0; i < 3; i++) {
+            data.set(eras[i]);
+            var loot = new it.unimi.dsi.fastutil.objects.ObjectArrayList<ItemStack>();
+            loot.add(withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), "sharpness", 20));
+            new org.epochsofgenesis.events.LootEnchantCeiling(new net.minecraft.world.level.storage.loot.predicates.LootItemCondition[0])
+                    .apply(loot, context);
+            levels[i] = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(loot.get(0)).entrySet().stream()
+                    .mapToInt(e -> e.getIntValue()).max().orElse(0);
+        }
+        data.set(original);
+        helper.assertTrue(levels[0] == 10 && levels[1] == 15 && levels[2] == 20,
+                "loot ceilings should be 10 / 15 / 20 in Eras II / IV / VI, saw " + java.util.Arrays.toString(levels));
+        helper.succeed();
+    }
 }
