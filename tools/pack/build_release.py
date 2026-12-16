@@ -134,7 +134,7 @@ def main() -> int:
         "installer": {"bootstrap": boot["sha256"], "installer": inst["sha256"]},
         "companion_jar": {"name": companion[0], "sha256": digest(companion[1])} if companion else None,
         "artifacts": sizes, "promotable": False,
-        "promotion_blockers": ["dedicated server and client boot with the installed pack not run", "4 manifest mods unpinned", "CurseForge and direct-pin licences unverified (OD-010)"],
+        "promotion_blockers": ["dedicated server and client boot with the installed pack not run", "3 manifest mods unpinned", "CurseForge and direct-pin licences unverified (OD-010)"],
     }
     (out / "release.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps({"source": source_sha, **sizes}))

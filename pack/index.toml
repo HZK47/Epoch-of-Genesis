@@ -4261,6 +4261,11 @@ hash = "a4085fc95eff8fac6f3815f986a640cad133a20c91372f76724c171efae5e993"
 metafile = true
 
 [[files]]
+file = "mods/minecolonies-war-n-nobility.pw.toml"
+hash = "773b924c6e456bd719fdd09fa2bf7aea42d71455a1d6500cc91014094b89d508"
+metafile = true
+
+[[files]]
 file = "mods/minecolonies-war-n-taxes.pw.toml"
 hash = "9ec45ce5c071f314394233dfc3ea70bc64e63d0d5e08dca1d67afad698f12fbe"
 metafile = true

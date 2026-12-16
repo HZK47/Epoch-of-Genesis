@@ -68,3 +68,10 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - FTB Library: the manifest records only a `2101.1.x line (2101.1.28 seen in packs)`; candidates 2101.1.28 (catalog only), 2101.1.35, 2101.1.41. Chose the newest in the recorded line, 2101.1.41, from maven.ftb.dev, SHA-256 equal to the local candidate. Alternative: 2101.1.35 or 2101.1.28 if compatibility with the other pinned FTB mods requires it.
 - Evidence: hash match by full download; URLs live. Not run in a game; FTB mod-to-mod compatibility is untested.
 - Rollback: delete the two .pw.toml files and run `packwiz refresh`, or repin a different candidate.
+
+## AD-004 — MineColonies: War 'n Nobility pin
+
+- Provenance: agent decision (2026-12-16); NOT owner-approved. Requirement PKG-003. File: pack/mods/minecolonies-war-n-nobility.pw.toml.
+- The manifest records 1.1.0 for NeoForge 1.21.1, which has no local candidate. Candidates 1.1.5 and 1.2.1 are the same mod (modId warnnobility), both declaring Minecraft [1.21.1,1.22) and NeoForge [21.1,). Chose the newest upload, 1.2.1 (AD-002 rule), CurseForge file 10062956, SHA-256 verified by download.
+- Alternative: 1.1.5 (closer to the recorded version). Rollback: delete the pin and run `packwiz refresh`, or repin.
+- Evidence: hash match; mods.toml read for loader and game range. Not run in a game; compatibility with the pinned MineColonies 1.1.1269 is untested (it requires minecolonies versionRange `*`).
