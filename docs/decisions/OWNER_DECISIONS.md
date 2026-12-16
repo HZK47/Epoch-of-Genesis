@@ -25,3 +25,7 @@
 - Runtime: headless testing is now authorized, not already executed. Use isolated disposable worlds under the checkout; finite timeouts, bounded heap, verified process-tree cleanup and sanitized logs. Verify applicable server boot, GameTests and server-side integration. Client-side UI, actual client load/join, graphics and human playthrough evidence must still come from an authorized external tester unless later explicitly authorized otherwise.
 - Release: required applicable static and headless gates must pass before promotion. Missing client/manual evidence remains explicitly pending; publish only an appropriately labeled prerelease until all required functional acceptance is proven. Numeric performance targets may be missed with a recorded content-priority exception; never call them passed if missed.
 - No changes to the remote repository, source implementation, executable release artifacts or actual game-test results are supplied by this policy update.
+
+## OD-014 Mojang EULA accepted (2026-12-16)
+
+The owner stated in chat: "All EULA terms accepted." `eula=true` was set in the disposable `.tmp/prod-server/eula.txt` only. The owner also asked the agent to decide ordinary questions itself and ask fewer questions.
