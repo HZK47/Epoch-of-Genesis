@@ -208,3 +208,4 @@ Second extension: placeholder recipes for the seven defence gadgets (Aegis Nulli
 ### AD-019 update (2026-12-16)
 
 Original 16x16 textures now exist for all 13 items, drawn from seven hand-made ASCII templates (shield, coil, plate, heart, orb, cell, charge) with per-item palettes; `tools/pack/make_item_textures.py` regenerates them (standard library only, no third-party art) and the item models now reference `cdg:item/<name>`. Reviewed on a native and 8x nearest-neighbour contact sheet only; no in-client check. Tiers of a gadget differ by colour, not shape. The three block models still use vanilla textures.
+Block textures: original 16x16 faces for the Waystone Capacitor, Relay Gate and Rift Anchor from `tools/pack/make_block_textures.py` (standard library only); one texture per block applied to all six faces. Reviewed on a 12x nearest-neighbour sheet only; no tileability or in-client check, and no per-face variation (top/bottom/sides).

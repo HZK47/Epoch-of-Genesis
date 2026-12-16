@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/lightning_rod"
+    "all": "cdg:block/waystone_capacitor"
   }
 }
