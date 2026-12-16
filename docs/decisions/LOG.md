@@ -98,3 +98,10 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Alternatives: partial protection up to the available FE (rejected: needs rollback of state, complex); a smaller cell (rejected: one Nullifier I hit costs 1 GFE).
 - Evidence: unit tests (84) and GameTests (21): a funded Nullifier I pays exactly 1,000,000,000 FE; a 500,000 FE cell leaves a 1,000 hit untouched and unspent.
 - Rollback: `GadgetState.onHit` with `availableFe = Long.MAX_VALUE` restores unmetered behaviour; owner may set capacity and rule in balance.
+
+## AD-008 Counter percentages are of cell capacity (2026-12-16, agent default, not owner-approved)
+
+- Decision: the EMP Charge removes 25% and an axe hit 2% of each worn cell's capacity (at most what it holds), the EMP user's own cells are exempt, and the EMP radius is 6 blocks.
+- Why: GAD-007 says "25% of every gadget battery" without saying of capacity or of charge; capacity gives a predictable counter that does not shrink as cells empty. Alternative: percent of current charge (never fully drains).
+- Evidence: GameTests (27 pass): EMP drains a cell 2 GFE to 1.5 GFE within 6 blocks, leaves a cell 40 blocks away and the user's own untouched; an iron-axe hit takes 2%.
+- Rollback: change `GadgetCounters.drainFraction` to scale by the current charge.

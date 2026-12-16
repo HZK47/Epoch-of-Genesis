@@ -532,4 +532,55 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(immune == 99L, "the immunity stamp must be copied, saw " + immune);
         helper.succeed();
     }
+
+    private static int storedFe(ItemStack cell) {
+        return cell.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), -1);
+    }
+
+    @GameTest(template = "empty")
+    public static void empChargeDrainsAQuarterOfNearbyCellsOnly(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ServerPlayer near = survivalPlayer(helper);
+        ServerPlayer far = survivalPlayer(helper);
+        // Other GameTests run beside this one in the same world; use a height nobody else does.
+        double y = user.getY() + 150.0D;
+        user.setPos(user.getX(), y, user.getZ());
+        near.setPos(user.getX() + 3.0D, y, user.getZ());
+        far.setPos(user.getX() + 40.0D, y, user.getZ());
+        ItemStack ownCell = fundCell(user, 2_000_000_000);
+        ItemStack nearCell = fundCell(near, 2_000_000_000);
+        ItemStack farCell = fundCell(far, 2_000_000_000);
+        int hit = org.epochsofgenesis.events.GadgetCounters.emp(user);
+        int nearLeft = storedFe(nearCell);
+        int farLeft = storedFe(farCell);
+        int ownLeft = storedFe(ownCell);
+        for (ServerPlayer p : new ServerPlayer[] {user, near, far}) {
+            CdgGameplayEvents.setCellsForTests(p.getUUID(), null);
+            release(helper, p);
+        }
+        helper.assertTrue(hit == 1, "exactly one player is within 6 blocks, hit " + hit);
+        helper.assertTrue(nearLeft == 1_500_000_000, "25% of 2 GFE removed expected, holds " + nearLeft);
+        helper.assertTrue(farLeft == 2_000_000_000, "a cell 40 blocks away must be untouched, holds " + farLeft);
+        helper.assertTrue(ownLeft == 2_000_000_000, "the user's own cell must be untouched, holds " + ownLeft);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void anAxeHitDrainsTwoPercentOfTheTargetsCell(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        ServerPlayer attacker = survivalPlayer(helper);
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        ItemStack cell = fundCell(victim, 2_000_000_000);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(victim, true);
+        CdgGameplayEvents.setPvpOptIn(attacker, true);
+        afterSpawnProtection(helper, () -> {
+            victim.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
+            int left = storedFe(cell);
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            release(helper, attacker);
+            helper.assertTrue(left == 1_960_000_000, "2% of 2 GFE removed expected, holds " + left);
+        });
+    }
 }

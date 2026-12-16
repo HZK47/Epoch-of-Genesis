@@ -130,6 +130,9 @@ public final class CdgGameplayEvents {
         event.setAmount((float) c.clampDamage(event.getAmount()));
         if (event.getEntity() instanceof ServerPlayer wearer) {
             applyGadgetLayers(event, wearer);
+            if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player attacker) {
+                GadgetCounters.axeHit(attacker, wearer);
+            }
         }
         // CAP-001: one ruleset for every living entity; only the stored player tier can differ.
         CombatCaps.CeilingTier tier = event.getEntity() instanceof ServerPlayer defender
@@ -231,7 +234,7 @@ public final class CdgGameplayEvents {
     }
 
     /** FE sources worn in the gadget belt (GAD-004); none without Curios. */
-    private static List<ItemStack> wornCells(ServerPlayer player) {
+    static List<ItemStack> wornCells(ServerPlayer player) {
         List<ItemStack> override = CELL_OVERRIDES.get(player.getUUID());
         if (override != null) {
             return override;

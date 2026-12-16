@@ -25,6 +25,8 @@ public final class GadgetItems {
 
     /** Dropped by Evokers in place of the Totem of Undying (LIF-001). Crafting uses are not defined yet. */
     public static final DeferredItem<Item> CRACKED_LIFELINE = gadget("cracked_lifeline", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> EMP_CHARGE = ITEMS.register("emp_charge",
+            () -> new EmpChargeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Item> PHOENIX_COIL = gadget("phoenix_coil", Rarity.RARE);
     public static final DeferredItem<Item> CONTINUITY_ANCHOR = gadget("continuity_anchor", Rarity.EPIC);
     public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
