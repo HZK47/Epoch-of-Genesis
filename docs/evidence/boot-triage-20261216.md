@@ -51,3 +51,11 @@ With the root causes above disabled in the disposable server only (Lithium, Quad
 - The server runs for these steps took longer than 420 s at 7G (recipe generation alone: Sawmill 20 s, 44,752 recipes); a full boot needs a window of at least 900 s.
 - A 900 s boot attempt was stopped by the system for low memory (about 13 GB was free before and after; the 7G server plus the Windows commit load is too heavy while other tools run). Its orphan was stopped by PID. Not restarted.
 - The server still has never printed `Done`; `cdg_core` remains untested in the full pack.
+
+## Update 4: static ranking of the group-A suspects
+
+Ingredient shapes in the five group-A mods' sequenced-assembly steps (scan of the jar JSON, no runtime):
+- **Steam 'n' Rails 0.3.0-beta.2:** 314 `create:deploying` steps (e.g. `track_birch.json`) put an **array of alternatives** (`[{"tag":"c:nuggets/iron"},{"tag":"c:nuggets/zinc"}]`) where Create 6.0.10 expects a single ingredient object. Garnished `phantom_steak.json` has one such step. This is the prime suspect for the `IndexOutOfBounds` (an ingredient that decodes to nothing).
+- Delightful Creators `mushroom_rice.json`: a `children`-compound ingredient (2 steps), a secondary suspect.
+- The rest of the shapes (`item`, `tag`, fluid) are normal Create forms.
+- Next run (needs free memory): disable Steam 'n' Rails alone and boot; if it passes, record the pack decision (drop, pin another build, or patch via datapack override).
