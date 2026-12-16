@@ -75,3 +75,18 @@ To get real-server evidence without the 7G full pack, the disposable server ran 
 - Result: `Done (5.417s)!`, 0 `ERROR` or `Exception` lines (client-dist warnings aside), `Core 0.0.0-bootstrap (cdg_core)` listed, `Curios API: Loaded 12 curio slots` and `Loaded 1 curio entities`, Balm registered `waystones:common` (37 properties).
 - Tier: HEADLESS DEDICATED-SERVER BOOT of the minimal set passed. Not a full-pack result: the full pack still never printed `Done`, and no player joined, no world interaction was driven (no commands were sent), so gameplay behaviour in a real world remains unverified.
 - The full mods folder was restored afterwards (`mods` = the 1,100-jar set, heap back to 7G).
+
+## Update 7: console commands against the minimal-set dedicated server
+
+`tools/agent/server_commands.py` (bounded: 240 s to `Done`, 8 s per reply, graceful `stop`, then process-tree kill) booted the same minimal set (3G) and sent console commands. Replies, from `.tmp/server-commands.txt`:
+
+| Command | Server reply |
+|---|---|
+| `cdg era get` | `The world is in Era 1` |
+| `cdg era set 3` | `The world is now in Era 3` |
+| `cdg era get` | `The world is in Era 3` |
+| `cdg era route nonexistent` | `Route refused: unknown route` |
+| `cdg rift` | `A player is required to run this command here` |
+| `cdg era set 99` | `Integer must not be more than 8, found 99` |
+
+Shutdown was graceful. Verified: command registration, EraData persistence within a run, route refusal and argument bounds on a real dedicated server. Not verified: a player joining, waystone use, gadgets, loot or villagers (no client or mock player was involved), and nothing about the full pack. The full mods folder and 7G heap were restored afterwards.
