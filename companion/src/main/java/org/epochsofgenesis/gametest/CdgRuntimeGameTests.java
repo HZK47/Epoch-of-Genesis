@@ -714,4 +714,52 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(wrong.length() == 0, "enchantment caps differ from the table: " + wrong);
         helper.succeed();
     }
+
+    private static ItemStack enchanted(GameTestHelper helper, net.minecraft.world.item.Item item, String enchantment, int level) {
+        var holder = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", enchantment)));
+        ItemStack stack = new ItemStack(item);
+        stack.enchant(holder, level);
+        return stack;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void resonantHitsChargeTheWieldersCell(GameTestHelper helper) {
+        ServerPlayer wielder = survivalPlayer(helper);
+        ServerPlayer target = survivalPlayer(helper);
+        wielder.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enchanted(helper, Items.IRON_SWORD, "resonant", 3));
+        ItemStack cell = fundCell(wielder, 0);
+        helper.getLevel().getServer().setPvpAllowed(true);
+        CdgGameplayEvents.setPvpOptIn(wielder, true);
+        CdgGameplayEvents.setPvpOptIn(target, true);
+        afterSpawnProtection(helper, () -> {
+            target.hurt(helper.getLevel().damageSources().playerAttack(wielder), 1.0F);
+            int stored = storedFe(cell);
+            CdgGameplayEvents.setCellsForTests(wielder.getUUID(), null);
+            release(helper, wielder);
+            release(helper, target);
+            helper.assertTrue(stored == 60_000_000, "Resonant III should add 60,000,000 FE per hit, cell holds " + stored);
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void phoenixBondShortensTheLifelineCooldown(GameTestHelper helper) {
+        ServerPlayer victim = survivalPlayer(helper);
+        wear(victim, org.epochsofgenesis.item.GadgetItems.PHOENIX_COIL.get());
+        fundCell(victim, 5_000_000);
+        victim.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, "phoenix_bond", 5));
+        afterSpawnProtection(helper, () -> {
+            long now = victim.level().getGameTime();
+            ItemStack chest = victim.getItemBySlot(EquipmentSlot.CHEST).copy();
+            victim.hurt(helper.getLevel().damageSources().cactus(), 100F); // lethal, but not enough to break the armour piece
+            long ready = victim.getPersistentData().getLong("cdg_lifeline_ready_at");
+            boolean alive = victim.isAlive();
+            CdgGameplayEvents.setCellsForTests(victim.getUUID(), null);
+            release(helper, victim);
+            helper.assertTrue(alive, "the Phoenix Coil must revive");
+            helper.assertTrue(ready - now == 9_000L, "Phoenix Bond V should cut the 12,000 tick cooldown by 25%, saw " + (ready - now)
+                    + " chest=" + chest + " enchantments=" + chest.getEnchantments());
+        });
+    }
 }

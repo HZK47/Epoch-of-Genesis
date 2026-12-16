@@ -114,3 +114,11 @@ The owner requested deletion of mod-derived analysis and content while retaining
 - Evidence: GameTest (32 pass) reads the loaded enchantment registry: Sharpness 20, Unbreaking 10, Breach 6, Looting 5, Mending 1, and others as listed. Roman numerals XI-XX added to `en_us`.
 - Not covered: other mods' enchantments (to be reviewed one by one), whether every vanilla effect formula scales sensibly past its vanilla level, the unique pack enchantments (ENC-004), anvil gating (ANV-001/ENC-002).
 - Rollback: delete the files under `companion/src/main/resources/data/minecraft/enchantment/`.
+
+## AD-010 Unique enchantment values: Resonant and Phoenix Bond (2026-12-16, agent default, not owner-approved)
+
+- Decision: Resonant (weapons) adds 20,000,000 FE per level to the wielder's worn gadget cells on every hit (V = 100 MFE); Phoenix Bond (chestplate) removes 5% of Lifeline cooldowns per level (V = 25%, the spec's figure). Both max level V, `weight` 1, anvil cost 8, enchanting-table costs 25+10/level; neither is in any vanilla "obtainable" tag, so they exist only where loot or commands add them (found-only, ENC-004).
+- Why: ENC-004 gives effects and says exact per-level values are a proposal.
+- Evidence: unit tests (89) and GameTests (34): Resonant III adds exactly 60,000,000 FE per hit; Phoenix Bond V turns a 12,000-tick Phoenix Coil cooldown into 9,000.
+- Not built: Realmbound, Anchored, Cartographer's, Oathkeeper; loot placement; the chance of a hit charging more than once through multi-hit weapons.
+- Rollback: remove `data/cdg/enchantment/` and the two handlers in `CdgGameplayEvents`.

@@ -21,6 +21,23 @@ public final class EnergyDraw {
         return total;
     }
 
+    /** Adds up to {@code fe} to the stacks in order; returns what was actually stored. */
+    public static long fill(List<ItemStack> worn, long fe) {
+        long remaining = fe;
+        for (ItemStack stack : worn) {
+            if (remaining <= 0L) {
+                break;
+            }
+            IEnergyStorage energy = stack.isEmpty() ? null : stack.getCapability(Capabilities.EnergyStorage.ITEM);
+            if (energy == null || !energy.canReceive()) {
+                continue;
+            }
+            int stored = energy.receiveEnergy((int) Math.min(remaining, Integer.MAX_VALUE), false);
+            remaining -= Math.max(0, stored);
+        }
+        return fe - remaining;
+    }
+
     /** Draws up to {@code fe} from the stacks in order; returns what was actually drawn. */
     public static long draw(List<ItemStack> worn, long fe) {
         long remaining = fe;

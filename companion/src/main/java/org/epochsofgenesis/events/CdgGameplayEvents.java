@@ -131,6 +131,13 @@ public final class CdgGameplayEvents {
             event.setCanceled(true);
             return;
         }
+        // ENC-004 Resonant: each hit by the wielder charges their worn gadget cells.
+        if (event.getSource().getEntity() instanceof ServerPlayer wielder) {
+            int resonant = enchantLevel(wielder, wielder.getMainHandItem(), RESONANT);
+            if (resonant > 0) {
+                EnergyDraw.fill(wornCells(wielder), org.epochsofgenesis.combat.UniqueEnchantRules.resonantFe(resonant));
+            }
+        }
         // GAD-008: for 3 s after a defence gadget fires, its wearer deals 15% less damage.
         if (event.getSource().getEntity() instanceof ServerPlayer striker
                 && striker.level().getGameTime() < striker.getPersistentData().getLong(GADGET_PENALTY_KEY)) {
@@ -217,7 +224,9 @@ public final class CdgGameplayEvents {
                 return;
             }
             EnergyDraw.draw(cells, revive.feCost());
-            data.putLong(LIFELINE_READY_KEY, now + revive.cooldownTicks());
+            int bond = enchantLevel(player, player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST), PHOENIX_BOND);
+            data.putLong(LIFELINE_READY_KEY, now
+                    + org.epochsofgenesis.combat.UniqueEnchantRules.phoenixBondCooldown(revive.cooldownTicks(), bond));
         }
         event.setCanceled(true);
         if (revive.clearsEffects()) {
@@ -284,6 +293,24 @@ public final class CdgGameplayEvents {
             abilities.setFlyingSpeed(flyCap);
             player.onUpdateAbilities();
         }
+    }
+
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> RESONANT =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "resonant"));
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> PHOENIX_BOND =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(CdgCore.RESOURCE_NAMESPACE, "phoenix_bond"));
+
+    /** Level of a pack enchantment on a stack, 0 when absent or the enchantment is not loaded. */
+    private static int enchantLevel(ServerPlayer player, ItemStack stack,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment> key) {
+        if (stack.isEmpty()) {
+            return 0;
+        }
+        return player.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolder(key).map(holder -> net.minecraft.world.item.enchantment.EnchantmentHelper
+                        .getItemEnchantmentLevel(holder, stack)).orElse(0);
     }
 
     /** DMG-003: the fall-distance part of a mace hit, as vanilla computes it, never more than the hit. */
