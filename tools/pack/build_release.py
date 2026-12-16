@@ -7,8 +7,8 @@ files are downloaded and hash-verified at install time (no mod JAR is bundled). 
 --side server. ZIP bytes are deterministic (sorted entries, fixed timestamps) for a given source SHA.
 
 This stages a build only. It never writes releases/latest: promotion needs the gates in AGENTS.md
-and this build reports STATIC VALIDATION ONLY — RUNTIME UNVERIFIED. The installer command line
-and scripts have not been executed.
+and this build reports STATIC VALIDATION ONLY — RUNTIME UNVERIFIED. The server installer path was executed once
+(2026-12-16, see docs/evidence/installer-server-2026-12-16.md); the client path and any boot were not.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REPO = "HZK47/Epoch-of-Genesis"
 TIER = "STATIC VALIDATION ONLY — RUNTIME UNVERIFIED"
-PENDING = ["client boot", "dedicated server boot", "side-flag validation", "installer run", "PKG-005/007 audits"]
+PENDING = ["client installer run", "client boot", "dedicated server boot with the installed pack", "full-pack side-flag boot validation", "CurseForge and direct-pin licence review"]
 SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")  # SHA-1 or SHA-256 object format
 
 
@@ -134,7 +134,7 @@ def main() -> int:
         "installer": {"bootstrap": boot["sha256"], "installer": inst["sha256"]},
         "companion_jar": {"name": companion[0], "sha256": digest(companion[1])} if companion else None,
         "artifacts": sizes, "promotable": False,
-        "promotion_blockers": ["runtime validation not run", "rights decisions open", "9 manifest mods unpinned"],
+        "promotion_blockers": ["dedicated server and client boot with the installed pack not run", "6 manifest mods unpinned", "CurseForge and direct-pin licences unverified (OD-010)"],
     }
     (out / "release.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps({"source": source_sha, **sizes}))

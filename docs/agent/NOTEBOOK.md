@@ -6,6 +6,10 @@ Added pure-Java `WaystoneTravelRules` (TRV-002/003) in `companion/src/main/java/
 
 `tools/pack/pin_modrinth.py` pins manifest records to exact Modrinth files (API check: NeoForge, MC 1.21.1, size and SHA-512 equal the local JAR) and writes packwiz .pw.toml to .tmp/pins (staging, not pack/). 6 unit tests pass (	ests/agent/test_pin_modrinth.py). Trial on manifest:000001-000005: 4 pinned, 1 failed (CurseForge source, manifest:000004, needs a separate path). Pins identity/hashes only; rights, dependencies and compatibility are not established. Next: batch the Modrinth-sourced records, review failures, then move vetted pins into pack/mods and run packwiz refresh.
 
+## Server installer verified (2026-12-16)
+
+The staged server ZIP's installer ran in a disposable folder: 148 s, 1,140 mods downloaded and hash-verified by packwiz-installer, 232 client-only mods skipped, 0 failures, `cdg_core` included (evidence: `docs/evidence/installer-server-2026-12-16.md`). This also confirms the installer flags (`--bootstrap-no-update --bootstrap-main-jar -g -s server`). `build_release.py` pending/blocker lists updated. The next step is a dedicated-server boot with `.tmp/install-server`, which needs `eula.txt` accepted by the owner (not done), then a client install and boot. Also possible without the EULA: a bounded server start that stops at the EULA prompt proves nothing beyond that, so skip it.
+
 ## 10 headless GameTests pass (2026-12-16)
 
 Added teleport/dimension lock, mobility cooldown, max-health cap and Protection cap tests (evidence file, third run). Ledger rows TRV-006, CAP-003, CAP-006 updated with their exact limits. Lesson: when writing ledger text through Python, always use `csv.writer` (commas in status text broke two rows earlier and were fixed in 845e436). Next: lock expiry after 15 s with a ticked world, real pearl/portal sources, the installer in a disposable folder (needs network, bounded), then ask about the EULA for a dedicated-server boot with the installed pack.
