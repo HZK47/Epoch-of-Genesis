@@ -16,6 +16,7 @@ public final class GadgetItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("cdg");
 
     /** Ingot of the Primordial tier (ANV-001); no production route is defined yet, so it is obtainable only by command. */
+    public static final java.util.List<DeferredItem<Item>> REALM_GEMS = RealmGems.register(ITEMS);
     public static final DeferredItem<Item> PRIMORDIAL_ALLOY = gadget("primordial_alloy", Rarity.EPIC);
     public static final DeferredItem<Item> AEGIS_NULLIFIER_1 = gadget("aegis_nullifier_1", Rarity.UNCOMMON);
     public static final DeferredItem<Item> AEGIS_NULLIFIER_2 = gadget("aegis_nullifier_2", Rarity.RARE);

@@ -1,4 +1,21 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "cdg:nether_gem",
+    "cdg:aether_gem",
+    "cdg:tropics_gem",
+    "cdg:undergarden_gem",
+    "cdg:twilight_forest_gem",
+    "cdg:iceika_gem",
+    "cdg:bumblezone_gem",
+    "cdg:chrono_dawn_gem",
+    "cdg:otherside_gem",
+    "cdg:arcana_gem",
+    "cdg:divine_twilight_gem",
+    "cdg:abyss_gem",
+    "cdg:eternal_starlight_gem",
+    "cdg:voidscape_gem",
+    "cdg:vethea_gem",
+    "cdg:astral_gem"
+  ]
 }

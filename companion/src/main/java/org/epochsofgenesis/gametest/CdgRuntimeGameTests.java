@@ -1510,4 +1510,15 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(Math.abs(assisted.getAmount() - 6.0F) < 0.001F, "an assisted boss hit was " + assisted.getAmount() + ", expected 6");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void sixteenRealmGemsFillTheRealmGemTag(GameTestHelper helper) {
+        var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "realm_gems"));
+        long tagged = org.epochsofgenesis.item.GadgetItems.REALM_GEMS.stream()
+                .filter(gem -> new ItemStack(gem.get()).is(tag)).count();
+        helper.assertTrue(org.epochsofgenesis.item.GadgetItems.REALM_GEMS.size() == 16, "expected 16 realm gems");
+        helper.assertTrue(tagged == 16, "only " + tagged + " realm gems are in cdg:realm_gems");
+        helper.succeed();
+    }
 }
