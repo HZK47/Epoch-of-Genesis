@@ -2103,4 +2103,34 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(after < before, "a full Heat meter did not hurt: " + before + " to " + after);
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        afterSpawnProtection(helper, () -> {
+            var kinds = org.epochsofgenesis.combat.HazardKind.values();
+            for (var kind : kinds) {
+                user.getPersistentData().putDouble(kind.key(), 100.0D);
+            }
+            user.invulnerableTime = 0;
+            float start = user.getHealth();
+            org.epochsofgenesis.events.HazardEvents.step(user, org.epochsofgenesis.combat.HazardKind.COLD, true);
+            float afterCold = user.getHealth();
+            user.invulnerableTime = 0;
+            org.epochsofgenesis.events.HazardEvents.step(user, org.epochsofgenesis.combat.HazardKind.PRESSURE, true);
+            float afterPressure = user.getHealth();
+            org.epochsofgenesis.events.HazardEvents.step(user, org.epochsofgenesis.combat.HazardKind.SOUND, true);
+            boolean glowing = user.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING);
+            org.epochsofgenesis.events.HazardEvents.step(user, org.epochsofgenesis.combat.HazardKind.DARKNESS, true);
+            boolean dark = user.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
+            for (var kind : kinds) {
+                user.getPersistentData().remove(kind.key());
+            }
+            release(helper, user);
+            helper.assertTrue(afterCold < start, "a full Cold meter did not hurt");
+            helper.assertTrue(afterPressure < afterCold, "a full Pressure meter did not hurt");
+            helper.assertTrue(glowing, "a full Sound meter did not reveal the player");
+            helper.assertTrue(dark, "a full Darkness meter did not apply Darkness");
+        });
+    }
 }
