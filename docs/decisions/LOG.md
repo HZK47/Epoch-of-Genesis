@@ -420,3 +420,7 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Design: eight suits, one per `HazardKind`, each a chest-slot armour item with 0 armour points and an FE buffer (reusing the `GadgetCells.ENERGY` component). While worn with at least 1,000 FE, the suit counters its hazard (design doc: a powered gadget cuts the fill rate by 100%) and drains 1,000 FE per second; unpowered it counts as gear and halves the fill rate. Implementation plan: add a `HazardKind.suit` lookup in `HazardEvents.countered`, an `ArmorMaterial` with an empty defence map, and a shared armour-layer texture per suit.
 - Why not built yet: eight suits need item models, an armour layer texture each and a recipe each, and the design doc gives no recipe or capacity numbers. Building it without those would add placeholder art in eight places. Half-rate gear countering (design doc: gear cuts fill by 50%) also needs a fractional meter, which `HazardMeter.next` does not support yet.
 - Rollback: nothing implemented.
+
+## AD-052: End edge counts for the Void meter (agent default, not owner-approved)
+
+- Decision: the Void meter (AD-050) is also exposed in minecraft:the_end more than 1,000 blocks from the origin (the outer islands), since the hazard table lists "End edges" without a realm id or boundary. Rollback: remove `onEndEdge` from `HazardEvents`.
