@@ -20,6 +20,7 @@ public final class CdgCore {
         org.epochsofgenesis.gear.GradeComponents.register(modBus);
         org.epochsofgenesis.events.LootModifiers.register(modBus);
         org.epochsofgenesis.block.CapacitorBlocks.register(modBus);
+        org.epochsofgenesis.entity.CombatLogEntities.register(modBus);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent setup) -> setup.enqueueWork(() -> {
             if (net.neoforged.fml.ModList.get().isLoaded("waystones")) {
                 org.epochsofgenesis.travel.WaystonesAdapter.register();

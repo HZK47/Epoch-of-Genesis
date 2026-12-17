@@ -1224,4 +1224,57 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(Math.abs(arrivedX - (expected.getX() + 0.5D)) < 0.01D, "should arrive at the selected gate " + expected + ", x=" + arrivedX);
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void combatLogBodyDropsItemsAndFlagsOwnerWhenKilled(GameTestHelper helper) {
+        ServerPlayer owner = survivalPlayer(helper);
+        owner.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 3));
+        org.epochsofgenesis.entity.CombatLogBody body =
+                org.epochsofgenesis.entity.CombatLogEntities.COMBAT_LOG_BODY.get().create(helper.getLevel());
+        helper.assertTrue(body != null, "body entity could not be created");
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        body.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        body.adopt(owner, helper.getLevel().getGameTime() + 300L);
+        helper.getLevel().addFreshEntity(body);
+        body.kill();
+        helper.runAfterDelay(5, () -> {
+            boolean dropped = !helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(at, at).inflate(4.0),
+                    e -> e.getItem().is(Items.DIAMOND) && e.getItem().getCount() == 3).isEmpty();
+            helper.assertTrue(dropped, "killed body did not drop the owner's diamonds");
+            helper.assertTrue(org.epochsofgenesis.entity.CombatLogPunished.get(helper.getLevel().getServer())
+                    .consume(owner.getUUID()), "owner was not flagged after the body was killed");
+            release(helper, owner);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void lockedLogoutLeavesBodyAndLoginRemovesIt(GameTestHelper helper) {
+        ServerPlayer owner = survivalPlayer(helper);
+        CdgGameplayEvents.lockForTests(owner);
+        CdgGameplayEvents.onLogout(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(owner));
+        java.util.function.Supplier<? extends java.util.List<? extends org.epochsofgenesis.entity.CombatLogBody>> bodies = () ->
+                helper.getLevel().getEntities(org.epochsofgenesis.entity.CombatLogEntities.COMBAT_LOG_BODY.get(),
+                        b -> owner.getUUID().equals(b.owner()));
+        helper.assertTrue(bodies.get().size() == 1, "a locked logout did not leave exactly one body");
+        CdgGameplayEvents.onLogin(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(owner));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(bodies.get().isEmpty(), "logging back in did not remove the body");
+            release(helper, owner);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void unlockedLogoutLeavesNoBody(GameTestHelper helper) {
+        ServerPlayer owner = survivalPlayer(helper);
+        CdgGameplayEvents.unlockForTests(owner);
+        CdgGameplayEvents.onLogout(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(owner));
+        helper.assertTrue(helper.getLevel().getEntities(
+                org.epochsofgenesis.entity.CombatLogEntities.COMBAT_LOG_BODY.get(),
+                b -> owner.getUUID().equals(b.owner())).isEmpty(), "an unlocked logout left a body");
+        release(helper, owner);
+        helper.succeed();
+    }
 }

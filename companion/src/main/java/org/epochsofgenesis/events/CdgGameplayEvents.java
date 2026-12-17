@@ -46,6 +46,7 @@ import org.epochsofgenesis.travel.CombatLock;
 public final class CdgGameplayEvents {
     private static volatile CombatCaps caps;
     private static volatile CombatLock lock;
+    private static volatile org.epochsofgenesis.combat.CombatLogBodies bodies;
     private static volatile HealBudget heals;
     private static volatile ExposureRules exposure;
     private static volatile SpeedCaps speed;
@@ -116,6 +117,7 @@ public final class CdgGameplayEvents {
         CdgServerConfig cfg = CdgServerConfig.get();
         caps = new CombatCaps(cfg.combatCapsConfig());
         lock = new CombatLock(cfg.combatLockConfig());
+        bodies = new org.epochsofgenesis.combat.CombatLogBodies(cfg.combatLockConfig().lockSeconds());
         heals = new HealBudget(caps);
         exposure = new ExposureRules(cfg.exposureConfig());
         speed = new SpeedCaps(cfg.speedConfig());
@@ -127,6 +129,7 @@ public final class CdgGameplayEvents {
         GADGETS.clear();
         GADGET_TIERS.clear();
         lock = null;
+        bodies = null;
         heals = null;
         exposure = null;
         speed = null;
@@ -516,8 +519,39 @@ public final class CdgGameplayEvents {
     }
 
     @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp) || bodies == null) {
+            return;
+        }
+        long now = sp.level().getGameTime();
+        bodies.onLogin(sp.getUUID(), now);
+        for (net.minecraft.server.level.ServerLevel level : sp.server.getAllLevels()) {
+            for (var body : level.getEntities(org.epochsofgenesis.entity.CombatLogEntities.COMBAT_LOG_BODY.get(),
+                    b -> sp.getUUID().equals(b.owner()))) {
+                body.discard();
+            }
+        }
+        if (org.epochsofgenesis.entity.CombatLogPunished.get(sp.server).consume(sp.getUUID())) {
+            sp.getInventory().clearContent();
+            sp.sendSystemMessage(net.minecraft.network.chat.Component.translatable("cdg.combat_log.killed"));
+        }
+    }
+
+    @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         CombatLock l = lock;
+        if (l != null && bodies != null && event.getEntity() instanceof ServerPlayer sp) {
+            long now = sp.level().getGameTime();
+            if (bodies.onLogout(sp.getUUID(), l.isLocked(sp.getUUID(), now), now)) {
+                org.epochsofgenesis.entity.CombatLogBody body =
+                        org.epochsofgenesis.entity.CombatLogEntities.COMBAT_LOG_BODY.get().create(sp.serverLevel());
+                if (body != null) {
+                    body.moveTo(sp.getX(), sp.getY(), sp.getZ(), sp.getYRot(), sp.getXRot());
+                    body.adopt(sp, now + (long) CdgServerConfig.get().combatLockConfig().lockSeconds() * 20L);
+                    sp.serverLevel().addFreshEntity(body);
+                }
+            }
+        }
         if (l != null) {
             l.forget(event.getEntity().getUUID());
             GADGETS.remove(event.getEntity().getUUID());

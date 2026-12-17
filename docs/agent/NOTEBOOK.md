@@ -1,4 +1,8 @@
-﻿## Development checkpoint (2026-12-16): jetpack heat and provenance models (PVP-007, PVP-010, partial)
+﻿## Development checkpoint (2026-12-17): combat-log body entity (PVP-002)
+
+Added `entity/CombatLogBody` (non-moving humanoid stand-in holding a copy of the owner's 41 slots, self-expiring), `CombatLogEntities`, `CombatLogPunished` (SavedData: owners whose body was killed, inventory cleared on next login), client-only `CombatLogClient` renderer, and wiring in `CdgGameplayEvents.onLogout/onLogin` using `CombatLogBodies`. Verified: `runGameTestServer` via `run_headless.py`, exit 0, 41 s, **52 of 52 GameTests passed** (3 new: killed body drops items and flags owner; locked logout leaves one body and login removes it; unlocked logout leaves none). NOT verified: client rendering, restart persistence of a standing body, bodies in unloaded chunks (they only expire when loaded), real multiplayer.
+
+## Development checkpoint (2026-12-16): jetpack heat and provenance models (PVP-007, PVP-010, partial)
 
 Added pure-Java `JetpackHeat` (AD-026) and `ItemProvenance` in `combat/` with unit tests. Verified: `gradlew --offline test`, BUILD SUCCESSFUL, 135 tests, 0 failures. Adapters (jetpack thrust hook, item tagging on replication/synthesis recipes) not built; runtime unverified. Next: PVP-002 body entity adapter + GameTest, ANV-002, ENC-003, then the Create sequenced-assembly crash (needs a full 7G boot).
 
