@@ -97,6 +97,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> MEDI_BEAM = ITEMS.register("medi_beam",
             () -> new MediBeamItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Counters the Heat hazard meter (GAD-006). */
+    public static final DeferredItem<Item> THERMAL_REGULATOR = ITEMS.register("thermal_regulator",
+            () -> new ThermalRegulatorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 

@@ -1834,4 +1834,22 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!noAlly, "the beam fired with no ally in sight");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void heatMeterRisesAndIsCountered(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        double a = org.epochsofgenesis.events.HazardEvents.heatStep(user, true);
+        double b = org.epochsofgenesis.events.HazardEvents.heatStep(user, true);
+        user.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 600));
+        double c = org.epochsofgenesis.events.HazardEvents.heatStep(user, true);
+        user.removeEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+        user.getPersistentData().putDouble("cdg_hazard_heat", 100.0D);
+        double full = org.epochsofgenesis.events.HazardEvents.heatStep(user, true);
+        user.getPersistentData().remove("cdg_hazard_heat");
+        release(helper, user);
+        helper.assertTrue(a == 4.0D && b == 8.0D, "exposure did not fill the meter 4 a second: " + a + ", " + b);
+        helper.assertTrue(c == 0.0D, "Fire Resistance did not counter Heat: " + c);
+        helper.assertTrue(full == 100.0D, "the Heat meter did not clamp at 100: " + full);
+        helper.succeed();
+    }
 }

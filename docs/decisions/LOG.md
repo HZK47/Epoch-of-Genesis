@@ -361,3 +361,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 
 - Status: agent default, not owner-approved. Evidence: Productive Trees 0.7.0 (latest 1.21.1 NeoForge build, March 2025) bundles Productive Lib 0.1.10 and its code uses `UpgradeableBlockEntity`; Productive Bees 13.13.0 (also in the pack) bundles Productive Lib 0.2.0, which no longer contains that class (jar listing of both bundled libs). JarJar selects the newer library, so Trees fails at construction with `ClassNotFoundException cy.jdkdigital.productivelib.common.block.entity.UpgradeableBlockEntity` (reduced boot with both present). Trees appears in the atlas/manifest rows only; no requirement or design section depends on it.
 - Alternatives: downgrade Productive Bees to a build that bundles Productive Lib 0.1.x (loses Bees content/fixes); wait for a Trees update. Rollback: `git revert` restores the manifest file.
+
+## AD-043: Heat hazard meter numbers (agent default, not owner-approved)
+
+- Decision: the first hazard meter is Heat. It rises 4 per second while the player is in the Nether, falls 8 per second when safe, drains 20 per second under a countermeasure (Fire Resistance or a running Thermal Regulator), and at 100 hurts for 2 health per second. Constants live in `HazardMeter`; creative and spectator players are skipped.
+- Rationale: the design doc names eight meters and their counters but gives no numbers. 25 seconds to fill gives a player time to react, and the Thermal Regulator and Fire Resistance counters follow the doc's Nether row.
+- Alternatives: a config-driven table per realm (deferred until the other seven meters exist); damage scaled by exposure time. Rollback: remove `HazardEvents` and `HazardMeter`; the Thermal Regulator item then has no effect.
+- Status: unit-tested rule and a GameTest of the meter and the counter; the damage itself is untested because the GameTest player has spawn invulnerability; Cold, Pressure, Darkness, Corruption, Sound, Temporal drift and Void are not built.
