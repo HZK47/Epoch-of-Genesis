@@ -414,3 +414,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: `HazardKind.VOID` (Voidscape; same AD-043 meter numbers) deals 2 magic damage a second at 100 and is countered while a Void Tether is worn (`cdg_tether_worn`). Night Vision now counters Darkness, as the hazard table lists. End edges are in the table but no realm id exists for them, so they are not wired; Vacuum gear (external) is not wired either.
 - Rationale: the hazard table (structure doc lines 434-443) lists Void Tether as a Void counter and Night Vision as a Darkness counter.
 - Alternatives: dimension-based End detection (needs a realm decision). Rollback: revert the enum entry and the two switch arms.
+
+## AD-051: Hazard Suit design (agent default, not built, not owner-approved)
+
+- Design: eight suits, one per `HazardKind`, each a chest-slot armour item with 0 armour points and an FE buffer (reusing the `GadgetCells.ENERGY` component). While worn with at least 1,000 FE, the suit counters its hazard (design doc: a powered gadget cuts the fill rate by 100%) and drains 1,000 FE per second; unpowered it counts as gear and halves the fill rate. Implementation plan: add a `HazardKind.suit` lookup in `HazardEvents.countered`, an `ArmorMaterial` with an empty defence map, and a shared armour-layer texture per suit.
+- Why not built yet: eight suits need item models, an armour layer texture each and a recipe each, and the design doc gives no recipe or capacity numbers. Building it without those would add placeholder art in eight places. Half-rate gear countering (design doc: gear cuts fill by 50%) also needs a fractional meter, which `HazardMeter.next` does not support yet.
+- Rollback: nothing implemented.
