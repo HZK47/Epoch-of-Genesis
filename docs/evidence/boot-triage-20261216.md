@@ -90,3 +90,7 @@ To get real-server evidence without the 7G full pack, the disposable server ran 
 | `cdg era set 99` | `Integer must not be more than 8, found 99` |
 
 Shutdown was graceful. Verified: command registration, EraData persistence within a run, route refusal and argument bounds on a real dedicated server. Not verified: a player joining, waystone use, gadgets, loot or villagers (no client or mock player was involved), and nothing about the full pack. The full mods folder and 7G heap were restored afterwards.
+
+## Update 8: sequenced-assembly bisect (inconclusive)
+
+Reduced sets (4G heap) of Create + Steam 'n' Rails (railways) + createfood + delightfulcreators + garnished + modulargolems booted to `Done` (13,744 recipes, no error), so the Create `initFromSequencedAssembly` IndexOutOfBounds needs an interaction with another full-pack mod. `tools/agent/mod_bisect.py` (dependency-closed subsets via `tools/agent/mod_subset.py`) ran one probe: the first half (557 roots, 625 jars) failed with a different error, so the bisect stopped as inconclusive. Not resolved; the five group-A Create add-ons stay out of the disposable baseline (`.tmp/groupA/`). Full-pack boot to `Done` remains unverified.
