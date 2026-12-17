@@ -9,11 +9,21 @@ import net.minecraft.world.item.component.CustomData;
 public final class BindingMarks {
     public static final String MARKED_KEY = "cdg_ritual_marked";
     public static final String BINDINGS_KEY = "cdg_bindings";
+    /** Unspent bindings a Binding Charter has granted this item. */
+    public static final String CREDITS_KEY = "cdg_binding_credits";
 
     private BindingMarks() {}
 
     public static boolean isMarked(ItemStack stack) {
-        return read(stack).getBoolean(MARKED_KEY);
+        return read(stack).getBoolean(MARKED_KEY) || credits(stack) > 0;
+    }
+
+    public static int credits(ItemStack stack) {
+        return read(stack).getInt(CREDITS_KEY);
+    }
+
+    public static void setCredits(ItemStack stack, int count) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(CREDITS_KEY, count));
     }
 
     public static int bindings(ItemStack stack) {

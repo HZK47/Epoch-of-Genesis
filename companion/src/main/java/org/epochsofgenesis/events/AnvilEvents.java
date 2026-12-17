@@ -23,12 +23,36 @@ public final class AnvilEvents {
 
     @SubscribeEvent
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
-        int tier = AnvilTiers.tierForMenu(event.getPlayer().containerMenu.getClass().getName());
+        handle(event, AnvilTiers.tierForMenu(event.getPlayer().containerMenu.getClass().getName()));
+    }
+
+    /** The anvil rules for an anvil of the given ceiling tier. */
+    public static void handle(AnvilUpdateEvent event, int tier) {
+        if (event.getRight().is(org.epochsofgenesis.item.GadgetItems.BINDING_CHARTER.get())) {
+            applyCharter(event, tier);
+            return;
+        }
         if (exceedsCeiling(event.getLeft(), event.getRight(), tier)
                 || (bindingConflicts(event.getLeft(), event.getRight()) > 0
                         && org.epochsofgenesis.combat.BindingRitual.Outcome.OK != bindingGate(event.getLeft(), event.getRight(), tier))) {
             event.setCanceled(true);
         }
+    }
+
+    /** A Binding Charter on the right grants the left item one binding credit, on a Draconic or better anvil, for 30 levels. */
+    private static void applyCharter(AnvilUpdateEvent event, int tier) {
+        ItemStack left = event.getLeft();
+        int held = org.epochsofgenesis.item.BindingMarks.credits(left) + org.epochsofgenesis.item.BindingMarks.bindings(left);
+        if (left.isEmpty() || !org.epochsofgenesis.combat.BindingRitual.anvilAllowsRitual(tier)
+                || held >= org.epochsofgenesis.combat.BindingRitual.MAX_BINDINGS) {
+            event.setCanceled(true);
+            return;
+        }
+        ItemStack out = left.copy();
+        org.epochsofgenesis.item.BindingMarks.setCredits(out, org.epochsofgenesis.item.BindingMarks.credits(left) + 1);
+        event.setOutput(out);
+        event.setCost(org.epochsofgenesis.combat.BindingRitual.XP_LEVELS);
+        event.setMaterialCost(1);
     }
 
     /** Records new bindings on the item when the player takes an anvil result that combined incompatible enchantments. */
@@ -38,6 +62,8 @@ public final class AnvilEvents {
         if (added > 0) {
             org.epochsofgenesis.item.BindingMarks.setBindings(event.getOutput(),
                     org.epochsofgenesis.item.BindingMarks.bindings(event.getLeft()) + added);
+            org.epochsofgenesis.item.BindingMarks.setCredits(event.getOutput(),
+                    Math.max(0, org.epochsofgenesis.item.BindingMarks.credits(event.getLeft()) - added));
         }
     }
 
@@ -66,6 +92,10 @@ public final class AnvilEvents {
      */
     public static org.epochsofgenesis.combat.BindingRitual.Outcome bindingGate(ItemStack left, ItemStack right, int tier) {
         int total = org.epochsofgenesis.item.BindingMarks.bindings(left) + bindingConflicts(left, right);
+        int conflicts = bindingConflicts(left, right);
+        if (conflicts > org.epochsofgenesis.item.BindingMarks.credits(left)) {
+            return org.epochsofgenesis.combat.BindingRitual.Outcome.ITEM_NOT_MARKED;
+        }
         var outcome = org.epochsofgenesis.combat.BindingRitual.check(org.epochsofgenesis.item.BindingMarks.isMarked(left), tier,
                 Math.max(0, total - 1), org.epochsofgenesis.combat.BindingRitual.XP_LEVELS, true, true);
         return outcome;

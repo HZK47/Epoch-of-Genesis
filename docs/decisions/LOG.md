@@ -326,3 +326,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Status: agent default, not owner-approved. The spec says waystones in a realm link only after the player has entered it on foot but does not list the realm dimensions. The adapter treats every dimension outside the `minecraft` namespace as a realm; Overworld, Nether and End stay open.
 - On foot = a `PlayerChangedDimensionEvent` that is not within 100 ticks of a waystone jump attempt (5 ticks for a rift jump). Visited realms are stored in player data (`cdg_realms_visited`). A waystone jump into an undiscovered realm is refused with a tooltip; hiding undiscovered realms from the waystone list is not built.
 - Alternatives: an explicit dimension list in config (needs the final realm ids). Rollback: `git revert`.
+
+## AD-037: Binding Ritual is delivered by a Binding Charter item (ANV-002)
+
+- Status: agent default, not owner-approved. Occultism ritual recipes craft a result item from ingredients; they cannot transform a player's enchanted item in place, so "a pentacle around the anvil marks the item" is not expressible as one recipe. Design: an Occultism ritual (afrit pentacle, bound afrit book, realm-gem tag `cdg:realm_gems`, spirit-attuned crystal, paper, afrit essence) crafts a Binding Charter; used on a Draconic or better anvil it adds one binding credit to the item for 30 XP levels (anvil cost) and is consumed; incompatible enchantments combine only against credits, at most three bindings per item; ceilings still apply.
+- The realm-gem tag is empty until the realm gems exist, so the ritual cannot be performed yet; the ritual recipe parses (reduced server boot with Occultism reached Done). The Enhanced Anvil's own `enable_unlimited_enchantments=true` stays; the pack hook cancels unmarked combinations.
+- Rollback: `git revert`; ANV-002 would return to the earlier gate.

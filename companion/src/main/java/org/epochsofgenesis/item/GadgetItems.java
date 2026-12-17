@@ -31,6 +31,9 @@ public final class GadgetItems {
     public static final DeferredItem<Item> CONTINUITY_ANCHOR = gadget("continuity_anchor", Rarity.EPIC);
     public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
 
+    /** Made by an Occultism ritual (ANV-002); used on a Draconic or better anvil it gives an item one binding credit. */
+    public static final DeferredItem<Item> BINDING_CHARTER = gadget("binding_charter", Rarity.EPIC);
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 

@@ -1399,14 +1399,36 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingConflicts(sword, unbreaking) == 0, "Unbreaking on Sharpness is no binding");
         helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, draconic)
                 == org.epochsofgenesis.combat.BindingRitual.Outcome.ITEM_NOT_MARKED, "an unmarked sword must not bind");
-        org.epochsofgenesis.item.BindingMarks.mark(sword);
+        org.epochsofgenesis.item.BindingMarks.setCredits(sword, 1);
         helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, draconic)
                 == org.epochsofgenesis.combat.BindingRitual.Outcome.OK, "a marked sword binds on a Draconic anvil");
         helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, org.epochsofgenesis.combat.AnvilTiers.ARCANE)
                 == org.epochsofgenesis.combat.BindingRitual.Outcome.ANVIL_TOO_LOW, "an Arcane anvil must not host the ritual");
         org.epochsofgenesis.item.BindingMarks.setBindings(sword, 3);
+        org.epochsofgenesis.item.BindingMarks.setCredits(sword, 1);
         helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, draconic)
                 == org.epochsofgenesis.combat.BindingRitual.Outcome.MAX_BINDINGS, "a fourth binding must be refused");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bindingCharterGrantsOneCreditOnADraconicAnvil(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        ItemStack sword = withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), "sharpness", 3);
+        ItemStack charter = new ItemStack(org.epochsofgenesis.item.GadgetItems.BINDING_CHARTER.get());
+        var onDraconic = new net.neoforged.neoforge.event.AnvilUpdateEvent(sword, charter, "", 0, player);
+        org.epochsofgenesis.events.AnvilEvents.handle(onDraconic, org.epochsofgenesis.combat.AnvilTiers.DRACONIC);
+        var onArcane = new net.neoforged.neoforge.event.AnvilUpdateEvent(sword, charter, "", 0, player);
+        org.epochsofgenesis.events.AnvilEvents.handle(onArcane, org.epochsofgenesis.combat.AnvilTiers.ARCANE);
+        ItemStack full = sword.copy();
+        org.epochsofgenesis.item.BindingMarks.setBindings(full, 3);
+        var onFull = new net.neoforged.neoforge.event.AnvilUpdateEvent(full, charter, "", 0, player);
+        org.epochsofgenesis.events.AnvilEvents.handle(onFull, org.epochsofgenesis.combat.AnvilTiers.DRACONIC);
+        release(helper, player);
+        helper.assertTrue(!onDraconic.isCanceled() && org.epochsofgenesis.item.BindingMarks.credits(onDraconic.getOutput()) == 1
+                && onDraconic.getCost() == 30, "the charter did not grant a credit for 30 levels on a Draconic anvil");
+        helper.assertTrue(onArcane.isCanceled(), "an Arcane anvil accepted the charter");
+        helper.assertTrue(onFull.isCanceled(), "an item with three bindings accepted another charter");
         helper.succeed();
     }
 }
