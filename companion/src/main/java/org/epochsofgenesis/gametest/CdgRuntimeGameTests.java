@@ -1658,4 +1658,25 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered projector fired");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void disruptorStripsOneBeneficialEffectAndNeedsFe(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var target = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 600));
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 600));
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 600));
+        boolean stripped = org.epochsofgenesis.item.DisruptorItem.strip(target);
+        long beneficial = target.getActiveEffects().stream()
+                .filter(e -> e.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.BENEFICIAL).count();
+        boolean poisonKept = target.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS);
+        ItemStack disruptor = new ItemStack(org.epochsofgenesis.item.GadgetItems.DISRUPTOR.get());
+        var unpowered = disruptor.getItem().interactLivingEntity(disruptor, user, target, net.minecraft.world.InteractionHand.MAIN_HAND);
+        long afterRefusal = target.getActiveEffects().stream()
+                .filter(e -> e.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.BENEFICIAL).count();
+        release(helper, user);
+        helper.assertTrue(stripped && beneficial == 1 && poisonKept, "the Disruptor must remove exactly one beneficial effect (stripped=" + stripped + ", beneficial=" + beneficial + ", poison=" + poisonKept + ")");
+        helper.assertTrue(unpowered == net.minecraft.world.InteractionResult.FAIL && afterRefusal == 1, "an unpowered Disruptor changed the target");
+        helper.succeed();
+    }
 }

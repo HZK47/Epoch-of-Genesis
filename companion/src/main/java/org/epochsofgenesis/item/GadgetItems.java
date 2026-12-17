@@ -57,6 +57,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> STIM_PROJECTOR = ITEMS.register("stim_projector",
             () -> new StimProjectorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Strips one beneficial effect from a target (GAD-006). */
+    public static final DeferredItem<Item> DISRUPTOR = ITEMS.register("disruptor",
+            () -> new DisruptorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
