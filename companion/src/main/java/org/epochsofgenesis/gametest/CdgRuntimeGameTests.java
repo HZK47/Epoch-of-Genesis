@@ -1890,4 +1890,39 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(after == 0.0D, "a cleanse did not clear Darkness: " + after);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void waystoneMenuHidesUnvisitedRealms(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var home = fakeWaystone("minecraft:overworld");
+        var unvisited = fakeWaystone("undergarden:undergarden");
+        var visited = fakeWaystone("aether:the_aether");
+        var visitedList = new net.minecraft.nbt.ListTag();
+        visitedList.add(net.minecraft.nbt.StringTag.valueOf("aether:the_aether"));
+        user.getPersistentData().put(org.epochsofgenesis.travel.RealmDiscoveryData.VISITED_KEY, visitedList);
+        var list = new java.util.ArrayList<>(java.util.List.of(home, unvisited, visited));
+        var event = new net.blay09.mods.waystones.api.event.BuildWaystoneSelectionMenuEvent(user, null, list,
+                new java.util.HashSet<>(), net.minecraft.resources.ResourceLocation.parse("waystones:test"), ItemStack.EMPTY);
+        org.epochsofgenesis.travel.WaystonesAdapter.onBuildMenu(event);
+        boolean ok = list.size() == 2 && list.contains(home) && list.contains(visited) && !list.contains(unvisited);
+        user.getPersistentData().remove(org.epochsofgenesis.travel.RealmDiscoveryData.VISITED_KEY);
+        release(helper, user);
+        helper.assertTrue(ok, "the waystone menu kept the wrong entries: " + list.size());
+        helper.succeed();
+    }
+
+    private static net.blay09.mods.waystones.api.MutablePersonalizedWaystone fakeWaystone(String dimension) {
+        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
+                net.minecraft.resources.ResourceLocation.parse(dimension));
+        return (net.blay09.mods.waystones.api.MutablePersonalizedWaystone) java.lang.reflect.Proxy.newProxyInstance(
+                CdgRuntimeGameTests.class.getClassLoader(),
+                new Class<?>[] {net.blay09.mods.waystones.api.MutablePersonalizedWaystone.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "getDimension" -> key;
+                    case "hashCode" -> System.identityHashCode(proxy);
+                    case "equals" -> proxy == args[0];
+                    case "toString" -> "fake " + dimension;
+                    default -> null;
+                });
+    }
 }

@@ -25,7 +25,7 @@ public final class WaystonesAdapter {
     }
 
     /** Hides waystones in realms the player has not yet reached on foot (TRV-008). */
-    static void onBuildMenu(BuildWaystoneSelectionMenuEvent event) {
+    public static void onBuildMenu(BuildWaystoneSelectionMenuEvent event) {
         var player = event.getPlayer();
         event.getWaystones().removeIf(waystone -> {
             var dimension = waystone.getDimension();
