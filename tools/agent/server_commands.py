@@ -23,6 +23,7 @@ def main():
     ap.add_argument('--reply-seconds', type=int, default=8)
     ap.add_argument('--grace-seconds', type=int, default=45)
     ap.add_argument('--out', default='.tmp/server-commands.txt')
+    ap.add_argument('--reply-filter', default='', help='regex; keep only reply lines matching it (useful in chatty packs)')
     ap.add_argument('commands', nargs='+', help='console commands, without the leading slash')
     a = ap.parse_args()
     server = (ROOT / a.server).resolve()
@@ -66,7 +67,7 @@ def main():
                 proc.stdin.flush()
                 time.sleep(a.reply_seconds)
                 with lock:
-                    reply = [l for l in lines[mark:] if '[Server thread/INFO]' in l or 'ERROR' in l]
+                    reply = [l for l in lines[mark:] if ('[Server thread/INFO]' in l or 'ERROR' in l) and (not a.reply_filter or re.search(a.reply_filter, l))]
                 report.append(f'> {c}')
                 report += ['  ' + re.sub(r'^\[[^\]]*\] \[[^\]]*\] \[[^\]]*\]: ', '', l)[:300] for l in reply[:8]]
     finally:
