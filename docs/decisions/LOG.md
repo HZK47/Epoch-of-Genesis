@@ -313,3 +313,10 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Status: agent default, not owner-approved. Found with a debugger on the full-pack boot: Delightful Creators generates `cooking_fallback/<mod>/cooking/*` Create sequenced-assembly recipes from other mods' cooking recipes at load time. When the source recipe has an item that does not resolve, the generated recipe has air transitional/result items and Create throws `IndexOutOfBoundsException` in `SequencedRecipe.initFromSequencedAssembly`, aborting datapack reload. Observed id: `delightfulcreators:cooking_fallback/arsdelight/cooking/lightchee_tea` (a glass-bottle, 5-step recipe). This also explains the earlier Abnormals Delight finding (AD-027). Both mods are on their latest version.
 - Cost: loses Create automation for Farmer's Delight (atlas tier III "Include", convenience only); no other mod depends on it.
 - Rollback: `git revert` restores the manifest entry; keep Abnormals Delight and Ars Delight compat in mind.
+
+## AD-035: Distant Horizons is client-side only (`side = "client"`)
+
+- Status: agent default, not owner-approved. On the disposable full-pack server (24 GB host) Distant Horizons generated level-of-detail terrain for every dimension at start: with it the server thread stayed busy for minutes after `Done` and commands were answered only very late, at 7G it ran out of heap, at 10G the boot barely finished. Without it (jar absent from the server) the same ~1,114-jar pack reached `Done (218.224s)`, `cdg era get` -> Era 4 after `cdg era set 4`, and stopped gracefully.
+- Effect: clients keep Distant Horizons (their own LOD generation); the dedicated-server ZIP does not ship it, so server-side LOD generation and server-to-client LOD streaming are lost.
+- Alternatives: keep `both` and disable server-side generation via its config (untested); drop the mod.
+- Rollback: set `side = "both"` again (`git revert`).
