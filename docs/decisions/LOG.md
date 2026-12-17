@@ -408,3 +408,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: `HazardKind` gains Corruption (Voidscape) and Temporal drift (Chrono Dawn), using the AD-043 meter numbers (+4/s exposed, -8/s safe, -20/s countered, effect at 100). Corruption applies Wither for 5 s and is cleared by the Cleanse Injector (design doc: Cleanse Injector counters Corruption). Temporal drift applies Slowness II for 5 s; its design counters (Horologe gear, Stillglass, Return Kit) are not built, so nothing counters it yet. Void meter and Hazard Suits remain unbuilt; Rogdorium infusion and Vacuum gear (external mods) are not wired.
 - Rationale: the structure doc (hazard table, lines 440-442) names these realms and counters but gives no numbers; reusing AD-043 keeps behaviour uniform and balance numbers can move to config later.
 - Alternatives: lethal damage meters (rejected: effects keep deaths avoidable). Rollback: revert the enum entries.
+
+## AD-050: Void hazard meter and Night Vision counter (agent default, not owner-approved)
+
+- Decision: `HazardKind.VOID` (Voidscape; same AD-043 meter numbers) deals 2 magic damage a second at 100 and is countered while a Void Tether is worn (`cdg_tether_worn`). Night Vision now counters Darkness, as the hazard table lists. End edges are in the table but no realm id exists for them, so they are not wired; Vacuum gear (external) is not wired either.
+- Rationale: the hazard table (structure doc lines 434-443) lists Void Tether as a Void counter and Night Vision as a Darkness counter.
+- Alternatives: dimension-based End detection (needs a realm decision). Rollback: revert the enum entry and the two switch arms.

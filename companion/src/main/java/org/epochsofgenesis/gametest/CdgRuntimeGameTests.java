@@ -2122,6 +2122,11 @@ public final class CdgRuntimeGameTests {
         }
         release(helper, user);
         helper.assertTrue(wither && slow, "full meters did not apply Wither and Slowness: " + wither + " " + slow);
+        user.getPersistentData().putDouble(org.epochsofgenesis.combat.HazardKind.VOID.key(), 100.0D);
+        user.getPersistentData().putBoolean("cdg_tether_worn", true);
+        double tethered = org.epochsofgenesis.events.HazardEvents.step(user, org.epochsofgenesis.combat.HazardKind.VOID, true);
+        user.getPersistentData().remove("cdg_tether_worn");
+        helper.assertTrue(tethered == 80.0D, "a worn Void Tether did not counter Void: " + tethered);
         helper.assertTrue(cleared == 0.0D, "a cleanse left Corruption at " + cleared);
         helper.succeed();
     }
