@@ -63,6 +63,7 @@ public final class RiftTravel {
         EnergyDraw.draw(cells, config.feePerJump());
         player.getPersistentData().putLong(READY_KEY, now + config.cooldownTicks());
         var pos = anchor.get().pos();
+        org.epochsofgenesis.travel.RealmDiscoveryData.markTeleport(player, player.level().getGameTime(), 5L);
         player.teleportTo(target, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, player.getYRot(), player.getXRot());
         return Outcome.JUMPED;
     }

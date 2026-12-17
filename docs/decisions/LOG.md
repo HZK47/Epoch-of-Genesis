@@ -320,3 +320,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Effect: clients keep Distant Horizons (their own LOD generation); the dedicated-server ZIP does not ship it, so server-side LOD generation and server-to-client LOD streaming are lost.
 - Alternatives: keep `both` and disable server-side generation via its config (untested); drop the mod.
 - Rollback: set `side = "both"` again (`git revert`).
+
+## AD-036: A "realm" for waystone discovery is any non-`minecraft` dimension (TRV-008)
+
+- Status: agent default, not owner-approved. The spec says waystones in a realm link only after the player has entered it on foot but does not list the realm dimensions. The adapter treats every dimension outside the `minecraft` namespace as a realm; Overworld, Nether and End stay open.
+- On foot = a `PlayerChangedDimensionEvent` that is not within 100 ticks of a waystone jump attempt (5 ticks for a rift jump). Visited realms are stored in player data (`cdg_realms_visited`). A waystone jump into an undiscovered realm is refused with a tooltip; hiding undiscovered realms from the waystone list is not built.
+- Alternatives: an explicit dimension list in config (needs the final realm ids). Rollback: `git revert`.

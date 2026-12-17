@@ -39,8 +39,12 @@ public final class WaystonesAdapter {
         boolean needsCapacitor = event.getContext().getFromWaystone().isPresent();
         boolean eraLocked = event.getContext().isDimensionalTeleport()
                 && !EraRules.reached(EraData.get(player.server).era(), EraRules.DIMENSIONAL_TRAVEL_ERA);
-        event.setRequirements(new WaystoneTravelRequirement(cost.xpPoints(), cost.cooldownSeconds() * 20L,
-                needsCapacitor ? cost.feCost() : 0L, capacitor, eraLocked, event.getRequirements()));
+        RealmDiscoveryData.markTeleport(player, player.level().getGameTime(), RealmDiscoveryData.TELEPORT_WINDOW_TICKS);
+        net.blay09.mods.waystones.api.requirement.WarpRequirement priced = new WaystoneTravelRequirement(
+                cost.xpPoints(), cost.cooldownSeconds() * 20L, needsCapacitor ? cost.feCost() : 0L, capacitor,
+                eraLocked, event.getRequirements());
+        var dimension = target.getDimension();
+        event.setRequirements(dimension == null ? priced : new DiscoveryRequirement(dimension.location(), priced));
     }
 
     private static IEnergyStorage capacitorUnderOrigin(ServerPlayer player,

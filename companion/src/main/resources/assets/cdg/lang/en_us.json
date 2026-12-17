@@ -65,6 +65,8 @@
   "item.cdg.accord_sigil": "Accord Sigil",
   "cdg.sigil.assisted": "The accord is struck. This boss fights in Assisted mode.",
   "cdg.sigil.refused": "The accord cannot be struck with this foe now.",
+  "cdg.waystone.undiscovered": "You have not yet entered this realm on foot.",
+  "cdg.realm.discovered": "Realm discovered: %s",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

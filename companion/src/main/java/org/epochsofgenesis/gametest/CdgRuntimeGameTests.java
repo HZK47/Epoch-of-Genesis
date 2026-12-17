@@ -1367,4 +1367,25 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(refused, "the sigil worked after the 30 second window");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void realmWaystonesLinkOnlyAfterOnFootArrival(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.resources.ResourceLocation realm = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cdg", "test_realm");
+        net.minecraft.resources.ResourceLocation overworld = net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld");
+        org.epochsofgenesis.travel.DiscoveryRequirement requirement = new org.epochsofgenesis.travel.DiscoveryRequirement(realm, null);
+        boolean hiddenAtFirst = !requirement.canAfford(player);
+        org.epochsofgenesis.travel.RealmDiscoveryData.markTeleport(player, 1000L, 100L);
+        boolean teleportIgnored = !org.epochsofgenesis.travel.RealmDiscoveryData.onArrival(player, realm, 1050L)
+                && !requirement.canAfford(player);
+        boolean walked = org.epochsofgenesis.travel.RealmDiscoveryData.onArrival(player, realm, 1200L)
+                && requirement.canAfford(player);
+        boolean vanillaOpen = new org.epochsofgenesis.travel.DiscoveryRequirement(overworld, null).canAfford(player);
+        release(helper, player);
+        helper.assertTrue(hiddenAtFirst, "an undiscovered realm was linkable");
+        helper.assertTrue(teleportIgnored, "arrival by teleport unlocked the realm");
+        helper.assertTrue(walked, "arrival on foot did not unlock the realm");
+        helper.assertTrue(vanillaOpen, "a vanilla dimension needed discovery");
+        helper.succeed();
+    }
 }
