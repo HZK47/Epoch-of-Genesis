@@ -37,6 +37,10 @@ public final class GadgetItems {
     /** Made by an Occultism ritual (ANV-002); used on a Draconic or better anvil it gives an item one binding credit. */
     public static final DeferredItem<Item> BINDING_CHARTER = gadget("binding_charter", Rarity.EPIC);
 
+    /** Reveals ores in a 9x9x9 cube (ITM-001, Era II). */
+    public static final DeferredItem<Item> SEISMIC_CHARGE = ITEMS.register("seismic_charge",
+            () -> new SeismicChargeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 

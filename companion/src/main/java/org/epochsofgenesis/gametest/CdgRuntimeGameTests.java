@@ -1563,4 +1563,29 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(secondSentAway, "a respawn inside the cooldown must go to the world spawn");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void seismicChargeIsRefusedBeforeEraTwoAndConsumedAfter(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.core.BlockPos pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        helper.getLevel().setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState());
+        var eras = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int before = eras.era();
+        eras.set(1);
+        ItemStack early = new ItemStack(org.epochsofgenesis.item.GadgetItems.SEISMIC_CHARGE.get(), 2);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                net.minecraft.core.Direction.UP, pos, false);
+        var earlyResult = early.getItem().useOn(new net.minecraft.world.item.context.UseOnContext(player,
+                net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, early);
+        eras.set(2);
+        var ready = new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+        var readyResult = early.getItem().useOn(ready);
+        eras.set(before);
+        release(helper, player);
+        helper.assertTrue(earlyResult == net.minecraft.world.InteractionResult.FAIL, "Era 1 must refuse the charge");
+        helper.assertTrue(readyResult == net.minecraft.world.InteractionResult.CONSUME, "Era 2 must accept the charge");
+        helper.assertTrue(early.getCount() == 1, "the charge was not consumed: " + early.getCount());
+        helper.succeed();
+    }
 }

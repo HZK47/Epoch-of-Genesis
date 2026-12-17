@@ -98,6 +98,10 @@
   "block.cdg.expedition_beacon": "Expedition Beacon",
   "cdg.beacon.bound": "Expedition Beacon set as your respawn point.",
   "cdg.beacon.cooling_down": "The Expedition Beacon is cooling down (%s min); you returned to the world spawn.",
+  "item.cdg.seismic_charge": "Seismic Charge",
+  "cdg.seismic.too_early": "The Seismic Charge needs Era %s.",
+  "cdg.seismic.none": "The blast finds no ore nearby.",
+  "cdg.seismic.header": "Seismic ping (%1$sx%1$sx%1$s): %2$s ore blocks",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }
