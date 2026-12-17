@@ -1818,4 +1818,20 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!offBefore && on && !broken, "echo damper state wrong: off=" + offBefore + " on=" + on + " broken=" + broken);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void mediBeamHealsAndNeedsFeAndAnAlly(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ServerPlayer patient = survivalPlayer(helper);
+        patient.setHealth(10.0F);
+        org.epochsofgenesis.item.MediBeamItem.heal(patient);
+        float healed = patient.getHealth();
+        var beam = (org.epochsofgenesis.item.MediBeamItem) org.epochsofgenesis.item.GadgetItems.MEDI_BEAM.get();
+        boolean noAlly = beam.pulse(user);
+        release(helper, patient);
+        release(helper, user);
+        helper.assertTrue(Math.abs(healed - 12.0F) < 0.01F, "the beam healed to " + healed + ", expected 12");
+        helper.assertTrue(!noAlly, "the beam fired with no ally in sight");
+        helper.succeed();
+    }
 }

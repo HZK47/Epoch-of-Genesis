@@ -154,6 +154,9 @@
   "cdg.toggle.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "cdg.toggle.cut_out": "%1$s cut out: no power or overheated.",
   "item.cdg.echo_damper": "Echo Damper",
+  "item.cdg.medi_beam": "Medi-Beam",
+  "cdg.medibeam.no_target": "No ally in sight.",
+  "cdg.medibeam.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

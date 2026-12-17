@@ -93,6 +93,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> ECHO_DAMPER = ITEMS.register("echo_damper",
             () -> new EchoDamperItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Heals an allied player in sight (GAD-006). */
+    public static final DeferredItem<Item> MEDI_BEAM = ITEMS.register("medi_beam",
+            () -> new MediBeamItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
