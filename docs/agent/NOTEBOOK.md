@@ -1,4 +1,12 @@
-﻿## Development checkpoint (2026-12-17): hazards, powered gadget tests, realm ids
+﻿## Development checkpoint (2026-12-17): Arcane Dynamo, mod triage
+
+HEAD cccb277 on `task/mod-research-index` (pushed). Since the previous checkpoint: ENG-003 Arcane Dynamo (Source to FE, reflective Ars bridge) verified in a reduced Ars Nouveau 5.14.0 boot (Source Jar drained, energy reached the 360000 cap); Botania mana is receive-only so it is unsupported. Textures reviewed enlarged (Dynamo redrawn, Grapple Coil stray pixels removed). Mod triage: Twilight Spellbooks removed (AD-047, client class on server), Reliquified Twilight Forest removed (AD-048, missing Relics class), Alshanex Familiars boots with Familiars Lib 2.0 (kept), GregTech 7.0.2 fails on a dedicated server with LDLib2 2.2.50, 1.0.35.a and 1.0.41 (evidence update 29; kept in manifest because UNIT-001 names it, owner-level decision to drop). Verification: unit suite 202/0, headless GameTests 94/94.
+
+Unverified: real Curios belt and keybinds, client rendering, recipes crafted in game, Flux Networks charging Curios, full-pack boot with Apotheosis and parked mods. release.json stays promotable:false.
+
+Next: GregTech decision (try GTCEu 1.4.x or drop with an AD entry); Corruption/Temporal/Void hazard meters and Hazard Suits (agent defaults, log as AD); full-pack boot when memory allows; remaining ITM-001 items needing external mods.
+
+## Development checkpoint (2026-12-17): hazards, powered gadget tests, realm ids
 
 HEAD 4a5fd64 on `task/mod-research-index` (pushed). Since "utility gadget set": Thermal Regulator and five hazard meters (Heat, Cold, Sound, Pressure, Darkness; AD-043..045 agent defaults), powered GameTests for every utility gadget except real Curios/keybind use (cell override seam), toggle drain and Heat damage tests, waystone menu realm filter test (TRV-008), and a realm-detection fix found by reading dimension ids from the pinned jars (the_bumblezone and astral_dimension were never detected; DivineRPG dimensions mapped to Divine Twilight). Verification: unit suite 200/0, headless GameTests 93/93.
 
