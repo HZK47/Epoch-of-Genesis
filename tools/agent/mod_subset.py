@@ -1,7 +1,7 @@
 """Build a reduced mod set for the disposable server from root mod ids and their required dependencies.
 
 Usage: mod_subset.py --src .tmp/prod-server/mods-full --dst .tmp/prod-server/mods ROOT_ID [ROOT_ID ...]
-Copies jars (never moves); skips minecraft, neoforge and java. Prints what it copied and any missing ids.
+Follows required AND optional dependencies, because mods with soft deps on absent classes crash at load. Copies jars (never moves); skips minecraft, neoforge and java. Prints what it copied and any missing ids.
 Rights-held mod jars are never opened.
 """
 import argparse
@@ -21,20 +21,25 @@ def _entries(zf, j):
     """Yield (toml_dict, outer_jar) for the jar's own descriptor and for nested jar-in-jar descriptors."""
     import io
     try:
-        yield tomllib.loads(zf.read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace')), j
+        yield tomllib.loads(zf.read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace')), j, True
     except Exception:
         pass
     for n in zf.namelist():
         if n.startswith('META-INF/jarjar/') and n.endswith('.jar'):
             try:
                 inner = zipfile.ZipFile(io.BytesIO(zf.read(n)))
-                yield tomllib.loads(inner.read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace')), j
+                yield tomllib.loads(inner.read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace')), j, False
             except Exception:
                 continue
 
 
+def _ver(v):
+    import re
+    return tuple(int(x) for x in re.findall(r'\d+', str(v))[:4]) if re.search(r'\d', str(v)) else ()
+
+
 def index(src):
-    ids = {}
+    ids, best = {}, {}
     for j in sorted(src.glob('*.jar')):
         if any(h in j.name.lower() for h in HELD):
             continue
@@ -42,15 +47,18 @@ def index(src):
             zf = zipfile.ZipFile(j)
         except Exception:
             continue
-        for d, outer in _entries(zf, j):
+        for d, outer, own in _entries(zf, j):
             deps = []
             dd = d.get('dependencies', {})
             for mid, lst in (dd.items() if isinstance(dd, dict) else []):
                 for dep in lst:
-                    if str(dep.get('type', 'required')).lower() == 'required' and dep.get('modId') not in BUILTIN:
+                    if str(dep.get('type', 'required')).lower() in ('required', 'optional') and dep.get('modId') not in BUILTIN:
                         deps.append(dep['modId'])
             for m in d.get('mods', []):
-                ids.setdefault(m['modId'], (outer, deps))
+                key = (own, _ver(m.get('version', '')))
+                if m['modId'] not in best or key > best[m['modId']]:
+                    best[m['modId']] = key
+                    ids[m['modId']] = (outer, deps)
     return ids
 
 
