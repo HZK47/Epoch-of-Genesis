@@ -1,4 +1,8 @@
-﻿## Finding (2026-12-17): jetpack adapter hooks (PVP-007)
+﻿## Development checkpoint (2026-12-17): pure domain models batch
+
+Added tested pure-Java models, none wired to game events yet: `PhysicsScale` (UNIT-003), `BossScaling` (BOS-002, AD-030), `AssistedMode` (BOS-001, AD-031), `ProspectorDraught` (DRA-001), `RealmDiscovery` (TRV-008), `JetpackHeat` (PVP-007, AD-026), `ItemProvenance` (PVP-010). Verified: `gradlew --offline test`, 150 tests, 0 failures. Wired and GameTest-verified: combat-log body (PVP-002, 52/52 GameTests). Boot work: Create crash culprit Abnormals Delight (AD-027), Small Ships removed (AD-028), Supplementaries removed for DivineRPG (AD-029); full-pack boot still unverified (needs 7G/900 s, blocked by the memory reaper unless the owner asks). Next: adapters for the models above (each needs a GameTest), full-pack boot, ANV-002 and ENC-003 after generated configs exist.
+
+## Finding (2026-12-17): jetpack adapter hooks (PVP-007)
 
 Inspected `IronJetpacks-1.21.1-8.0.12.jar` and `create_jetpack-forge-5.2.1.jar`: neither exposes an event or API for thrust or fuel (each has only a `JetpackItem` class; thrust is driven client-side by key packets). A server adapter for `JetpackHeat` would have to infer flight from armor-slot item ids plus airborne upward motion, and cancel it by damping motion. That is a heuristic that cannot be verified without a real client, so it is not built; `JetpackHeat` stays a tested model. PVP-010 (provenance tags) likewise needs the replication/synthesis recipe sources, which are not identified in the pack yet.
 
