@@ -17,23 +17,40 @@ HELD = ('incendium', 'nullscape', 'structory', 'terralith')
 BUILTIN = {'minecraft', 'neoforge', 'java'}
 
 
+def _entries(zf, j):
+    """Yield (toml_dict, outer_jar) for the jar's own descriptor and for nested jar-in-jar descriptors."""
+    import io
+    try:
+        yield tomllib.loads(zf.read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace')), j
+    except Exception:
+        pass
+    for n in zf.namelist():
+        if n.startswith('META-INF/jarjar/') and n.endswith('.jar'):
+            try:
+                inner = zipfile.ZipFile(io.BytesIO(zf.read(n)))
+                yield tomllib.loads(inner.read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace')), j
+            except Exception:
+                continue
+
+
 def index(src):
     ids = {}
     for j in sorted(src.glob('*.jar')):
         if any(h in j.name.lower() for h in HELD):
             continue
         try:
-            d = tomllib.loads(zipfile.ZipFile(j).read('META-INF/neoforge.mods.toml').decode('utf-8', 'replace'))
+            zf = zipfile.ZipFile(j)
         except Exception:
             continue
-        deps = []
-        dd = d.get('dependencies', {})
-        for mid, lst in (dd.items() if isinstance(dd, dict) else []):
-            for dep in lst:
-                if str(dep.get('type', 'required')).lower() == 'required' and dep.get('modId') not in BUILTIN:
-                    deps.append(dep['modId'])
-        for m in d.get('mods', []):
-            ids.setdefault(m['modId'], (j, deps))
+        for d, outer in _entries(zf, j):
+            deps = []
+            dd = d.get('dependencies', {})
+            for mid, lst in (dd.items() if isinstance(dd, dict) else []):
+                for dep in lst:
+                    if str(dep.get('type', 'required')).lower() == 'required' and dep.get('modId') not in BUILTIN:
+                        deps.append(dep['modId'])
+            for m in d.get('mods', []):
+                ids.setdefault(m['modId'], (outer, deps))
     return ids
 
 

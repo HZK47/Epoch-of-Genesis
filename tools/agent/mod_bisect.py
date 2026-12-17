@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--log', default='.tmp/prod-server/logs/latest.log')
     ap.add_argument('--signature', required=True)
     ap.add_argument('--always', nargs='+', required=True)
+    ap.add_argument('--always-files', nargs='*', default=[], help='filename globs always copied')
     ap.add_argument('--exclude', nargs='*', default=[])
     ap.add_argument('--boot-seconds', type=int, default=480)
     ap.add_argument('--out', default='.tmp/bisect.txt')
@@ -48,6 +49,9 @@ def main():
         jars = closure(list(a.always) + list(roots))
         for j in jars:
             shutil.copy2(j, dst / j.name)
+        for pat in a.always_files:  # language providers have no mod id in the index
+            for j in src.glob(pat):
+                shutil.copy2(j, dst / j.name)
         subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('server_commands.py')), '--boot-seconds',
                         str(a.boot_seconds), '--out', '.tmp/bisect-last.txt', 'cdg era get'],
                        cwd=Path(__file__).parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
