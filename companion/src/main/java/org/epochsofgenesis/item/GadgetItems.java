@@ -31,6 +31,9 @@ public final class GadgetItems {
     public static final DeferredItem<Item> CONTINUITY_ANCHOR = gadget("continuity_anchor", Rarity.EPIC);
     public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
 
+    public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
+            () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+
     /** Prospector's Draughts (DRA-001), one per tier. */
     public static final DeferredItem<Item> DRAUGHT_COMMON = draught("prospectors_draught_common", ProspectorDraught.Tier.COMMON, Rarity.COMMON);
     public static final DeferredItem<Item> DRAUGHT_UNCOMMON = draught("prospectors_draught_uncommon", ProspectorDraught.Tier.UNCOMMON, Rarity.UNCOMMON);

@@ -1338,4 +1338,33 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(Math.abs(withOne - base) < 0.01F, "one player did not restore base health: " + withOne);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void accordSigilHalvesBossHealthOnlyInsideItsWindow(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        player.moveTo(at.x, at.y, at.z);
+        net.minecraft.world.entity.LivingEntity early = (net.minecraft.world.entity.LivingEntity)
+                net.minecraft.world.entity.EntityType.WITHER.create(helper.getLevel());
+        early.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        float base = early.getMaxHealth();
+        helper.getLevel().addFreshEntity(early);
+        ItemStack sigil = new ItemStack(org.epochsofgenesis.item.GadgetItems.ACCORD_SIGIL.get(), 2);
+        sigil.getItem().interactLivingEntity(sigil, player, early, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean halved = Math.abs(early.getMaxHealth() - base * 0.5F) < 0.01F && sigil.getCount() == 1;
+        net.minecraft.world.entity.LivingEntity late = (net.minecraft.world.entity.LivingEntity)
+                net.minecraft.world.entity.EntityType.WITHER.create(helper.getLevel());
+        late.moveTo(at.x + 2.0, at.y, at.z, 0.0F, 0.0F);
+        helper.getLevel().addFreshEntity(late);
+        late.getPersistentData().putLong(org.epochsofgenesis.events.BossScalingEvents.FIGHT_START_KEY,
+                helper.getLevel().getGameTime() - 700L);
+        sigil.getItem().interactLivingEntity(sigil, player, late, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean refused = Math.abs(late.getMaxHealth() - base) < 0.01F && sigil.getCount() == 1;
+        early.discard();
+        late.discard();
+        release(helper, player);
+        helper.assertTrue(halved, "the sigil did not halve the boss's health or was not consumed");
+        helper.assertTrue(refused, "the sigil worked after the 30 second window");
+        helper.succeed();
+    }
 }

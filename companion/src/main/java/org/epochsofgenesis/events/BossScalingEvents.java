@@ -13,6 +13,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
+import org.epochsofgenesis.combat.AssistedMode;
 import org.epochsofgenesis.combat.BossScaling;
 
 /**
@@ -27,6 +28,10 @@ public final class BossScalingEvents {
     public static final long REFRESH_TICKS = 40L;
     public static final ResourceLocation MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(CdgCore.MOD_ID, "boss_scaling");
     private static final String LAST_REFRESH_KEY = "cdg_boss_scaled_tick";
+    /** Set on a boss that fights in Assisted mode (BOS-001). */
+    public static final String ASSISTED_KEY = "cdg_boss_assisted";
+    /** Game tick of the first player hit on a boss; the Accord Sigil window counts from it. */
+    public static final String FIGHT_START_KEY = "cdg_boss_fight_start";
     private static final BossScaling SCALING = new BossScaling(BossScaling.Config.DEFAULTS);
 
     private BossScalingEvents() {}
@@ -42,8 +47,35 @@ public final class BossScalingEvents {
     public static void onHit(LivingIncomingDamageEvent event) {
         LivingEntity boss = event.getEntity();
         if (boss.level() instanceof ServerLevel level && isBoss(boss) && event.getSource().getEntity() instanceof ServerPlayer) {
+            if (!boss.getPersistentData().contains(FIGHT_START_KEY)) {
+                boss.getPersistentData().putLong(FIGHT_START_KEY, level.getGameTime());
+            }
             refresh(level, boss, false);
         }
+        if (event.getSource().getEntity() instanceof LivingEntity attacker && isAssisted(attacker) && boss instanceof ServerPlayer) {
+            event.setAmount((float) AssistedMode.scaledBossDamage(event.getAmount()));
+        }
+    }
+
+    public static boolean isAssisted(LivingEntity boss) {
+        return boss.getPersistentData().getBoolean(ASSISTED_KEY);
+    }
+
+    /**
+     * Switches a boss to Assisted mode: allowed before the fight starts (the summon point) or within the
+     * Accord Sigil window after the first hit. @return whether the boss is now assisted.
+     */
+    public static boolean tryAssist(ServerLevel level, LivingEntity boss) {
+        var data = boss.getPersistentData();
+        if (!isBoss(boss) || data.getBoolean(ASSISTED_KEY)) {
+            return false;
+        }
+        if (data.contains(FIGHT_START_KEY) && !AssistedMode.sigilStillValid(data.getLong(FIGHT_START_KEY), level.getGameTime())) {
+            return false;
+        }
+        data.putBoolean(ASSISTED_KEY, true);
+        refresh(level, boss, true);
+        return true;
     }
 
     public static boolean isBoss(LivingEntity entity) {
@@ -66,14 +98,14 @@ public final class BossScalingEvents {
         int players = (int) level.getServer().getPlayerList().getPlayers().stream()
                 .filter(p -> p.level() == level && !p.isSpectator() && p.isAlive() && p.distanceToSqr(boss) <= radiusSq)
                 .count();
-        double extra = SCALING.healthMultiplier(players) - 1.0D;
+        double extra = SCALING.healthMultiplier(players) * (isAssisted(boss) ? AssistedMode.HEALTH_MULTIPLIER : 1.0D) - 1.0D;
         AttributeModifier current = maxHealth.getModifier(MODIFIER_ID);
         if ((current == null ? 0.0D : current.amount()) == extra) {
             return;
         }
         float ratio = boss.getMaxHealth() > 0.0F ? boss.getHealth() / boss.getMaxHealth() : 1.0F;
         maxHealth.removeModifier(MODIFIER_ID);
-        if (extra > 0.0D) {
+        if (extra != 0.0D) {
             maxHealth.addPermanentModifier(new AttributeModifier(MODIFIER_ID, extra, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
         boss.setHealth(ratio * boss.getMaxHealth());

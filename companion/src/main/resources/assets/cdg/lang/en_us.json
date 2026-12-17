@@ -62,6 +62,9 @@
   "cdg.draught.drunk": "Your senses sharpen for %s seconds.",
   "cdg.draught.too_early": "This draught is too potent for the current era (needs Era %s).",
   "cdg.draught.cooldown": "You cannot drink another draught yet.",
+  "item.cdg.accord_sigil": "Accord Sigil",
+  "cdg.sigil.assisted": "The accord is struck. This boss fights in Assisted mode.",
+  "cdg.sigil.refused": "The accord cannot be struck with this foe now.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }
