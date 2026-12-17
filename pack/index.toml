@@ -6471,11 +6471,6 @@ hash = "27b057ea58a642f96753e130fa4a106957d276291a71bd0bd7e5b0e430a4a2c9"
 metafile = true
 
 [[files]]
-file = "mods/vertical-slabs-compat.pw.toml"
-hash = "fbe34f3a135fd799b41610f5168ef88b0ef60dddfb5732704c86881021564740"
-metafile = true
-
-[[files]]
 file = "mods/villager-api.pw.toml"
 hash = "f2f420ec1cd499a8f80cdd44cd195749303939b57b78799565e92f15a789aca7"
 metafile = true

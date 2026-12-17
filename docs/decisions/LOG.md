@@ -302,3 +302,8 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Status: agent default, not owner-approved. The first full-pack boot (owner-requested) failed at mod sorting: `idas` declares `supplementaries` as a mandatory dependency (range `*`), and Supplementaries was removed by AD-029. An earlier note calling it optional was wrong.
 - Alternatives: restore Supplementaries (re-triggers the DivineRPG NPE); drop DivineRPG (design-doc dimensions). Removing IDAS loses only extra structures.
 - Rollback: `git revert` restores the manifest entry (only valid together with reverting AD-029).
+
+## AD-033: Remove Vertical Slabs Compat
+
+- Status: agent default, not owner-approved. Found with a debugger on the full-pack boot: the pack `v_slab_compat:generated_pack` supplies `minecraft:loot_table/empty.json`, which duplicates the vanilla empty loot table and aborts datapack reload (`Adding duplicate key 'minecraft:loot_table / minecraft:empty'`). v4.0 is the latest version. Alternatives: keep it and block the file (no clean mechanism found). It only adds vertical-slab variants for other mods.
+- Rollback: `git revert` restores the manifest entry.
