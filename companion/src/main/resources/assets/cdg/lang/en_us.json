@@ -74,6 +74,7 @@
   "block.cdg.reinforced_anvil": "Reinforced Anvil",
   "block.cdg.arcane_anvil": "Arcane Anvil",
   "block.cdg.primordial_anvil": "Primordial Anvil",
+  "item.cdg.primordial_alloy": "Primordial Alloy",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }
