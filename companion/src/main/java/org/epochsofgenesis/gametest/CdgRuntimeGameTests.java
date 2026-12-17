@@ -1745,4 +1745,26 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered Survey Scanner fired");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void gravitySnareDropsALevitatingTargetAndNeedsFe(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var target = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        var at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 6.0, 3.5));
+        target.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        helper.getLevel().addFreshEntity(target);
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 600));
+        boolean airborne = org.epochsofgenesis.item.GravitySnareItem.isAirborne(target);
+        org.epochsofgenesis.item.GravitySnareItem.snare(target);
+        boolean levitating = target.hasEffect(net.minecraft.world.effect.MobEffects.LEVITATION);
+        double down = target.getDeltaMovement().y;
+        target.discard();
+        var unpowered = new ItemStack(org.epochsofgenesis.item.GadgetItems.GRAVITY_SNARE.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        release(helper, user);
+        helper.assertTrue(airborne, "a mob in mid-air was not airborne");
+        helper.assertTrue(!levitating && down < -1.0D, "the snare left levitation or no downward pull (y " + down + ")");
+        helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered Gravity Snare fired");
+        helper.succeed();
+    }
 }
