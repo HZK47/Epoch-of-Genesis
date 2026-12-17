@@ -21,11 +21,6 @@ hash = "031c384082dd7c0b5b89dc5de6c213a268a1154f37bc4acd4f196ad050469bb1"
 metafile = true
 
 [[files]]
-file = "mods/abnormals-delight.pw.toml"
-hash = "953832716418cfb14264be32d1797b2241f49fc466a78360a0e08924593bd1b5"
-metafile = true
-
-[[files]]
 file = "mods/abridged.pw.toml"
 hash = "6563bafc4a59bdd27608690de46118ac6fcbd036218a24007798d52b745e4e26"
 metafile = true

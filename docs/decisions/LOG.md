@@ -262,3 +262,11 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Status: agent default, not owner-approved. Spec fixes only "overheat after 30 s of flight in combat"; the lockout after overheating (10 s) and the 2x cooling rate out of combat are my defaults, held in `JetpackHeat.Config` so they can be changed without code edits to callers.
 - Alternatives: fixed 30 s lockout (too punishing), no lockout until heat decays (stutter flight).
 - Evidence: `JetpackHeatTest` (5 tests); unit suite 131 tests, 0 failures. Adapter for Iron Jetpacks / Create Jetpack not built; runtime unverified. Rollback: `git revert`.
+
+## AD-027: Remove Abnormals Delight (datapack-load crash with Create)
+
+- Status: agent default, not owner-approved.
+- Evidence: a removal bisect (`tools/agent/mod_bisect.py --mode remove`, 4G heap, disposable server) reduced 586 candidate roots to one. Create + the five group-A add-ons + `abnormals_delight` (51 jars) reproduce the `IndexOutOfBoundsException` in `SequencedRecipe.initFromSequencedAssembly`; the same set without it (50 jars) booted to `Done`. The mod ships cutting/salvaging/cooking recipes and tags for Farmer's Delight; the exact mechanism that reaches Create is not identified.
+- Alternatives: keep it and drop the five Create add-ons (loses far more content); keep both and wait for an upstream fix.
+- Limits: not proven to be the only cause in the full ~1,100-jar pack; a full-pack boot is still required (unverified). It is a food-compat addon, so loss is small.
+- Rollback: `git revert` of this commit restores `pack/mods/abnormals-delight.pw.toml`.
