@@ -1852,4 +1852,28 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(full == 100.0D, "the Heat meter did not clamp at 100: " + full);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void otherHazardMetersRiseAndTheirCountersWork(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var cold = org.epochsofgenesis.combat.HazardKind.COLD;
+        var sound = org.epochsofgenesis.combat.HazardKind.SOUND;
+        var pressure = org.epochsofgenesis.combat.HazardKind.PRESSURE;
+        double c1 = org.epochsofgenesis.events.HazardEvents.step(user, cold, true);
+        double s1 = org.epochsofgenesis.events.HazardEvents.step(user, sound, true);
+        user.setShiftKeyDown(true);
+        double s2 = org.epochsofgenesis.events.HazardEvents.step(user, sound, true);
+        user.setShiftKeyDown(false);
+        double p1 = org.epochsofgenesis.events.HazardEvents.step(user, pressure, true);
+        double p2 = org.epochsofgenesis.events.HazardEvents.step(user, pressure, false);
+        double idle = org.epochsofgenesis.events.HazardEvents.step(user, org.epochsofgenesis.combat.HazardKind.HEAT, false);
+        for (var kind : org.epochsofgenesis.combat.HazardKind.values()) {
+            user.getPersistentData().remove(kind.key());
+        }
+        release(helper, user);
+        helper.assertTrue(c1 == 4.0D && s1 == 4.0D && p1 == 4.0D, "meters did not rise 4: " + c1 + " " + s1 + " " + p1);
+        helper.assertTrue(s2 == 0.0D, "sneaking did not counter Sound: " + s2);
+        helper.assertTrue(p2 == 0.0D && idle == 0.0D, "a safe second did not drain Pressure or left Heat nonzero: " + p2 + " " + idle);
+        helper.succeed();
+    }
 }

@@ -2,48 +2,77 @@ package org.epochsofgenesis.events;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
+import org.epochsofgenesis.combat.HazardKind;
 import org.epochsofgenesis.combat.HazardMeter;
 import org.epochsofgenesis.combat.UtilityGadget;
+import org.epochsofgenesis.item.ResonanceTuning;
 
 /**
- * Heat hazard meter (AD-043): exposure in the Nether, countered by Fire Resistance or a running Thermal Regulator.
- * The other seven meters and their realm sources are not built.
+ * Hazard meters (AD-043, AD-044): Heat in the Nether, Cold in Iceika, Sound in Otherside, Pressure in the Abyss.
+ * Each is checked once a second per player. Darkness, Corruption, Temporal drift and Void are not built.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
 public final class HazardEvents {
-    static final String HEAT_KEY = "cdg_hazard_heat";
-
     private HazardEvents() {}
 
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0 && !player.isCreative() && !player.isSpectator()) {
-            heatStep(player, player.level().dimension() == Level.NETHER);
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0
+                || player.isCreative() || player.isSpectator()) {
+            return;
+        }
+        String realm = ResonanceTuning.realmOf(player.level().dimension().location().toString()).orElse("");
+        for (HazardKind kind : HazardKind.values()) {
+            step(player, kind, kind.realm().equals(realm));
         }
     }
 
-    /** Advances the Heat meter one second and applies the damage; returns the new meter value. */
+    /** Heat step kept for callers and tests that predate the other meters. */
     public static double heatStep(ServerPlayer player, boolean exposed) {
+        return step(player, HazardKind.HEAT, exposed);
+    }
+
+    /** Advances one meter one second and applies its effect; returns the new meter value. */
+    public static double step(ServerPlayer player, HazardKind kind, boolean exposed) {
         var data = player.getPersistentData();
-        double before = data.getDouble(HEAT_KEY);
-        boolean countered = player.hasEffect(MobEffects.FIRE_RESISTANCE) || ToggleGadgets.isOn(player, UtilityGadget.THERMAL_REGULATOR);
-        double meter = HazardMeter.next(before, exposed, countered);
-        if (meter != before) {
-            data.putDouble(HEAT_KEY, meter);
+        double before = data.getDouble(kind.key());
+        if (before == 0.0D && !exposed) {
+            return 0.0D;
         }
-        double damage = HazardMeter.damage(meter);
-        if (damage > 0.0D) {
-            player.hurt(player.damageSources().hotFloor(), (float) damage);
+        double meter = HazardMeter.next(before, exposed, countered(player, kind));
+        if (meter != before) {
+            data.putDouble(kind.key(), meter);
+        }
+        if (HazardMeter.damage(meter) > 0.0D) {
+            punish(player, kind);
         }
         if (meter >= 50.0D && exposed) {
-            player.displayClientMessage(Component.translatable("cdg.hazard.heat", (int) meter), true);
+            player.displayClientMessage(Component.translatable("cdg.hazard." + kind.name().toLowerCase(java.util.Locale.ROOT), (int) meter), true);
         }
         return meter;
+    }
+
+    static boolean countered(ServerPlayer player, HazardKind kind) {
+        return switch (kind) {
+            case HEAT -> player.hasEffect(MobEffects.FIRE_RESISTANCE) || ToggleGadgets.isOn(player, UtilityGadget.THERMAL_REGULATOR);
+            case COLD -> ToggleGadgets.isOn(player, UtilityGadget.THERMAL_REGULATOR);
+            case SOUND -> player.isShiftKeyDown() || ToggleGadgets.isOn(player, UtilityGadget.ECHO_DAMPER);
+            case PRESSURE -> ToggleGadgets.isOn(player, UtilityGadget.PRESSURE_SEAL);
+        };
+    }
+
+    private static void punish(ServerPlayer player, HazardKind kind) {
+        switch (kind) {
+            case HEAT -> player.hurt(player.damageSources().hotFloor(), (float) HazardMeter.DAMAGE_PER_SECOND);
+            case COLD -> player.hurt(player.damageSources().freeze(), (float) HazardMeter.DAMAGE_PER_SECOND);
+            case PRESSURE -> player.hurt(player.damageSources().drown(), (float) HazardMeter.DAMAGE_PER_SECOND);
+            case SOUND -> player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false)); // detected: revealed to mobs
+        }
     }
 }

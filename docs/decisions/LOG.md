@@ -368,3 +368,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the design doc names eight meters and their counters but gives no numbers. 25 seconds to fill gives a player time to react, and the Thermal Regulator and Fire Resistance counters follow the doc's Nether row.
 - Alternatives: a config-driven table per realm (deferred until the other seven meters exist); damage scaled by exposure time. Rollback: remove `HazardEvents` and `HazardMeter`; the Thermal Regulator item then has no effect.
 - Status: unit-tested rule and a GameTest of the meter and the counter; the damage itself is untested because the GameTest player has spawn invulnerability; Cold, Pressure, Darkness, Corruption, Sound, Temporal drift and Void are not built.
+
+## AD-044: Cold, Sound and Pressure hazard meters (agent default, not owner-approved)
+
+- Decision: `HazardKind` now has Heat (Nether), Cold (Iceika), Sound (Otherside) and Pressure (Abyss), all with the AD-043 meter numbers, checked once a second per player in the realm's dimension. Counters follow the design doc's realm table: Cold, Thermal Regulator; Sound, sneaking or Echo Damper; Pressure, Pressure Seal. At 100: Cold freezes for 2 health a second, Pressure drowns for 2 a second, Sound applies Glowing for 10 s ("detected").
+- Rationale: the doc's realm table names these hazards and counters but no effects or numbers. Realm gear counters (Iceika armour, Hush plating, scuba and Bathic suits) belong to mods and items not present yet, so they are not counted.
+- Alternatives: per-realm config table (deferred); Sound making mobs aggro instead of Glowing. Rollback: remove entries from `HazardKind`.
+- Status: unit-tested kind/realm mapping; GameTest covers rise and the sneak, drain counters; effects at 100 untested; Darkness (Undergarden), Corruption (Voidscape), Temporal drift and Void are not built.
