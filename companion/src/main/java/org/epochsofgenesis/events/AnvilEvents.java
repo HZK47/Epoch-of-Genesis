@@ -24,9 +24,51 @@ public final class AnvilEvents {
     @SubscribeEvent
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
         int tier = AnvilTiers.tierForMenu(event.getPlayer().containerMenu.getClass().getName());
-        if (exceedsCeiling(event.getLeft(), event.getRight(), tier)) {
+        if (exceedsCeiling(event.getLeft(), event.getRight(), tier)
+                || (bindingConflicts(event.getLeft(), event.getRight()) > 0
+                        && org.epochsofgenesis.combat.BindingRitual.Outcome.OK != bindingGate(event.getLeft(), event.getRight(), tier))) {
             event.setCanceled(true);
         }
+    }
+
+    /** Records new bindings on the item when the player takes an anvil result that combined incompatible enchantments. */
+    @SubscribeEvent
+    public static void onAnvilRepair(net.neoforged.neoforge.event.entity.player.AnvilRepairEvent event) {
+        int added = bindingConflicts(event.getLeft(), event.getRight());
+        if (added > 0) {
+            org.epochsofgenesis.item.BindingMarks.setBindings(event.getOutput(),
+                    org.epochsofgenesis.item.BindingMarks.bindings(event.getLeft()) + added);
+        }
+    }
+
+    /**
+     * How many of the right-hand enchantments clash with one already on the left item (each one is a
+     * binding under ANV-002). Enchantments that are compatible with everything on the item cost nothing.
+     */
+    public static int bindingConflicts(ItemStack left, ItemStack right) {
+        ItemEnchantments onLeft = EnchantmentHelper.getEnchantmentsForCrafting(left);
+        int conflicts = 0;
+        for (Holder<Enchantment> incoming : EnchantmentHelper.getEnchantmentsForCrafting(right).keySet()) {
+            for (Holder<Enchantment> existing : onLeft.keySet()) {
+                if (!incoming.equals(existing) && !Enchantment.areCompatible(incoming, existing)) {
+                    conflicts++;
+                    break;
+                }
+            }
+        }
+        return conflicts;
+    }
+
+    /**
+     * Whether the Binding Ritual allows these items to combine on an anvil of {@code tier}: the item must be
+     * ritual-marked and the total of bindings may not pass three. XP, realm gem and bound spirit are checked
+     * where they are taken, which is not built yet.
+     */
+    public static org.epochsofgenesis.combat.BindingRitual.Outcome bindingGate(ItemStack left, ItemStack right, int tier) {
+        int total = org.epochsofgenesis.item.BindingMarks.bindings(left) + bindingConflicts(left, right);
+        var outcome = org.epochsofgenesis.combat.BindingRitual.check(org.epochsofgenesis.item.BindingMarks.isMarked(left), tier,
+                Math.max(0, total - 1), org.epochsofgenesis.combat.BindingRitual.XP_LEVELS, true, true);
+        return outcome;
     }
 
     /** After a table enchant, lowers any level above the world era's table ceiling (ENC-002). */

@@ -1388,4 +1388,25 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(vanillaOpen, "a vanilla dimension needed discovery");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void incompatibleEnchantmentsCombineOnlyThroughTheBindingGate(GameTestHelper helper) {
+        ItemStack sword = withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), "sharpness", 3);
+        ItemStack smite = withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK), "smite", 3);
+        ItemStack unbreaking = withEnchant(helper, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK), "unbreaking", 3);
+        int draconic = org.epochsofgenesis.combat.AnvilTiers.DRACONIC;
+        helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingConflicts(sword, smite) == 1, "Smite on Sharpness is one binding");
+        helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingConflicts(sword, unbreaking) == 0, "Unbreaking on Sharpness is no binding");
+        helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, draconic)
+                == org.epochsofgenesis.combat.BindingRitual.Outcome.ITEM_NOT_MARKED, "an unmarked sword must not bind");
+        org.epochsofgenesis.item.BindingMarks.mark(sword);
+        helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, draconic)
+                == org.epochsofgenesis.combat.BindingRitual.Outcome.OK, "a marked sword binds on a Draconic anvil");
+        helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, org.epochsofgenesis.combat.AnvilTiers.ARCANE)
+                == org.epochsofgenesis.combat.BindingRitual.Outcome.ANVIL_TOO_LOW, "an Arcane anvil must not host the ritual");
+        org.epochsofgenesis.item.BindingMarks.setBindings(sword, 3);
+        helper.assertTrue(org.epochsofgenesis.events.AnvilEvents.bindingGate(sword, smite, draconic)
+                == org.epochsofgenesis.combat.BindingRitual.Outcome.MAX_BINDINGS, "a fourth binding must be refused");
+        helper.succeed();
+    }
 }
