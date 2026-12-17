@@ -3396,11 +3396,6 @@ hash = "cec6bb6b5f35714274a989c114329fd9f24f32ae7a3b13e5f8a55314bfc51fdc"
 metafile = true
 
 [[files]]
-file = "mods/integrated-dungeons-and-structures.pw.toml"
-hash = "df7057f72c8cea1892605bd2645eefe0d206f2326a2dd52e1e5dde68c6c0d189"
-metafile = true
-
-[[files]]
 file = "mods/integrated-dynamics.pw.toml"
 hash = "18a98140ec51bc474fba4434bf37b81e9fbd299fdab1564d713d2e6c610d4503"
 metafile = true

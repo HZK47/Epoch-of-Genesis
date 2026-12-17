@@ -296,3 +296,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 
 - Status: agent default, not owner-approved. The spec says only "longer warnings"; `AssistedMode.WARNING_TIME_MULTIPLIER` = 1.5. All other BOS-001 numbers (50% health, 40% less damage, half loot rolls, 30 s Accord Sigil window) and the DRA-001 draught table come straight from the ledger.
 - Evidence: `AssistedAndDraughtTest` (6 tests); unit suite 146 tests, 0 failures. No adapters built; runtime unverified. Rollback: `git revert`.
+
+## AD-032: Remove Integrated Dungeons and Structures (IDAS)
+
+- Status: agent default, not owner-approved. The first full-pack boot (owner-requested) failed at mod sorting: `idas` declares `supplementaries` as a mandatory dependency (range `*`), and Supplementaries was removed by AD-029. An earlier note calling it optional was wrong.
+- Alternatives: restore Supplementaries (re-triggers the DivineRPG NPE); drop DivineRPG (design-doc dimensions). Removing IDAS loses only extra structures.
+- Rollback: `git revert` restores the manifest entry (only valid together with reverting AD-029).
