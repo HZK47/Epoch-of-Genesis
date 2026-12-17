@@ -5896,11 +5896,6 @@ hash = "3beaa27a82a7a7bd71f4d53e1899a64c3f0971ae03529a2026ed3301940a34a9"
 metafile = true
 
 [[files]]
-file = "mods/spellbooks-of-twilight-iron-s-spells-x-the-twilight-forest-add.pw.toml"
-hash = "d04ec35d4d0b91bdcbd5d163608192868eb53b2ec19e8ff1baa48f6da5fabc26"
-metafile = true
-
-[[files]]
 file = "mods/spice-of-life-carrot-edition.pw.toml"
 hash = "d6e3ad4e4fe992944ffb09d0262ea397ad20035c149e70d5d888cfe258651d27"
 metafile = true
