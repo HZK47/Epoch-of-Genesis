@@ -1,4 +1,8 @@
-﻿## Development checkpoint (2026-12-17): full pack reaches Done
+﻿## Development checkpoint (2026-12-17): full pack boots and answers commands
+
+Without Distant Horizons on the server (AD-035, manifest side=client) the ~1,114-jar pack reaches `Done` in ~220 s (about 22 min wall time including mod loading), `cdg era` commands work, and the server stops gracefully (9G heap, 24 GB host). Remaining: triage the ~1,230 non-fatal ERROR lines (loot/recipe parse for absent items, Sable 131, BrandonsCore multiblock 51), then the adapters (PVP-007/010, BOS-001/002, DRA-001, TRV-008) and ANV-002/ENC-003 (now unblocked: they need data from this boot).
+
+## Development checkpoint (2026-12-17): full pack reaches Done
 
 The ~1,114-jar pack booted to `Done (231.397s)` on the disposable server after AD-032 (IDAS), AD-033 (Vertical Slabs Compat, duplicate `minecraft:empty` loot table) and AD-034 (Delightful Creators, invalid generated Create recipes). Found with a loopback JDWP debugger on the idle/stopped server. Still open: confirm `cdg era get` in the full pack (reply not captured; graceful stop timed out), triage ~1,200 non-fatal ERROR lines (mostly loot tables for absent mods), then the adapters (PVP-007/010, BOS-001/002, DRA-001, TRV-008) and ANV-002/ENC-003, which needed this boot.
 
