@@ -102,6 +102,13 @@
   "cdg.seismic.too_early": "The Seismic Charge needs Era %s.",
   "cdg.seismic.none": "The blast finds no ore nearby.",
   "cdg.seismic.header": "Seismic ping (%1$sx%1$sx%1$s): %2$s ore blocks",
+  "cdg.gem.element.fire": "Element: Fire",
+  "cdg.gem.element.frost": "Element: Frost",
+  "cdg.gem.element.shock": "Element: Shock",
+  "cdg.gem.element.arcane": "Element: Arcane",
+  "cdg.gem.element.void": "Element: Void",
+  "cdg.gem.element.temporal": "Element: Temporal",
+  "cdg.gem.element.sonic": "Element: Sonic",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

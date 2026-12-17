@@ -345,3 +345,8 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 
 - Status: agent default, not owner-approved. The structure doc says "holds one chunk loaded for 1 hour, paid in FE" without amounts. Defaults in `ChronoAnchorRules`: 20,000,000 FE per hour, 40,000,000 FE buffer, activated by using the block. These are constants, not yet server config values (PKG-011 gap).
 - Rollback: change the constants or `git revert`.
+
+## AD-040: Realm gem elements for the three "Physical" realms (GEM-002)
+
+- Status: agent default, not owner-approved. The structure doc's realm table lists Tropics, Bumblezone and Abyss with a "Physical" family (a status, not a gem element), but GEM-002 requires every gem to carry one of Fire, Frost, Shock, Arcane, Void, Temporal or Sonic. Defaults: Tropics Arcane (lush life magic), Bumblezone Sonic (buzzing), Abyss Frost (deep cold water). All other realms keep their documented family element; the Divine Twilight gem is Arcane (its Void half is Mortum only). All seven elements are carried by at least one realm (unit-tested).
+- Rollback: edit `RealmGems.REALM_ELEMENTS`.
