@@ -26,7 +26,8 @@ class ResonanceTuningTest {
             {"chronodawn:chronodawn", "chrono_dawn"}, {"deeperdarker:otherside", "otherside"},
             {"divinerpg:iceika", "iceika"}, {"divinerpg:arcana", "arcana"}, {"eternal_starlight:starlight", "eternal_starlight"},
             {"the_bumblezone:the_bumblezone", "bumblezone"}, {"astral_dimension:astral_dimension", "astral"},
-            {"create_abyss:abyss", "abyss"}, {"twilightforest:twilight_forest", "twilight_forest"},
+            {"create_abyss:abyss", "abyss"}, {"divinerpg:vethea", "vethea"}, {"divinerpg:mortum", "divine_twilight"},
+            {"divinerpg:eden", "divine_twilight"}, {"divinerpg:wildwood", "divine_twilight"}, {"twilightforest:twilight_forest", "twilight_forest"},
         };
         for (String[] pair : ids) {
             assertEquals(Optional.of(pair[1]), ResonanceTuning.realmOf(pair[0]), pair[0]);

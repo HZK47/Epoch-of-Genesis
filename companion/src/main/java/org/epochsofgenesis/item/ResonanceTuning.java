@@ -7,6 +7,10 @@ public final class ResonanceTuning {
     public static final int ERA = 5;
     public static final String TUNED_KEY = "cdg_tuned_realm";
 
+    /** The DivineRPG dimensions that make up the Divine Twilight realm (dimension JSONs of divinerpg 1.10.10). */
+    private static final java.util.Set<String> DIVINE_TWILIGHT_DIMENSIONS =
+            java.util.Set.of("eden", "wildwood", "apalachia", "skythern", "mortum");
+
     private ResonanceTuning() {}
 
     /**
@@ -24,6 +28,9 @@ public final class ResonanceTuning {
         }
         String namespace = squash(dimensionId.substring(0, colon));
         String path = squash(dimensionId.substring(colon + 1));
+        if ("divinerpg".equals(namespace) && DIVINE_TWILIGHT_DIMENSIONS.contains(path)) {
+            return Optional.of("divine_twilight");
+        }
         for (String realm : RealmGems.REALMS) {
             String key = squash(realm);
             if (!"minecraft".equals(namespace) && (key.equals(namespace) || key.equals(path))) {
