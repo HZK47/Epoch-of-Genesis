@@ -402,3 +402,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the mixin failure stops the server, and the other Relics-based add-ons depend on the pinned Relics, so downgrading Relics below 0.12 would risk them. Reliquified Ars Nouveau and Reliquified Artifacts were not changed.
 - Alternatives: pin a pre-0.12 Relics (not tested; risks the other add-ons); wait for an updated add-on. Rollback: `git revert` restores the manifest file.
 - Evidence: reduced boot `reliquified_twilight_forest` (6 jars, 5 GB heap), boot not reached; the Alshanex Familiars boot with Familiars Lib 2.0 reached Done in the same session.
+
+## AD-049: Corruption and Temporal drift hazard meters (agent default, not owner-approved)
+
+- Decision: `HazardKind` gains Corruption (Voidscape) and Temporal drift (Chrono Dawn), using the AD-043 meter numbers (+4/s exposed, -8/s safe, -20/s countered, effect at 100). Corruption applies Wither for 5 s and is cleared by the Cleanse Injector (design doc: Cleanse Injector counters Corruption). Temporal drift applies Slowness II for 5 s; its design counters (Horologe gear, Stillglass, Return Kit) are not built, so nothing counters it yet. Void meter and Hazard Suits remain unbuilt; Rogdorium infusion and Vacuum gear (external mods) are not wired.
+- Rationale: the structure doc (hazard table, lines 440-442) names these realms and counters but gives no numbers; reusing AD-043 keeps behaviour uniform and balance numbers can move to config later.
+- Alternatives: lethal damage meters (rejected: effects keep deaths avoidable). Rollback: revert the enum entries.

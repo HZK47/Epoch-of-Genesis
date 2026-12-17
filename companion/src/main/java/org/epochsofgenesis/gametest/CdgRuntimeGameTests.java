@@ -2104,6 +2104,28 @@ public final class CdgRuntimeGameTests {
         });
     }
 
+    @GameTest(template = "empty")
+    public static void corruptionAndTemporalMetersApplyEffectsAndACleanseClearsCorruption(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var corruption = org.epochsofgenesis.combat.HazardKind.CORRUPTION;
+        var temporal = org.epochsofgenesis.combat.HazardKind.TEMPORAL;
+        user.getPersistentData().putDouble(corruption.key(), 100.0D);
+        user.getPersistentData().putDouble(temporal.key(), 100.0D);
+        org.epochsofgenesis.events.HazardEvents.step(user, corruption, true);
+        org.epochsofgenesis.events.HazardEvents.step(user, temporal, true);
+        boolean wither = user.hasEffect(net.minecraft.world.effect.MobEffects.WITHER);
+        boolean slow = user.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        org.epochsofgenesis.events.HazardEvents.cleanse(user);
+        double cleared = user.getPersistentData().getDouble(corruption.key());
+        for (var kind : org.epochsofgenesis.combat.HazardKind.values()) {
+            user.getPersistentData().remove(kind.key());
+        }
+        release(helper, user);
+        helper.assertTrue(wither && slow, "full meters did not apply Wither and Slowness: " + wither + " " + slow);
+        helper.assertTrue(cleared == 0.0D, "a cleanse left Corruption at " + cleared);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
     public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
         ServerPlayer user = survivalPlayer(helper);

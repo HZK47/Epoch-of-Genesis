@@ -36,6 +36,7 @@ public final class HazardEvents {
     /** The Cleanse Injector clears infection-type meters (Darkness). */
     public static void cleanse(ServerPlayer player) {
         player.getPersistentData().remove(HazardKind.DARKNESS.key());
+        player.getPersistentData().remove(HazardKind.CORRUPTION.key());
     }
 
     /** Heat step kept for callers and tests that predate the other meters. */
@@ -69,7 +70,7 @@ public final class HazardEvents {
             case COLD -> ToggleGadgets.isOn(player, UtilityGadget.THERMAL_REGULATOR);
             case SOUND -> player.isShiftKeyDown() || ToggleGadgets.isOn(player, UtilityGadget.ECHO_DAMPER);
             case PRESSURE -> ToggleGadgets.isOn(player, UtilityGadget.PRESSURE_SEAL);
-            case DARKNESS -> false; // only a Cleanse Injector clears it for now, see cleanse()
+            case DARKNESS, CORRUPTION, TEMPORAL -> false; // only a Cleanse Injector clears Darkness/Corruption for now, see cleanse(); Temporal needs Horologe gear (not built)
         };
     }
 
@@ -80,6 +81,8 @@ public final class HazardEvents {
             case PRESSURE -> player.hurt(player.damageSources().drown(), (float) HazardMeter.DAMAGE_PER_SECOND);
             case DARKNESS -> player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0, false, true));
             case SOUND -> player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false)); // detected: revealed to mobs
+            case CORRUPTION -> player.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0, false, true));
+            case TEMPORAL -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1, false, true)); // time drag
         }
     }
 }
