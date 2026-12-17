@@ -1,4 +1,8 @@
-﻿## Development checkpoint (2026-12-17): combat-log body entity (PVP-002)
+﻿## Finding (2026-12-17): jetpack adapter hooks (PVP-007)
+
+Inspected `IronJetpacks-1.21.1-8.0.12.jar` and `create_jetpack-forge-5.2.1.jar`: neither exposes an event or API for thrust or fuel (each has only a `JetpackItem` class; thrust is driven client-side by key packets). A server adapter for `JetpackHeat` would have to infer flight from armor-slot item ids plus airborne upward motion, and cancel it by damping motion. That is a heuristic that cannot be verified without a real client, so it is not built; `JetpackHeat` stays a tested model. PVP-010 (provenance tags) likewise needs the replication/synthesis recipe sources, which are not identified in the pack yet.
+
+## Development checkpoint (2026-12-17): combat-log body entity (PVP-002)
 
 Added `entity/CombatLogBody` (non-moving humanoid stand-in holding a copy of the owner's 41 slots, self-expiring), `CombatLogEntities`, `CombatLogPunished` (SavedData: owners whose body was killed, inventory cleared on next login), client-only `CombatLogClient` renderer, and wiring in `CdgGameplayEvents.onLogout/onLogin` using `CombatLogBodies`. Verified: `runGameTestServer` via `run_headless.py`, exit 0, 41 s, **52 of 52 GameTests passed** (3 new: killed body drops items and flags owner; locked logout leaves one body and login removes it; unlocked logout leaves none). NOT verified: client rendering, restart persistence of a standing body, bodies in unloaded chunks (they only expire when loaded), real multiplayer.
 
