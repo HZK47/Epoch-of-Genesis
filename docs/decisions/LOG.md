@@ -350,3 +350,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 
 - Status: agent default, not owner-approved. The structure doc's realm table lists Tropics, Bumblezone and Abyss with a "Physical" family (a status, not a gem element), but GEM-002 requires every gem to carry one of Fire, Frost, Shock, Arcane, Void, Temporal or Sonic. Defaults: Tropics Arcane (lush life magic), Bumblezone Sonic (buzzing), Abyss Frost (deep cold water). All other realms keep their documented family element; the Divine Twilight gem is Arcane (its Void half is Mortum only). All seven elements are carried by at least one realm (unit-tested).
 - Rollback: edit `RealmGems.REALM_ELEMENTS`.
+
+## AD-041: Remove Muffin's Thai's Delight so Apotheosis and Hostile Neural Networks can construct
+
+- Status: agent default, not owner-approved. Evidence: in the full server set Apotheosis 8.9.0 and Hostile Neural Networks 6.6.0 abort mod construction with `NullPointerException: Trying to access unbound value: ResourceKey[minecraft:block / apotheosis:boss_spawner]` (and `hostilenetworks:sim_chamber`). The stack shows a mixin injected by Thai's Delight (`BlockEntityType.handler$...muffins_thaidelight$muffins$init`) copying a Placebo `DeferredSet` of valid blocks while the block registry is not yet bound. The same mods reach `Done` in reduced boots without it, and in the full set with Thai's Delight moved aside the unbound-value errors disappear (Alshanex Familiars then failed on a separate Familiars Lib class error). Apotheosis is core to gems and affixes (GEM-002), a food add-on is not.
+- Alternatives: drop Apotheosis (loses affixes and gems); wait for a Thai's Delight fix; keep both (server cannot start). Muffin's Oven API is left in place.
+- Not verified: a full boot to `Done` with Apotheosis present (the last attempt was killed by host low-memory protection). Rollback: `git revert` restores the manifest file.

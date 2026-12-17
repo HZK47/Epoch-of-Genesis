@@ -4541,11 +4541,6 @@ hash = "aa2b7df21b0c394561e652e21ecff8ab2b88accd57feaa38b961370e3972813d"
 metafile = true
 
 [[files]]
-file = "mods/muffin-s-thai-s-delight.pw.toml"
-hash = "0dde410a83b46816abe1ded572f47ab0effcd2b3ed9775097cd1a80f81147cbd"
-metafile = true
-
-[[files]]
 file = "mods/multi-piston.pw.toml"
 hash = "a7a3f039393083653390e7f90ddfc15a35c9bc6c1b9df4abaf2ce0d4c47ac23f"
 metafile = true
