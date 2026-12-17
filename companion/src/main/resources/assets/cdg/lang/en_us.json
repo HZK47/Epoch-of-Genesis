@@ -91,6 +91,10 @@
   "item.cdg.voidscape_gem": "Voidscape Gem",
   "item.cdg.vethea_gem": "Vethea Gem",
   "item.cdg.astral_gem": "Astral Gem",
+  "block.cdg.chrono_anchor": "Chrono Anchor",
+  "cdg.chrono_anchor.started": "The Chrono Anchor holds this chunk loaded for 1 hour.",
+  "cdg.chrono_anchor.active": "Chrono Anchor active: %s min left",
+  "cdg.chrono_anchor.unpowered": "Chrono Anchor needs %2$s FE (has %1$s)",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

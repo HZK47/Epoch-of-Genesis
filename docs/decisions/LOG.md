@@ -340,3 +340,8 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Status: agent default, not owner-approved. The Enhanced Anvil jar ships no recipe and Draconic Evolution has no dragon scale item. `cdg:draconic_anvil` crafts `enhancedanvil:enhanced_anvil` from an Arcane Anvil, 7 Draconium ingots and one Dragon's Breath. Era gating of the craft is not built (no recipe-gating mechanism exists in the pack yet).
 - Evidence: reduced server boot with Enhanced Anvil, Draconic Evolution, Mekanism and Ars Nouveau parsed the recipe without error.
 - Rollback: delete `companion/src/main/resources/data/cdg/recipe/draconic_anvil.json`.
+
+## AD-039: Chrono Anchor numbers (ITM-001)
+
+- Status: agent default, not owner-approved. The structure doc says "holds one chunk loaded for 1 hour, paid in FE" without amounts. Defaults in `ChronoAnchorRules`: 20,000,000 FE per hour, 40,000,000 FE buffer, activated by using the block. These are constants, not yet server config values (PKG-011 gap).
+- Rollback: change the constants or `git revert`.

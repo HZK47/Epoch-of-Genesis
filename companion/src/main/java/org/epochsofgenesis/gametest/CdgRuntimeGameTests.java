@@ -1521,4 +1521,27 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(tagged == 16, "only " + tagged + " realm gems are in cdg:realm_gems");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void chronoAnchorForcesItsChunkForAnHourThenReleasesIt(GameTestHelper helper) {
+        net.minecraft.core.BlockPos pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        var level = helper.getLevel();
+        level.setBlockAndUpdate(pos, org.epochsofgenesis.block.ChronoAnchorBlocks.CHRONO_ANCHOR.get().defaultBlockState());
+        var anchor = (org.epochsofgenesis.block.ChronoAnchorBlockEntity) level.getBlockEntity(pos);
+        var chunk = new net.minecraft.world.level.ChunkPos(pos);
+        boolean refusedUnpowered = !anchor.activate(level);
+        anchor.energy().receiveEnergy(org.epochsofgenesis.block.ChronoAnchorRules.COST_FE, false);
+        boolean started = anchor.activate(level);
+        boolean forced = level.getForcedChunks().contains(chunk.toLong());
+        boolean refusedWhileActive = !anchor.activate(level);
+        int left = anchor.stored();
+        level.removeBlock(pos, false);
+        boolean released = !level.getForcedChunks().contains(chunk.toLong());
+        helper.assertTrue(refusedUnpowered, "an unpowered anchor started");
+        helper.assertTrue(started && forced, "a powered anchor did not force its chunk");
+        helper.assertTrue(refusedWhileActive, "an active anchor accepted a second activation");
+        helper.assertTrue(left == 0, "the cost was not taken from the buffer: " + left);
+        helper.assertTrue(released, "removing the anchor left its chunk forced");
+        helper.succeed();
+    }
 }
