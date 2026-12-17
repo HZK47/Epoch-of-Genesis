@@ -109,6 +109,11 @@
   "cdg.gem.element.void": "Element: Void",
   "cdg.gem.element.temporal": "Element: Temporal",
   "cdg.gem.element.sonic": "Element: Sonic",
+  "item.cdg.resonance_tuner": "Resonance Tuner",
+  "cdg.tuner.too_early": "The Resonance Tuner needs Era %s.",
+  "cdg.tuner.no_gem": "Hold a realm gem in your other hand.",
+  "cdg.tuner.not_a_realm": "The Tuner only works inside a realm.",
+  "cdg.tuner.tuned": "Gem tuned to %s.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

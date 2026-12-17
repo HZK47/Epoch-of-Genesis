@@ -1588,4 +1588,24 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(early.getCount() == 1, "the charge was not consumed: " + early.getCount());
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void resonanceTunerNeedsAGemAndARealm(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var eras = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int before = eras.era();
+        eras.set(5);
+        ItemStack tuner = new ItemStack(org.epochsofgenesis.item.GadgetItems.RESONANCE_TUNER.get());
+        ItemStack gem = new ItemStack(org.epochsofgenesis.item.GadgetItems.REALM_GEMS.get(0).get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tuner);
+        var noGem = tuner.getItem().use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, gem);
+        var overworld = tuner.getItem().use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        eras.set(before);
+        release(helper, player);
+        helper.assertTrue(noGem.getResult() == net.minecraft.world.InteractionResult.FAIL, "no gem in the other hand must fail");
+        helper.assertTrue(overworld.getResult() == net.minecraft.world.InteractionResult.FAIL, "the overworld is not a realm");
+        helper.assertTrue(!gem.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA), "a failed tuning marked the gem");
+        helper.succeed();
+    }
 }

@@ -41,6 +41,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> SEISMIC_CHARGE = ITEMS.register("seismic_charge",
             () -> new SeismicChargeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    /** Tunes a realm gem to the realm the player stands in (ITM-001, Era V). */
+    public static final DeferredItem<Item> RESONANCE_TUNER = ITEMS.register("resonance_tuner",
+            () -> new ResonanceTunerItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
