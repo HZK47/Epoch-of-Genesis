@@ -1997,4 +1997,70 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(total == 102_000, "total FE spent " + total + ", expected 2000 + 100000");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void poweredBlinkSurveyAndGrappleWork(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ItemStack cell = fundCell(user, 1_000_000);
+        var start = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 3.0, 1.5));
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        var blink = new ItemStack(org.epochsofgenesis.item.GadgetItems.BLINK_MODULE.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        double moved = user.getZ() - start.z;
+        var survey = new ItemStack(org.epochsofgenesis.item.GadgetItems.SURVEY_SCANNER.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        user.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        var wall = net.minecraft.core.BlockPos.containing(start.x, start.y + 1.0, start.z + 10.0);
+        helper.getLevel().setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        var grapple = new ItemStack(org.epochsofgenesis.item.GadgetItems.GRAPPLE_COIL.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        double pull = user.getDeltaMovement().z;
+        helper.getLevel().setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        int spent = 1_000_000 - energyOf(cell);
+        CdgGameplayEvents.setCellsForTests(user.getUUID(), null);
+        release(helper, user);
+        helper.assertTrue(blink.getResult() == net.minecraft.world.InteractionResult.CONSUME && Math.abs(moved - 8.0D) < 0.1D, "powered blink moved " + moved);
+        helper.assertTrue(survey.getResult() == net.minecraft.world.InteractionResult.CONSUME, "powered survey did not fire");
+        helper.assertTrue(grapple.getResult() == net.minecraft.world.InteractionResult.CONSUME && pull > 0.3D, "powered grapple did not pull toward the block: " + pull);
+        helper.assertTrue(spent == 35_000, "FE spent " + spent + ", expected 20000 + 5000 + 10000");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void poweredDisruptorSnareAndMediBeamWork(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ServerPlayer patient = survivalPlayer(helper);
+        ItemStack cell = fundCell(user, 1_000_000);
+        var start = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 3.0, 1.5));
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        zombie.moveTo(start.x, start.y, start.z + 5.0, 0.0F, 0.0F);
+        helper.getLevel().addFreshEntity(zombie);
+        zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 600));
+        boolean disrupted = ((org.epochsofgenesis.item.BeltGadget) org.epochsofgenesis.item.GadgetItems.DISRUPTOR.get()).activate(user);
+        boolean speedGone = !zombie.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+        zombie.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 600));
+        boolean snared = ((org.epochsofgenesis.item.BeltGadget) org.epochsofgenesis.item.GadgetItems.GRAVITY_SNARE.get()).activate(user);
+        boolean slammed = zombie.getDeltaMovement().y < -1.0D && !zombie.hasEffect(net.minecraft.world.effect.MobEffects.LEVITATION);
+        zombie.discard();
+        var scoreboard = helper.getLevel().getScoreboard();
+        var team = scoreboard.addPlayerTeam("cdgtest" + System.nanoTime());
+        scoreboard.addPlayerToTeam(user.getScoreboardName(), team);
+        scoreboard.addPlayerToTeam(patient.getScoreboardName(), team);
+        patient.moveTo(start.x, start.y, start.z + 4.0, 0.0F, 0.0F);
+        patient.setHealth(10.0F);
+        boolean healedBeam = ((org.epochsofgenesis.item.MediBeamItem) org.epochsofgenesis.item.GadgetItems.MEDI_BEAM.get()).pulse(user);
+        float health = patient.getHealth();
+        scoreboard.removePlayerTeam(team);
+        int spent = 1_000_000 - energyOf(cell);
+        CdgGameplayEvents.setCellsForTests(user.getUUID(), null);
+        release(helper, patient);
+        release(helper, user);
+        helper.assertTrue(disrupted && speedGone, "the powered Disruptor did not strip the zombie's Speed");
+        helper.assertTrue(snared && slammed, "the powered Snare did not drop the levitating zombie");
+        helper.assertTrue(healedBeam && Math.abs(health - 12.0F) < 0.01F, "the powered Medi-Beam did not heal the ally: " + health);
+        helper.assertTrue(spent == 70_000, "FE spent " + spent + ", expected 30000 + 35000 + 5000");
+        helper.succeed();
+    }
 }
