@@ -2,6 +2,7 @@ package org.epochsofgenesis.travel;
 
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.waystones.api.Waystone;
+import net.blay09.mods.waystones.api.event.BuildWaystoneSelectionMenuEvent;
 import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,17 @@ public final class WaystonesAdapter {
 
     public static void register() {
         Balm.getEvents().onEvent(WaystoneTeleportEvent.Pre.class, WaystonesAdapter::onPre);
+        Balm.getEvents().onEvent(BuildWaystoneSelectionMenuEvent.class, WaystonesAdapter::onBuildMenu);
+    }
+
+    /** Hides waystones in realms the player has not yet reached on foot (TRV-008). */
+    static void onBuildMenu(BuildWaystoneSelectionMenuEvent event) {
+        var player = event.getPlayer();
+        event.getWaystones().removeIf(waystone -> {
+            var dimension = waystone.getDimension();
+            return dimension != null && RealmDiscoveryData.isRealm(dimension.location())
+                    && !RealmDiscoveryData.hasVisited(player, dimension.location());
+        });
     }
 
     /** Wraps the requirement of every player jump with the pack's XP and cooldown price. */
