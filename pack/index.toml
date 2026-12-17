@@ -5316,11 +5316,6 @@ hash = "d1ecb8ef84cf2972ae8d1cd60cb4086f7bff195392146f3b55334b8e41dabbda"
 metafile = true
 
 [[files]]
-file = "mods/reliquified-twilight-forest.pw.toml"
-hash = "d8ff59a4ffdfaedb1f31b9fe8096548a8365b56f7d839cc8cc0f7bee177abc95"
-metafile = true
-
-[[files]]
 file = "mods/remove-reloading-screen.pw.toml"
 hash = "432f554e2f88f341f9c07a59b1905a0b94b966d35a418a53b5bed684688f2efc"
 metafile = true

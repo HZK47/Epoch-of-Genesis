@@ -395,3 +395,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: a client-only class reference in a common item class stops the whole server, and the pack needs a server ZIP. Marking it client-side only would desynchronise the item registry between client and server, so it cannot be shipped as a client-only mod either.
 - Alternatives: wait for a fixed upstream build; keep it parked outside the server set. Rollback: `git revert` restores the manifest file.
 - Evidence: reduced boot `twilight_spellbooks` (8 jars, 5 GB heap, fresh world), boot not reached.
+
+## AD-048: Remove Reliquified Twilight Forest (needs a Relics class the pinned Relics no longer has)
+
+- Decision: remove `pack/mods/reliquified-twilight-forest.pw.toml` (Reliquified Twilight Forest 0.5.3, the latest 1.21.1 NeoForge build). With its full closure (Reliquified Twilight Forest, Relics 0.12.13, OctoLib, The Twilight Forest, Curios plus cdg_core) the dedicated server fails while constructing `twilightforest`: the mixin `reliquified_twilight_forest.mixins.json:ChainBlockMixin` cannot attach because `it.hurts.sskirillss.relics.init.EffectRegistry` does not exist. Relics 0.12.13 and 0.12.1 (both checked in the jar listing) have no such class, so no 0.12.x Relics is expected to satisfy it.
+- Rationale: the mixin failure stops the server, and the other Relics-based add-ons depend on the pinned Relics, so downgrading Relics below 0.12 would risk them. Reliquified Ars Nouveau and Reliquified Artifacts were not changed.
+- Alternatives: pin a pre-0.12 Relics (not tested; risks the other add-ons); wait for an updated add-on. Rollback: `git revert` restores the manifest file.
+- Evidence: reduced boot `reliquified_twilight_forest` (6 jars, 5 GB heap), boot not reached; the Alshanex Familiars boot with Familiars Lib 2.0 reached Done in the same session.
