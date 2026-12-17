@@ -31,10 +31,20 @@ public final class GadgetItems {
     public static final DeferredItem<Item> CONTINUITY_ANCHOR = gadget("continuity_anchor", Rarity.EPIC);
     public static final DeferredItem<Item> LIFELINE_CHARM = gadget("lifeline_charm", Rarity.UNCOMMON);
 
+    /** Prospector's Draughts (DRA-001), one per tier. */
+    public static final DeferredItem<Item> DRAUGHT_COMMON = draught("prospectors_draught_common", ProspectorDraught.Tier.COMMON, Rarity.COMMON);
+    public static final DeferredItem<Item> DRAUGHT_UNCOMMON = draught("prospectors_draught_uncommon", ProspectorDraught.Tier.UNCOMMON, Rarity.UNCOMMON);
+    public static final DeferredItem<Item> DRAUGHT_RARE = draught("prospectors_draught_rare", ProspectorDraught.Tier.RARE, Rarity.RARE);
+    public static final DeferredItem<Item> DRAUGHT_EXOTIC = draught("prospectors_draught_exotic", ProspectorDraught.Tier.EXOTIC, Rarity.EPIC);
+
     private GadgetItems() {}
 
     private static DeferredItem<Item> gadget(String name, Rarity rarity) {
         return ITEMS.registerSimpleItem(name, new Item.Properties().stacksTo(1).rarity(rarity));
+    }
+
+    private static DeferredItem<Item> draught(String name, ProspectorDraught.Tier tier, Rarity rarity) {
+        return ITEMS.register(name, () -> new ProspectorDraughtItem(tier, new Item.Properties().stacksTo(16).rarity(rarity)));
     }
 
     public static void register(IEventBus modBus) {

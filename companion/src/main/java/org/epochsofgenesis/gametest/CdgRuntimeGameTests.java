@@ -1277,4 +1277,40 @@ public final class CdgRuntimeGameTests {
         release(helper, owner);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void prospectorDraughtIsRefusedBeforeItsEra(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        org.epochsofgenesis.progression.EraData era = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int before = era.era();
+        era.set(1);
+        ItemStack draught = new ItemStack(org.epochsofgenesis.item.GadgetItems.DRAUGHT_EXOTIC.get());
+        draught.getItem().finishUsingItem(draught, helper.getLevel(), player);
+        boolean kept = draught.getCount() == 1 && !player.getPersistentData()
+                .contains(org.epochsofgenesis.item.ProspectorDraughtItem.ACTIVE_UNTIL_KEY);
+        era.set(before);
+        release(helper, player);
+        helper.assertTrue(kept, "an Exotic draught was drunk in Era 1");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void prospectorDraughtStartsSharedLockout(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        org.epochsofgenesis.progression.EraData era = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int before = era.era();
+        era.set(5);
+        ItemStack first = new ItemStack(org.epochsofgenesis.item.GadgetItems.DRAUGHT_COMMON.get(), 2);
+        first.getItem().finishUsingItem(first, helper.getLevel(), player);
+        boolean drunk = first.getCount() == 1 && player.getPersistentData()
+                .getLong(org.epochsofgenesis.item.ProspectorDraughtItem.ACTIVE_UNTIL_KEY) > helper.getLevel().getGameTime();
+        ItemStack second = new ItemStack(org.epochsofgenesis.item.GadgetItems.DRAUGHT_RARE.get());
+        second.getItem().finishUsingItem(second, helper.getLevel(), player);
+        boolean locked = second.getCount() == 1;
+        era.set(before);
+        release(helper, player);
+        helper.assertTrue(drunk, "the first draught was not consumed or no effect was recorded");
+        helper.assertTrue(locked, "a second draught was drunk during the shared lockout");
+        helper.succeed();
+    }
 }

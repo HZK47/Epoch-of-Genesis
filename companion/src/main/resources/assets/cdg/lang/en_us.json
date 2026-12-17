@@ -55,6 +55,13 @@
   "cdg.rift.on_cooldown": "Your Rift Anchor is cooling down",
   "cdg.rift.not_enough_fe": "Your gadget cells hold too little FE for a rift jump",
   "cdg.relay.selected": "Destination: %s, %s, %s in %s",
+  "item.cdg.prospectors_draught_common": "Prospector's Draught (Common)",
+  "item.cdg.prospectors_draught_uncommon": "Prospector's Draught (Uncommon)",
+  "item.cdg.prospectors_draught_rare": "Prospector's Draught (Rare)",
+  "item.cdg.prospectors_draught_exotic": "Prospector's Draught (Exotic)",
+  "cdg.draught.drunk": "Your senses sharpen for %s seconds.",
+  "cdg.draught.too_early": "This draught is too potent for the current era (needs Era %s).",
+  "cdg.draught.cooldown": "You cannot drink another draught yet.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }
