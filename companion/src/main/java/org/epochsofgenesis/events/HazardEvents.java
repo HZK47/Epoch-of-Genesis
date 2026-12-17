@@ -33,10 +33,8 @@ public final class HazardEvents {
         }
     }
 
-    /** AD-052: the outer End islands (more than 1,000 blocks from the origin) count as the End edge. */
     static boolean onEndEdge(ServerPlayer player) {
-        return player.level().dimension().equals(net.minecraft.world.level.Level.END)
-                && player.getX() * player.getX() + player.getZ() * player.getZ() > 1000.0D * 1000.0D;
+        return HazardKind.isEndEdge(player.level().dimension().equals(net.minecraft.world.level.Level.END), player.getX(), player.getZ());
     }
 
     /** The Cleanse Injector clears infection-type meters (Darkness). */

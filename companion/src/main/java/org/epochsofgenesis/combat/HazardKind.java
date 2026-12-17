@@ -25,4 +25,9 @@ public enum HazardKind {
     public String key() {
         return "cdg_hazard_" + name().toLowerCase(java.util.Locale.ROOT);
     }
+
+    /** AD-052: the outer End islands (more than 1,000 blocks from the origin) are the End edge. */
+    public static boolean isEndEdge(boolean inEnd, double x, double z) {
+        return inEnd && x * x + z * z > 1000.0D * 1000.0D;
+    }
 }
