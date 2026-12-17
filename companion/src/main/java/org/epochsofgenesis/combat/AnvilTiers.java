@@ -52,6 +52,14 @@ public final class AnvilTiers {
         return Math.min(registryMax, tierCap);
     }
 
+    /** Menu class of the Enhanced Anvil block, which the pack renames the Draconic Anvil (ANV-001). */
+    public static final String ENHANCED_ANVIL_MENU = "com.utteam.enhancedanvil.block.EnhancedAnvilMenu";
+
+    /** Ceiling tier of the anvil whose menu class is {@code menuClassName}; anything else is the plain Anvil. */
+    public static int tierForMenu(String menuClassName) {
+        return ENHANCED_ANVIL_MENU.equals(menuClassName) ? DRACONIC : ANVIL;
+    }
+
     /** The ceiling tier of the enchanting table in a world era (ENC-002): never above that era's anvil tier. */
     public static int tableTier(int era) {
         if (era <= 1) {

@@ -23,7 +23,8 @@ public final class AnvilEvents {
 
     @SubscribeEvent
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
-        if (exceedsCeiling(event.getLeft(), event.getRight(), AnvilTiers.ANVIL)) {
+        int tier = AnvilTiers.tierForMenu(event.getPlayer().containerMenu.getClass().getName());
+        if (exceedsCeiling(event.getLeft(), event.getRight(), tier)) {
             event.setCanceled(true);
         }
     }

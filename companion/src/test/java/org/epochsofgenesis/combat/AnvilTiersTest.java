@@ -57,4 +57,11 @@ class AnvilTiersTest {
         assertEquals(AnvilTiers.PRIMORDIAL, AnvilTiers.lootTier(5));
         assertEquals(AnvilTiers.PRIMORDIAL, AnvilTiers.lootTier(8));
     }
+
+    @org.junit.jupiter.api.Test void enhancedAnvilMenuIsTheDraconicTier() {
+        org.junit.jupiter.api.Assertions.assertEquals(AnvilTiers.DRACONIC,
+                AnvilTiers.tierForMenu("com.utteam.enhancedanvil.block.EnhancedAnvilMenu"));
+        org.junit.jupiter.api.Assertions.assertEquals(AnvilTiers.ANVIL,
+                AnvilTiers.tierForMenu("net.minecraft.world.inventory.AnvilMenu"));
+    }
 }
