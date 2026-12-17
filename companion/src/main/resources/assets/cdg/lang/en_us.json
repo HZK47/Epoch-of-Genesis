@@ -118,6 +118,8 @@
   "cdg.cleanse.no_charge": "No charge left; one returns every 30 s.",
   "cdg.cleanse.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "cdg.cleanse.done": "Cleansed %1$s effects (%2$s charges left).",
+  "item.cdg.repulsor_pulse": "Repulsor Pulse",
+  "cdg.repulsor.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

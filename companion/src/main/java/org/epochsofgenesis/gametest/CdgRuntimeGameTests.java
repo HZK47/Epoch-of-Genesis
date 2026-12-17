@@ -1622,4 +1622,21 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(poisonedStill, "a failed cleanse removed an effect");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void repulsorPulseNeedsFe(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        var at = player.position().add(2.0, 0.0, 0.0);
+        zombie.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        helper.getLevel().addFreshEntity(zombie);
+        ItemStack pulse = new ItemStack(org.epochsofgenesis.item.GadgetItems.REPULSOR_PULSE.get());
+        var result = pulse.getItem().use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean pushed = zombie.getDeltaMovement().lengthSqr() > 0.01D;
+        zombie.discard();
+        release(helper, player);
+        helper.assertTrue(result.getResult() == net.minecraft.world.InteractionResult.FAIL, "a pulse with no cell worn fired");
+        helper.assertTrue(!pushed, "an unpowered pulse still pushed a mob");
+        helper.succeed();
+    }
 }
