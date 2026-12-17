@@ -256,3 +256,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Decision: `better-advanced-tooltips` and `lan-world-plug-n-play-mcwifipnp` set from `both` to `client` (PKG-004).
 - Evidence: a static scan of every non-held jar's `neoforge.mods.toml` found five whose minecraft and neoforge dependencies are all `side="CLIENT"`: those two plus AppleSkin, Emojiful and Monsters in the Closet. The two changed are pure client features (tooltips, LAN sharing). AppleSkin, Emojiful and Monsters in the Closet stay `both` because they have server-side behaviour (saturation sync, shared emoji data, mob placement) that a client-only flag would drop.
 - Not verified at runtime. Rollback: `git revert` of this commit.
+
+## AD-026: Jetpack overheat lockout length (PVP-007)
+
+- Status: agent default, not owner-approved. Spec fixes only "overheat after 30 s of flight in combat"; the lockout after overheating (10 s) and the 2x cooling rate out of combat are my defaults, held in `JetpackHeat.Config` so they can be changed without code edits to callers.
+- Alternatives: fixed 30 s lockout (too punishing), no lockout until heat decays (stutter flight).
+- Evidence: `JetpackHeatTest` (5 tests); unit suite 131 tests, 0 failures. Adapter for Iron Jetpacks / Create Jetpack not built; runtime unverified. Rollback: `git revert`.
