@@ -1461,11 +1461,6 @@ hash = "e3aa9d25a0a47f060682d36e251a39f243cfa535563de8707cca20b17015bab5"
 metafile = true
 
 [[files]]
-file = "mods/create-bits-n-bobs.pw.toml"
-hash = "f4830a0c7d6e310cbfa56c96e480067927e51436dcda6da1c8ac756e05fd425d"
-metafile = true
-
-[[files]]
 file = "mods/create-blocks-bogies.pw.toml"
 hash = "b6e1a571d68d136016f54b8c00e13e1b44faf7a5da4ee1e82f9b35fcaf59b7ce"
 metafile = true
@@ -3656,11 +3651,6 @@ hash = "3071e50f3936fe468683de45188f7d854ed5099182fdcd7172df27a57bb7ae5b"
 metafile = true
 
 [[files]]
-file = "mods/kaleidoscope-end.pw.toml"
-hash = "ae8bf2c8dde8d9ad210c5276f6810e162f20fc8f654ddf0b18a056a4c83c4b42"
-metafile = true
-
-[[files]]
 file = "mods/kaleidoscope-tavern.pw.toml"
 hash = "bed30dd339edb46552621e81cb00c3abb89ada474aa94eabff6d289f130c2b04"
 metafile = true
@@ -4728,11 +4718,6 @@ metafile = true
 [[files]]
 file = "mods/not-enough-glyphs.pw.toml"
 hash = "d47ef4d9ccc65e4a274a58176bbd90044abdd303a04a7840138172335168ae8f"
-metafile = true
-
-[[files]]
-file = "mods/not-enough-recipe-book-nerb.pw.toml"
-hash = "b3acd67e42966cde1a5cdc69411b15d042c06c2306704535d9ee580884384980"
 metafile = true
 
 [[files]]

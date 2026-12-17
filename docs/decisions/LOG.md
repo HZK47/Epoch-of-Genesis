@@ -424,3 +424,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 ## AD-052: End edge counts for the Void meter (agent default, not owner-approved)
 
 - Decision: the Void meter (AD-050) is also exposed in minecraft:the_end more than 1,000 blocks from the origin (the outer islands), since the hazard table lists "End edges" without a realm id or boundary. Rollback: remove `onEndEdge` from `HazardEvents`.
+
+## AD-053: Remove NERB, Bits 'n Bobs and Kaleidoscope End (full-pack pre-loading errors)
+
+- Decision: remove `not-enough-recipe-book-nerb`, `create-bits-n-bobs` and `kaleidoscope-end` from `pack/mods`. The full-pack boot (evidence update 31) stops in FML pre-loading: `biomancy` is declared incompatible with `nerb` (any version); `bits_n_bobs` 2.3.5 is incompatible with `tfmg` 1.2.2 or below (the pinned TFMG is 1.2.0, and TFMG Community Edition 1.3.3a lists the original TFMG as incompatible, so updating is a fork swap); `kaleidoscope_end` 1.1.3 needs `kaleidoscope_lib` 1.0.8+, which no manifest jar or Modrinth project provides.
+- Rationale: NERB is an "Include (test)" performance extra (the recipe book is replaced by EMI anyway) while Biomancy is content; Bits 'n Bobs is a small Create add-on and TFMG is the content the structure doc names; Kaleidoscope End only adds End foods to Kaleidoscope Cookery. Each removal is reversible and none is named in the requirements ledger.
+- Open: Quality API 1.9.0 (named in the requirements) needs `silver_lib` 1.2.1+, not found on Modrinth; CurseForge lookup needs a key, so it is unresolved. Structory Towers "not a valid mod file" is unresolved.
+- Rollback: `git revert` restores the manifest files.
