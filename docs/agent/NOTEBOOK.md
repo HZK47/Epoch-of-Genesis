@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-17): full pack boots and answers commands
+﻿## Development checkpoint (2026-12-17): anvils, charter, provenance, boss loot
+
+HEAD a23dfc5 on `task/mod-research-index` (pushed). Added: Binding Charter + Occultism ritual (ANV-002, AD-037), anvil binding gate, Reinforced/Arcane/Primordial anvil blocks with tier menus and recipes (ANV-001), Primordial Alloy placeholder, provenance stamping/tooltip (PVP-010), assisted-boss loot halving with empty progression/trophy tags (BOS-001), waystone-menu realm hiding (TRV-008, untested). Verification: unit suite 156/0 (before anvil blocks), headless GameTests 62/62, reduced-server boots for ritual and anvil recipes parse. Unverified: client rendering (anvils use vanilla model, no textures for new items), real Enhanced Anvil block, waystone menu filter, boss trophy/progression tags.
+
+Next: Draconic anvil recipe gating; realm gems (unblocks the charter ritual); Custom Machinery Replicator tagging; BOS-001 summon-point/warnings; textures for new items; BrandonsCore/early-config ERROR follow-ups.
+
+## Development checkpoint (2026-12-17): full pack boots and answers commands
 
 Without Distant Horizons on the server (AD-035, manifest side=client) the ~1,114-jar pack reaches `Done` in ~220 s (about 22 min wall time including mod loading), `cdg era` commands work, and the server stops gracefully (9G heap, 24 GB host). Remaining: triage the ~1,230 non-fatal ERROR lines (loot/recipe parse for absent items, Sable 131, BrandonsCore multiblock 51), then the adapters (PVP-007/010, BOS-001/002, DRA-001, TRV-008) and ANV-002/ENC-003 (now unblocked: they need data from this boot).
 
