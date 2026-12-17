@@ -1925,4 +1925,76 @@ public final class CdgRuntimeGameTests {
                     default -> null;
                 });
     }
+
+    private static int energyOf(ItemStack cell) {
+        Integer fe = cell.get(org.epochsofgenesis.item.GadgetCells.ENERGY.get());
+        return fe == null ? 0 : fe;
+    }
+
+    @GameTest(template = "empty")
+    public static void poweredCleanseInjectorClearsHarmfulEffectsAndChargesFe(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ItemStack cell = fundCell(user, 1_000_000);
+        user.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 600));
+        user.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 600));
+        var injector = new ItemStack(org.epochsofgenesis.item.GadgetItems.CLEANSE_INJECTOR.get());
+        var result = injector.getItem().use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean poisonGone = !user.hasEffect(net.minecraft.world.effect.MobEffects.POISON);
+        boolean speedKept = user.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+        int spent = 1_000_000 - energyOf(cell);
+        CdgGameplayEvents.setCellsForTests(user.getUUID(), null);
+        user.getPersistentData().remove("cdg_cleanse_charges");
+        release(helper, user);
+        helper.assertTrue(result.getResult() == net.minecraft.world.InteractionResult.CONSUME, "the powered injector did not fire: " + result.getResult());
+        helper.assertTrue(poisonGone && speedKept, "wrong effects removed: poisonGone=" + poisonGone + " speedKept=" + speedKept);
+        helper.assertTrue(spent == 40_000, "the injector spent " + spent + " FE, expected 40000");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void poweredRepulsorBlinkAndStimWork(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ItemStack cell = fundCell(user, 1_000_000);
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        var at = user.position().add(2.0, 0.0, 0.0);
+        zombie.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        helper.getLevel().addFreshEntity(zombie);
+        var repulsor = new ItemStack(org.epochsofgenesis.item.GadgetItems.REPULSOR_PULSE.get());
+        var pulse = repulsor.getItem().use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean pushed = zombie.getDeltaMovement().x > 0.5D;
+        zombie.discard();
+        var stim = new ItemStack(org.epochsofgenesis.item.GadgetItems.STIM_PROJECTOR.get());
+        var stimmed = stim.getItem().use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean sped = user.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+        int spent = 1_000_000 - energyOf(cell);
+        CdgGameplayEvents.setCellsForTests(user.getUUID(), null);
+        release(helper, user);
+        helper.assertTrue(pulse.getResult() == net.minecraft.world.InteractionResult.CONSUME && pushed, "the powered pulse did not push the zombie");
+        helper.assertTrue(stimmed.getResult() == net.minecraft.world.InteractionResult.CONSUME && sped, "the powered stim did not buff the user");
+        helper.assertTrue(spent == 55_000, "FE spent " + spent + ", expected 25000 + 30000");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void poweredTogglesDrainAndVoidTetherReturnsYouToSpawn(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ItemStack cell = fundCell(user, 1_000_000);
+        boolean on = org.epochsofgenesis.events.ToggleGadgets.set(user, org.epochsofgenesis.combat.UtilityGadget.GRAV_ANCHOR, true);
+        boolean isOn = org.epochsofgenesis.events.ToggleGadgets.isOn(user, org.epochsofgenesis.combat.UtilityGadget.GRAV_ANCHOR);
+        int afterOn = energyOf(cell);
+        boolean off = org.epochsofgenesis.events.ToggleGadgets.set(user, org.epochsofgenesis.combat.UtilityGadget.GRAV_ANCHOR, false);
+        boolean stillOn = org.epochsofgenesis.events.ToggleGadgets.isOn(user, org.epochsofgenesis.combat.UtilityGadget.GRAV_ANCHOR);
+        user.moveTo(user.getX(), user.getY() + 30.0, user.getZ());
+        boolean cancelled = org.epochsofgenesis.events.VoidTetherEvents.tryTether(user, true, false, 20.0D, -1_000_000L, true);
+        var spawn = helper.getLevel().getSharedSpawnPos();
+        double fromSpawn = Math.abs(user.getX() - (spawn.getX() + 0.5D)) + Math.abs(user.getZ() - (spawn.getZ() + 0.5D));
+        int total = 1_000_000 - energyOf(cell);
+        CdgGameplayEvents.setCellsForTests(user.getUUID(), null);
+        release(helper, user);
+        helper.assertTrue(on && isOn && 1_000_000 - afterOn == 2_000, "the toggle did not switch on and pay 2000 FE");
+        helper.assertTrue(off && !stillOn, "the toggle did not switch off");
+        helper.assertTrue(cancelled && fromSpawn < 1.0D, "the void tether did not return the player to spawn: cancelled=" + cancelled + " away=" + fromSpawn);
+        helper.assertTrue(total == 102_000, "total FE spent " + total + ", expected 2000 + 100000");
+        helper.succeed();
+    }
 }
