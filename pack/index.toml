@@ -5071,11 +5071,6 @@ hash = "2b92fa011c83c0fcfa9f5bff09a41e80f95b34fb5d017a54d827d69933e675e8"
 metafile = true
 
 [[files]]
-file = "mods/productive-trees.pw.toml"
-hash = "50f59be335ac7bea43a6a35aeed3b3970518926978bec1e3f5764f5b867605d8"
-metafile = true
-
-[[files]]
 file = "mods/project-mmo-farmer-s-delight-compat.pw.toml"
 hash = "2cd9da5c9747005c7c6a6861402bb5a1b0293168451fd34adf428d3e8b105e6d"
 metafile = true
