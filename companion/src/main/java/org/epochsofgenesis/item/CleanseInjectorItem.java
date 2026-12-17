@@ -60,6 +60,7 @@ public final class CleanseInjectorItem extends Item implements BeltGadget {
         List<MobEffectInstance> harmful = user.getActiveEffects().stream()
                 .filter(effect -> effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL).toList();
         harmful.forEach(effect -> user.removeEffect(effect.getEffect()));
+        org.epochsofgenesis.events.HazardEvents.cleanse(user);
         user.displayClientMessage(Component.translatable("cdg.cleanse.done", harmful.size(), next.charges()), true);
         return true;
     }

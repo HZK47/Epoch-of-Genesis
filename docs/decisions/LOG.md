@@ -375,3 +375,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the doc's realm table names these hazards and counters but no effects or numbers. Realm gear counters (Iceika armour, Hush plating, scuba and Bathic suits) belong to mods and items not present yet, so they are not counted.
 - Alternatives: per-realm config table (deferred); Sound making mobs aggro instead of Glowing. Rollback: remove entries from `HazardKind`.
 - Status: unit-tested kind/realm mapping; GameTest covers rise and the sneak, drain counters; effects at 100 untested; Darkness (Undergarden), Corruption (Voidscape), Temporal drift and Void are not built.
+
+## AD-045: Darkness hazard meter, cleared by the Cleanse Injector (agent default, not owner-approved)
+
+- Decision: `HazardKind.DARKNESS` (Undergarden) uses the AD-043 meter numbers. At 100 it applies the Darkness effect for 10 s. Its only counter is the Cleanse Injector, which clears the meter to zero. The doc lists "Rogdorium infusion, Cleanse Injector, Umbral gear" as counters; the other two need mod items and gear not yet defined.
+- Alternatives: a passive Night Vision counter (not in the doc). Rollback: remove `DARKNESS` from `HazardKind`.
+- Status: GameTest covers the rise and the cleanse; the Darkness effect at 100 and the realm detection are untested. Corruption, Temporal drift and Void are not built.

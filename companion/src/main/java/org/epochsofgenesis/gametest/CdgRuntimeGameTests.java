@@ -1876,4 +1876,18 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(p2 == 0.0D && idle == 0.0D, "a safe second did not drain Pressure or left Heat nonzero: " + p2 + " " + idle);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void darknessMeterRisesAndACleanseClearsIt(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var dark = org.epochsofgenesis.combat.HazardKind.DARKNESS;
+        org.epochsofgenesis.events.HazardEvents.step(user, dark, true);
+        double risen = org.epochsofgenesis.events.HazardEvents.step(user, dark, true);
+        org.epochsofgenesis.events.HazardEvents.cleanse(user);
+        double after = user.getPersistentData().getDouble(dark.key());
+        release(helper, user);
+        helper.assertTrue(risen == 8.0D, "Darkness did not rise 4 a second: " + risen);
+        helper.assertTrue(after == 0.0D, "a cleanse did not clear Darkness: " + after);
+        helper.succeed();
+    }
 }

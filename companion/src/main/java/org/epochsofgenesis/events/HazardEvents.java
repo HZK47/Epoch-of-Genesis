@@ -14,8 +14,8 @@ import org.epochsofgenesis.combat.UtilityGadget;
 import org.epochsofgenesis.item.ResonanceTuning;
 
 /**
- * Hazard meters (AD-043, AD-044): Heat in the Nether, Cold in Iceika, Sound in Otherside, Pressure in the Abyss.
- * Each is checked once a second per player. Darkness, Corruption, Temporal drift and Void are not built.
+ * Hazard meters (AD-043 to AD-045): Heat in the Nether, Cold in Iceika, Sound in Otherside, Pressure in the Abyss, Darkness in the Undergarden.
+ * Each is checked once a second per player. Corruption, Temporal drift and Void are not built.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
 public final class HazardEvents {
@@ -31,6 +31,11 @@ public final class HazardEvents {
         for (HazardKind kind : HazardKind.values()) {
             step(player, kind, kind.realm().equals(realm));
         }
+    }
+
+    /** The Cleanse Injector clears infection-type meters (Darkness). */
+    public static void cleanse(ServerPlayer player) {
+        player.getPersistentData().remove(HazardKind.DARKNESS.key());
     }
 
     /** Heat step kept for callers and tests that predate the other meters. */
@@ -64,6 +69,7 @@ public final class HazardEvents {
             case COLD -> ToggleGadgets.isOn(player, UtilityGadget.THERMAL_REGULATOR);
             case SOUND -> player.isShiftKeyDown() || ToggleGadgets.isOn(player, UtilityGadget.ECHO_DAMPER);
             case PRESSURE -> ToggleGadgets.isOn(player, UtilityGadget.PRESSURE_SEAL);
+            case DARKNESS -> false; // only a Cleanse Injector clears it for now, see cleanse()
         };
     }
 
@@ -72,6 +78,7 @@ public final class HazardEvents {
             case HEAT -> player.hurt(player.damageSources().hotFloor(), (float) HazardMeter.DAMAGE_PER_SECOND);
             case COLD -> player.hurt(player.damageSources().freeze(), (float) HazardMeter.DAMAGE_PER_SECOND);
             case PRESSURE -> player.hurt(player.damageSources().drown(), (float) HazardMeter.DAMAGE_PER_SECOND);
+            case DARKNESS -> player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0, false, true));
             case SOUND -> player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false)); // detected: revealed to mobs
         }
     }

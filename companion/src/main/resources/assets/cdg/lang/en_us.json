@@ -162,6 +162,7 @@
   "cdg.hazard.cold": "Cold %1$s%%",
   "cdg.hazard.sound": "Noise %1$s%%: sneak or silence yourself",
   "cdg.hazard.pressure": "Pressure %1$s%%",
+  "cdg.hazard.darkness": "Darkness %1$s%%: use a Cleanse Injector",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

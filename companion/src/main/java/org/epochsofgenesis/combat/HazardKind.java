@@ -1,11 +1,12 @@
 package org.epochsofgenesis.combat;
 
-/** The hazard meters that have a realm source so far (AD-043, AD-044). The other four are not built. */
+/** The hazard meters that have a realm source so far (AD-043, AD-044, AD-045). Corruption, Temporal drift and Void are not built. */
 public enum HazardKind {
     HEAT("nether"),
     COLD("iceika"),
     SOUND("otherside"),
-    PRESSURE("abyss");
+    PRESSURE("abyss"),
+    DARKNESS("undergarden");
 
     private final String realm;
 
