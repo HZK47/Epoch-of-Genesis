@@ -1491,4 +1491,23 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(valid, "the tier anvil menu is not valid for a nearby player");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void assistedBossDealsReducedDamageToPlayers(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.world.entity.LivingEntity boss = (net.minecraft.world.entity.LivingEntity)
+                net.minecraft.world.entity.EntityType.WITHER.create(helper.getLevel());
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        boss.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        var source = helper.getLevel().damageSources().mobAttack(boss);
+        var normal = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(player, new net.neoforged.neoforge.common.damagesource.DamageContainer(source, 10.0F));
+        org.epochsofgenesis.events.BossScalingEvents.onHit(normal);
+        boss.getPersistentData().putBoolean(org.epochsofgenesis.events.BossScalingEvents.ASSISTED_KEY, true);
+        var assisted = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(player, new net.neoforged.neoforge.common.damagesource.DamageContainer(source, 10.0F));
+        org.epochsofgenesis.events.BossScalingEvents.onHit(assisted);
+        release(helper, player);
+        helper.assertTrue(normal.getAmount() == 10.0F, "an ordinary boss hit was changed to " + normal.getAmount());
+        helper.assertTrue(Math.abs(assisted.getAmount() - 6.0F) < 0.001F, "an assisted boss hit was " + assisted.getAmount() + ", expected 6");
+        helper.succeed();
+    }
 }
