@@ -104,3 +104,5 @@ Update 11: bisect with a corrected subset index (own descriptor and highest vers
 Update 12: **culprit found.** The removal bisect (ddmin, 4G heap, two resumed runs) reduced 586 roots to one: `abnormals_delight` 6.0.3. With it, Create + group-A add-ons reproduce the sequenced-assembly crash (51 jars); without it they boot to `Done` (50 jars). Removed from the manifest as AD-027. The full pack has still not been booted to `Done` with this change.
 
 Update 13: DivineRPG server crash traced to its Supplementaries compat reading a Moonlight config before it is built (`SupplementariesLoader.rakedGravelEnabled` from `BlockRegistry.<clinit>`). Moonlight 3.9.6 does not fix it. Without Supplementaries a reduced boot with DivineRPG reaches `Done`. Applied as AD-029 (Supplementaries and Supplementaries Squared removed) and Small Ships as AD-028. Full-pack boot still unverified.
+
+Update 14: a reduced dedicated-server boot with `cdg_core`, Curios, DivineRPG 1.10.10, Boss Checklist 5.4.0 and Boss Checklist: DivineRPG Addon 1.0.0 (no Supplementaries) reached `Done (2.296s)` and answered `cdg era get` (Era 3). The addon needs no change. Full-pack boot still unverified.
