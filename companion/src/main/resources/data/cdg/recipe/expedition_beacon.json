@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "B": {
+      "item": "minecraft:white_bed"
+    }
+  },
+  "result": {
+    "id": "cdg:expedition_beacon",
+    "count": 1
+  }
+}
