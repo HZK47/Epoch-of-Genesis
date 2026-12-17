@@ -133,6 +133,10 @@
   "key.cdg.belt_gadget_3": "Belt gadget 3",
   "key.cdg.belt_gadget_4": "Belt gadget 4",
   "cdg.belt.not_a_gadget": "Nothing usable in that belt slot.",
+  "item.cdg.grapple_coil": "Grapple Coil",
+  "cdg.grapple.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
+  "cdg.grapple.no_anchor": "Nothing in range to grapple.",
+  "cdg.grapple.too_heavy": "That mob is too heavy to reel in.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

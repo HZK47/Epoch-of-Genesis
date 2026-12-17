@@ -1717,4 +1717,20 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(decoded == 3, "the belt payload did not round-trip (got " + decoded + ")");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void grappleCoilPullsTowardAnAnchorAndNeedsFe(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var start = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 3.0, 1.5));
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        org.epochsofgenesis.item.GrappleCoilItem.pull(user, start.add(0.0, 0.0, 12.0));
+        var motion = user.getDeltaMovement();
+        user.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        var unpowered = new ItemStack(org.epochsofgenesis.item.GadgetItems.GRAPPLE_COIL.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        release(helper, user);
+        helper.assertTrue(motion.z > 0.3D && Math.abs(motion.x) < 1e-6, "the pull did not head toward the anchor: " + motion);
+        helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered Grapple Coil fired");
+        helper.succeed();
+    }
 }

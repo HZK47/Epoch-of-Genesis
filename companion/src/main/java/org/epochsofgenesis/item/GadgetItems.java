@@ -65,6 +65,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> BLINK_MODULE = ITEMS.register("blink_module",
             () -> new BlinkModuleItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
+    /** Pulls you to a block or a light mob to you (GAD-006). */
+    public static final DeferredItem<Item> GRAPPLE_COIL = ITEMS.register("grapple_coil",
+            () -> new GrappleCoilItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
