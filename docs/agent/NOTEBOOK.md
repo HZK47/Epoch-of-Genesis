@@ -1,4 +1,8 @@
-﻿## Development checkpoint (2026-12-17): first full-pack boots
+﻿## Development checkpoint (2026-12-17): full pack reaches Done
+
+The ~1,114-jar pack booted to `Done (231.397s)` on the disposable server after AD-032 (IDAS), AD-033 (Vertical Slabs Compat, duplicate `minecraft:empty` loot table) and AD-034 (Delightful Creators, invalid generated Create recipes). Found with a loopback JDWP debugger on the idle/stopped server. Still open: confirm `cdg era get` in the full pack (reply not captured; graceful stop timed out), triage ~1,200 non-fatal ERROR lines (mostly loot tables for absent mods), then the adapters (PVP-007/010, BOS-001/002, DRA-001, TRV-008) and ANV-002/ENC-003, which needed this boot.
+
+## Development checkpoint (2026-12-17): first full-pack boots
 
 Owner-requested. IDAS removed (AD-032; it hard-requires Supplementaries). Full pack now loads all mods and no longer shows the Create sequenced-assembly crash, but fails at datapack reload with a duplicate `minecraft:empty` loot table registry key (source unidentified; see `docs/evidence/boot-triage-20261216.md` update 15). Full pack has still not printed `Done`. Next: find the duplicate-key injector, then re-boot.
 
