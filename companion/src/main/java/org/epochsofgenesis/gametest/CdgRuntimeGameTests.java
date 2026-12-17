@@ -1639,4 +1639,23 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!pushed, "an unpowered pulse still pushed a mob");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void stimProjectorBuffsTheUserAndOnlyAlliesNearby(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ServerPlayer stranger = survivalPlayer(helper);
+        stranger.moveTo(user.getX() + 2.0, user.getY(), user.getZ());
+        int count = org.epochsofgenesis.item.StimProjectorItem.stim(user);
+        boolean userBuffed = user.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)
+                && user.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED);
+        boolean strangerBuffed = stranger.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED);
+        var unpowered = new ItemStack(org.epochsofgenesis.item.GadgetItems.STIM_PROJECTOR.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        release(helper, stranger);
+        release(helper, user);
+        helper.assertTrue(userBuffed, "the user did not get Speed and Haste");
+        helper.assertTrue(!strangerBuffed && count == 1, "a player outside the user's team was buffed (count " + count + ")");
+        helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered projector fired");
+        helper.succeed();
+    }
 }
