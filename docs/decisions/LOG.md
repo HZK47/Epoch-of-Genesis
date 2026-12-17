@@ -307,3 +307,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 
 - Status: agent default, not owner-approved. Found with a debugger on the full-pack boot: the pack `v_slab_compat:generated_pack` supplies `minecraft:loot_table/empty.json`, which duplicates the vanilla empty loot table and aborts datapack reload (`Adding duplicate key 'minecraft:loot_table / minecraft:empty'`). v4.0 is the latest version. Alternatives: keep it and block the file (no clean mechanism found). It only adds vertical-slab variants for other mods.
 - Rollback: `git revert` restores the manifest entry.
+
+## AD-034: Remove Delightful Creators
+
+- Status: agent default, not owner-approved. Found with a debugger on the full-pack boot: Delightful Creators generates `cooking_fallback/<mod>/cooking/*` Create sequenced-assembly recipes from other mods' cooking recipes at load time. When the source recipe has an item that does not resolve, the generated recipe has air transitional/result items and Create throws `IndexOutOfBoundsException` in `SequencedRecipe.initFromSequencedAssembly`, aborting datapack reload. Observed id: `delightfulcreators:cooking_fallback/arsdelight/cooking/lightchee_tea` (a glass-bottle, 5-step recipe). This also explains the earlier Abnormals Delight finding (AD-027). Both mods are on their latest version.
+- Cost: loses Create automation for Farmer's Delight (atlas tier III "Include", convenience only); no other mod depends on it.
+- Rollback: `git revert` restores the manifest entry; keep Abnormals Delight and Ars Delight compat in mind.

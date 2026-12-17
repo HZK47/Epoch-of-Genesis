@@ -2021,11 +2021,6 @@ hash = "4b85133be149ba50a76fedae32fdde7801254ce3d97dc31de2387c3aa52d902e"
 metafile = true
 
 [[files]]
-file = "mods/delightful-creators.pw.toml"
-hash = "bfc50d450e30f1417b31ea195a9c9ac7d6a35af4ff14a49f3ac4c00da403ebb1"
-metafile = true
-
-[[files]]
 file = "mods/despawn-tweaks.pw.toml"
 hash = "dbfe23295b5559f0331f08d3028ce638d323ac2592f6a295e0bcdc3d23a17c20"
 metafile = true
