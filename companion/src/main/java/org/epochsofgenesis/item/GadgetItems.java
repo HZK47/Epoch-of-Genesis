@@ -81,6 +81,14 @@ public final class GadgetItems {
     public static final DeferredItem<Item> VOID_TETHER = ITEMS.register("void_tether",
             () -> new VoidTetherItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    /** Knockback immunity, no jumping (GAD-006). */
+    public static final DeferredItem<Item> GRAV_ANCHOR = ITEMS.register("grav_anchor",
+            () -> new GravAnchorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    /** Water breathing (GAD-006). */
+    public static final DeferredItem<Item> PRESSURE_SEAL = ITEMS.register("pressure_seal",
+            () -> new PressureSealItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 

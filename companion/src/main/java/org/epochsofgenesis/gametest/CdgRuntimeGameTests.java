@@ -1780,4 +1780,27 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!noTrigger, "a combat hit triggered the low-health tether");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void toggleGadgetsApplyAndRemoveTheirEffects(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var anchor = (org.epochsofgenesis.item.GravAnchorItem) org.epochsofgenesis.item.GadgetItems.GRAV_ANCHOR.get();
+        var seal = (org.epochsofgenesis.item.PressureSealItem) org.epochsofgenesis.item.GadgetItems.PRESSURE_SEAL.get();
+        anchor.apply(user);
+        seal.apply(user);
+        boolean knockImmune = user.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE) >= 1.0D;
+        boolean noJump = user.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH) < 0.01D;
+        boolean breathing = user.hasEffect(net.minecraft.world.effect.MobEffects.WATER_BREATHING);
+        anchor.apply(user); // idempotent
+        anchor.remove(user);
+        seal.remove(user);
+        boolean restored = user.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE) < 0.5D
+                && user.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH) > 0.3D;
+        boolean unpowered = org.epochsofgenesis.events.ToggleGadgets.set(user, org.epochsofgenesis.combat.UtilityGadget.GRAV_ANCHOR, true);
+        release(helper, user);
+        helper.assertTrue(knockImmune && noJump && breathing, "toggle effects not applied: " + knockImmune + noJump + breathing);
+        helper.assertTrue(restored, "removing the toggles did not restore knockback and jump");
+        helper.assertTrue(!unpowered, "an unpowered toggle switched on");
+        helper.succeed();
+    }
 }
