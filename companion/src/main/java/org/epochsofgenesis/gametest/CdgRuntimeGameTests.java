@@ -1313,4 +1313,29 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(locked, "a second draught was drunk during the shared lockout");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void bossMaxHealthScalesWithNearbyPlayers(GameTestHelper helper) {
+        ServerPlayer first = survivalPlayer(helper);
+        ServerPlayer second = survivalPlayer(helper);
+        net.minecraft.world.entity.LivingEntity boss = (net.minecraft.world.entity.LivingEntity)
+                net.minecraft.world.entity.EntityType.WITHER.create(helper.getLevel());
+        helper.assertTrue(boss != null, "boss could not be created");
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        boss.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        first.moveTo(at.x, at.y, at.z);
+        second.moveTo(at.x + 1.0, at.y, at.z);
+        float base = boss.getMaxHealth();
+        helper.getLevel().addFreshEntity(boss);
+        float withTwo = boss.getMaxHealth();
+        second.setGameMode(GameType.SPECTATOR);
+        release(helper, second);
+        org.epochsofgenesis.events.BossScalingEvents.refresh(helper.getLevel(), boss, true);
+        float withOne = boss.getMaxHealth();
+        release(helper, first);
+        boss.discard();
+        helper.assertTrue(Math.abs(withTwo - base * 1.5F) < 0.01F, "two players did not give 1.5x health: " + withTwo + " vs base " + base);
+        helper.assertTrue(Math.abs(withOne - base) < 0.01F, "one player did not restore base health: " + withOne);
+        helper.succeed();
+    }
 }
