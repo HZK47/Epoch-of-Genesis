@@ -71,6 +71,9 @@
   "cdg.provenance.replicated": "Replicated: not tournament legal",
   "cdg.provenance.synthetic": "Synthetic: not tournament legal",
   "cdg.provenance.invalid": "Unreadable provenance tag",
+  "block.cdg.reinforced_anvil": "Reinforced Anvil",
+  "block.cdg.arcane_anvil": "Arcane Anvil",
+  "block.cdg.primordial_anvil": "Primordial Anvil",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

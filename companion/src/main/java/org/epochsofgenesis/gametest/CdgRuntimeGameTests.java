@@ -1472,4 +1472,23 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(single.getDrops().isEmpty(), "a single-item roll should be dropped when halved");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void tierAnvilsHostTheirOwnCeiling(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.core.BlockPos pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        helper.getLevel().setBlockAndUpdate(pos, org.epochsofgenesis.block.AnvilBlocks.PRIMORDIAL_ANVIL.get().defaultBlockState());
+        var state = helper.getLevel().getBlockState(pos);
+        player.moveTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
+        var provider = state.getMenuProvider(helper.getLevel(), pos);
+        var menu = provider == null ? null : provider.createMenu(7, player.getInventory(), player);
+        boolean tiered = menu instanceof org.epochsofgenesis.block.TierAnvilMenu t
+                && t.tier() == org.epochsofgenesis.combat.AnvilTiers.PRIMORDIAL;
+        boolean valid = menu != null && menu.stillValid(player);
+        release(helper, player);
+        helper.assertTrue(tiered, "the Primordial anvil did not open a Primordial-tier menu");
+        helper.assertTrue(state.is(net.minecraft.tags.BlockTags.ANVIL), "tier anvils must be in the anvil tag");
+        helper.assertTrue(valid, "the tier anvil menu is not valid for a nearby player");
+        helper.succeed();
+    }
 }

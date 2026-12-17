@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "cdg:reinforced_anvil",
+    "cdg:arcane_anvil",
+    "cdg:primordial_anvil"
+  ]
+}

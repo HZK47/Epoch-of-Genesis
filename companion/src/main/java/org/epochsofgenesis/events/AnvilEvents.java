@@ -23,7 +23,9 @@ public final class AnvilEvents {
 
     @SubscribeEvent
     public static void onAnvilUpdate(AnvilUpdateEvent event) {
-        handle(event, AnvilTiers.tierForMenu(event.getPlayer().containerMenu.getClass().getName()));
+        var menu = event.getPlayer().containerMenu;
+        handle(event, menu instanceof org.epochsofgenesis.block.TierAnvilMenu tiered ? tiered.tier()
+                : AnvilTiers.tierForMenu(menu.getClass().getName()));
     }
 
     /** The anvil rules for an anvil of the given ceiling tier. */
@@ -58,6 +60,9 @@ public final class AnvilEvents {
     /** Records new bindings on the item when the player takes an anvil result that combined incompatible enchantments. */
     @SubscribeEvent
     public static void onAnvilRepair(net.neoforged.neoforge.event.entity.player.AnvilRepairEvent event) {
+        if (event.getEntity().containerMenu instanceof org.epochsofgenesis.block.TierAnvilMenu) {
+            event.setBreakChance(0.0F);
+        }
         int added = bindingConflicts(event.getLeft(), event.getRight());
         if (added > 0) {
             org.epochsofgenesis.item.BindingMarks.setBindings(event.getOutput(),

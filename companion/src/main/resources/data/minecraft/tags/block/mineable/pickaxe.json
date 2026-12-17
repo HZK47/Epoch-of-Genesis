@@ -1,8 +1,11 @@
 {
   "replace": false,
   "values": [
-    "cdg:waystone_capacitor",
+    "cdg:arcane_anvil",
+    "cdg:primordial_anvil",
+    "cdg:reinforced_anvil",
     "cdg:relay_gate",
-    "cdg:rift_anchor"
+    "cdg:rift_anchor",
+    "cdg:waystone_capacitor"
   ]
 }
