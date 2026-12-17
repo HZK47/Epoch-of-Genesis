@@ -61,6 +61,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> DISRUPTOR = ITEMS.register("disruptor",
             () -> new DisruptorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Short teleport along the view (GAD-006). */
+    public static final DeferredItem<Item> BLINK_MODULE = ITEMS.register("blink_module",
+            () -> new BlinkModuleItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 

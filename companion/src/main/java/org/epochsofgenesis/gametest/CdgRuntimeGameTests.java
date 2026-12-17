@@ -1679,4 +1679,26 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(unpowered == net.minecraft.world.InteractionResult.FAIL && afterRefusal == 1, "an unpowered Disruptor changed the target");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void blinkModuleMovesEightBlocksInTheOpenAndStopsAtAWall(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var start = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 3.0, 1.5));
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        double open = org.epochsofgenesis.item.BlinkModuleItem.blink(user);
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        var wall = net.minecraft.core.BlockPos.containing(start.x, start.y + 1.0, start.z + 3.0);
+        helper.getLevel().setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        double blocked = org.epochsofgenesis.item.BlinkModuleItem.blink(user);
+        helper.getLevel().setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        user.moveTo(start.x, start.y, start.z, 0.0F, 0.0F);
+        var unpowered = new ItemStack(org.epochsofgenesis.item.GadgetItems.BLINK_MODULE.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean stayed = user.position().distanceTo(start) < 0.01D;
+        release(helper, user);
+        helper.assertTrue(Math.abs(open - 8.0D) < 0.01D, "open-air blink moved " + open + " blocks, expected 8");
+        helper.assertTrue(blocked < 3.0D, "a blink into a wall moved " + blocked + " blocks, expected under 3");
+        helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL && stayed, "an unpowered Blink Module moved the player");
+        helper.succeed();
+    }
 }

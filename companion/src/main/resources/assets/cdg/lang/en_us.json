@@ -124,6 +124,8 @@
   "cdg.stim.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "item.cdg.disruptor": "Disruptor",
   "cdg.disruptor.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
+  "item.cdg.blink_module": "Blink Module",
+  "cdg.blink.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }
