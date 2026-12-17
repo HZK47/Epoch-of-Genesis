@@ -1,4 +1,12 @@
-﻿## Development checkpoint (2026-12-17): utility gadget set complete except Thermal Regulator
+﻿## Development checkpoint (2026-12-17): hazards, powered gadget tests, realm ids
+
+HEAD 4a5fd64 on `task/mod-research-index` (pushed). Since "utility gadget set": Thermal Regulator and five hazard meters (Heat, Cold, Sound, Pressure, Darkness; AD-043..045 agent defaults), powered GameTests for every utility gadget except real Curios/keybind use (cell override seam), toggle drain and Heat damage tests, waystone menu realm filter test (TRV-008), and a realm-detection fix found by reading dimension ids from the pinned jars (the_bumblezone and astral_dimension were never detected; DivineRPG dimensions mapped to Divine Twilight). Verification: unit suite 200/0, headless GameTests 93/93.
+
+Unverified: real Curios belt slots and the Z/X/C/V keybinds, client rendering, recipes crafted in game, Balm registration of the waystone filter, realm detection against live dimensions. Unbuilt: Corruption, Temporal drift and Void meters, Hazard Suits, remaining ITM-001 items (all need external mods), ENG-003 (needs Ars/Botania API lookup), CAP-009 (needs a design number). The mod conflicts and the full Apotheosis boot are unchanged.
+
+Next: Hazard Suits and the three remaining meters (agent defaults, log as AD); ENG-003 after an API lookup; ITM-001 items with external deps; full-pack boot when memory allows.
+
+## Development checkpoint (2026-12-17): utility gadget set complete except Thermal Regulator
 
 HEAD 7197ed2 on `task/mod-research-index` (pushed). Since "utility gadgets": belt hotkeys (BeltGadgetPayload, Z/X/C/V, client keybinds), BeltGadget interface, Grapple Coil, Survey Scanner, Gravity Snare, Void Tether (VoidTetherRules, worn flag via GadgetSync), toggle infrastructure (ToggleGadgetItem, ToggleGadgets, ToggleBits) with Grav Anchor, Pressure Seal, Echo Damper, Medi-Beam, plus placeholder vanilla-item recipes for all 13 built utility gadgets. Verification: unit suite 194/0, headless GameTests 81/81 (recipe log: only the five known mod-dependent cdg recipes fail to parse in the GameTest env).
 
