@@ -1,4 +1,12 @@
-﻿## Development checkpoint (2026-12-17): anvils, charter, provenance, boss loot
+﻿## Development checkpoint (2026-12-17): pack items and gems
+
+HEAD a3f8f76 on `task/mod-research-index` (pushed). Added since the previous checkpoint: Draconic anvil recipe (AD-038), placeholder textures, assisted-boss damage test, 16 realm gems (GEM-002 partial), Chrono Anchor (AD-039), Expedition Beacon, Seismic Charge (ITM-001 partial). Verification: unit suite 165/0, headless GameTests 67/67. A repeat full-pack boot to read the BrandonsCore/Draconic Evolution multiblock ERROR text was killed by host low-memory protection and has not been rerun; cause unresolved (evidence update 21).
+
+Unverified: all client rendering, real deaths for the beacon, hour-long Chrono expiry, ore scan contents, recipes for new blocks and items (Chrono Anchor, Beacon, Seismic Charge have none).
+
+Next: recipes for the new items; Codex Lens / Resonance Tuner / Field Lab; gem elements (Physical-family realms need an owner or default mapping); era gating of the Draconic recipe; rerun the full-pack boot when memory allows.
+
+## Development checkpoint (2026-12-17): anvils, charter, provenance, boss loot
 
 HEAD a23dfc5 on `task/mod-research-index` (pushed). Added: Binding Charter + Occultism ritual (ANV-002, AD-037), anvil binding gate, Reinforced/Arcane/Primordial anvil blocks with tier menus and recipes (ANV-001), Primordial Alloy placeholder, provenance stamping/tooltip (PVP-010), assisted-boss loot halving with empty progression/trophy tags (BOS-001), waystone-menu realm hiding (TRV-008, untested). Verification: unit suite 156/0 (before anvil blocks), headless GameTests 62/62, reduced-server boots for ritual and anvil recipes parse. Unverified: client rendering (anvils use vanilla model, no textures for new items), real Enhanced Anvil block, waystone menu filter, boss trophy/progression tags.
 
