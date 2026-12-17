@@ -1,4 +1,8 @@
-﻿## Development checkpoint (2026-12-16): combat-log body model (PVP-002, partial)
+﻿## Development checkpoint (2026-12-16): jetpack heat and provenance models (PVP-007, PVP-010, partial)
+
+Added pure-Java `JetpackHeat` (AD-026) and `ItemProvenance` in `combat/` with unit tests. Verified: `gradlew --offline test`, BUILD SUCCESSFUL, 135 tests, 0 failures. Adapters (jetpack thrust hook, item tagging on replication/synthesis recipes) not built; runtime unverified. Next: PVP-002 body entity adapter + GameTest, ANV-002, ENC-003, then the Create sequenced-assembly crash (needs a full 7G boot).
+
+## Development checkpoint (2026-12-16): combat-log body model (PVP-002, partial)
 
 Added pure-Java `CombatLogBodies` (`combat/`) with 8 tests: a combat-locked logout leaves a body for 15 s, a kill drops items, expiry and re-login outcomes. Verified: `gradlew --offline test`, BUILD SUCCESSFUL, 126 tests, 0 failures. NOT built: the in-world body entity, item transfer and event wiring (needs a GameTest); runtime unverified. Boot work: see `docs/evidence/boot-triage-20261216.md` (full pack still does not reach `Done`; Create sequenced-assembly crash OPEN).
 
