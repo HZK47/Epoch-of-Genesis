@@ -367,7 +367,7 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: the first hazard meter is Heat. It rises 4 per second while the player is in the Nether, falls 8 per second when safe, drains 20 per second under a countermeasure (Fire Resistance or a running Thermal Regulator), and at 100 hurts for 2 health per second. Constants live in `HazardMeter`; creative and spectator players are skipped.
 - Rationale: the design doc names eight meters and their counters but gives no numbers. 25 seconds to fill gives a player time to react, and the Thermal Regulator and Fire Resistance counters follow the doc's Nether row.
 - Alternatives: a config-driven table per realm (deferred until the other seven meters exist); damage scaled by exposure time. Rollback: remove `HazardEvents` and `HazardMeter`; the Thermal Regulator item then has no effect.
-- Status: unit-tested rule and a GameTest of the meter and the counter; the damage itself is untested because the GameTest player has spawn invulnerability; Cold, Pressure, Darkness, Corruption, Sound, Temporal drift and Void are not built.
+- Status: unit-tested rule and a GameTest of the meter and the counter; the damage is GameTested for Heat after the 60-tick spawn protection (an earlier same-tick attempt failed only because of that protection); Cold, Pressure, Darkness, Corruption, Sound, Temporal drift and Void are not built.
 
 ## AD-044: Cold, Sound and Pressure hazard meters (agent default, not owner-approved)
 

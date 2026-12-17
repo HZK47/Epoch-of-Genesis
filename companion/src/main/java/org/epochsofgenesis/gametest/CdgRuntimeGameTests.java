@@ -2063,4 +2063,44 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(spent == 70_000, "FE spent " + spent + ", expected 30000 + 35000 + 5000");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void toggleDrainsEverySecondAndCutsOutWhenTheCellRunsDry(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        ItemStack cell = fundCell(user, 5_000);
+        var anchor = org.epochsofgenesis.combat.UtilityGadget.GRAV_ANCHOR;
+        boolean on = org.epochsofgenesis.events.ToggleGadgets.set(user, anchor, true); // 2000
+        user.tickCount = 20;
+        org.epochsofgenesis.events.ToggleGadgets.onTick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(user)); // 2000
+        int afterSecond = energyOf(cell);
+        boolean stillOn = org.epochsofgenesis.events.ToggleGadgets.isOn(user, anchor);
+        user.tickCount = 40;
+        org.epochsofgenesis.events.ToggleGadgets.onTick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(user)); // 1000 left: cuts out
+        boolean cutOut = !org.epochsofgenesis.events.ToggleGadgets.isOn(user, anchor);
+        double knockback = user.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        CdgGameplayEvents.setCellsForTests(user.getUUID(), null);
+        release(helper, user);
+        helper.assertTrue(on && afterSpawnCheck(afterSecond), "the toggle did not drain 2000 per second: " + afterSecond);
+        helper.assertTrue(stillOn, "the toggle switched off while it still had power");
+        helper.assertTrue(cutOut && knockback < 0.5D, "the toggle did not cut out when the cell ran dry");
+        helper.succeed();
+    }
+
+    private static boolean afterSpawnCheck(int energyAfterSecond) {
+        return energyAfterSecond == 1_000;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void aFullHeatMeterHurts(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        afterSpawnProtection(helper, () -> {
+            user.getPersistentData().putDouble("cdg_hazard_heat", 100.0D);
+            float before = user.getHealth();
+            org.epochsofgenesis.events.HazardEvents.heatStep(user, true);
+            float after = user.getHealth();
+            user.getPersistentData().remove("cdg_hazard_heat");
+            release(helper, user);
+            helper.assertTrue(after < before, "a full Heat meter did not hurt: " + before + " to " + after);
+        });
+    }
 }
