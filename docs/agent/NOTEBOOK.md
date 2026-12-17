@@ -1,4 +1,12 @@
-﻿## Development checkpoint (2026-12-17): utility gadgets
+﻿## Development checkpoint (2026-12-17): utility gadget set complete except Thermal Regulator
+
+HEAD 7197ed2 on `task/mod-research-index` (pushed). Since "utility gadgets": belt hotkeys (BeltGadgetPayload, Z/X/C/V, client keybinds), BeltGadget interface, Grapple Coil, Survey Scanner, Gravity Snare, Void Tether (VoidTetherRules, worn flag via GadgetSync), toggle infrastructure (ToggleGadgetItem, ToggleGadgets, ToggleBits) with Grav Anchor, Pressure Seal, Echo Damper, Medi-Beam, plus placeholder vanilla-item recipes for all 13 built utility gadgets. Verification: unit suite 194/0, headless GameTests 81/81 (recipe log: only the five known mod-dependent cdg recipes fail to parse in the GameTest env).
+
+Unverified: all powered gadget use, belt keybinds and slot lookup (need client and Curios), toggle per-second drain, void tether teleport, real recipes crafted, client rendering. Thermal Regulator not built (needs hazard meters / Hazard Suits). The 5 mod-conflict items and full Apotheosis boot are unchanged.
+
+Next: Hazard Suits and meters then Thermal Regulator; Codex Lens, Blueprint Table, Field Lab, Dragon Bond Whistle, Survey Drone, Colony Ledger (ITM-001); CAP-009/CAP-014; ENG-003 Arcane Dynamo needs Ars Nouveau/Botania API lookup; full-pack boot when memory allows.
+
+## Development checkpoint (2026-12-17): utility gadgets
 
 HEAD 20da0bf on `task/mod-research-index` (pushed). Added since "pack items and gems": Resonance Tuner and gem strength rule, AD-041 (Thai's Delight removed) and AD-042 (Productive Trees removed), then GAD-006 utility gadgets: pure `UtilityGadget` FE/Heat table (14 gadgets), `GadgetState.useUtility`, `ChargePool`, `CdgGameplayEvents.fireUtility`, and held items Cleanse Injector, Repulsor Pulse, Stim Projector, Disruptor, Blink Module with placeholder vanilla recipes. Verification: unit suite 181/0, headless GameTests 73/73.
 
