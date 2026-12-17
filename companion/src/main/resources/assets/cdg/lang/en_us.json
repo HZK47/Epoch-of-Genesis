@@ -137,6 +137,11 @@
   "cdg.grapple.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
   "cdg.grapple.no_anchor": "Nothing in range to grapple.",
   "cdg.grapple.too_heavy": "That mob is too heavy to reel in.",
+  "item.cdg.survey_scanner": "Survey Scanner",
+  "cdg.survey.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
+  "cdg.survey.biome": "Biome: %1$s (%2$s)",
+  "cdg.survey.structures": "Structures here: %1$s",
+  "cdg.survey.no_structure": "No structure at your position.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

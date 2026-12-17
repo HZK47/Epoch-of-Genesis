@@ -1733,4 +1733,16 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered Grapple Coil fired");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void surveyScannerReportsBiomeAndNeedsFe(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var lines = org.epochsofgenesis.item.SurveyScannerItem.report(helper.getLevel(), user.blockPosition());
+        var unpowered = new ItemStack(org.epochsofgenesis.item.GadgetItems.SURVEY_SCANNER.get()).getItem()
+                .use(helper.getLevel(), user, net.minecraft.world.InteractionHand.MAIN_HAND);
+        release(helper, user);
+        helper.assertTrue(lines.size() == 2 && lines.get(0).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc && String.valueOf(tc.getArgs()[0]).startsWith("minecraft:"), "the survey did not name the biome: " + lines);
+        helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered Survey Scanner fired");
+        helper.succeed();
+    }
 }

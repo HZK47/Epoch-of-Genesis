@@ -69,6 +69,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> GRAPPLE_COIL = ITEMS.register("grapple_coil",
             () -> new GrappleCoilItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Reports biome and structures here (GAD-006). */
+    public static final DeferredItem<Item> SURVEY_SCANNER = ITEMS.register("survey_scanner",
+            () -> new SurveyScannerItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
