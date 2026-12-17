@@ -1,4 +1,12 @@
-﻿## Development checkpoint (2026-12-17): pack items and gems
+﻿## Development checkpoint (2026-12-17): utility gadgets
+
+HEAD 20da0bf on `task/mod-research-index` (pushed). Added since "pack items and gems": Resonance Tuner and gem strength rule, AD-041 (Thai's Delight removed) and AD-042 (Productive Trees removed), then GAD-006 utility gadgets: pure `UtilityGadget` FE/Heat table (14 gadgets), `GadgetState.useUtility`, `ChargePool`, `CdgGameplayEvents.fireUtility`, and held items Cleanse Injector, Repulsor Pulse, Stim Projector, Disruptor, Blink Module with placeholder vanilla recipes. Verification: unit suite 181/0, headless GameTests 73/73.
+
+Unverified: powered use of every gadget (GameTests cover refusals and the pure effect helpers only), client rendering, recipes crafted in game, the BrandonsCore/DE multiblock ERROR text (full-pack boots killed by host low-memory protection; not restarted), a full boot with Apotheosis, GregTech/GregLink/Twilight Spellbooks/Reliquified TF.
+
+Next: belt activation input (keybind or Curios use) for utility gadgets; remaining 9 gadgets (Medi-Beam, Grav Anchor, Gravity Snare, Grapple Coil, Thermal Regulator, Pressure Seal, Echo Damper, Void Tether, Survey Scanner); remaining ITM-001 items (Codex Lens, Hazard Suits, Blueprint Table, Field Lab, Whistle, Drone, Ledger); full-pack boot when memory allows.
+
+## Development checkpoint (2026-12-17): pack items and gems
 
 HEAD a3f8f76 on `task/mod-research-index` (pushed). Added since the previous checkpoint: Draconic anvil recipe (AD-038), placeholder textures, assisted-boss damage test, 16 realm gems (GEM-002 partial), Chrono Anchor (AD-039), Expedition Beacon, Seismic Charge (ITM-001 partial). Verification: unit suite 165/0, headless GameTests 67/67. A repeat full-pack boot to read the BrandonsCore/Draconic Evolution multiblock ERROR text was killed by host low-memory protection and has not been rerun; cause unresolved (evidence update 21).
 
