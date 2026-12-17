@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DBD",
+    "DAD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "draconicevolution:draconium_ingot"
+    },
+    "B": {
+      "item": "minecraft:dragon_breath"
+    },
+    "A": {
+      "item": "cdg:arcane_anvil"
+    }
+  },
+  "result": {
+    "id": "enhancedanvil:enhanced_anvil",
+    "count": 1
+  }
+}

@@ -334,3 +334,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Rollback: `git revert`; ANV-002 would return to the earlier gate.
 
 Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritual recipe and the empty `cdg:realm_gems` tag placed them under `companion/src/resources`, which Gradle does not package, so the earlier "recipe parses" claim was not evidence. They now live in `companion/src/main/resources/data/cdg/`. Verified properly: a reduced server boot with the valid recipe logs no error; a deliberately broken copy logs `Parsing error loading recipe cdg:ritual/craft_binding_charter`, proving the server reads it.
+
+## AD-038: Draconic Anvil recipe uses Dragon's Breath in place of "dragon scale" (ANV-001)
+
+- Status: agent default, not owner-approved. The Enhanced Anvil jar ships no recipe and Draconic Evolution has no dragon scale item. `cdg:draconic_anvil` crafts `enhancedanvil:enhanced_anvil` from an Arcane Anvil, 7 Draconium ingots and one Dragon's Breath. Era gating of the craft is not built (no recipe-gating mechanism exists in the pack yet).
+- Evidence: reduced server boot with Enhanced Anvil, Draconic Evolution, Mekanism and Ars Nouveau parsed the recipe without error.
+- Rollback: delete `companion/src/main/resources/data/cdg/recipe/draconic_anvil.json`.
