@@ -18,7 +18,7 @@ import org.epochsofgenesis.events.CdgGameplayEvents;
  * Blink Module (GAD-006): teleports up to 8 blocks along the view, stopping short of a wall, for 20k FE and 30 Heat,
  * then a 3 s cooldown (an item cooldown here; the shared mobility cooldown, Grav Anchor fields and arena walls are not built).
  */
-public final class BlinkModuleItem extends Item {
+public final class BlinkModuleItem extends Item implements BeltGadget {
     public static final double RANGE_BLOCKS = 8.0D;
     public static final int COOLDOWN_TICKS = 3 * 20;
     /** Distance kept from a wall so the player does not end up inside it. */
@@ -34,13 +34,21 @@ public final class BlinkModuleItem extends Item {
         if (level.isClientSide || !(player instanceof ServerPlayer user)) {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+        return activate(user) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
+    }
+
+    @Override
+    public boolean activate(ServerPlayer user) {
+        if (user.getCooldowns().isOnCooldown(this)) {
+            return false;
+        }
         if (!CdgGameplayEvents.fireUtility(user, UtilityGadget.BLINK_MODULE)) {
             user.displayClientMessage(Component.translatable("cdg.blink.no_power"), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
         blink(user);
         user.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
-        return InteractionResultHolder.consume(stack);
+        return true;
     }
 
     /** Moves the player along their view, stopping before the first block; returns the distance moved. */

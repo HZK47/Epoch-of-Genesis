@@ -1701,4 +1701,20 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL && stayed, "an unpowered Blink Module moved the player");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void beltHotkeysRefuseNonGadgetsAndUnpoweredOnes(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        boolean notGadget = org.epochsofgenesis.events.BeltActivation.activate(user, new ItemStack(net.minecraft.world.item.Items.STICK));
+        boolean unpowered = org.epochsofgenesis.events.BeltActivation.activate(user,
+                new ItemStack(org.epochsofgenesis.item.GadgetItems.REPULSOR_PULSE.get()));
+        var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        org.epochsofgenesis.network.BeltGadgetPayload.CODEC.encode(buf, new org.epochsofgenesis.network.BeltGadgetPayload(3));
+        int decoded = org.epochsofgenesis.network.BeltGadgetPayload.CODEC.decode(buf).slot();
+        release(helper, user);
+        helper.assertTrue(!notGadget, "a non-gadget fired from the belt");
+        helper.assertTrue(!unpowered, "an unpowered gadget fired from the belt");
+        helper.assertTrue(decoded == 3, "the belt payload did not round-trip (got " + decoded + ")");
+        helper.succeed();
+    }
 }

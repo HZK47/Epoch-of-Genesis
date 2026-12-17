@@ -17,7 +17,7 @@ import org.epochsofgenesis.events.CdgGameplayEvents;
  * Stim Projector (GAD-006): the user and allied players (same scoreboard team) within 8 blocks gain Speed I and
  * Haste I for 10 s, for 30k FE and 25 Heat. Held and used for now. The Disruptor counter is not built.
  */
-public final class StimProjectorItem extends Item {
+public final class StimProjectorItem extends Item implements BeltGadget {
     public static final double RADIUS_BLOCKS = 8.0D;
     public static final int DURATION_TICKS = 10 * 20;
 
@@ -31,12 +31,17 @@ public final class StimProjectorItem extends Item {
         if (level.isClientSide || !(player instanceof ServerPlayer user)) {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+        return activate(user) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
+    }
+
+    @Override
+    public boolean activate(ServerPlayer user) {
         if (!CdgGameplayEvents.fireUtility(user, UtilityGadget.STIM_PROJECTOR)) {
             user.displayClientMessage(Component.translatable("cdg.stim.no_power"), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
         stim(user);
-        return InteractionResultHolder.consume(stack);
+        return true;
     }
 
     /** Applies the buff to the user and to allied players in range; returns how many players got it. */

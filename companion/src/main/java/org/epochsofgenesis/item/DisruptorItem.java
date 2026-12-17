@@ -16,7 +16,9 @@ import org.epochsofgenesis.events.CdgGameplayEvents;
  * Disruptor (GAD-006): used on a target at short range, strips one beneficial effect for 30k FE and 30 Heat.
  * Shield stripping and the Stim Projector counter beyond removing the effect are not built.
  */
-public final class DisruptorItem extends Item {
+public final class DisruptorItem extends Item implements BeltGadget {
+    public static final double RANGE_BLOCKS = 6.0D;
+
     public DisruptorItem(Properties properties) {
         super(properties);
     }
@@ -32,6 +34,25 @@ public final class DisruptorItem extends Item {
         }
         strip(target);
         return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public boolean activate(ServerPlayer user) {
+        var from = user.getEyePosition();
+        var to = from.add(user.getLookAngle().scale(RANGE_BLOCKS));
+        var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(user.level(), user, from, to,
+                user.getBoundingBox().expandTowards(user.getLookAngle().scale(RANGE_BLOCKS)).inflate(1.0D),
+                e -> e instanceof LivingEntity && e.isPickable() && e != user);
+        if (hit == null || !(hit.getEntity() instanceof LivingEntity target)) {
+            user.displayClientMessage(Component.translatable("cdg.disruptor.no_target"), true);
+            return false;
+        }
+        if (!CdgGameplayEvents.fireUtility(user, UtilityGadget.DISRUPTOR)) {
+            user.displayClientMessage(Component.translatable("cdg.disruptor.no_power"), true);
+            return false;
+        }
+        strip(target);
+        return true;
     }
 
     /** Removes the first beneficial effect from the target; returns true if there was one. */

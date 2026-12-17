@@ -18,7 +18,7 @@ import org.epochsofgenesis.events.CdgGameplayEvents;
  * Repulsor Pulse (GAD-006): knocks back every mob within 5 blocks for 25k FE and 35 Heat. Bosses are not pushed
  * (the design doc has them take posture damage instead, which is not built). Held and used for now.
  */
-public final class RepulsorPulseItem extends Item {
+public final class RepulsorPulseItem extends Item implements BeltGadget {
     public static final double RADIUS_BLOCKS = 5.0D;
     public static final double STRENGTH = 1.2D;
 
@@ -32,16 +32,22 @@ public final class RepulsorPulseItem extends Item {
         if (level.isClientSide || !(player instanceof ServerPlayer user)) {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+        return activate(user) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
+    }
+
+    @Override
+    public boolean activate(ServerPlayer user) {
+        Level level = user.level();
         if (!CdgGameplayEvents.fireUtility(user, UtilityGadget.REPULSOR_PULSE)) {
             user.displayClientMessage(Component.translatable("cdg.repulsor.no_power"), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
         var box = user.getBoundingBox().inflate(RADIUS_BLOCKS);
         for (Mob mob : level.getEntitiesOfClass(Mob.class, box, m -> m.distanceToSqr(user) <= RADIUS_BLOCKS * RADIUS_BLOCKS
                 && !m.getType().is(Tags.EntityTypes.BOSSES))) {
             push(user, mob);
         }
-        return InteractionResultHolder.consume(stack);
+        return true;
     }
 
     private static void push(ServerPlayer user, LivingEntity target) {

@@ -20,7 +20,7 @@ import org.epochsofgenesis.events.CdgGameplayEvents;
  * Cleanse Injector (GAD-006): removes every harmful effect for 40k FE and 35 Heat. Three charges, one
  * comes back every 30 s. Held and used for now; the Gadget Belt activation input is not built yet.
  */
-public final class CleanseInjectorItem extends Item {
+public final class CleanseInjectorItem extends Item implements BeltGadget {
     public static final int MAX_CHARGES = 3;
     public static final long RECHARGE_TICKS = 30L * 20L;
     static final String CHARGES_KEY = "cdg_cleanse_charges";
@@ -36,18 +36,23 @@ public final class CleanseInjectorItem extends Item {
         if (level.isClientSide || !(player instanceof ServerPlayer user)) {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
-        long now = level.getGameTime();
+        return activate(user) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
+    }
+
+    @Override
+    public boolean activate(ServerPlayer user) {
+        long now = user.level().getGameTime();
         CompoundTag data = user.getPersistentData();
         ChargePool pool = data.contains(CHARGES_KEY)
                 ? new ChargePool(data.getInt(CHARGES_KEY), data.getLong(CLOCK_KEY), MAX_CHARGES, RECHARGE_TICKS)
                 : ChargePool.full(MAX_CHARGES, RECHARGE_TICKS);
         if (!pool.canSpend(now)) {
             user.displayClientMessage(Component.translatable("cdg.cleanse.no_charge"), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
         if (!CdgGameplayEvents.fireUtility(user, UtilityGadget.CLEANSE_INJECTOR)) {
             user.displayClientMessage(Component.translatable("cdg.cleanse.no_power"), true);
-            return InteractionResultHolder.fail(stack);
+            return false;
         }
         ChargePool next = pool.spent(now);
         data.putInt(CHARGES_KEY, next.charges());
@@ -56,6 +61,6 @@ public final class CleanseInjectorItem extends Item {
                 .filter(effect -> effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL).toList();
         harmful.forEach(effect -> user.removeEffect(effect.getEffect()));
         user.displayClientMessage(Component.translatable("cdg.cleanse.done", harmful.size(), next.charges()), true);
-        return InteractionResultHolder.consume(stack);
+        return true;
     }
 }
