@@ -1431,4 +1431,21 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(onFull.isCanceled(), "an item with three bindings accepted another charter");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void provenanceTagsSurviveOnItemsAndBanReplicas(GameTestHelper helper) {
+        ItemStack natural = new ItemStack(net.minecraft.world.item.Items.DIAMOND);
+        ItemStack replica = new ItemStack(net.minecraft.world.item.Items.DIAMOND);
+        org.epochsofgenesis.item.ProvenanceTags.stamp(replica, org.epochsofgenesis.combat.ItemProvenance.REPLICATED);
+        ItemStack copy = replica.copy();
+        ItemStack garbled = new ItemStack(net.minecraft.world.item.Items.DIAMOND);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, garbled,
+                tag -> tag.putString(org.epochsofgenesis.combat.ItemProvenance.TAG_KEY, "bogus"));
+        helper.assertTrue(org.epochsofgenesis.item.ProvenanceTags.tournamentLegal(natural), "an untagged item must be natural and legal");
+        helper.assertTrue(!org.epochsofgenesis.item.ProvenanceTags.tournamentLegal(replica), "a replicated item must be banned");
+        helper.assertTrue(org.epochsofgenesis.item.ProvenanceTags.of(copy).orElse(null) == org.epochsofgenesis.combat.ItemProvenance.REPLICATED,
+                "the tag was lost when the stack was copied");
+        helper.assertTrue(!org.epochsofgenesis.item.ProvenanceTags.tournamentLegal(garbled), "a malformed tag must not read as legal");
+        helper.succeed();
+    }
 }

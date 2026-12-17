@@ -68,6 +68,9 @@
   "cdg.waystone.undiscovered": "You have not yet entered this realm on foot.",
   "cdg.realm.discovered": "Realm discovered: %s",
   "item.cdg.binding_charter": "Binding Charter",
+  "cdg.provenance.replicated": "Replicated: not tournament legal",
+  "cdg.provenance.synthetic": "Synthetic: not tournament legal",
+  "cdg.provenance.invalid": "Unreadable provenance tag",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }
