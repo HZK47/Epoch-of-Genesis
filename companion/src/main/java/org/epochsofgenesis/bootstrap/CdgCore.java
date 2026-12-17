@@ -18,6 +18,7 @@ public final class CdgCore {
         org.epochsofgenesis.block.RiftBlocks.register(modBus);
         org.epochsofgenesis.block.AnvilBlocks.register(modBus);
         org.epochsofgenesis.block.ChronoAnchorBlocks.register(modBus);
+        org.epochsofgenesis.block.ArcaneDynamoBlocks.register(modBus);
         org.epochsofgenesis.block.ExpeditionBeaconBlocks.register(modBus);
         org.epochsofgenesis.block.RelayBlocks.register(modBus);
         org.epochsofgenesis.gear.GradeComponents.register(modBus);

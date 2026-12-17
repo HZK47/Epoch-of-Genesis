@@ -381,3 +381,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: `HazardKind.DARKNESS` (Undergarden) uses the AD-043 meter numbers. At 100 it applies the Darkness effect for 10 s. Its only counter is the Cleanse Injector, which clears the meter to zero. The doc lists "Rogdorium infusion, Cleanse Injector, Umbral gear" as counters; the other two need mod items and gear not yet defined.
 - Alternatives: a passive Night Vision counter (not in the doc). Rollback: remove `DARKNESS` from `HazardKind`.
 - Status: GameTest covers the rise and the cleanse; the Darkness effect at 100 and the realm detection are untested. Corruption, Temporal drift and Void are not built.
+
+## AD-046: Arcane Dynamo numbers and Source bridge (agent default, not owner-approved)
+
+- Decision: the Arcane Dynamo (ENG-003) turns Ars Nouveau Source into FE at 200 FE raw per Source with 10% loss (180 FE net), pulling up to 100 Source a second from adjacent Source stores and giving out up to 20,000 FE a tick from a 360,000 FE buffer. It reads Ars Nouveau 5.14.0's `CapabilityRegistry.SOURCE_CAPABILITY` and `ISourceCap.extractSource(int, boolean)` by reflection, so the companion mod needs no compile-time dependency on Ars Nouveau; any reflection failure disables the bridge.
+- Rationale: the requirement asks for at least 10% loss and leaves output to balance; Botania's mana API (`velrondevs.botania.api.mana.ManaReceiver`) is receive-only in the jar listing, so mana is not supported (also no Source-to-mana path was added).
+- Alternatives: compile against Ars Nouveau (needs a network-fetched Modrinth dependency and the Ars runtime on the GameTest server); config-driven numbers (deferred with the other balance tables). Rollback: remove `ArcaneDynamoBlocks.register` from `CdgCore`.
+- Status: pure rules unit-tested; a GameTest covers conversion, the per-second cap and pushing FE to a neighbouring acceptor using a fake Source provider; the real reflective bridge against Ars Nouveau is untested; the recipe needs Ars Nouveau's Source Gem and could not be parse-checked headlessly; Botania mana is not supported.

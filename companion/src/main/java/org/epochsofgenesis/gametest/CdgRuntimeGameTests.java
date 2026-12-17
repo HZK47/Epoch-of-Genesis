@@ -2133,4 +2133,30 @@ public final class CdgRuntimeGameTests {
             helper.assertTrue(dark, "a full Darkness meter did not apply Darkness");
         });
     }
+
+    @GameTest(template = "empty")
+    public static void arcaneDynamoTurnsSourceIntoFeAndPushesItToNeighbours(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        var next = pos.east();
+        level.setBlockAndUpdate(pos, org.epochsofgenesis.block.ArcaneDynamoBlocks.ARCANE_DYNAMO.get().defaultBlockState());
+        level.setBlockAndUpdate(next, org.epochsofgenesis.block.ChronoAnchorBlocks.CHRONO_ANCHOR.get().defaultBlockState());
+        var dynamo = (org.epochsofgenesis.block.ArcaneDynamoBlockEntity) level.getBlockEntity(pos);
+        var anchor = (org.epochsofgenesis.block.ChronoAnchorBlockEntity) level.getBlockEntity(next);
+        int[] source = {500};
+        int taken = dynamo.pullFrom(max -> {
+            int give = Math.min(max, source[0]);
+            source[0] -= give;
+            return give;
+        });
+        int fe = dynamo.stored();
+        dynamo.pushEnergy(level);
+        int pushed = anchor.stored();
+        level.removeBlock(pos, false);
+        level.removeBlock(next, false);
+        helper.assertTrue(taken == 100 && source[0] == 400, "the dynamo took " + taken + " Source, expected the 100 a second cap");
+        helper.assertTrue(fe == 18_000, "100 Source gave " + fe + " FE, expected 18000 at 10% loss");
+        helper.assertTrue(pushed == 18_000, "the neighbour got " + pushed + " FE, expected all 18000");
+        helper.succeed();
+    }
 }
