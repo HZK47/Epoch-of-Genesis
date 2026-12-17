@@ -38,6 +38,11 @@ public final class AssistedMode {
         return elapsed >= 0 && elapsed <= (long) SIGIL_WINDOW_SECONDS * 20L;
     }
 
+    /** Stack size kept from an ordinary loot drop in Assisted mode: half the rolls, rounded down. */
+    public static int lootCount(int count) {
+        return (int) Math.floor(count * LOOT_ROLL_MULTIPLIER);
+    }
+
     public static Rewards rewards(boolean assisted) {
         return assisted ? new Rewards(true, true, LOOT_ROLL_MULTIPLIER, false, false)
                 : new Rewards(true, true, 1.0D, true, true);

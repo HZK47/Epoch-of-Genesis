@@ -59,4 +59,10 @@ final class AssistedAndDraughtTest {
         assertFalse(ProspectorDraught.revealsAt(Tier.UNCOMMON, 20.1D, true));
         assertFalse(ProspectorDraught.revealsAt(Tier.UNCOMMON, 1.0D, false));
     }
+
+    @org.junit.jupiter.api.Test void assistedLootKeepsHalfRoundedDown() {
+        org.junit.jupiter.api.Assertions.assertEquals(0, AssistedMode.lootCount(1));
+        org.junit.jupiter.api.Assertions.assertEquals(1, AssistedMode.lootCount(3));
+        org.junit.jupiter.api.Assertions.assertEquals(32, AssistedMode.lootCount(64));
+    }
 }

@@ -11,6 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.AssistedMode;
@@ -55,6 +56,35 @@ public final class BossScalingEvents {
         if (event.getSource().getEntity() instanceof LivingEntity attacker && isAssisted(attacker) && boss instanceof ServerPlayer) {
             event.setAmount((float) AssistedMode.scaledBossDamage(event.getAmount()));
         }
+    }
+
+    /** Item tags the Assisted rewards rules use; both are empty until the pack defines its progression items and trophies. */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> PROGRESSION_ITEMS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(CdgCore.MOD_ID, "boss_progression_items"));
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> TROPHIES = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(CdgCore.MOD_ID, "boss_trophies"));
+
+    /** An assisted boss drops half its loot, never a trophy, and always its progression item (BOS-001). */
+    @SubscribeEvent
+    public static void onDrops(LivingDropsEvent event) {
+        if (!isAssisted(event.getEntity())) {
+            return;
+        }
+        event.getDrops().removeIf(drop -> {
+            net.minecraft.world.item.ItemStack stack = drop.getItem();
+            if (stack.is(PROGRESSION_ITEMS)) {
+                return false;
+            }
+            if (stack.is(TROPHIES)) {
+                return true;
+            }
+            int kept = AssistedMode.lootCount(stack.getCount());
+            if (kept <= 0) {
+                return true;
+            }
+            stack.setCount(kept);
+            return false;
+        });
     }
 
     public static boolean isAssisted(LivingEntity boss) {

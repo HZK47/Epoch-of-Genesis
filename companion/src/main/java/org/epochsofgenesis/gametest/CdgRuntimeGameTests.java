@@ -1448,4 +1448,28 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!org.epochsofgenesis.item.ProvenanceTags.tournamentLegal(garbled), "a malformed tag must not read as legal");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void assistedBossDropsHalfItsLoot(GameTestHelper helper) {
+        net.minecraft.world.entity.LivingEntity boss = (net.minecraft.world.entity.LivingEntity)
+                net.minecraft.world.entity.EntityType.WITHER.create(helper.getLevel());
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        boss.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        java.util.function.Function<ItemStack, java.util.Collection<net.minecraft.world.entity.item.ItemEntity>> drops = stack ->
+                new java.util.ArrayList<>(java.util.List.of(new net.minecraft.world.entity.item.ItemEntity(helper.getLevel(), at.x, at.y, at.z, stack)));
+        var normal = new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(boss,
+                helper.getLevel().damageSources().generic(), drops.apply(new ItemStack(net.minecraft.world.item.Items.DIAMOND, 8)), false);
+        org.epochsofgenesis.events.BossScalingEvents.onDrops(normal);
+        boss.getPersistentData().putBoolean(org.epochsofgenesis.events.BossScalingEvents.ASSISTED_KEY, true);
+        var assisted = new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(boss,
+                helper.getLevel().damageSources().generic(), drops.apply(new ItemStack(net.minecraft.world.item.Items.DIAMOND, 8)), false);
+        org.epochsofgenesis.events.BossScalingEvents.onDrops(assisted);
+        var single = new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(boss,
+                helper.getLevel().damageSources().generic(), drops.apply(new ItemStack(net.minecraft.world.item.Items.EMERALD, 1)), false);
+        org.epochsofgenesis.events.BossScalingEvents.onDrops(single);
+        helper.assertTrue(normal.getDrops().iterator().next().getItem().getCount() == 8, "an ordinary boss lost loot");
+        helper.assertTrue(assisted.getDrops().iterator().next().getItem().getCount() == 4, "an assisted boss did not drop half");
+        helper.assertTrue(single.getDrops().isEmpty(), "a single-item roll should be dropped when halved");
+        helper.succeed();
+    }
 }
