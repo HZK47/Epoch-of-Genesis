@@ -95,6 +95,9 @@
   "cdg.chrono_anchor.started": "The Chrono Anchor holds this chunk loaded for 1 hour.",
   "cdg.chrono_anchor.active": "Chrono Anchor active: %s min left",
   "cdg.chrono_anchor.unpowered": "Chrono Anchor needs %2$s FE (has %1$s)",
+  "block.cdg.expedition_beacon": "Expedition Beacon",
+  "cdg.beacon.bound": "Expedition Beacon set as your respawn point.",
+  "cdg.beacon.cooling_down": "The Expedition Beacon is cooling down (%s min); you returned to the world spawn.",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

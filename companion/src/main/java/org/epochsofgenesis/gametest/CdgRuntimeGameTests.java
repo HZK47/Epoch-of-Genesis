@@ -1544,4 +1544,23 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(released, "removing the anchor left its chunk forced");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void expeditionBeaconRespawnHasACooldown(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        net.minecraft.core.BlockPos beacon = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        org.epochsofgenesis.events.ExpeditionBeaconEvents.bind(player, helper.getLevel().dimension(), beacon);
+        net.minecraft.core.BlockPos camp = player.getRespawnPosition();
+        player.moveTo(camp.getX() + 0.5, camp.getY(), camp.getZ() + 0.5);
+        org.epochsofgenesis.events.ExpeditionBeaconEvents.onRespawn(
+                new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(player, false));
+        boolean firstStayed = player.blockPosition().distSqr(camp) < 4.0;
+        org.epochsofgenesis.events.ExpeditionBeaconEvents.onRespawn(
+                new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(player, false));
+        boolean secondSentAway = player.blockPosition().distSqr(camp) > 4.0;
+        release(helper, player);
+        helper.assertTrue(firstStayed, "the first respawn at a new beacon must stay at the beacon");
+        helper.assertTrue(secondSentAway, "a respawn inside the cooldown must go to the world spawn");
+        helper.succeed();
+    }
 }
