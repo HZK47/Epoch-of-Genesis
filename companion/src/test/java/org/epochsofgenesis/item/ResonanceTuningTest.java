@@ -19,6 +19,20 @@ class ResonanceTuningTest {
         assertEquals(Optional.of("aether"), ResonanceTuning.realmOf("aether:the_aether".replace("the_", "")));
     }
 
+    @Test void theDimensionIdsOfTheShippedModsMapToTheirRealms() {
+        // Ids read from the dimension JSONs of the pinned jars.
+        String[][] ids = {
+            {"tropicraft:tropics", "tropics"}, {"voidscape:void", "voidscape"}, {"aether:the_aether", "aether"},
+            {"chronodawn:chronodawn", "chrono_dawn"}, {"deeperdarker:otherside", "otherside"},
+            {"divinerpg:iceika", "iceika"}, {"divinerpg:arcana", "arcana"}, {"eternal_starlight:starlight", "eternal_starlight"},
+            {"the_bumblezone:the_bumblezone", "bumblezone"}, {"astral_dimension:astral_dimension", "astral"},
+            {"create_abyss:abyss", "abyss"}, {"twilightforest:twilight_forest", "twilight_forest"},
+        };
+        for (String[] pair : ids) {
+            assertEquals(Optional.of(pair[1]), ResonanceTuning.realmOf(pair[0]), pair[0]);
+        }
+    }
+
     @Test void unknownDimensionsAreNotRealms() {
         assertTrue(ResonanceTuning.realmOf("somemod:mining_world").isEmpty());
         assertTrue(ResonanceTuning.realmOf("nonsense").isEmpty());

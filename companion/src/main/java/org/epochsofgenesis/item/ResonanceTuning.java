@@ -33,7 +33,15 @@ public final class ResonanceTuning {
         return Optional.empty();
     }
 
+    /** Drops underscores, a leading "the" and a trailing "dimension" so real ids such as the_bumblezone and astral_dimension match. */
     private static String squash(String value) {
-        return value.replace("_", "");
+        String out = value.replace("_", "");
+        if (out.startsWith("the") && out.length() > 3) {
+            out = out.substring(3);
+        }
+        if (out.endsWith("dimension") && out.length() > 9) {
+            out = out.substring(0, out.length() - 9);
+        }
+        return out;
     }
 }
