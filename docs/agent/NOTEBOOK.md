@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-17): Arcane Dynamo, mod triage
+﻿## Development checkpoint (2026-12-17): all eight hazard meters
+
+HEAD 6ccc395 on `task/mod-research-index` (pushed). Corruption (Voidscape; Cleanse Injector clears), Temporal drift (Chrono Dawn; no counter yet), Void (Voidscape; Void Tether counters) and the Night Vision counter for Darkness were added (AD-049, AD-050, agent defaults). GregTech: GTCEu 1.4.6 boots on a server in a reduced test but GregLink needs 7.x, so the manifest is unchanged (evidence update 30). Verification: unit suite 202/0, headless GameTests 95/95. The context handoff 20261217T234338Z predates the last three commits but its open items are unchanged.
+
+Open: Hazard Suits (design says one FE-powered suit per hazard, no numbers; needs armour models/textures, so a design pass first), End-edge realm for Void, Horologe/Stillglass/Return Kit counters, full-pack boot, GregTech decision.
+
+## Development checkpoint (2026-12-17): Arcane Dynamo, mod triage
 
 HEAD cccb277 on `task/mod-research-index` (pushed). Since the previous checkpoint: ENG-003 Arcane Dynamo (Source to FE, reflective Ars bridge) verified in a reduced Ars Nouveau 5.14.0 boot (Source Jar drained, energy reached the 360000 cap); Botania mana is receive-only so it is unsupported. Textures reviewed enlarged (Dynamo redrawn, Grapple Coil stray pixels removed). Mod triage: Twilight Spellbooks removed (AD-047, client class on server), Reliquified Twilight Forest removed (AD-048, missing Relics class), Alshanex Familiars boots with Familiars Lib 2.0 (kept), GregTech 7.0.2 fails on a dedicated server with LDLib2 2.2.50, 1.0.35.a and 1.0.41 (evidence update 29; kept in manifest because UNIT-001 names it, owner-level decision to drop). Verification: unit suite 202/0, headless GameTests 94/94.
 
