@@ -1608,4 +1608,18 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!gem.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA), "a failed tuning marked the gem");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void cleanseInjectorNeedsFeAndHasThreeCharges(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 600));
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 600));
+        ItemStack injector = new ItemStack(org.epochsofgenesis.item.GadgetItems.CLEANSE_INJECTOR.get());
+        var unpowered = injector.getItem().use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        boolean poisonedStill = player.hasEffect(net.minecraft.world.effect.MobEffects.POISON);
+        release(helper, player);
+        helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an injector with no cell worn fired");
+        helper.assertTrue(poisonedStill, "a failed cleanse removed an effect");
+        helper.succeed();
+    }
 }

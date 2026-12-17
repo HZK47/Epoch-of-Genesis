@@ -45,6 +45,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> RESONANCE_TUNER = ITEMS.register("resonance_tuner",
             () -> new ResonanceTunerItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
+    /** Removes harmful effects, 3 charges (GAD-006). */
+    public static final DeferredItem<Item> CLEANSE_INJECTOR = ITEMS.register("cleanse_injector",
+            () -> new CleanseInjectorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 

@@ -114,6 +114,10 @@
   "cdg.tuner.no_gem": "Hold a realm gem in your other hand.",
   "cdg.tuner.not_a_realm": "The Tuner only works inside a realm.",
   "cdg.tuner.tuned": "Gem tuned to %s.",
+  "item.cdg.cleanse_injector": "Cleanse Injector",
+  "cdg.cleanse.no_charge": "No charge left; one returns every 30 s.",
+  "cdg.cleanse.no_power": "Not enough FE in your gadget cells, or the belt is overheated.",
+  "cdg.cleanse.done": "Cleansed %1$s effects (%2$s charges left).",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"
 }

@@ -188,6 +188,23 @@ public final class CdgGameplayEvents {
      * Protection enchantments and armour, which the reduction modifiers below handle. FE draw is not
      * modelled yet, and the mace fall bonus is not detected, so the Ward never triggers.
      */
+    /**
+     * Fires a utility gadget for the player (GAD-006): draws its FE from the worn cells and adds its Heat to the
+     * belt meter, refusing if the cells cannot pay or the belt is shut down. The belt state is created on first
+     * use from the worn defence gadgets and replaced when a hit sees different worn tiers.
+     */
+    public static boolean fireUtility(ServerPlayer player, org.epochsofgenesis.combat.UtilityGadget gadget) {
+        net.minecraft.nbt.CompoundTag data = player.getPersistentData();
+        GadgetState state = GADGETS.computeIfAbsent(player.getUUID(), id -> new GadgetState(
+                data.getInt(NULLIFIER_KEY), data.getInt(DAMPENER_KEY), data.getBoolean(WARD_KEY)));
+        List<ItemStack> cells = wornCells(player);
+        if (!state.useUtility(player.level().getGameTime(), gadget, EnergyDraw.available(cells))) {
+            return false;
+        }
+        EnergyDraw.draw(cells, gadget.fe());
+        return true;
+    }
+
     private static void applyGadgetLayers(LivingIncomingDamageEvent event, ServerPlayer wearer) {
         net.minecraft.nbt.CompoundTag data = wearer.getPersistentData();
         if (wearer.level().getGameTime() < data.getLong(IMMUNE_UNTIL_KEY)) {
