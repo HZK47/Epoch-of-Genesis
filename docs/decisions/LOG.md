@@ -291,3 +291,8 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Status: agent default, not owner-approved. The spec calls the formula "a proposal to tune"; implemented as multiplier = 1 + 0.5 x (players - 1), counting at most 8 players, in `BossScaling.Config`.
 - Property tested: per-player health load never exceeds the solo value, so a solo fight is not harder than a group's share (`PhysicsAndBossScalingTest`, 5 tests; unit suite 140 tests, 0 failures). UNIT-003's 1 J = 2.5 FE is in `PhysicsScale`.
 - Not built: any boss adapter; runtime unverified. Rollback: `git revert`.
+
+## AD-031: Assisted-mode warning multiplier (BOS-001)
+
+- Status: agent default, not owner-approved. The spec says only "longer warnings"; `AssistedMode.WARNING_TIME_MULTIPLIER` = 1.5. All other BOS-001 numbers (50% health, 40% less damage, half loot rolls, 30 s Accord Sigil window) and the DRA-001 draught table come straight from the ledger.
+- Evidence: `AssistedAndDraughtTest` (6 tests); unit suite 146 tests, 0 failures. No adapters built; runtime unverified. Rollback: `git revert`.
