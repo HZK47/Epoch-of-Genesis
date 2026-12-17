@@ -1,4 +1,8 @@
-﻿## Development checkpoint (2026-12-17): pure domain models batch
+﻿## Development checkpoint (2026-12-17): first full-pack boots
+
+Owner-requested. IDAS removed (AD-032; it hard-requires Supplementaries). Full pack now loads all mods and no longer shows the Create sequenced-assembly crash, but fails at datapack reload with a duplicate `minecraft:empty` loot table registry key (source unidentified; see `docs/evidence/boot-triage-20261216.md` update 15). Full pack has still not printed `Done`. Next: find the duplicate-key injector, then re-boot.
+
+## Development checkpoint (2026-12-17): pure domain models batch
 
 Added tested pure-Java models, none wired to game events yet: `PhysicsScale` (UNIT-003), `BossScaling` (BOS-002, AD-030), `AssistedMode` (BOS-001, AD-031), `ProspectorDraught` (DRA-001), `RealmDiscovery` (TRV-008), `JetpackHeat` (PVP-007, AD-026), `ItemProvenance` (PVP-010). Verified: `gradlew --offline test`, 150 tests, 0 failures. Wired and GameTest-verified: combat-log body (PVP-002, 52/52 GameTests). Boot work: Create crash culprit Abnormals Delight (AD-027), Small Ships removed (AD-028), Supplementaries removed for DivineRPG (AD-029); full-pack boot still unverified (needs 7G/900 s, blocked by the memory reaper unless the owner asks). Next: adapters for the models above (each needs a GameTest), full-pack boot, ANV-002 and ENC-003 after generated configs exist.
 

@@ -106,3 +106,11 @@ Update 12: **culprit found.** The removal bisect (ddmin, 4G heap, two resumed ru
 Update 13: DivineRPG server crash traced to its Supplementaries compat reading a Moonlight config before it is built (`SupplementariesLoader.rakedGravelEnabled` from `BlockRegistry.<clinit>`). Moonlight 3.9.6 does not fix it. Without Supplementaries a reduced boot with DivineRPG reaches `Done`. Applied as AD-029 (Supplementaries and Supplementaries Squared removed) and Small Ships as AD-028. Full-pack boot still unverified.
 
 Update 14: a reduced dedicated-server boot with `cdg_core`, Curios, DivineRPG 1.10.10, Boss Checklist 5.4.0 and Boss Checklist: DivineRPG Addon 1.0.0 (no Supplementaries) reached `Done (2.296s)` and answered `cdg era get` (Era 3). The addon needs no change. Full-pack boot still unverified.
+
+## Update 15: first owner-requested full-pack boots (2026-12-17)
+
+The owner asked for the full-pack boot in chat. Three attempts, ~1,116 jars, 7G heap:
+1. Failed at mod sorting: `idas` hard-requires `supplementaries` (removed by AD-029). Fixed by AD-032 (IDAS removed).
+2. With IDAS gone, mod loading completes (about 6 min, ~6 GB heap used) and the Create `initFromSequencedAssembly` crash does NOT appear (0 matches), which is consistent with AD-027 but not yet proof. The boot then stops at datapack reload: `IllegalStateException: Adding duplicate key 'ResourceKey[minecraft:loot_table / minecraft:empty]' to registry` from `ReloadableServerRegistries.createUpdatedRegistries`. No mod appears in the stack. The JVM stays alive after this failure (idle), so the harness waits the full window.
+3. Not yet identified. Static scans of all jars (3 levels of nesting) and every config/datapack dir found no `minecraft:empty` loot table file. Five mods mix into `ReloadableServerRegistries` (AdvancedLootInfo, DataPatched, EMI Loot, InsaneLib, LootJS) and 102 jars reference it; reduced boots of those five, plus Lootr, did not reproduce. Arbitrary-subset bisects fail earlier on class visibility, and ddmin removed only a few jars per 12-minute probe, so both were stopped.
+Next: identify the injector (e.g. a Mixin-debug export, or ddmin seeded with the mixin-hitting mods plus their closure).
