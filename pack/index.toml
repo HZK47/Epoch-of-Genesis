@@ -5731,11 +5731,6 @@ hash = "941095b036fa8577f7f5567d039b7e455de1a99096c0e2274d39a82dd7c00ac7"
 metafile = true
 
 [[files]]
-file = "mods/small-ships.pw.toml"
-hash = "7e81efd80de61fb3bb1ad176f1d6c232ca7ec7369c17bfd3ad4b4b003a61ac70"
-metafile = true
-
-[[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "96240588bf2e3a0a582b39e3f8504286eab87eb6dbba110f4082fb41d593424a"
 metafile = true

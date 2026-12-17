@@ -270,3 +270,11 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Alternatives: keep it and drop the five Create add-ons (loses far more content); keep both and wait for an upstream fix.
 - Limits: not proven to be the only cause in the full ~1,100-jar pack; a full-pack boot is still required (unverified). It is a food-compat addon, so loss is small.
 - Rollback: `git revert` of this commit restores `pack/mods/abnormals-delight.pw.toml`.
+
+## AD-028: Remove Small Ships (dedicated-server crash)
+
+- Status: agent default, not owner-approved.
+- Evidence: Small Ships 2.0.2 (already the newest build per `packwiz update`) throws `ClassNotFoundException net.minecraft.client.gui.components.Renderable` while loading on a dedicated server (boot triage, `docs/evidence/boot-triage-20261216.md`). Marking it `client` would leave servers without its boat entities, breaking saves/worlds that use them. It is not named in the pack design doc or structure doc.
+- Alternatives: keep and wait for an upstream fix; substitute another boat mod (no candidate vetted).
+- Not changed: DivineRPG (also crashes the server boot, config read before spec) is **kept** because the design doc names it for Iceika, Arcana and Vethea; it needs an upstream fix, a compat workaround or an owner decision.
+- Rollback: `git revert` of this commit restores `pack/mods/small-ships.pw.toml`.
