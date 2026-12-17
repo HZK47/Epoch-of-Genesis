@@ -6076,16 +6076,6 @@ hash = "fa9d7eb7c0e92b6490924f0c6ec644684a90ebc4c05aadad3c97a84b9e389618"
 metafile = true
 
 [[files]]
-file = "mods/supplementaries-squared.pw.toml"
-hash = "cff1395aa00fcc6c9701af6178c1a5dd0a7046c3170f81c681780b3d3d78e6ad"
-metafile = true
-
-[[files]]
-file = "mods/supplementaries.pw.toml"
-hash = "9f2f0ff22f20b0ccc13cfc67c00b3e3fe65014d2a403e0cae989b1801c86e935"
-metafile = true
-
-[[files]]
 file = "mods/sushi-go-crafting.pw.toml"
 hash = "ec927fc76586859067b219c6c952a17bdbc46db07169e922213048b04e889133"
 metafile = true

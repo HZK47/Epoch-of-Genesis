@@ -278,3 +278,10 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Alternatives: keep and wait for an upstream fix; substitute another boat mod (no candidate vetted).
 - Not changed: DivineRPG (also crashes the server boot, config read before spec) is **kept** because the design doc names it for Iceika, Arcana and Vethea; it needs an upstream fix, a compat workaround or an owner decision.
 - Rollback: `git revert` of this commit restores `pack/mods/small-ships.pw.toml`.
+
+## AD-029: Remove Supplementaries and Supplementaries Squared to keep DivineRPG bootable
+
+- Status: agent default, not owner-approved; trades a decoration mod named in the pack design doc ("Supplementaries + Amendments", functional decoration) for DivineRPG, which the same doc requires for Iceika, Arcana and Vethea.
+- Evidence: DivineRPG 1.10.10 calls Supplementaries' Moonlight config toggle (`SupplementariesLoader.rakedGravelEnabled`) from `BlockRegistry.<clinit>`, before the config spec is built, so mod construction aborts with `NullPointerException: Cannot get config value before spec is built`. Moonlight 3.9.6 (the newest) still fails; DivineRPG is already the newest build. A reduced dedicated-server boot with `cdg_core` + DivineRPG + its dependencies **without** Supplementaries reached `Done (4.95s)` and answered `cdg era get`. Dependents of Supplementaries: Supplementaries Squared (removed with it), Cultural Delights (already disabled in the disposable server), IDAS (optional). Moonlight Lib stays (other mods use it).
+- Alternatives: drop DivineRPG instead (loses three realms); wait for an upstream fix; keep both (server cannot start).
+- Not verified in the full pack. Rollback: `git revert` restores both manifest files. Revisit if DivineRPG or Supplementaries ships a fix.
