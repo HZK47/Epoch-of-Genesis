@@ -1767,4 +1767,17 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(unpowered.getResult() == net.minecraft.world.InteractionResult.FAIL, "an unpowered Gravity Snare fired");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void voidTetherNeedsTheBeltAndPower(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        boolean notWorn = org.epochsofgenesis.events.VoidTetherEvents.tryTether(user, true, false, 20.0D, -1_000_000L, false);
+        boolean unpowered = org.epochsofgenesis.events.VoidTetherEvents.tryTether(user, true, false, 20.0D, -1_000_000L, true);
+        boolean noTrigger = org.epochsofgenesis.events.VoidTetherEvents.tryTether(user, false, true, 3.0D, -1_000_000L, true);
+        release(helper, user);
+        helper.assertTrue(!notWorn, "a tether that is not worn fired");
+        helper.assertTrue(!unpowered, "an unpowered tether fired");
+        helper.assertTrue(!noTrigger, "a combat hit triggered the low-health tether");
+        helper.succeed();
+    }
 }

@@ -47,6 +47,7 @@ public final class GadgetSync {
             ward |= GadgetItems.isWard(stack.getItem());
         }
         CompoundTag data = player.getPersistentData();
+        data.putBoolean(VoidTetherEvents.WORN_KEY, worn.stream().anyMatch(s -> s.is(GadgetItems.VOID_TETHER.get())));
         if (nullifier == 0 && dampener == 0 && !ward && !data.getBoolean(SYNCED_KEY)) {
             return; // never carried a gadget: leave keys alone (tests and other writers set them directly)
         }

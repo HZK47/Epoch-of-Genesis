@@ -77,6 +77,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> GRAVITY_SNARE = ITEMS.register("gravity_snare",
             () -> new GravitySnareItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Returns you to your last safe spot from a void fall or near death (GAD-006). */
+    public static final DeferredItem<Item> VOID_TETHER = ITEMS.register("void_tether",
+            () -> new VoidTetherItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static final DeferredItem<Item> ACCORD_SIGIL = ITEMS.register("accord_sigil",
             () -> new AccordSigilItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
