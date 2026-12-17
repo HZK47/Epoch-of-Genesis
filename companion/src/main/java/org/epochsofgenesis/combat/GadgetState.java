@@ -67,6 +67,22 @@ public final class GadgetState {
         return result;
     }
 
+    /**
+     * Fire a utility gadget (GAD-006, GAD-002): refused while the belt is shut down or if {@code availableFe}
+     * does not cover its FE cost; otherwise it adds its Heat and may trip the shutdown. Returns true if it fired.
+     */
+    public boolean useUtility(long tick, UtilityGadget gadget, long availableFe) {
+        vent(tick);
+        if (tick < shutdownUntil || gadget.fe() > availableFe) {
+            return false;
+        }
+        heat = Math.min(HEAT_LIMIT, heat + gadget.heat());
+        if (heat >= HEAT_LIMIT) {
+            shutdownUntil = tick + SHUTDOWN_TICKS;
+        }
+        return true;
+    }
+
     public double heat(long tick) {
         vent(tick);
         return heat;
