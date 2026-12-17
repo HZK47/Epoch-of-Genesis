@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GEG",
+    " A ",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "E": {
+      "item": "minecraft:enchanting_table"
+    },
+    "A": {
+      "item": "cdg:reinforced_anvil"
+    }
+  },
+  "result": {
+    "id": "cdg:arcane_anvil",
+    "count": 1
+  }
+}
