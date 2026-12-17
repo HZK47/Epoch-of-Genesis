@@ -285,3 +285,9 @@ A Relay Gate now remembers a selected destination (index into the world gate lis
 - Evidence: DivineRPG 1.10.10 calls Supplementaries' Moonlight config toggle (`SupplementariesLoader.rakedGravelEnabled`) from `BlockRegistry.<clinit>`, before the config spec is built, so mod construction aborts with `NullPointerException: Cannot get config value before spec is built`. Moonlight 3.9.6 (the newest) still fails; DivineRPG is already the newest build. A reduced dedicated-server boot with `cdg_core` + DivineRPG + its dependencies **without** Supplementaries reached `Done (4.95s)` and answered `cdg era get`. Dependents of Supplementaries: Supplementaries Squared (removed with it), Cultural Delights (already disabled in the disposable server), IDAS (optional). Moonlight Lib stays (other mods use it).
 - Alternatives: drop DivineRPG instead (loses three realms); wait for an upstream fix; keep both (server cannot start).
 - Not verified in the full pack. Rollback: `git revert` restores both manifest files. Revisit if DivineRPG or Supplementaries ships a fix.
+
+## AD-030: Boss health scaling formula defaults (BOS-002)
+
+- Status: agent default, not owner-approved. The spec calls the formula "a proposal to tune"; implemented as multiplier = 1 + 0.5 x (players - 1), counting at most 8 players, in `BossScaling.Config`.
+- Property tested: per-player health load never exceeds the solo value, so a solo fight is not harder than a group's share (`PhysicsAndBossScalingTest`, 5 tests; unit suite 140 tests, 0 failures). UNIT-003's 1 J = 2.5 FE is in `PhysicsScale`.
+- Not built: any boss adapter; runtime unverified. Rollback: `git revert`.
