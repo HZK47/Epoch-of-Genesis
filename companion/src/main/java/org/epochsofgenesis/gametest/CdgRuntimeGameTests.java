@@ -1803,4 +1803,19 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!unpowered, "an unpowered toggle switched on");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void echoDamperSuppressesOnlyWhileOnAndNotAfterAttacking(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        boolean offBefore = org.epochsofgenesis.events.EchoDamperEvents.suppressed(user);
+        user.getPersistentData().putInt("cdg_toggles", org.epochsofgenesis.combat.ToggleBits.with(0, org.epochsofgenesis.combat.UtilityGadget.ECHO_DAMPER, true));
+        boolean on = org.epochsofgenesis.events.EchoDamperEvents.suppressed(user);
+        user.getPersistentData().putLong("cdg_echo_broken", user.level().getGameTime() + 60L);
+        boolean broken = org.epochsofgenesis.events.EchoDamperEvents.suppressed(user);
+        user.getPersistentData().remove("cdg_toggles");
+        user.getPersistentData().remove("cdg_echo_broken");
+        release(helper, user);
+        helper.assertTrue(!offBefore && on && !broken, "echo damper state wrong: off=" + offBefore + " on=" + on + " broken=" + broken);
+        helper.succeed();
+    }
 }
