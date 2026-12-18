@@ -1,0 +1,6 @@
+#DH-001 (AD-074): own thread budget and a per-player request rate. Pausing below 18 TPS has no DH setting and is not applied.
+[common.multiThreading]
+	numberOfThreads = 4
+
+[server]
+	generationRequestRateLimit = 10

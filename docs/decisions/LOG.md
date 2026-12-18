@@ -582,3 +582,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Not covered: "any similar item" from other mods (none identified), machine-speed upgrades, and generator burn multipliers (left at their defaults of 4).
 - Verification: static pack validation after `packwiz refresh` (1362 checked, 0 failed, the TOML parses). Not verified: the mod honouring the partial file or the 4x limit in play.
 - Rollback: delete the file and run `packwiz refresh`.
+
+## AD-074: Distant Horizons thread budget and request rate in the pack config (agent default, not owner-approved)
+
+- Decision: `pack/config/DistantHorizons.toml` sets `[common.multiThreading] numberOfThreads = 4` (default 8) and `[server] generationRequestRateLimit = 10` (default 20 per second per client). Keys were read from the file the mod generated in the disposable server.
+- Rationale: DH-001 asks for the mod's own thread budget and a per-player rate limit. The two numbers are placeholders for a first pass.
+- Not done: "pause below 18 t/s" (no such DH setting found in the generated config), Chunky pregeneration, DH-002 (ore leak test needs a client and Anti-Xray together). LOD Server Support stays unused.
+- Verification: static pack validation after `packwiz refresh`. Not verified: DH loading the partial file or the effect on generation.
+- Rollback: delete the file and run `packwiz refresh`.
