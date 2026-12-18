@@ -1,0 +1,10 @@
+{
+	id: "F931CC7A6ABE67FD",
+	group: "335136BFBA310B13",
+	order_index: 33,
+	filename: "realm_arcana",
+	title: "Arcana",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

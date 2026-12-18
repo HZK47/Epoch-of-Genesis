@@ -1,0 +1,10 @@
+{
+	id: "8D4C3550BCCDD3AC",
+	group: "335136BFBA310B13",
+	order_index: 28,
+	filename: "realm_twilight_forest",
+	title: "Twilight Forest",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

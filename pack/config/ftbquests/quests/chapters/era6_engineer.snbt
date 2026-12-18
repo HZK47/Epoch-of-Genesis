@@ -1,0 +1,10 @@
+{
+	id: "D6157ACF550AF441",
+	group: "8386998CDA305A9B",
+	order_index: 16,
+	filename: "era6_engineer",
+	title: "Era VI: Genesis (Engineer)",
+	icon: { id: "minecraft:redstone" },
+	default_quest_shape: "",
+	quests: [ ]
+}

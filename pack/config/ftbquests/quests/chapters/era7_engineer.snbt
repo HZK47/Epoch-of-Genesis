@@ -1,0 +1,10 @@
+{
+	id: "B7B32D5DEACE4DFF",
+	group: "8386998CDA305A9B",
+	order_index: 19,
+	filename: "era7_engineer",
+	title: "Era VII: Matter and life (Engineer)",
+	icon: { id: "minecraft:redstone" },
+	default_quest_shape: "",
+	quests: [ ]
+}

@@ -13,6 +13,178 @@ file = "config/apotheosis/enchantments.cfg"
 hash = "57f11611c0ee2b59f270e7b7153ba50f122c6f6b58990c98ca835e21720bc019"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "07ee9c2e92602f94d0b0dd55150b6dd7598690c9945cb6e747c05c805907477b"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/codex_and_settings.snbt"
+hash = "61504ad1f2f000a80308b50c3ea4effbd31fa3b0323f22c5b2f02d3388cde054"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era1_adventurer.snbt"
+hash = "bd1d8d64140c7af9bcdc2ff8bb448e0dd751a6df544200c05bef7aa7f00e43ed"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era1_engineer.snbt"
+hash = "ba2125a744ad0b3b4154759041e12f7b0e75f9d007810c12fe1a9ebe9a17e4f0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era1_steward.snbt"
+hash = "c8187637b6629b5cf9fc40ce0fc157e60cb3eb6bd50d9bfb94dd57734abd089a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era2_adventurer.snbt"
+hash = "b9709de9f0d3111b69378115697786893770603bee83577e8a4b2fe8271c12a9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era2_engineer.snbt"
+hash = "fafed6e31df93abd4acff76726a34b781b729f531c1ef94c424588d6900d4a11"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era2_steward.snbt"
+hash = "a3060124d94fbc4d4240c0d1f28715ddb771d01fb569c75f206550776a94a955"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era3_adventurer.snbt"
+hash = "0a56b998e2c88d26e5a5eb2d33483e07d2299c7a58aed85aebccbf803aaf0a3a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era3_engineer.snbt"
+hash = "58d61531f16051f48b9c21f2e894b2ced3f8a58eead629423a91a4665c77f3dc"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era3_steward.snbt"
+hash = "7c443a93eeb9524dccb8d95d4a29e074762becdd39977ac2b8fc17b11916b6c9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era4_adventurer.snbt"
+hash = "6541cfec5c1088ff5e9d8ef4ca2c2ed4702aece0a84a4ef115042133b3ae9f32"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era4_engineer.snbt"
+hash = "afc8e48d380ec7adf6401b25c9d80256faf3110e855f0171f84116de3de7d07d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era4_steward.snbt"
+hash = "9e1cc462c42c8915a99cdd20dbae7b2f9d2d74b02ef0c34eaae1917328f9fbf0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era5_adventurer.snbt"
+hash = "1a83e727c86f9ad4b687cfb661bf9f7f53b3e1fe13da53a27817714634571e1d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era5_engineer.snbt"
+hash = "b7dcc0c115aba6fff158b3d062a9d1bc1871d1ae61b9e0260607c4cd3dd81c50"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era5_steward.snbt"
+hash = "2a8aac3424aa2df17a0625bcd79830b7dabac1607df66014f838c4b5b0bc49b4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era6_adventurer.snbt"
+hash = "32e8771514b998a791c9018c574f924a91a7a72fc61b303698e655a19c0e8fb2"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era6_engineer.snbt"
+hash = "2ab45b872f26da77c244f91372bb748d7d2f45dad1363cfcb3af82f4eca05865"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era6_steward.snbt"
+hash = "44ab48bc37a64ba39e6c67ebd0ee0eb3791e09d12311a9f6f2e9e1979c4031a5"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era7_adventurer.snbt"
+hash = "aa40895adf99c3970a55b2f8de95ba71d5cadaaa34a7ceb9372c00da7aabc151"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era7_engineer.snbt"
+hash = "1a1fc70edfcf986bafe50aaa8d8f314b7c82385817fad3549ec6672ed971c502"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era7_steward.snbt"
+hash = "f869334dab4034e36758fb4c3ed8d6d385eae2597ef21e7e904a634fa60f4f4f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era8_adventurer.snbt"
+hash = "fe70abebe6cfe8c674d9c2f38081a29afdbe03628f3c88d5c9f1d53abd20b16a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era8_engineer.snbt"
+hash = "6ff1ce1bf1ee9ebd76a6ddb39e2fa21316f51a10c738f7337b45923abd3cebca"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/era8_steward.snbt"
+hash = "c6319ad45034022da0daee69d5a16446f23ba94004966b37203f1c4787f5c438"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/primordial_dragon.snbt"
+hash = "617e30e888d06477e930b392b2d206cad73116105b0ea04d833464ad5403f4e2"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_abyss.snbt"
+hash = "8083d00647971bb57ce8986f70737e7e8d286accaa4c87b21cbc13ead304a7b0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_aether.snbt"
+hash = "cec10ffcf7c64925c7e0bc639f492c17f9e8cfa863194a9502b2444b01a99642"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_arcana.snbt"
+hash = "5abea2e5276119fb5fce7e900e8908d2b286609e3e8b103727afecc3788026a8"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_astral.snbt"
+hash = "7bbde8410c2378e956f507d630a74f7bd7a7cb9c458fbc51e19c4320e68936ad"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_bumblezone.snbt"
+hash = "655c33690f62581b3d1887f8298eaa06b27e97b53590842498dd40bbc336740a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_chrono_dawn.snbt"
+hash = "31edacab7ba39abacd942d40498fa5d4e82a9e422ffa26c7654f32aebc2844ab"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_divine_twilight.snbt"
+hash = "1010bdebedd9d85324b9930dc1be892c49c19c684cf6cd53bad7582ebc6b0a2c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_eternal_starlight.snbt"
+hash = "181f6d65fc3148390a981392e4ebca706e7eab1d9d8fd1a4ea71387d9276f027"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_iceika.snbt"
+hash = "7205889024821e1b435525eab5f9f03e610fee610b9815bf59095fd2f513b497"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_nether.snbt"
+hash = "af64499cccbfe98c1eedb31b1b335c6b8dd13f74adf8af8b6f8ab005cce9729d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_otherside.snbt"
+hash = "e47ee5a35895cce5b2ad0ebe665424eafaf239acf66e3024507e91c438bba8dc"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_tropics.snbt"
+hash = "baa1d5c451348df505ed9bd8cd030ca2f5570b709d1ee2b65bd947f5feb95a21"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_twilight_forest.snbt"
+hash = "947da5b168909615b7059daa6e677e408bd0f052d5ed9265adca541c91c7511d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_undergarden.snbt"
+hash = "7bdc45c4e49df8d9dc51e55d3658b679a7d78c712ac64f6c47f8ad3b4413c09d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_vethea.snbt"
+hash = "128348e21a757915d6551555f48b0886e869aa5297f3d2f5cccd4a185b5692a1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/realm_voidscape.snbt"
+hash = "765237808134cb9902a8264ed0a683d556be17c20680b2b96d062c4a6b02b889"
+
+[[files]]
 file = "config/justdirethings-server.toml"
 hash = "7aee6faa2efa2b57a99bebbd09dae5389e04da425dcca9007edc45f89c157c39"
 

@@ -1,0 +1,10 @@
+{
+	id: "49E6637525763BC6",
+	group: "8386998CDA305A9B",
+	order_index: 5,
+	filename: "era2_adventurer",
+	title: "Era II: Industrialization (Adventurer)",
+	icon: { id: "minecraft:iron_sword" },
+	default_quest_shape: "",
+	quests: [ ]
+}

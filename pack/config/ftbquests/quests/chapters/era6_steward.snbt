@@ -1,0 +1,10 @@
+{
+	id: "E91E9229D8A9D065",
+	group: "8386998CDA305A9B",
+	order_index: 15,
+	filename: "era6_steward",
+	title: "Era VI: Genesis (Steward)",
+	icon: { id: "minecraft:wheat" },
+	default_quest_shape: "",
+	quests: [ ]
+}

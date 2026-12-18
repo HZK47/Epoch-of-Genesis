@@ -1,0 +1,10 @@
+{
+	id: "7A0E4B6184949EE7",
+	group: "335136BFBA310B13",
+	order_index: 27,
+	filename: "realm_undergarden",
+	title: "Undergarden",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

@@ -1,0 +1,10 @@
+{
+	id: "36798E96579BFAED",
+	group: "8386998CDA305A9B",
+	order_index: 22,
+	filename: "era8_engineer",
+	title: "Era VIII: Mature civilization (Engineer)",
+	icon: { id: "minecraft:redstone" },
+	default_quest_shape: "",
+	quests: [ ]
+}

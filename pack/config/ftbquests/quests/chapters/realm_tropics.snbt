@@ -1,0 +1,10 @@
+{
+	id: "AF5AF19DCE6D628D",
+	group: "335136BFBA310B13",
+	order_index: 26,
+	filename: "realm_tropics",
+	title: "Tropics",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

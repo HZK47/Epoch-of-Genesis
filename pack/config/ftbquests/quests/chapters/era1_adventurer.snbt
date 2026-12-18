@@ -1,0 +1,10 @@
+{
+	id: "A87D5133F4E8F6A7",
+	group: "8386998CDA305A9B",
+	order_index: 2,
+	filename: "era1_adventurer",
+	title: "Era I: Settlement (Adventurer)",
+	icon: { id: "minecraft:iron_sword" },
+	default_quest_shape: "",
+	quests: [ ]
+}

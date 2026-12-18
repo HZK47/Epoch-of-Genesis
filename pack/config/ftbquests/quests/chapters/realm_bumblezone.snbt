@@ -1,0 +1,10 @@
+{
+	id: "D4F5A881303217FD",
+	group: "335136BFBA310B13",
+	order_index: 30,
+	filename: "realm_bumblezone",
+	title: "Bumblezone",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

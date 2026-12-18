@@ -1,0 +1,10 @@
+{
+	id: "55ECF96A74858964",
+	group: "335136BFBA310B13",
+	order_index: 34,
+	filename: "realm_divine_twilight",
+	title: "Divine Twilight",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

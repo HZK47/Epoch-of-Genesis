@@ -1,0 +1,10 @@
+{
+	id: "EFE78628060C5A29",
+	group: "8386998CDA305A9B",
+	order_index: 11,
+	filename: "era4_adventurer",
+	title: "Era IV: End conquest (Adventurer)",
+	icon: { id: "minecraft:iron_sword" },
+	default_quest_shape: "",
+	quests: [ ]
+}

@@ -1,0 +1,10 @@
+{
+	id: "6014034B9D1949D6",
+	group: "8386998CDA305A9B",
+	order_index: 9,
+	filename: "era4_steward",
+	title: "Era IV: End conquest (Steward)",
+	icon: { id: "minecraft:wheat" },
+	default_quest_shape: "",
+	quests: [ ]
+}

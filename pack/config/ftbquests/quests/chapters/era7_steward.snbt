@@ -1,0 +1,10 @@
+{
+	id: "E5ACE5A3D31177B6",
+	group: "8386998CDA305A9B",
+	order_index: 18,
+	filename: "era7_steward",
+	title: "Era VII: Matter and life (Steward)",
+	icon: { id: "minecraft:wheat" },
+	default_quest_shape: "",
+	quests: [ ]
+}

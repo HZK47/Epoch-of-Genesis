@@ -1,0 +1,10 @@
+{
+	id: "2815D4248D8BAF54",
+	group: "335136BFBA310B13",
+	order_index: 35,
+	filename: "realm_abyss",
+	title: "Abyss",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

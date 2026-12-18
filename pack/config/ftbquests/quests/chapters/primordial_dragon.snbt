@@ -1,0 +1,10 @@
+{
+	id: "CE5FD7D6BCEE58E4",
+	group: "",
+	order_index: 40,
+	filename: "primordial_dragon",
+	title: "The Primordial Dragon",
+	icon: { id: "minecraft:dragon_head" },
+	default_quest_shape: "",
+	quests: [ ]
+}

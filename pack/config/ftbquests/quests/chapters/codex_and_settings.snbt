@@ -1,0 +1,10 @@
+{
+	id: "9429B073E5D33417",
+	group: "",
+	order_index: 41,
+	filename: "codex_and_settings",
+	title: "Codex and settings",
+	icon: { id: "minecraft:book" },
+	default_quest_shape: "",
+	quests: [ ]
+}

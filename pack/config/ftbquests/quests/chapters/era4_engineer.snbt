@@ -1,0 +1,10 @@
+{
+	id: "C77A029E06E2BDAC",
+	group: "8386998CDA305A9B",
+	order_index: 10,
+	filename: "era4_engineer",
+	title: "Era IV: End conquest (Engineer)",
+	icon: { id: "minecraft:redstone" },
+	default_quest_shape: "",
+	quests: [ ]
+}

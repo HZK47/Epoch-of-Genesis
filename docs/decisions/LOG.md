@@ -605,3 +605,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Not done: building a Lite client ZIP or launcher profile, joining a full server with it (the acceptance check), PERF-001 buttons.
 - Verification: `tests/pack/test_lite_profile.py` (5 tests; 10 pass with the JVM tests).
 - Rollback: delete the module and its test.
+
+## AD-077: FTB Quests chapter skeletons generated (agent default, not owner-approved)
+
+- Decision: `tools/pack/gen_quest_chapters.py` writes 42 empty chapters and `chapter_groups.snbt` to `pack/config/ftbquests/quests/`: 24 era chapters (8 eras x Steward, Engineer, Adventurer, named from the structure doc's era headings), 16 realm chapters (the realm gem ids), `primordial_dragon` and `codex_and_settings`. Eras and realms sit in two chapter groups. Ids are the first 16 hex digits of a SHA-256 of the file name, so reruns are identical; the output is committed and a test compares the generator against the committed files. Values are comma separated because the repository's SNBT validator (nbtlib) needs commas, and FTB Quests accepts them.
+- Rationale: QST-001 asks for the chapter count; quest content is a separate, large writing job that depends on era design and item ids, so the chapters hold no quests, rewards or dependencies yet. Icons and titles are placeholders.
+- Verification: a five-jar boot (FTB Quests, FTB Library, FTB Teams, Architectury, FTB Filter System) logged "Loaded 3 chapter groups, 42 chapters, 0 quests, 0 reward tables" (the third group is FTB's default group); static pack validation 1406 checked, 0 failed; `tests/pack` 12 tests pass. Not verified: the in-game quest book, chapter order and icons.
+- Not done: quests, tasks, rewards, the Codex book (QST-002), recipe labels (QST-003), EasyNPC compat.
+- Rollback: delete `pack/config/ftbquests`, the generator and its test, and run `packwiz refresh`.

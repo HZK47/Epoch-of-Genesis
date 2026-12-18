@@ -1,0 +1,10 @@
+{
+	id: "17545FD85BE4785F",
+	group: "8386998CDA305A9B",
+	order_index: 4,
+	filename: "era2_engineer",
+	title: "Era II: Industrialization (Engineer)",
+	icon: { id: "minecraft:redstone" },
+	default_quest_shape: "",
+	quests: [ ]
+}

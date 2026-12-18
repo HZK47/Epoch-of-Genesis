@@ -1,0 +1,10 @@
+{
+	id: "4C96A248F399BED8",
+	group: "335136BFBA310B13",
+	order_index: 31,
+	filename: "realm_chrono_dawn",
+	title: "Chrono Dawn",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

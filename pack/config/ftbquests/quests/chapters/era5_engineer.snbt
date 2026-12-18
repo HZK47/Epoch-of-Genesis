@@ -1,0 +1,10 @@
+{
+	id: "F361EDA6D442E081",
+	group: "8386998CDA305A9B",
+	order_index: 13,
+	filename: "era5_engineer",
+	title: "Era V: Convergence (Engineer)",
+	icon: { id: "minecraft:redstone" },
+	default_quest_shape: "",
+	quests: [ ]
+}

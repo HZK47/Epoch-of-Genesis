@@ -1,0 +1,10 @@
+{
+	id: "F10667091950DD75",
+	group: "335136BFBA310B13",
+	order_index: 37,
+	filename: "realm_voidscape",
+	title: "Voidscape",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

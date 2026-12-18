@@ -1,0 +1,10 @@
+{
+	id: "7E804F3B445670EE",
+	group: "8386998CDA305A9B",
+	order_index: 23,
+	filename: "era8_adventurer",
+	title: "Era VIII: Mature civilization (Adventurer)",
+	icon: { id: "minecraft:iron_sword" },
+	default_quest_shape: "",
+	quests: [ ]
+}

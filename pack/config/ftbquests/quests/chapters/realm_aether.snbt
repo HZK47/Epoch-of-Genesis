@@ -1,0 +1,10 @@
+{
+	id: "7BE6BD7F587A657F",
+	group: "335136BFBA310B13",
+	order_index: 25,
+	filename: "realm_aether",
+	title: "Aether",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

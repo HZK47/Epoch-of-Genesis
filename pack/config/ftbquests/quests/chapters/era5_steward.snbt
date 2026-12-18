@@ -1,0 +1,10 @@
+{
+	id: "439E6490CE30AD47",
+	group: "8386998CDA305A9B",
+	order_index: 12,
+	filename: "era5_steward",
+	title: "Era V: Convergence (Steward)",
+	icon: { id: "minecraft:wheat" },
+	default_quest_shape: "",
+	quests: [ ]
+}

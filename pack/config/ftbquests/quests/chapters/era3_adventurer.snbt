@@ -1,0 +1,10 @@
+{
+	id: "D48F1193E6CDCE99",
+	group: "8386998CDA305A9B",
+	order_index: 8,
+	filename: "era3_adventurer",
+	title: "Era III: Dimensional science (Adventurer)",
+	icon: { id: "minecraft:iron_sword" },
+	default_quest_shape: "",
+	quests: [ ]
+}

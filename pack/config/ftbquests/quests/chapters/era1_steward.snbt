@@ -1,0 +1,10 @@
+{
+	id: "739D6B101F773996",
+	group: "8386998CDA305A9B",
+	order_index: 0,
+	filename: "era1_steward",
+	title: "Era I: Settlement (Steward)",
+	icon: { id: "minecraft:wheat" },
+	default_quest_shape: "",
+	quests: [ ]
+}

@@ -1,0 +1,10 @@
+{
+	id: "C5D7A782EA24E0EE",
+	group: "335136BFBA310B13",
+	order_index: 24,
+	filename: "realm_nether",
+	title: "Nether",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

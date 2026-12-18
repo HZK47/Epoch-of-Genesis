@@ -1,0 +1,10 @@
+{
+	id: "786E300E5FA77D3E",
+	group: "335136BFBA310B13",
+	order_index: 29,
+	filename: "realm_iceika",
+	title: "Iceika",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

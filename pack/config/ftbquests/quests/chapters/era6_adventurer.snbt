@@ -1,0 +1,10 @@
+{
+	id: "CB7E37255B5ED8E6",
+	group: "8386998CDA305A9B",
+	order_index: 17,
+	filename: "era6_adventurer",
+	title: "Era VI: Genesis (Adventurer)",
+	icon: { id: "minecraft:iron_sword" },
+	default_quest_shape: "",
+	quests: [ ]
+}

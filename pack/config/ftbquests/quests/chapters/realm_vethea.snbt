@@ -1,0 +1,10 @@
+{
+	id: "FA06710C60904018",
+	group: "335136BFBA310B13",
+	order_index: 38,
+	filename: "realm_vethea",
+	title: "Vethea",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

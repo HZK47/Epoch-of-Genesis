@@ -1,0 +1,10 @@
+{
+	id: "9C84A86AA4BB5153",
+	group: "335136BFBA310B13",
+	order_index: 32,
+	filename: "realm_otherside",
+	title: "Otherside",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}

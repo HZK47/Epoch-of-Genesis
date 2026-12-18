@@ -1,0 +1,10 @@
+{
+	id: "4E80A7F746B44A57",
+	group: "335136BFBA310B13",
+	order_index: 39,
+	filename: "realm_astral",
+	title: "Astral",
+	icon: { id: "minecraft:ender_eye" },
+	default_quest_shape: "",
+	quests: [ ]
+}
