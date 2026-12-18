@@ -1,0 +1,11 @@
+{
+  "name": "Nether",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Crimson and warped forests, soul sand valley, basalt deltas, wastes, Incendium and Luminous biomes. Bosses: Wither; optional Cataclysm structures. Conquest: Defeat the Wither. Survey: Visit 4 Nether biomes, enter a fortress and a bastion, brew 8 Fire Resistance potions"
+    }
+  ]
+}

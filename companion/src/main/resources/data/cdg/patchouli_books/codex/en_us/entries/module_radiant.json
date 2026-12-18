@@ -1,0 +1,11 @@
+{
+  "name": "Radiant module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: III / Bulwark. Attacks: Sweeping light beams; guardians in the shadows heal it. Counterplay: Kill the guardians in the shadows; stay out of the beams"
+    }
+  ]
+}

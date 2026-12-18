@@ -1,0 +1,11 @@
+{
+  "name": "Abyss",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Abyssal Planet's ocean biomes. Bosses: Kraken, Abyssal Serpent. Conquest: Defeat both. Survey: Visit 4 ocean biomes and recover treasure from the deepest pressure zone"
+    }
+  ]
+}

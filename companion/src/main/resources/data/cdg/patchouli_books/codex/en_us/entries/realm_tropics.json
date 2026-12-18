@@ -1,0 +1,11 @@
+{
+  "name": "Tropics",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Beaches, rainforest, mangroves, reefs and ocean, Koa towns, Ashen home trees. Bosses: None (the Ashen tribe is neutral). Conquest: — (Survey only). Survey: Visit 4 zones, trade with a Koa town, obtain an Ashen mask, build scuba gear and an air compressor, recover a reef relic"
+    }
+  ]
+}

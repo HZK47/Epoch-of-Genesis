@@ -1,0 +1,11 @@
+{
+  "name": "Celestial module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: I / Awakening. Attacks: Fight over cloud platforms; sky dive with a shadow marker (40 ticks); Shock thunderclap (30-tick charge). Counterplay: Glide and Grav Anchor; Gravity Snare pulls it down for a posture window"
+    }
+  ]
+}

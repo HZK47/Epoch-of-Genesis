@@ -1,0 +1,11 @@
+{
+  "name": "Aether",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Highlands, skyroot forests, crystal islands, Bronze/Silver/Gold dungeons. Bosses: Slider, Valkyrie Queen, Sun Spirit. Conquest: Defeat the Sun Spirit. Survey: Clear the Bronze dungeon, tame a Moa, visit 4 island types, mine zanite and ambrosium"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Divine Twilight",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Eden → Wildwood → Apalachia → Skythern → Mortum. Bosses: Sunstorm, Termasect, Eternal Archer, Experienced Cori; Mortum: Densos, Reyvor, Karot, Vamacheron, Soul Fiend, Twilight Demon. Conquest: Defeat each layer's boss and the Twilight Demon. Survey: — (Conquest only: hearts build the portals)"
+    }
+  ]
+}

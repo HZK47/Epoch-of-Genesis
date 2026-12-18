@@ -1,0 +1,11 @@
+{
+  "name": "Bumblezone",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Floral Meadow, Pollinated Field, Hanging Gardens, hive caverns. Bosses: Sempiternal Sanctum events (the white one is the Cosmic Crystal fight). Conquest: Complete 3 Sanctum events of different colours. Survey: Reach the Bee Queen's top trades, find a Sanctum with a Honey Compass, consume an Essence of the Bees"
+    }
+  ]
+}

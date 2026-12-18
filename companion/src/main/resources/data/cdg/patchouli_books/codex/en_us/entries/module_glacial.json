@@ -1,0 +1,11 @@
+{
+  "name": "Glacial module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: II / Breath. Attacks: Frost cone adds a Chill stack every 0.5 s; ice pillars rise as cover. Counterplay: Fire, Thermal Regulator; hide behind pillars"
+    }
+  ]
+}

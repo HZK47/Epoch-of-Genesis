@@ -1,0 +1,11 @@
+{
+  "name": "Arcana",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Infinite Dungeon of Arcana: endless rooms, parkour traps, boss rooms, 5 NPCs. Bosses: Dramix (5,000 HP, goes invisible), Parasecta (flying). Conquest: Defeat Dramix and Parasecta. Survey: Extract Arcanium, trade Lord Vatticus for a Wizard's Book, clear 10 trap rooms, build an Arcanium Reflector"
+    }
+  ]
+}

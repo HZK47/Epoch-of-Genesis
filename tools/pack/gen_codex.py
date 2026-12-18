@@ -27,6 +27,8 @@ CATEGORIES = [
     ('items', 'Items', 'minecraft:compass', 'Tools, charms and consumables.'),
     ('gadgets', 'Gadgets', 'minecraft:redstone', 'Belt gadgets: defence, lifeline and utility.'),
     ('systems', 'Systems', 'minecraft:book', 'Rules and mechanics that are not items.'),
+    ('modules', 'Dragon modules', 'minecraft:dragon_head', 'The 16 modules of the Primordial Dragon fight.'),
+    ('realms', 'Realms', 'minecraft:ender_eye', 'The 16 realms: zones, bosses, conquest and survey.'),
 ] + [('era%d' % (i + 1), 'Era %s: %s' % (ROMAN[i], ERA_NAMES[i]), 'minecraft:clock',
       'What the structure doc says happens in this era.') for i in range(8)]
 
@@ -114,6 +116,23 @@ def milestones():
     return out
 
 
+def table_rows(header_prefix):
+    """Rows (cell lists) of every structure doc table whose header line starts with header_prefix."""
+    rows, inside = [], False
+    with open(STRUCTURE, encoding='utf-8', errors='replace') as handle:
+        for line in handle:
+            line = line.strip()
+            if line.startswith(header_prefix):
+                inside = True
+                continue
+            if inside:
+                if not line.startswith('|'):
+                    inside = False
+                elif not set(line) <= set('|- '):
+                    rows.append([clean(c) for c in line.strip('|').split('|')])
+    return rows
+
+
 def generate(book=BOOK):
     write(book / 'book.json', {
         'name': 'Codex',
@@ -149,6 +168,20 @@ def generate(book=BOOK):
             'pages': [{'type': 'patchouli:text', 'text': page} for page in split_pages(text)] or
                      [{'type': 'patchouli:text', 'text': title}],
         })
+        count += 1
+    for tier, module, attacks, counter in table_rows('| Tier / phase | Module |'):
+        key = 'module_' + re.sub(r'[^a-z0-9]+', '_', module.lower()).strip('_')
+        text = 'Tier / phase: %s. Attacks: %s. Counterplay: %s' % (tier, attacks, counter)
+        write(lang / 'entries' / (key + '.json'), {
+            'name': module + ' module', 'icon': 'minecraft:dragon_head', 'category': 'cdg:modules',
+            'pages': [{'type': 'patchouli:text', 'text': page} for page in split_pages(text)]})
+        count += 1
+    for realm, zones, bosses, conquest, survey in table_rows('| Realm | Zones | Bosses | Conquest | Survey |'):
+        key = 'realm_' + re.sub(r'[^a-z0-9]+', '_', realm.lower()).strip('_')
+        text = 'Zones: %s. Bosses: %s. Conquest: %s. Survey: %s' % (zones, bosses, conquest, survey)
+        write(lang / 'entries' / (key + '.json'), {
+            'name': realm, 'icon': 'minecraft:ender_eye', 'category': 'cdg:realms',
+            'pages': [{'type': 'patchouli:text', 'text': page} for page in split_pages(text)]})
         count += 1
     return count
 

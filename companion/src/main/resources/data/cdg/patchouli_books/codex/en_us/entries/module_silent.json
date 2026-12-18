@@ -1,0 +1,11 @@
+{
+  "name": "Silent module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: III / Bulwark. Attacks: It goes blind and hunts by sound; sculk minions shriek to reveal players. Counterplay: Sneak, Echo Damper; hits from undetected players deal triple posture"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Verdant module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: I / Awakening. Attacks: Canopy arena; heals 1% per second in sunlight; vine lash applies Root. Counterplay: Break the three Sun Lenses to stop the healing; Fire burns the vines"
+    }
+  ]
+}

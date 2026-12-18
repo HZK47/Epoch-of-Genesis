@@ -1,0 +1,11 @@
+{
+  "name": "Void module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: IV / Cataclysm. Attacks: The arena breaks into islands; void pull towards the edges. Counterplay: Void Tether, Nexus core, Grav Anchor"
+    }
+  ]
+}

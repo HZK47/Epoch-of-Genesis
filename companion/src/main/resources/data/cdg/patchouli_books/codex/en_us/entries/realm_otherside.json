@@ -1,0 +1,11 @@
+{
+  "name": "Otherside",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Deeplands, Echoing Forest, Overcast Columns, Blooming Caverns; ancient temples. Bosses: The Stalker (has a boss bar). Conquest: Defeat the Stalker. Survey: Visit all 4 biomes, loot an ancient temple, craft vibration-dampening armour"
+    }
+  ]
+}

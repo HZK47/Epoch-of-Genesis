@@ -1,0 +1,11 @@
+{
+  "name": "Hive module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: II / Breath. Attacks: Honey spit leaves Slowness pools; swarm clouds apply Toxin. Counterplay: Cleanse Injector, Repulsor Pulse"
+    }
+  ]
+}

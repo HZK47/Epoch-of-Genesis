@@ -1,0 +1,11 @@
+{
+  "name": "Iceika",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Frozen surface, ice forests, workshop villages, icy-brick dungeons. Bosses: Iceika boss (DivineRPG 1.10.3+). Conquest: Defeat the Iceika boss. Survey: Have a Workshop Tinkerer upgrade a weapon with Snowflakes, loot an icy-brick dungeon, survive a surface night"
+    }
+  ]
+}

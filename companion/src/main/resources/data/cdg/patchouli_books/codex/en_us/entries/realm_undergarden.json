@@ -1,0 +1,11 @@
+{
+  "name": "Undergarden",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: 16 biomes, including Depths, Infected Depths, Barren Abyss, Smog Spires, Forgotten Fields, Frostfields, Puff Mushroom Forest. Bosses: Forgotten Guardian (Catacombs). Conquest: Defeat the Forgotten Guardian. Survey: Trade with the Stoneborn, ride a Dweller, visit 5 biomes including the Depths, infuse armour with Rogdorium"
+    }
+  ]
+}

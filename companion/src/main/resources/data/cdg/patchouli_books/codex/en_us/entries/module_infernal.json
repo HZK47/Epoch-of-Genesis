@@ -1,0 +1,11 @@
+{
+  "name": "Infernal module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: I / Awakening. Attacks: Lava channels crack open along glowing lines (30 ticks); flame-trail dive; ember shower. Counterplay: Fire Resistance, Thermal Regulator; Frost hits on its heated scales deal double posture"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ class CodexTest(unittest.TestCase):
     def test_one_entry_per_custom_content_row_in_a_known_category(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
-            self.assertEqual(109, gen.generate(out))
+            self.assertEqual(141, gen.generate(out))
             known = {'cdg:' + key for key, _, _, _ in gen.CATEGORIES}
             for path in (out / 'en_us' / 'entries').glob('*.json'):
                 entry = json.loads(path.read_text(encoding='utf-8'))

@@ -1,0 +1,11 @@
+{
+  "name": "Voidscape",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Void regions; native Paranoia (a heartbeat that quickens as it rises). Bosses: The Corrupted Pawn; augmented Null Servants (Titanite, Ichor, Astral). Conquest: Defeat the Corrupted Pawn and one augmented Servant. Survey: Purify Titanite, obtain an Astral Crystal, keep Paranoia below its peak for one in-game day"
+    }
+  ]
+}

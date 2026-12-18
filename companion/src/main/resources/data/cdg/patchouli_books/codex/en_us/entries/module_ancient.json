@@ -1,0 +1,11 @@
+{
+  "name": "Ancient module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: II / Breath. Attacks: Breath summons shadow copies of Twilight Forest boss attacks (Hydra fire, Lich bolts, Naga charge), each with its original telegraph. Counterplay: Players who know the Twilight bosses read the patterns"
+    }
+  ]
+}

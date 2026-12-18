@@ -1,0 +1,11 @@
+{
+  "name": "Vethea",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Four dream layers. Bosses: Hive Queen (layer 2), Quadro (layer 3), Dr. Karos, Wreck, Lady Luna (top layer). Conquest: Defeat Quadro and either Wreck or Lady Luna. Survey: Reach the top layer and forge a Vethean weapon from lumps"
+    }
+  ]
+}

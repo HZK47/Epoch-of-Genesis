@@ -1,0 +1,11 @@
+{
+  "name": "Chrono Dawn",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Faded Plains, temporal ocean, swamp, desert. Bosses: Chronos Warden, Clockwork Colossus, Temporal Phantom. Conquest: Defeat all three. Survey: Stabilise the portal from Forgotten Library blueprints and claim Enhanced Clockstone in the Desert Clock Tower"
+    }
+  ]
+}

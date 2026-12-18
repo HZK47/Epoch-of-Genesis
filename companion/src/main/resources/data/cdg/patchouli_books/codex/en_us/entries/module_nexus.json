@@ -1,0 +1,11 @@
+{
+  "name": "Nexus module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: IV / Cataclysm. Attacks: Swaps players' positions; teleport traps (marked squares). Counterplay: Nexus core gives immunity; Grav Anchor"
+    }
+  ]
+}

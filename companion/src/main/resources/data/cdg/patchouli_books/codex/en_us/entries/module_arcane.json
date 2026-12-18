@@ -1,0 +1,11 @@
+{
+  "name": "Arcane module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: III / Bulwark. Attacks: Rune shield breakable only by the element shown on the rune (changes every 15 s); rune circles are safe zones. Counterplay: Bring two or more elements"
+    }
+  ]
+}

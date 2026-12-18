@@ -1,0 +1,11 @@
+{
+  "name": "Abyssal module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: III / Bulwark. Attacks: The arena floods in waves every 30 s; deep-sea minions. Counterplay: Pressure Seal; Shock on the soaked Dragon triggers Conduct"
+    }
+  ]
+}

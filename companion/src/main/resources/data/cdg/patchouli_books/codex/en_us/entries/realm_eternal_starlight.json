@@ -1,0 +1,11 @@
+{
+  "name": "Eternal Starlight",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: 20+ biomes, including Starlight, Permafrost and Scarlet forests and the Crystallized Desert. Bosses: Gatekeeper (Overworld), Starlight Golem, Lunar Monstrosity, Permafrost. Conquest: Defeat the three in-realm bosses. Survey: Finish the Starlight Story and survey 3 meteor-shower impacts"
+    }
+  ]
+}

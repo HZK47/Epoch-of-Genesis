@@ -1,0 +1,11 @@
+{
+  "name": "Twilight Forest",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Enchanted Forest, Swamp, Fire Swamp, Dark Forest, Snowy Forest, Glacier, Highlands, Final Plateau. Bosses: Naga → Snow Queen (8); Castle Keeper (addon). Conquest: Snow Queen, then the castle vault. Survey: — (Conquest only: native locks)"
+    }
+  ]
+}

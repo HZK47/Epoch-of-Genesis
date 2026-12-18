@@ -1,0 +1,11 @@
+{
+  "name": "Astral",
+  "icon": "minecraft:ender_eye",
+  "category": "cdg:realms",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zones: Setback and Astral: Lunar Spikes, Electric Swamps, Astral Arboretum, Crystal Pool. Bosses: Void Giant. Conquest: Defeat the Void Giant. Survey: Open the Astral Transmitter with Velka and visit both dimensions' main biomes"
+    }
+  ]
+}

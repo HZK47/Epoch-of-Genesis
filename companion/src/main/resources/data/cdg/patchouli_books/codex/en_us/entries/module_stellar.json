@@ -1,0 +1,11 @@
+{
+  "name": "Stellar module",
+  "icon": "minecraft:dragon_head",
+  "category": "cdg:modules",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tier / phase: IV / Cataclysm. Attacks: Rotating laser grid (60-tick warm-up); meteor fall on marked circles. Counterplay: Move with the grid gaps; leave the circles"
+    }
+  ]
+}
