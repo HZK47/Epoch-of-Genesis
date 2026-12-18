@@ -544,3 +544,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Not done: loot-table removal (LootJS part of CAP-010), items obtainable through other mod mechanics such as shop or ritual outputs that do not use recipes, the creative tab and commands (staying available to operators is intended). Ids that do not exist in the installed set are harmless but unconfirmed; the list was not re-run against registries in a booted server.
 - Verification: static pack validation 1359 checked, 0 failed (Node syntax check passes); packwiz index parity. A full-set boot (9 GB, 1,118 jars) loaded the script in 0.041 s; KubeJS warned that 10 listed ids do not exist (three Extra Disks chemical items, Immersive Convergence creative energy source, Quarry Plus creative fuel module, five Steve's Carts creative parts), so they were removed from the list (102 ids remain). The remaining ids produced no warning. Not verified: that the recipes were actually gone in game.
 - Rollback: delete the script and its index entry, refresh the index (`packwiz refresh`).
+
+## AD-069: Creative-only items are stripped from generated loot by a global loot modifier (agent default, not owner-approved)
+
+- Decision: `cdg:creative_strip` (`LootCreativeStrip`) removes every stack in the item tag `cdg:creative_only` from all generated loot. The tag lists the same 102 ids as the KubeJS recipe script, each with `required: false` so ids from absent mods do nothing. It is registered in `neoforge/loot_modifiers/global_loot_modifiers.json`.
+- Rationale: finishes the loot half of CAP-010 without LootJS, whose 1.21 API I could not verify here; the companion mod already carries a global loot modifier (ENC-002), so this follows the same pattern and the tag is datapack-editable.
+- Limit: the tag duplicates the script's id list, so the two must be edited together (a generator script is not committed). Items placed directly in structure chests by a mod's own code are not covered.
+- Verification: headless GameTests 102 of 102 (modifier leaves ordinary loot alone; the tag loads). Not verified: removal of a real creative item from a real loot table, since none of those mods are in the GameTest runtime.
+- Rollback: delete `LootCreativeStrip`, its serializer line, the tag, the modifier json, its entry in `global_loot_modifiers.json` and the test.

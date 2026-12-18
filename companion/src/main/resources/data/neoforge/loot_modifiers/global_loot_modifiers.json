@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "cdg:enchant_ceiling"
+    "cdg:enchant_ceiling",
+    "cdg:creative_strip"
   ]
 }

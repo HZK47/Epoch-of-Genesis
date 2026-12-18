@@ -1,0 +1,413 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ad_astra_giselle_addon:creative_oxygen_can",
+      "required": false
+    },
+    {
+      "id": "ae2:creative_energy_cell",
+      "required": false
+    },
+    {
+      "id": "ae2:creative_storage_cell",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:creative_source_jar",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:creative_spell_book",
+      "required": false
+    },
+    {
+      "id": "bigreactors:basic_turbinecreativesteamgenerator",
+      "required": false
+    },
+    {
+      "id": "bigreactors:reinforced_reactorcreativewatergenerator",
+      "required": false
+    },
+    {
+      "id": "bigreactors:reinforced_turbinecreativesteamgenerator",
+      "required": false
+    },
+    {
+      "id": "botania:corporea_spark_creative",
+      "required": false
+    },
+    {
+      "id": "botania:creative_pool",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_autocrafter",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_constructor",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_destructor",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_disk_interface",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_exporter",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_importer",
+      "required": false
+    },
+    {
+      "id": "cabletiers:creative_interface",
+      "required": false
+    },
+    {
+      "id": "create:creative_blaze_cake",
+      "required": false
+    },
+    {
+      "id": "create:creative_crate",
+      "required": false
+    },
+    {
+      "id": "create:creative_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "create:creative_motor",
+      "required": false
+    },
+    {
+      "id": "create_connected:creative_fluid_vessel",
+      "required": false
+    },
+    {
+      "id": "create_enchantment_industry:creative_bookshelf",
+      "required": false
+    },
+    {
+      "id": "create_radar:creative_radar_plate",
+      "required": false
+    },
+    {
+      "id": "create_submarine:creative_oxygenator",
+      "required": false
+    },
+    {
+      "id": "createaddition:creative_energy",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:creative_autocannon_ammo_container",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:creative_thruster",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:creative_vector_thruster",
+      "required": false
+    },
+    {
+      "id": "dndesires:creative_gear_motor",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:creative_capacitor",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:creative_op_capacitor",
+      "required": false
+    },
+    {
+      "id": "electroenergetics:creative_battery",
+      "required": false
+    },
+    {
+      "id": "electroenergetics:creative_resistor",
+      "required": false
+    },
+    {
+      "id": "electroenergetics:creative_wire_spool",
+      "required": false
+    },
+    {
+      "id": "enderdrives:ender_disk_creative",
+      "required": false
+    },
+    {
+      "id": "enderio:creative_power",
+      "required": false
+    },
+    {
+      "id": "enderio_evolution:creative_batch_upgrade",
+      "required": false
+    },
+    {
+      "id": "enderio_evolution:creative_stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "enderio_evolution:eternal_creative_power",
+      "required": false
+    },
+    {
+      "id": "evilcraft:creative_blood_drop",
+      "required": false
+    },
+    {
+      "id": "extradisks:infinite_fluid_storage_block",
+      "required": false
+    },
+    {
+      "id": "extradisks:infinite_fluid_storage_disk",
+      "required": false
+    },
+    {
+      "id": "extradisks:infinite_fluid_storage_part",
+      "required": false
+    },
+    {
+      "id": "extradisks:infinite_item_storage_block",
+      "required": false
+    },
+    {
+      "id": "extradisks:infinite_item_storage_disk",
+      "required": false
+    },
+    {
+      "id": "extradisks:infinite_item_storage_part",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:creative_vending_upgrade",
+      "required": false
+    },
+    {
+      "id": "goety_mastery_of_magic:creative_supreme_nether_scroll",
+      "required": false
+    },
+    {
+      "id": "goety_mastery_of_magic:creative_supreme_planet_scroll",
+      "required": false
+    },
+    {
+      "id": "goety_mastery_of_magic:creative_supreme_skies_scroll",
+      "required": false
+    },
+    {
+      "id": "goety_mastery_of_magic:creative_wizardry_scroll_i",
+      "required": false
+    },
+    {
+      "id": "goety_mastery_of_magic:creative_wizardry_scroll_ii",
+      "required": false
+    },
+    {
+      "id": "goety_mastery_of_magic:creative_wizardry_scroll_iii",
+      "required": false
+    },
+    {
+      "id": "hexerei:creative_waxing_kit",
+      "required": false
+    },
+    {
+      "id": "horsepowered:creative_battery",
+      "required": false
+    },
+    {
+      "id": "iceandfire:creative_dragon_meal",
+      "required": false
+    },
+    {
+      "id": "immersiveconvergence:barrel_creative",
+      "required": false
+    },
+    {
+      "id": "immersiveconvergence:heat_creative",
+      "required": false
+    },
+    {
+      "id": "immersiveconvergence:rotor_creative",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:capacitor_creative",
+      "required": false
+    },
+    {
+      "id": "immersivetechnology:crate_creative",
+      "required": false
+    },
+    {
+      "id": "integrateddynamics:energy_battery_creative",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_bin",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_chemical_tank",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_energy_cube",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "mininggadgets:upgrade_battery_creative",
+      "required": false
+    },
+    {
+      "id": "moblassos:creative_lasso",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:creative_barrel",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:creative_storage_unit",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:creative_tank",
+      "required": false
+    },
+    {
+      "id": "modularrouters:creative_module",
+      "required": false
+    },
+    {
+      "id": "mysticalagradditions:creative_essence",
+      "required": false
+    },
+    {
+      "id": "neovitae:activation_crystal_creative",
+      "required": false
+    },
+    {
+      "id": "oritech:creative_storage_block",
+      "required": false
+    },
+    {
+      "id": "oritech:creative_tank_block",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:creative_compressed_iron_block",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:creative_compressor",
+      "required": false
+    },
+    {
+      "id": "pneumaticcraft:creative_upgrade",
+      "required": false
+    },
+    {
+      "id": "powah:energy_cell_creative",
+      "required": false
+    },
+    {
+      "id": "quarryplus:creative_generator",
+      "required": false
+    },
+    {
+      "id": "railcraft:creative_locomotive",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_controller",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_fluid_storage_block",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_fluid_storage_disk",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_range_upgrade",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_storage_block",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_storage_disk",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_wireless_autocrafting_monitor",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:creative_wireless_grid",
+      "required": false
+    },
+    {
+      "id": "refinedstorage_quartz_arsenal:creative_wireless_crafting_grid",
+      "required": false
+    },
+    {
+      "id": "rftoolspower:dimensionalcell_creative",
+      "required": false
+    },
+    {
+      "id": "rftoolsutility:creative_screen",
+      "required": false
+    },
+    {
+      "id": "stevescarts:upgrade_creative_mode",
+      "required": false
+    },
+    {
+      "id": "storagedrawers:creative_storage_upgrade",
+      "required": false
+    },
+    {
+      "id": "storagedrawers:creative_vending_upgrade",
+      "required": false
+    },
+    {
+      "id": "tempad:creative_chronometer",
+      "required": false
+    },
+    {
+      "id": "tfmg:creative_generator",
+      "required": false
+    },
+    {
+      "id": "universalgrid:creative_wireless_universal_grid",
+      "required": false
+    },
+    {
+      "id": "wands:creative_wand",
+      "required": false
+    },
+    {
+      "id": "xycraft_machines:creative_cell",
+      "required": false
+    }
+  ]
+}

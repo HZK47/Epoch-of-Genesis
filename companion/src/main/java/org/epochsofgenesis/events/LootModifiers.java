@@ -13,6 +13,7 @@ public final class LootModifiers {
 
     static {
         SERIALIZERS.register("enchant_ceiling", () -> LootEnchantCeiling.CODEC);
+        SERIALIZERS.register("creative_strip", () -> LootCreativeStrip.CODEC);
     }
 
     private LootModifiers() {}

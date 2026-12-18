@@ -2250,6 +2250,19 @@ public final class CdgRuntimeGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void theCreativeStripModifierLeavesOrdinaryLootAlone(GameTestHelper helper) {
+        var loot = new it.unimi.dsi.fastutil.objects.ObjectArrayList<ItemStack>();
+        loot.add(new ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        loot.add(new ItemStack(net.minecraft.world.item.Items.STONE));
+        var out = new org.epochsofgenesis.events.LootCreativeStrip(new net.minecraft.world.level.storage.loot.predicates.LootItemCondition[0])
+                .apply(loot, null);
+        helper.assertTrue(out.size() == 2, "ordinary items must stay in loot: " + out.size());
+        helper.assertTrue(helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ITEM)
+                .getTag(org.epochsofgenesis.events.LootCreativeStrip.CREATIVE_ONLY).isPresent(), "the cdg:creative_only tag should load");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void theFieldLabReportsProvenanceAndRealmGemData(GameTestHelper helper) {
         var empty = org.epochsofgenesis.item.FieldLabItem.analyse(ItemStack.EMPTY);
         ItemStack sample = new ItemStack(net.minecraft.world.item.Items.DIAMOND);
