@@ -507,3 +507,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Field Lab (structure doc: "Portable analysis kit for realm samples and genes", Era IV): the pack has no realm-sample or gene item, data model or recipe anywhere in the spec, so any implementation would be an invented system.
 - Revisit when: the owner supplies the intended workflow, or a runtime test of MineColonies with a builder becomes affordable.
 - Rollback: not applicable (nothing built).
+
+## AD-064: Field Lab built as a provenance and realm-gem analyser (agent default, not owner-approved)
+
+- Decision: supersedes the Field Lab part of AD-063. `cdg:field_lab` (Era IV) is used with a sample in the other hand and reports the sample's provenance from the existing PVP-010 tag (natural, replicated, synthetic, or an unreadable-tag line) and, for a realm gem, its realm and element. The report is `FieldLabItem.analyse`, a static method so a GameTest can exercise it. Placeholder recipe: iron, glass, copper, brewing stand.
+- Rationale: the structure doc's "realm samples and genes" has no data model, but the pack already has realm gems (GEM-002) and an item provenance tag (PVP-010) that need a way to inspect them in play. This gives the kit a real, testable job without inventing a gene system. Genes are not implemented.
+- Verification: unit and headless GameTests (100 of 100, including a Field Lab report test). Unverified: the in-game chat output and the icon (self-reviewed placeholder).
+- Rollback: delete `FieldLabItem`, its `GadgetItems` registration, model, recipe, texture, lang keys and the GameTest.

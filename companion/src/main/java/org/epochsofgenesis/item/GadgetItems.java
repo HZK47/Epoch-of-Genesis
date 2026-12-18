@@ -41,6 +41,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> SEISMIC_CHARGE = ITEMS.register("seismic_charge",
             () -> new SeismicChargeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    /** Analyses the sample in the other hand: provenance and realm gem data (ITM-001, Era IV, AD-064). */
+    public static final DeferredItem<Item> FIELD_LAB = ITEMS.register("field_lab",
+            () -> new FieldLabItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     /** Lists the user's MineColonies colonies (ITM-001, Era II, AD-062). */
     public static final DeferredItem<Item> COLONY_LEDGER = ITEMS.register("colony_ledger",
             () -> new ColonyLedgerItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));

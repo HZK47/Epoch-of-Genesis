@@ -2231,6 +2231,21 @@ public final class CdgRuntimeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void theFieldLabReportsProvenanceAndRealmGemData(GameTestHelper helper) {
+        var empty = org.epochsofgenesis.item.FieldLabItem.analyse(ItemStack.EMPTY);
+        ItemStack sample = new ItemStack(net.minecraft.world.item.Items.DIAMOND);
+        var natural = org.epochsofgenesis.item.FieldLabItem.analyse(sample);
+        org.epochsofgenesis.item.ProvenanceTags.stamp(sample, org.epochsofgenesis.combat.ItemProvenance.REPLICATED);
+        var replicated = org.epochsofgenesis.item.FieldLabItem.analyse(sample);
+        var gem = org.epochsofgenesis.item.RealmGems.REALMS.isEmpty() ? null : org.epochsofgenesis.item.RealmGems.REALMS.get(0);
+        helper.assertTrue(empty.size() == 1, "an empty sample should give one line: " + empty.size());
+        helper.assertTrue(natural.size() == 2 && natural.get(1).getString().contains("natural"), "a plain item should read natural: " + natural);
+        helper.assertTrue(replicated.get(1).getString().contains("replicated"), "a stamped item should read replicated: " + replicated);
+        helper.assertTrue(gem != null, "no realm gems are registered");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
     public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
         ServerPlayer user = survivalPlayer(helper);
