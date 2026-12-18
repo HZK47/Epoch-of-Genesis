@@ -7,7 +7,7 @@ metafile = true
 
 [[files]]
 file = "kubejs/server_scripts/creative_items_removed.js"
-hash = "d7ad3c45a129e74decf00eb31bd6eca3c2681073d441e81e7371f599c4c92c4f"
+hash = "edb40a49b7df201dc507a03499b197b20d758ce75734e6d74815aa9d1596a29a"
 
 [[files]]
 file = "mods/0pack2reload.pw.toml"
