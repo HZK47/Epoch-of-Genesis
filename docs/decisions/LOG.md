@@ -463,3 +463,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: `cdg:stillglass_vial` is a drinkable consumable (stack of 16, uncommon) that sets a 10-minute ward (`cdg_stillglass_until`, an expiry game tick on the player). While the ward lasts the Temporal drift meter is countered (-20 per second instead of +4), per the structure doc's hazard table (Stillglass consumables counter Temporal drift). Placeholder recipe: clock, 2 glass, glass bottle, quartz. Texture is the draught bottle recoloured (placeholder, self-reviewed only). Horologe gear and the Return Kit are not built.
 - Rationale: the doc gives no duration, recipe or era; 10 minutes matches a Chrono Dawn visit. Duration is a constant in `StillglassVialItem`, not yet in a config.
 - Rollback: delete the item, its registration and the `TEMPORAL` branch in `HazardEvents.countered`.
+
+## AD-058: Hazard Suits built (agent default, not owner-approved; amends AD-051)
+
+- Decision: eight chest-slot suits `cdg:hazard_suit_<hazard>` (heat, cold, sound, pressure, darkness, corruption, temporal, void). Each has 0 armour points, a 1,000,000 FE buffer (the `cdg:energy` component, standard item energy capability, so any FE charger works) and counters only its own hazard (-20 per second instead of +4) while it holds at least 1,000 FE, drawing 1,000 FE per second the meter is exposed. The doc says "one suit per realm hazard, FE-powered" and gives no numbers; capacity, drain and the placeholder recipe (iron chestplate, one hazard-themed item, redstone; shapeless) are my defaults.
+- Amendment to AD-051: the half-rate effect of an unpowered suit is NOT implemented (it would need a fractional meter); an unpowered suit does nothing.
+- Visuals: vanilla's leather armour layer tinted by a `dyed_color` default component per hazard, so no new armour art; the inventory icons are eight recoloured placeholders viewed enlarged by me only. Neither the worn rendering nor the icons have been seen in game.
+- Not done: gear that cuts the fill rate by 50% (the other counters in the doc's list), suits for realms without a meter, and a config for the numbers.
+- Rollback: delete `HazardSuits`, `HazardSuitItem`, the capability loop in `GadgetCells`, the registration in `CdgCore` and the suit branch in `HazardEvents.step`.

@@ -31,6 +31,7 @@ public final class CdgCore {
             }
         }));
         org.epochsofgenesis.item.GadgetCells.register(modBus);
+        org.epochsofgenesis.item.HazardSuits.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, CdgServerConfig.SPEC, "cdg-server.toml");
     }
 }

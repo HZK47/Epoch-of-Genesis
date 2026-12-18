@@ -9,6 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 import org.epochsofgenesis.combat.HazardKind;
+import org.epochsofgenesis.item.HazardSuits;
 import org.epochsofgenesis.combat.HazardMeter;
 import org.epochsofgenesis.combat.UtilityGadget;
 import org.epochsofgenesis.item.ResonanceTuning;
@@ -55,7 +56,11 @@ public final class HazardEvents {
         if (before == 0.0D && !exposed) {
             return 0.0D;
         }
-        double meter = HazardMeter.next(before, exposed, countered(player, kind));
+        boolean suit = exposed && HazardSuits.powered(player, kind);
+        if (suit) {
+            HazardSuits.drain(player);
+        }
+        double meter = HazardMeter.next(before, exposed, suit || countered(player, kind));
         if (meter != before) {
             data.putDouble(kind.key(), meter);
         }

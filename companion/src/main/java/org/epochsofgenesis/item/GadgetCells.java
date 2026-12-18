@@ -44,21 +44,26 @@ public final class GadgetCells {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, context) -> new CellEnergy(stack), GADGET_CELL.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, context) -> new CellEnergy(stack, CAPACITY_FE), GADGET_CELL.get());
+        for (var suit : HazardSuits.all()) {
+            event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, context) -> new CellEnergy(stack, HazardSuitItem.CAPACITY_FE), suit.get());
+        }
     }
 
     /** Energy view of a cell stack, stored in the {@code cdg:energy} data component. */
     static final class CellEnergy implements IEnergyStorage {
         private final ItemStack stack;
+        private final int capacity;
 
-        CellEnergy(ItemStack stack) {
+        CellEnergy(ItemStack stack, int capacity) {
             this.stack = stack;
+            this.capacity = capacity;
         }
 
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
             int stored = getEnergyStored();
-            int accepted = Math.max(0, Math.min(toReceive, CAPACITY_FE - stored));
+            int accepted = Math.max(0, Math.min(toReceive, capacity - stored));
             if (!simulate && accepted > 0) {
                 stack.set(ENERGY.get(), stored + accepted);
             }
@@ -82,7 +87,7 @@ public final class GadgetCells {
 
         @Override
         public int getMaxEnergyStored() {
-            return CAPACITY_FE;
+            return capacity;
         }
 
         @Override

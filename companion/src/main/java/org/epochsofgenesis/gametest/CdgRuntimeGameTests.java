@@ -2155,6 +2155,36 @@ public final class CdgRuntimeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void aPoweredHazardSuitCountersItsOwnHazardAndDrainsFe(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var heat = org.epochsofgenesis.combat.HazardKind.HEAT;
+        var cold = org.epochsofgenesis.combat.HazardKind.COLD;
+        ItemStack suit = new ItemStack(org.epochsofgenesis.item.HazardSuits.item(heat));
+        suit.set(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), 2_500);
+        user.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, suit);
+        user.getPersistentData().putDouble(heat.key(), 40.0D);
+        user.getPersistentData().putDouble(cold.key(), 40.0D);
+        double powered = org.epochsofgenesis.events.HazardEvents.step(user, heat, true);
+        int afterOne = suit.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), 0);
+        double wrongHazard = org.epochsofgenesis.events.HazardEvents.step(user, cold, true);
+        int afterWrong = suit.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), 0);
+        org.epochsofgenesis.events.HazardEvents.step(user, heat, true);
+        org.epochsofgenesis.events.HazardEvents.step(user, heat, true);
+        int drained = suit.getOrDefault(org.epochsofgenesis.item.GadgetCells.ENERGY.get(), 0);
+        double flat = org.epochsofgenesis.events.HazardEvents.step(user, heat, true);
+        for (var kind : org.epochsofgenesis.combat.HazardKind.values()) {
+            user.getPersistentData().remove(kind.key());
+        }
+        user.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, ItemStack.EMPTY);
+        release(helper, user);
+        helper.assertTrue(powered == 20.0D && afterOne == 1_500, "a powered heat suit should drop Heat 40 to 20 and use 1,000 FE: " + powered + " " + afterOne);
+        helper.assertTrue(wrongHazard == 44.0D && afterWrong == 1_500, "the heat suit must not counter Cold or draw FE for it: " + wrongHazard + " " + afterWrong);
+        helper.assertTrue(drained == 500, "two powered seconds (2,500 FE minus 2,000) should leave 500 FE but left " + drained);
+        helper.assertTrue(flat == 8.0D, "a suit below 1,000 FE must stop countering, Heat should rise 4 a second to 8 but was " + flat);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
     public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
         ServerPlayer user = survivalPlayer(helper);
