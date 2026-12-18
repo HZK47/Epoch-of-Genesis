@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-18): Creative items removed
+﻿## Development checkpoint (2026-12-18): configs, loot, spawners, Lite selector
+
+HEAD d08f6fd on `task/mod-research-index` (pushed). Since the CAP-009 checkpoint: creative-item recipes removed by a KubeJS script, 102 ids, loaded in a full-set boot (AD-068); creative-only loot stripped by a global loot modifier and the `cdg:creative_only` tag (AD-069); pack configs for Modern Industrialization and Mekanism energy (AD-070), Apothic Breach and Unbreaking caps (AD-071), Just Dire Things Time Wand 4x (AD-073), Distant Horizons threads and rate (AD-074); spawner blocks pay FE from a nearby energy block (AD-072); JVM flag table per preset (AD-075); Lite profile selector (AD-076).
+Checks: unit 214/0, headless GameTests 103/103, static pack validation 1363/0 (needs Node on PATH: `C:\Program Files\nodejs`), pack tests 10/10. `packwiz refresh` run from `pack/` regenerates `index.toml` and `pack.toml` (`.tools/bin/packwiz.exe`). A full-set boot to check the Apothic config was killed by the host low-memory protection; no retry.
+Open: CAP-009 Unbreaking per-use FE drain, other accelerators and mob farms (CAP-011/012), PERF-001 buttons and a Lite ZIP, DH-002, QST-001 quest chapters (FTB Quests SNBT format unverified), Dragon Whistle details, client and Curios checks, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): Creative items removed
 
 First pack-level KubeJS script (AD-068): `pack/kubejs/server_scripts/creative_items_removed.js` removes recipes for 112 creative or infinite items; index and pack hashes updated and reproduced by `packwiz refresh`. Static validation 1359/0 (needs Node on PATH: `C:\Program Files\nodejs`). Not run in KubeJS.
 Open: LootJS loot removal (CAP-010), registry check of the ids in a booted server, Dragon Whistle details, client and Curios checks, release.json promotable:false.
