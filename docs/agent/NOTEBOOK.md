@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-17): full server set boots; GregTech blocked
+﻿## Development checkpoint (2026-12-17): GregTech dropped, DivineRPG boots, Stillglass Vial
+
+HEAD f86d23e on `task/mod-research-index` (pushed). GregTech, GregLink and LDLib2 removed (AD-056; no build boots on a dedicated server; UNIT-001/002 notes updated). DivineRPG and its Boss Checklist add-on boot in the full set with Supplementaries absent (AD-029). BrandonsCore multiblock errors are foreign-format noise (evidence 41). Stillglass Vial counters Temporal drift (AD-057). Verification: unit suite 203/0, headless GameTests 96/96; disposable server (1,118-1,120 jars) reaches Done with 0 FATAL, server load only.
+
+A command-driven full-set boot (`cdg era` commands) was killed by host low-memory protection and has NOT been rerun; rerun only when asked. Open: Hazard Suits (AD-051, not built), Horologe gear and Return Kit, Botany Pots/Herbs and Harvest data mismatch, client and real Curios behaviour, release.json promotable:false.
+
+## Development checkpoint (2026-12-17): full server set boots; GregTech blocked
 
 HEAD 17607ff on `task/mod-research-index` (pushed). Since the previous checkpoint: Void meter and End-edge rule (AD-050, AD-052), Hazard Suit design plan (AD-051, not built). Manifest changes from full-pack boots (evidence updates 31-39): removed NERB, Bits 'n Bobs, Kaleidoscope End (AD-053), MineColonies Tweaks and Compatibility (AD-054), Malfu Combat Animation pinned to 3.0 (its 3.1 declares an invalid version), added SilverLib for Quality API, moved Structory: Towers to a Paxi datapack path (AD-055). Disposable server (1,118 jars, direct `java` launch with a fresh world) reaches `Done` in about 220-300 s with Apotheosis, Quality API, Alshanex Familiars and ModernFix, 0 FATAL; `cdg_core` was loaded but no commands run in the full set. Verification: unit suite 203/0, headless GameTests 95/95.
 
