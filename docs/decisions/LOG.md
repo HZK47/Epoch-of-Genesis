@@ -675,3 +675,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: `pack/config/ftbessentials.snbt` sets `teleportation.{back,home,rtp,spawn,tpa,warp}.enabled = false`, as TRV-007 requires ("/home /warp /spawn /back /tpa /rtp off for players"). Admin commands (`/tpl`, `/tpx`, `/tp_offline`) and the other FTB Essentials utilities are left on. Values are comma separated so the repository's nbtlib check accepts the file.
 - Evidence: a five-jar boot (FTB Essentials, Library, Teams, Ranks, Architectury) rewrote the file with `enabled: false` for all six commands; validation 1407 checked, 0 failed. Not checked: that the commands are really refused in game, and the other TRV-007 sources (Tempad, Mekanism teleporters, Iron's Spells, Ars Nouveau, Ad Astra, Compact Machines) which are still unhandled.
 - Rollback: delete the file and run `packwiz refresh`.
+
+## AD-085: Powered tools pay 50 FE per block instead of wearing (CAP-009, agent default, not owner-approved)
+
+- Decision: `FeUpkeepEvents` on `BlockEvent.BreakEvent`: when a non-creative player's main-hand tool is damageable, already worn and has an item energy capability that can pay `[upkeep] fePerUse` (default 50, 0 disables), it pays that FE and is repaired by 1 point, cancelling the wear the break is about to cost. Combined with AD-067 (unbreakable gear becomes breakable) and the Unbreaking cap (AD-071), "no item is unbreakable without upkeep" now has an FE route for tools that store FE.
+- Limits: only block breaking is covered (no attacks, no armour, no other tool uses); a tool at 0 wear still takes one point on its first use; whether any pack tool both stores FE and is damageable is not checked. 50 FE is a placeholder.
+- Evidence: 218 unit tests, 0 failures (two new in `FeUpkeepTest`); the event was not run in a GameTest or in game.
+- Rollback: delete `FeUpkeepEvents`, `FeUpkeep`, its test and the `[upkeep]` config entry.

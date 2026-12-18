@@ -31,7 +31,7 @@ public final class CdgServerConfig {
     private final ModConfigSpec.DoubleValue glidingProjectileBonus, walkMultiplier, flightMultiplier;
     private final ModConfigSpec.LongValue relayFePerBlock, riftFee, riftCooldownTicks;
     private final ModConfigSpec.IntValue riftAnchors;
-    private final ModConfigSpec.IntValue spawnerFe, spawnerRadius;
+    private final ModConfigSpec.IntValue spawnerFe, spawnerRadius, upkeepFe;
     private final ModConfigSpec.IntValue relayDimensionMultiplier, relayCooldown, relayDimensionPenalty;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
@@ -66,6 +66,10 @@ public final class CdgServerConfig {
                 .defineInRange("fePerSpawn", 500, 0, 1_000_000);
         spawnerRadius = b.comment("Blocks around the spawn searched for an energy block")
                 .defineInRange("searchRadius", 4, 1, 8);
+        b.pop();
+        b.push("upkeep");
+        upkeepFe = b.comment("FE a damageable item with its own energy storage pays per block broken to avoid the wear; 0 disables (CAP-009)")
+                .defineInRange("fePerUse", 50, 0, 1_000_000);
         b.pop();
         b.push("caps");
         maxDamage = b.defineInRange("maxDamagePerHit", k.maxDamagePerHit(), 1.0D, 1.0E12D);
@@ -126,6 +130,11 @@ public final class CdgServerConfig {
     /** FE per spawner-block spawn (CAP-012). */
     public int spawnerFe() {
         return spawnerFe.get();
+    }
+
+    /** FE per use that keeps a powered tool from wearing (CAP-009). */
+    public int upkeepFe() {
+        return upkeepFe.get();
     }
 
     /** Search radius around a spawner-block spawn for a payer (CAP-012). */
