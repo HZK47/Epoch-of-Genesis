@@ -41,6 +41,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> SEISMIC_CHARGE = ITEMS.register("seismic_charge",
             () -> new SeismicChargeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    /** Reports ores across a 512-block area of loaded chunks (ITM-001, Era VI, AD-060). */
+    public static final DeferredItem<Item> SURVEY_DRONE = ITEMS.register("survey_drone",
+            () -> new SurveyDroneItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     /** Tunes a realm gem to the realm the player stands in (ITM-001, Era V). */
     public static final DeferredItem<Item> RESONANCE_TUNER = ITEMS.register("resonance_tuner",
             () -> new ResonanceTunerItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
