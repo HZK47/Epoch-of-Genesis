@@ -564,7 +564,7 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 
 - Decision: `pack/config/apotheosis/enchantments.cfg` sets `minecraft:breach` Max Level 6 (Apothic default 10) and `minecraft:unbreaking` Max Level 10 (default 14). Only these two blocks are in the file; keys and format were read from the file Apothic generated in the disposable server. Unbreaking X is taken as 10 (vanilla's "originally 10" in the same file); the spec leaves X unspecified.
 - Rationale: DMG-004 and the Breach/Unbreaking part of ENC-001 and CAP-009. `cdg_core` already overrides vanilla enchantment definitions (AD-009), but Apothic's own config can raise levels past a datapack definition, so both are set.
-- Verification: static pack validation passes after `packwiz refresh`. Not verified: Apothic reading the partial file. A boot to check it was killed by Claude Code's low-memory protection (about 2.5 GB free while the server ran); I stopped the leftover java process (PID 37716, started by my script), restored `server.properties` and the disposable config file, and did not retry.
+- Verification: static pack validation passes after `packwiz refresh`. Update: a later five-jar boot confirmed Apothic reads the partial file and applies Breach 6 and Unbreaking 10 (evidence update 51); play behaviour is still untested. Earlier: a boot to check it was killed by Claude Code's low-memory protection (about 2.5 GB free while the server ran); I stopped the leftover java process (PID 37716, started by my script), restored `server.properties` and the disposable config file, and did not retry.
 - Rollback: delete the file and run `packwiz refresh`.
 
 ## AD-072: Spawner blocks pay FE per spawn from a nearby energy block (agent default, not owner-approved)
