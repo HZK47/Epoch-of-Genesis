@@ -1,6 +1,11 @@
 hash-format = "sha256"
 
 [[files]]
+file = "datapacks/structory-towers.pw.toml"
+hash = "698144ab5d1ac3d85d127d4250e483def38d1963138b4948c593c74d158864ce"
+metafile = true
+
+[[files]]
 file = "mods/0pack2reload.pw.toml"
 hash = "d2956ed5b782a67da0ce6d385f258e5cc05328953a1be33d8a1d1d7a265dd537"
 metafile = true
@@ -5953,11 +5958,6 @@ metafile = true
 [[files]]
 file = "mods/strike-after-swing.pw.toml"
 hash = "0bb9205d8a714d65991bc2b5149287bb0957504a4d0736aa0a7fecf0c7d80569"
-metafile = true
-
-[[files]]
-file = "mods/structory-towers.pw.toml"
-hash = "478c15af0156fb6752916975abe4664a5e5018319255cde1fe32db04d45fec9e"
 metafile = true
 
 [[files]]

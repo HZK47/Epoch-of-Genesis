@@ -1,0 +1,13 @@
+name = "Structory: Towers"
+filename = "Structory_Towers_v1.0.17.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/j3FONRYr/versions/uxUF2h4B/Structory_Towers_v1.0.17.zip"
+hash-format = "sha512"
+hash = "1c300616f0f5c7dd919f94d510773e450194ecfeeb8e1a41fb0cb3d3b88adb8ee51bb01b545756524d2c6d1098382b926bc500becec30979cc6be267003477fe"
+
+[update]
+[update.modrinth]
+mod-id = "j3FONRYr"
+version = "uxUF2h4B"

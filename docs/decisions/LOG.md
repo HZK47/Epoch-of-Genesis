@@ -438,3 +438,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Evidence: full server boot. Tweaks' mixin `AbstractEntityMinecoloniesRaiderMixin` fails (`@Shadow field envDamageImmunity` not found in MineColonies 1.1.1445-snapshot), which stops mod construction; Compatibility declares Tweaks 3.12+ as a required dependency. Malfu 3.1-1.21.1+ is the newest 1.21.1 NeoForge build but its declared version `3.1-1.21.1+` throws `IllegalArgumentException: Empty pre-release` before any mod loads, so no server can start with it; 3.0 loads.
 - Rationale: both add-ons are optional MineColonies extras not named in the requirements ledger. A different Tweaks build might fit the snapshot (the pin is CurseForge, which I cannot list without a key) and can be retried.
 - Rollback: `git revert` restores the three manifest entries.
+
+## AD-055: Structory: Towers moves from `mods/` to `datapacks/` (Modrinth datapack file)
+
+- Decision: replace `pack/mods/structory-towers.pw.toml` (the 1.0.17 `fabric/forge/neoforge/quilt` jar `Structory_Towers_26.2_v1.0.17.jar`, version `ziO4YIv1`) with `pack/datapacks/structory-towers.pw.toml` (the same release's `datapack` file `Structory_Towers_v1.0.17.zip`, version `uxUF2h4B`, sha512 recorded in the entry). The rights status (OD-011, "Ship, installer-only") is unchanged; this only changes which published file of the same release is installed. I did not read either file's contents.
+- Evidence: a NeoForge 21.1.268 server stops in FML pre-loading with `Missing ModLoader in file (Structory_Towers_26.2_v1.0.17.jar)` / "is not a valid mod file" when the jar is in `mods/`. The Modrinth project is typed `mod` but publishes a separate `datapack` file for the same version number, with a near-identical size (488,685 versus 491,515 bytes).
+- Unverified: the datapack has not been loaded by a server (the installer must place `datapacks/` where the server reads global datapacks, and the pack tools that glob `pack/mods` only, such as `rights_matrix.py`, do not see this entry).
+- Rollback: `git revert` restores the jar entry.
