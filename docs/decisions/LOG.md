@@ -485,3 +485,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the doc gives no range numbers beyond 512 blocks and no flight model; an item that reports instantly keeps tick work bounded and needs no entity. Only generated, loaded chunks are counted (the scan never forces generation).
 - Not built: a flying drone entity, map drawing, a return trip, FE draw. Unverified: in-game output, icon (self-reviewed placeholder), and use against real worldgen ores (no GameTest).
 - Rollback: delete `SurveyDroneItem`, `SurveyDroneScan`, the registration in `GadgetItems`, and the model, recipe, texture and lang keys.
+
+## AD-061: Dragon Bond Whistle maps to Dragon Mounts Remastered's Dragon Whistle (agent default, not owner-approved)
+
+- Decision: do not build a second whistle. Dragon Mounts Remastered 1.9.2 (pinned in the pack) already ships `DragonWhistleItem`, `DragonWhistleHandler` and `DragonWhistleEvent`, a cooldown-based call for a player's tamed dragons that tracks dimension and distance. The structure doc's "Dragon Bond Whistle" (Era V, calls a bonded dragon from up to 256 blocks) is treated as satisfied by that item, per the rule to prefer existing mod integrations over duplicates.
+- Evidence: class names and string constants in the jar only (no config key for range was found in the jar or `pack/config`); the real call range, recipe and Era gate are unverified. The 256-block figure is an unverified requirement until a runtime check.
+- Follow-up if the range or Era gate is wrong: a KubeJS recipe gate (Era V) and, if the range cannot be configured, a small `cdg_core` wrapper item; this needs Dragon Mounts as a compile dependency.
+- Rollback: build `cdg:dragon_bond_whistle` as a wrapper instead.
