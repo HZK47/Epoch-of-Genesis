@@ -590,3 +590,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Not done: "pause below 18 t/s" (no such DH setting found in the generated config), Chunky pregeneration, DH-002 (ore leak test needs a client and Anti-Xray together). LOD Server Support stays unused.
 - Verification: static pack validation after `packwiz refresh`. Not verified: DH loading the partial file or the effect on generation.
 - Rollback: delete the file and run `packwiz refresh`.
+
+## AD-075: JVM flags per performance preset as a tested table (agent default, not owner-approved)
+
+- Decision: `tools/pack/jvm_presets.py` maps the five presets to heap sizes (Potato 5, Low 8, Medium 10, High 14, Ultra 28 GB; Ultra's spec range is 24-32) and returns the flags: G1GC with string deduplication (plus `ParallelRefProcEnabled` and `MaxGCPauseMillis=200`) for heaps up to 16 GB, generational ZGC (`-XX:+UseZGC -XX:+ZGenerational`) from 24 GB. Heaps of 17 to 23 GB are rejected because the spec does not cover them. `tests/pack/test_jvm_presets.py` has 5 tests (all pass).
+- Rationale: PERF-003 needs the flags to follow the preset. No launcher profile writer or first-launch preset buttons (PERF-001, FancyMenu) exist yet, so this is the data they will read; it is not wired into any install.
+- Not done: PERF-001 buttons, PERF-002 Lite profile, writing launcher profiles, the two extra G1 flags are my choice and not in the spec.
+- Rollback: delete the module and its test.
