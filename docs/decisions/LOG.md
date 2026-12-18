@@ -669,3 +669,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Decision: `WhistleGateEvents` cancels `PlayerInteractEvent.RightClickItem` for any `dmr:dragon_whistle*` item while the world's era (`EraData`) is below V, with an action-bar message (`cdg.whistle.too_early`). The rule is pure (`WhistleGate`). This implements the Era gate left open in AD-061; the range and recipe are still the mod's own and unverified.
 - Evidence: unit tests 216 run, 0 failures (two new in `WhistleGateTest`); item ids `dmr:dragon_whistle.<colour>` seen as model names in the jar, so the base item id is assumed to be `dmr:dragon_whistle` and the prefix match covers both. The event was not exercised in a GameTest or a client; whether the mod's whistle handles use through another event is unknown.
 - Rollback: delete `WhistleGateEvents`, `WhistleGate`, the test and the lang line.
+
+## AD-084: FTB Essentials player teleport commands are switched off (TRV-007, agent default, not owner-approved)
+
+- Decision: `pack/config/ftbessentials.snbt` sets `teleportation.{back,home,rtp,spawn,tpa,warp}.enabled = false`, as TRV-007 requires ("/home /warp /spawn /back /tpa /rtp off for players"). Admin commands (`/tpl`, `/tpx`, `/tp_offline`) and the other FTB Essentials utilities are left on. Values are comma separated so the repository's nbtlib check accepts the file.
+- Evidence: a five-jar boot (FTB Essentials, Library, Teams, Ranks, Architectury) rewrote the file with `enabled: false` for all six commands; validation 1407 checked, 0 failed. Not checked: that the commands are really refused in game, and the other TRV-007 sources (Tempad, Mekanism teleporters, Iron's Spells, Ars Nouveau, Ad Astra, Compact Machines) which are still unhandled.
+- Rollback: delete the file and run `packwiz refresh`.

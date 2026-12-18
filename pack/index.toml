@@ -13,6 +13,10 @@ file = "config/apotheosis/enchantments.cfg"
 hash = "57f11611c0ee2b59f270e7b7153ba50f122c6f6b58990c98ca835e21720bc019"
 
 [[files]]
+file = "config/ftbessentials.snbt"
+hash = "7575f3a2409824f2df6db7e0176a4d2a28a1eac501d6d034120028a5d6beb89e"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "07ee9c2e92602f94d0b0dd55150b6dd7598690c9945cb6e747c05c805907477b"
 
