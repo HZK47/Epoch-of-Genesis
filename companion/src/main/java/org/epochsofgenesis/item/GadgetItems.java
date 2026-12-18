@@ -41,6 +41,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> SEISMIC_CHARGE = ITEMS.register("seismic_charge",
             () -> new SeismicChargeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    /** Lists the user's MineColonies colonies (ITM-001, Era II, AD-062). */
+    public static final DeferredItem<Item> COLONY_LEDGER = ITEMS.register("colony_ledger",
+            () -> new ColonyLedgerItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     /** Reports ores across a 512-block area of loaded chunks (ITM-001, Era VI, AD-060). */
     public static final DeferredItem<Item> SURVEY_DRONE = ITEMS.register("survey_drone",
             () -> new SurveyDroneItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
