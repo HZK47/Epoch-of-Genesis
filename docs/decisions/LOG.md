@@ -597,3 +597,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: PERF-003 needs the flags to follow the preset. No launcher profile writer or first-launch preset buttons (PERF-001, FancyMenu) exist yet, so this is the data they will read; it is not wired into any install.
 - Not done: PERF-001 buttons, PERF-002 Lite profile, writing launcher profiles, the two extra G1 flags are my choice and not in the spec.
 - Rollback: delete the module and its test.
+
+## AD-076: Lite profile selector over the manifest (agent default, not owner-approved)
+
+- Decision: `tools/pack/lite_profile.py` lists the mods a Lite install leaves out: manifest Side "Client only", Area not Performance, Library, Multiplayer & admin or Pack scripting, Decision not Core or Library, and a purpose text matching a cosmetic keyword list taken from the structure doc (animation, sound, particle, shader, Distant Horizons, menu, overlay and similar). Run against `mod_manifest.csv` it gives 45 mods (for example Battle Music, Not Enough Animations, Particle Rain, Smooth Gui). Run `python tools/pack/lite_profile.py` to see the list.
+- Rationale: PERF-002 and the structure doc define the Lite profile by category, not by name, and the manifest has no cosmetic flag. A keyword rule over a purpose text is a first pass and can miss or over-include; the list needs a human read before any launcher profile uses it. Distant Horizons is client-only in the spec's Lite wording, but it is `Both` in the manifest (it also runs on the server), so it is not in this list and must be handled by the profile writer.
+- Not done: building a Lite client ZIP or launcher profile, joining a full server with it (the acceptance check), PERF-001 buttons.
+- Verification: `tests/pack/test_lite_profile.py` (5 tests; 10 pass with the JVM tests).
+- Rollback: delete the module and its test.
