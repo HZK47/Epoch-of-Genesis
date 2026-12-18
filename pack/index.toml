@@ -5,6 +5,10 @@ file = "config/Mekanism/common.toml"
 hash = "5c99964f9aaa27aef0f6b70b49cfdf67dbc9a8bd5022ce1dbbaaf64d5f7a5ecf"
 
 [[files]]
+file = "config/apotheosis/enchantments.cfg"
+hash = "57f11611c0ee2b59f270e7b7153ba50f122c6f6b58990c98ca835e21720bc019"
+
+[[files]]
 file = "config/modern_industrialization-server.toml"
 hash = "cd0a90eb782a2531c3d5e223740eff3c8ea6e0898668713b09a232c9de3691ae"
 

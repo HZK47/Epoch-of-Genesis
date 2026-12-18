@@ -559,3 +559,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: UNIT-002 fixes these two values; GregTech's setting no longer applies (AD-056).
 - Verification: static pack validation 1361 checked, 0 failed. Not verified: that MI reads the partial file and runs at 1 FE per EU (no machine was run).
 - Rollback: delete the two files and run `packwiz refresh`.
+
+## AD-071: Apothic enchantment cap config for Breach and Unbreaking (agent default, not owner-approved)
+
+- Decision: `pack/config/apotheosis/enchantments.cfg` sets `minecraft:breach` Max Level 6 (Apothic default 10) and `minecraft:unbreaking` Max Level 10 (default 14). Only these two blocks are in the file; keys and format were read from the file Apothic generated in the disposable server. Unbreaking X is taken as 10 (vanilla's "originally 10" in the same file); the spec leaves X unspecified.
+- Rationale: DMG-004 and the Breach/Unbreaking part of ENC-001 and CAP-009. `cdg_core` already overrides vanilla enchantment definitions (AD-009), but Apothic's own config can raise levels past a datapack definition, so both are set.
+- Verification: static pack validation passes after `packwiz refresh`. Not verified: Apothic reading the partial file. A boot to check it was killed by Claude Code's low-memory protection (about 2.5 GB free while the server ran); I stopped the leftover java process (PID 37716, started by my script), restored `server.properties` and the disposable config file, and did not retry.
+- Rollback: delete the file and run `packwiz refresh`.
