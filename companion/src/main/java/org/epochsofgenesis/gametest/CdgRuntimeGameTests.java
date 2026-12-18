@@ -1067,7 +1067,8 @@ public final class CdgRuntimeGameTests {
     public static void proficiencyAddsDamageAndEarnsXp(GameTestHelper helper) {
         ServerPlayer attacker = survivalPlayer(helper);
         attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
-        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, 2, 2, 2);
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        zombie.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2, 2.5)));
         var family = org.epochsofgenesis.gear.ProficiencyRules.Family.SWORD;
         float[] amounts = new float[2];
         long[] levels = {0L, org.epochsofgenesis.gear.ProficiencyRules.xpForLevel(50)};
@@ -2246,6 +2247,25 @@ public final class CdgRuntimeGameTests {
         release(helper, player);
         helper.assertTrue(pickStripped, "a carried unbreakable pickaxe should become breakable");
         helper.assertTrue(stoneUntouched, "an item without durability is left alone");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aSpawnerSpawnWithNoEnergyNearbyIsCancelled(GameTestHelper helper) {
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+        zombie.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2, 2.5)));
+        var at = zombie.position();
+        var level = helper.getLevel();
+        var spawner = new net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent(zombie, level, at.x, at.y, at.z,
+                level.getCurrentDifficultyAt(zombie.blockPosition()), net.minecraft.world.entity.MobSpawnType.SPAWNER, null, null);
+        org.epochsofgenesis.events.SpawnerEvents.onFinalizeSpawn(spawner);
+        var other = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        other.setPos(at);
+        var natural = new net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent(other, level, at.x, at.y, at.z,
+                level.getCurrentDifficultyAt(zombie.blockPosition()), net.minecraft.world.entity.MobSpawnType.NATURAL, null, null);
+        org.epochsofgenesis.events.SpawnerEvents.onFinalizeSpawn(natural);
+        helper.assertTrue(spawner.isSpawnCancelled(), "a spawner spawn with no FE source must be cancelled");
+        helper.assertTrue(!natural.isSpawnCancelled(), "natural spawns are untouched");
         helper.succeed();
     }
 

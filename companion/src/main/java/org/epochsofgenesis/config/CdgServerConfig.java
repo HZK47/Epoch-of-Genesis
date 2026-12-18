@@ -31,6 +31,7 @@ public final class CdgServerConfig {
     private final ModConfigSpec.DoubleValue glidingProjectileBonus, walkMultiplier, flightMultiplier;
     private final ModConfigSpec.LongValue relayFePerBlock, riftFee, riftCooldownTicks;
     private final ModConfigSpec.IntValue riftAnchors;
+    private final ModConfigSpec.IntValue spawnerFe, spawnerRadius;
     private final ModConfigSpec.IntValue relayDimensionMultiplier, relayCooldown, relayDimensionPenalty;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
@@ -59,6 +60,12 @@ public final class CdgServerConfig {
         riftFee = b.defineInRange("feePerJump", ra.feePerJump(), 0L, 2_000_000_000L);
         riftCooldownTicks = b.defineInRange("cooldownTicks", ra.cooldownTicks(), 0L, 100_000_000L);
         riftAnchors = b.defineInRange("maxAnchorsPerPlayer", ra.maxAnchorsPerPlayer(), 1, 16);
+        b.pop();
+        b.push("spawner");
+        spawnerFe = b.comment("FE a spawner block pays per spawn from an energy block nearby; 0 disables (CAP-012)")
+                .defineInRange("fePerSpawn", 500, 0, 1_000_000);
+        spawnerRadius = b.comment("Blocks around the spawn searched for an energy block")
+                .defineInRange("searchRadius", 4, 1, 8);
         b.pop();
         b.push("caps");
         maxDamage = b.defineInRange("maxDamagePerHit", k.maxDamagePerHit(), 1.0D, 1.0E12D);
@@ -114,6 +121,16 @@ public final class CdgServerConfig {
     public CombatCaps.Config combatCapsConfig() {
         return new CombatCaps.Config(maxDamage.get(), maxProtection.get(), maxBlock.get(), maxHealth.get(),
                 healFraction.get());
+    }
+
+    /** FE per spawner-block spawn (CAP-012). */
+    public int spawnerFe() {
+        return spawnerFe.get();
+    }
+
+    /** Search radius around a spawner-block spawn for a payer (CAP-012). */
+    public int spawnerSearchRadius() {
+        return spawnerRadius.get();
     }
 
     /** Current speed ceilings (CAP-008); only valid after the server config has loaded. */

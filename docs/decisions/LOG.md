@@ -566,3 +566,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: DMG-004 and the Breach/Unbreaking part of ENC-001 and CAP-009. `cdg_core` already overrides vanilla enchantment definitions (AD-009), but Apothic's own config can raise levels past a datapack definition, so both are set.
 - Verification: static pack validation passes after `packwiz refresh`. Not verified: Apothic reading the partial file. A boot to check it was killed by Claude Code's low-memory protection (about 2.5 GB free while the server ran); I stopped the leftover java process (PID 37716, started by my script), restored `server.properties` and the disposable config file, and did not retry.
 - Rollback: delete the file and run `packwiz refresh`.
+
+## AD-072: Spawner blocks pay FE per spawn from a nearby energy block (agent default, not owner-approved)
+
+- Decision: `SpawnerEvents` handles `FinalizeSpawnEvent` for `MobSpawnType.SPAWNER`. It collects energy blocks (standard `Capabilities.EnergyStorage.BLOCK`, extractable) within `[spawner] searchRadius` (default 4, max 8) of the spawned mob and takes `[spawner] fePerSpawn` (default 500, 0 disables) in full from the first one that can pay (`SpawnerToll.pay`, pure). With no payer the spawn is cancelled. Both values are in `cdg-server.toml`.
+- Rationale: CAP-012 says every spawner pays FE per spawn and a spawner without FE stops. The spec names no price, source or range, so a nearby energy block (battery, cell, cable-end buffer) is the least invented source; the price is a placeholder.
+- Consequences: dungeon spawners in the wild are inert unless someone powers them. Mob farms that do not use spawner blocks (Mob Grinding Utils, Industrial Foregoing, Create farms) are not covered. The scan is at most 17x17x17 blocks per spawner spawn.
+- Verification: unit tests (214, 0 failures) and headless GameTests (103 of 103): a spawner spawn with no energy nearby is cancelled, a natural spawn is untouched. Not verified: payment from a real energy block, real spawner blocks, Apothic Spawners behaviour.
+- Rollback: delete `SpawnerEvents`, `SpawnerToll`, the `[spawner]` config section and the tests.
