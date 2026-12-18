@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-17): Hazard Suits
+﻿## Development checkpoint (2026-12-18): Temporal drift counters
+
+HEAD 63656bf on `task/mod-research-index` (pushed). Added the Horologe Circlet (50% rise cut, `HazardMeter.next` rise-reduction overload) and the Return Kit (clears Temporal drift, teleports to respawn) with the Stillglass Vial, so all Temporal counters in the hazard table exist (AD-057, AD-059). Verification: unit suite 204/0, headless GameTests 98/98. Placeholders: recipes and icons; worn rendering and cross-dimension return unverified.
+
+Open: command-driven full-set boot (host memory protection killed it once; rerun only when asked); in-game and client checks (need an authorized client test); Botany Pots/Herbs and Harvest data (evidence 42, per-crop work, low priority); release.json promotable:false. Latest handoff 20261218T025344Z predates the suits and the Temporal gear, open items otherwise unchanged.
+
+## Development checkpoint (2026-12-17): Hazard Suits
 
 HEAD d7b3186 on `task/mod-research-index` (pushed). Eight FE-powered Hazard Suits, one per hazard meter (AD-058; amends AD-051: an unpowered suit does nothing), reusing the leather armour layer tinted per hazard, placeholder recipes and icons, GameTest-covered. Verification: unit suite 203/0, headless GameTests 97/97. Not seen in game: worn rendering, icons, recipes.
 
