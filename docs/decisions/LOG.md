@@ -536,3 +536,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Not done: the Unbreaking level cap, the FE drain per use, items in containers or on the ground. The ledger row stays "In progress".
 - Verification: `DurabilityCapsTest` (211 unit tests, 0 failures); headless GameTests 101 of 101 (a carried unbreakable pickaxe is stripped, a stone item is untouched).
 - Rollback: delete `DurabilityCaps`, `stripUnbreakable`/`stripOne` and the call in `onPlayerTick`, and the two tests.
+
+## AD-068: Creative and infinite items lose their recipes through a KubeJS script (agent default, not owner-approved)
+
+- Decision: `pack/kubejs/server_scripts/creative_items_removed.js` calls `event.remove({ output: id })` for 112 creative or infinite item ids (creative energy cells, storage cells and disks, bins, tanks, motors, capacitors, upgrades and similar) found in the installed jars' `en_us.json` lang keys; the file is listed in `pack/index.toml` and `pack.toml`'s index hash was updated. `packwiz refresh` on a copy reproduced both hashes exactly.
+- Rationale: STO-001 and CAP-010 forbid unlimited storage and creative items in survival. A name-pattern rule was rejected because it would hit decorative blocks such as the Create Casing "creative encased" family. The list is explicit and was filtered by hand: lang keys ending in `.help`, `.infinite` or tooltips, the Armourer's Workshop creative library, Botania's Infinite Fruit and Extra Botany's Infinite Wine (survival items), and The Bumblezone entries were left out.
+- Not done: loot-table removal (LootJS part of CAP-010), items obtainable through other mod mechanics such as shop or ritual outputs that do not use recipes, the creative tab and commands (staying available to operators is intended). Ids that do not exist in the installed set are harmless but unconfirmed; the list was not re-run against registries in a booted server.
+- Verification: static pack validation 1359 checked, 0 failed (Node syntax check passes); packwiz index parity. Not verified: the script running in KubeJS, and every id's existence.
+- Rollback: delete the script and its index entry, refresh the index (`packwiz refresh`).

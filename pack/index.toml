@@ -6,6 +6,10 @@ hash = "698144ab5d1ac3d85d127d4250e483def38d1963138b4948c593c74d158864ce"
 metafile = true
 
 [[files]]
+file = "kubejs/server_scripts/creative_items_removed.js"
+hash = "d7ad3c45a129e74decf00eb31bd6eca3c2681073d441e81e7371f599c4c92c4f"
+
+[[files]]
 file = "mods/0pack2reload.pw.toml"
 hash = "d2956ed5b782a67da0ce6d385f258e5cc05328953a1be33d8a1d1d7a265dd537"
 metafile = true

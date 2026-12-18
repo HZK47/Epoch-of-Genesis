@@ -1,4 +1,9 @@
-﻿## Development checkpoint (2026-12-18): CAP-009 first slice
+﻿## Development checkpoint (2026-12-18): Creative items removed
+
+First pack-level KubeJS script (AD-068): `pack/kubejs/server_scripts/creative_items_removed.js` removes recipes for 112 creative or infinite items; index and pack hashes updated and reproduced by `packwiz refresh`. Static validation 1359/0 (needs Node on PATH: `C:\Program Files\nodejs`). Not run in KubeJS.
+Open: LootJS loot removal (CAP-010), registry check of the ids in a booted server, Dragon Whistle details, client and Curios checks, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): CAP-009 first slice
 
 Unbreakable gear carried by survival players is stripped of the flag once a second (AD-067). Unit 211/0, headless GameTests 101/101. Latest handoff `20261218T204312Z-cf95279badaa466aba82d6395f0b8090.json`.
 Open: Unbreaking cap and FE drain per use (CAP-009), CAP-014 replicated items ceiling, Dragon Whistle details, client and Curios checks, release.json promotable:false.
