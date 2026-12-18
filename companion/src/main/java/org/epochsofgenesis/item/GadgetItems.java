@@ -45,6 +45,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> FIELD_LAB = ITEMS.register("field_lab",
             () -> new FieldLabItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** Names a block, its source mod and tags (ITM-001, Era II, AD-065). */
+    public static final DeferredItem<Item> CODEX_LENS = ITEMS.register("codex_lens",
+            () -> new CodexLensItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     /** Lists the user's MineColonies colonies (ITM-001, Era II, AD-062). */
     public static final DeferredItem<Item> COLONY_LEDGER = ITEMS.register("colony_ledger",
             () -> new ColonyLedgerItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));

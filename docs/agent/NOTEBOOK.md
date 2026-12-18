@@ -1,4 +1,9 @@
-﻿## Development checkpoint (2026-12-18): Field Lab
+﻿## Development checkpoint (2026-12-18): Codex Lens
+
+Codex Lens built server-side (AD-065): block name, id (click-to-copy), source mod and tags; recipe, model, icon, lang, `CodexLensLinesTest`. Unit 209/0, headless GameTests 100/100. Opening Codex/EMI screens (client) not built.
+Open: Blueprint Table (deferred, AD-063), client and Curios checks, Colony Ledger against a real colony, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): Field Lab
 
 HEAD cdd7387 on `task/mod-research-index` (pushed). Since the Colony Ledger checkpoint: Survey Drone scan GameTest (AD-060), Blueprint Table deferred (AD-063), Field Lab built as a provenance and realm-gem analyser (AD-064), ITM-001 ledger row updated, Botany Pots finding corrected to log noise (evidence 44), reduced MineColonies boot at 5 GB reached Done with cdg_core (evidence 45). Verification: headless GameTests 100/100, unit suite 207/0 (last full run before the Field Lab; Field Lab has no pure-logic test). Owner limit: every test must fit in 8 GB; the 9 GB full-set boot needs a check first.
 

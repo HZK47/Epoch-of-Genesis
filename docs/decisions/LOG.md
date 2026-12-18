@@ -514,3 +514,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the structure doc's "realm samples and genes" has no data model, but the pack already has realm gems (GEM-002) and an item provenance tag (PVP-010) that need a way to inspect them in play. This gives the kit a real, testable job without inventing a gene system. Genes are not implemented.
 - Verification: unit and headless GameTests (100 of 100, including a Field Lab report test). Unverified: the in-game chat output and the icon (self-reviewed placeholder).
 - Rollback: delete `FieldLabItem`, its `GadgetItems` registration, model, recipe, texture, lang keys and the GameTest.
+
+## AD-065: Codex Lens built server-side as a block inspector (agent default, not owner-approved)
+
+- Decision: `cdg:codex_lens` (Era II) used on a block reports its name and registry id (click-to-copy, for pasting into the Codex or EMI search box), its source mod and up to six tags (other namespaces first). Formatting is the pure `CodexLensLines`. Placeholder recipe: glass panes, book, stick.
+- Rationale: the spec line "open its Codex and EMI entries" needs a client screen; no Codex or EMI API is on the build path and no client can be run here. The server-side inspector delivers the lookup step without inventing client code. Opening the screens directly is not implemented.
+- Verification: unit tests (209, 0 failures) and headless GameTests (100 of 100; item and recipe load). Unverified: the chat output, click-to-copy and the icon (self-reviewed).
+- Revisit when: a client run or an EMI compile-only dependency is available. Rollback: delete the item class, registration, model, recipe, texture, lang keys and test.
