@@ -499,3 +499,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the structure doc says the ledger "shows every colony's stock, needs and trade routes"; stock and needs depend on request-system and warehouse calls that cannot be checked without running MineColonies, and "trade routes" has no matching MineColonies concept, so this first version reports only what the API plainly offers (`IColonyManager.getColonies`, `IColony.getName/getID/getCenter/getCitizenManager`, `IPermissions.getOwner`). The API sources were read from the published `-sources.jar`.
 - Unmet or unverified: stock, needs and trade routes are not shown; the item was not run against a real colony (the GameTest runtime lacks MineColonies); icon is a self-reviewed placeholder. A Gradle online resolve (not `--offline`) is needed once on a fresh machine to cache the dependency.
 - Rollback: remove the Maven block, the `compileOnly` line, the three `ColonyLedger*` classes, the `COLONY_LEDGER` registration and the model, recipe, texture and lang entries.
+
+## AD-063: Blueprint Table and Field Lab deferred (agent default, not owner-approved)
+
+- Decision: neither item is built now. ITM-001 stays partial for them.
+- Blueprint Table (structure doc: "Turns Structurize scans into MineColonies build orders", one line, Era III): MineColonies already turns Structurize scans and its Build Tool placements into builder work orders through the Builder's Hut, so a pack block would duplicate a native workflow. Building one means calling MineColonies' work-order API for a builder hut and pairing it with scan files, and none of that can be exercised without running MineColonies (the GameTest runtime lacks it, and a full MineColonies boot is outside the 8 GB test limit with a world to build in). The Structurize jar exposes no `api`-named scan or blueprint classes to compile against the way MineColonies does, so the call surface would be guessed.
+- Field Lab (structure doc: "Portable analysis kit for realm samples and genes", Era IV): the pack has no realm-sample or gene item, data model or recipe anywhere in the spec, so any implementation would be an invented system.
+- Revisit when: the owner supplies the intended workflow, or a runtime test of MineColonies with a builder becomes affordable.
+- Rollback: not applicable (nothing built).
