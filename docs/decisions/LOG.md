@@ -445,3 +445,7 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Evidence: a NeoForge 21.1.268 server stops in FML pre-loading with `Missing ModLoader in file (Structory_Towers_26.2_v1.0.17.jar)` / "is not a valid mod file" when the jar is in `mods/`. The Modrinth project is typed `mod` but publishes a separate `datapack` file for the same version number, with a near-identical size (488,685 versus 491,515 bytes).
 - Unverified: the datapack has not been loaded by a server (the installer must place `datapacks/` where the server reads global datapacks, and the pack tools that glob `pack/mods` only, such as `rights_matrix.py`, do not see this entry).
 - Rollback: `git revert` restores the jar entry.
+
+## AD-055 amendment: install path is `config/paxi/datapacks/`
+
+- The `datapacks/` folder at the pack root is not read by Minecraft, so the Structory: Towers datapack entry now lives at `pack/config/paxi/datapacks/structory-towers.pw.toml` (installed to `config/paxi/datapacks/Structory_Towers_v1.0.17.zip`, read by the pinned Paxi 5.1.3). Evidence: the update 39 boot logs `Found new data pack Structory_Towers_v1.0.17.zip, loading it automatically` and reaches `Done`. Whether its structures actually generate is unverified.

@@ -1,7 +1,7 @@
 hash-format = "sha256"
 
 [[files]]
-file = "datapacks/structory-towers.pw.toml"
+file = "config/paxi/datapacks/structory-towers.pw.toml"
 hash = "698144ab5d1ac3d85d127d4250e483def38d1963138b4948c593c74d158864ce"
 metafile = true
 
