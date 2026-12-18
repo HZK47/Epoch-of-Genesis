@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-18): Survey Drone
+﻿## Development checkpoint (2026-12-18): Colony Ledger
+
+HEAD c7927e6 on `task/mod-research-index` (pushed). New owner instruction: full autonomy on tests and implementation; every test must fit in 8 GB or less (anything higher needs a check first); never stop processes I did not start (saved to memory). Added the Colony Ledger (AD-062) with a compile-only MineColonies dependency from the LDTeam Maven (needs one online Gradle resolve on a fresh machine), the Survey Drone (AD-060) and the Dragon Whistle mapping (AD-061). Verification: unit suite 207/0, headless GameTests 98/98, static pack validation 1358/0. The ledger was not run against a real colony.
+
+Open: Blueprint Table (Structurize API, same compile-only approach possible), Codex Lens (client side), Field Lab (no data model), full-set `cdg` command boot (9 GB heap exceeds the 8 GB limit; use reduced sets), client checks, Botany Pots/H&H data, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): Survey Drone
 
 HEAD 44d9c17 on `task/mod-research-index` (pushed). Added the Survey Drone (AD-060): Era VI, reports the top 12 ores in the loaded chunks of a 512-block area via chunk-section palette counts, 5-minute cooldown. Verification: unit suite 206/0, headless GameTests 98/98, static pack validation 1358/0. No GameTest for the drone; in-game output and icon unverified.
 
