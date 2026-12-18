@@ -16,6 +16,12 @@ def row(side='Client only', area='QoL & UI', decision='Include', purpose='Better
 
 
 class LiteProfileTest(unittest.TestCase):
+    def test_reviewed_keep_list_is_never_excluded(self):
+        names = lite.lite_exclusions()
+        for kept in lite.KEEP:
+            self.assertNotIn(kept, names)
+        self.assertEqual(39, len(names))
+
     def test_a_client_only_sound_mod_is_dropped(self):
         self.assertTrue(lite.is_lite_exclusion(row()))
 

@@ -682,3 +682,5 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Limits: only block breaking is covered (no attacks, no armour, no other tool uses); a tool at 0 wear still takes one point on its first use; whether any pack tool both stores FE and is damageable is not checked. 50 FE is a placeholder.
 - Evidence: 218 unit tests, 0 failures (two new in `FeUpkeepTest`); the event was not run in a GameTest or in game.
 - Rollback: delete `FeUpkeepEvents`, `FeUpkeep`, its test and the `[upkeep]` config entry.
+
+- Update (AD-076): I reviewed the 45-mod Lite list by reading the names and kept six in Lite through a `KEEP` set: Certain Questing Additions (quest content), Reese's Sodium Options, Better World Loading, Lighty, Sodium Shadowy Path Blocks and Euphoria Patches (options, loading, lighting or shader-compat fixes). The list is now 39 mods, checked by name only, not by each mod's page or behaviour. No Lite ZIP is built and no join test has run.
