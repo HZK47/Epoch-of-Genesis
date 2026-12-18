@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Fusion parks, orbital branch (Ad Astra)" ],
-			tasks: [ { id: "5D0DCAA88D307D01", type: "checkmark" } ]
+			tasks: [ { id: "B76F4A04007F17C1", type: "item", item: { id: "ad_astra:tier_1_rocket", count: 1 } } ]
 		},
 		{
 			id: "E8EC1D924AA58FCA",

@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Mineral trios, alloys, Fused Alloys, Mekanism SPS antimatter, Concordium, Draconic fusion" ],
-			tasks: [ { id: "D66167C3485C4B34", type: "checkmark" } ]
+			tasks: [ { id: "D6337708F5316C19", type: "item", item: { id: "mekanism:pellet_antimatter", count: 1 } } ]
 		},
 		{
 			id: "5A15C46BC73A5E6C",

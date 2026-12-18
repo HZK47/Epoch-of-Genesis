@@ -23,7 +23,7 @@ REALMS = ['nether', 'aether', 'tropics', 'undergarden', 'twilight_forest', 'icei
           'otherside', 'arcana', 'divine_twilight', 'abyss', 'eternal_starlight', 'voidscape', 'vethea', 'astral']
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
-# Item tasks for the Era I and II lane content quests (AD-081). Ids were checked against the item models of the installed jars;
+# Item tasks for the Era I-V and VIII lane content quests (AD-081). Ids were checked against the item models of the installed jars;
 # every other quest stays a checkmark until its era is designed in detail.
 ITEM_TASKS = {
     'era1_steward': ['minecolonies:blockhuttownhall', 'minecolonies:blockhutbuilder', 'minecolonies:blockhutfarmer',
@@ -35,6 +35,13 @@ ITEM_TASKS = {
     'era2_engineer': ['create:brass_ingot', 'immersiveengineering:ingot_steel', 'mekanism:metallurgic_infuser',
                       'powah:energizing_orb', 'pipez:item_pipe', 'pipez:energy_pipe'],
     'era2_adventurer': ['ars_nouveau:novice_spell_book', 'occultism:book_of_binding_empty'],
+    'era3_steward': ['minecolonies:blockhutguardtower', 'minecolonies:blockhutarchery'],
+    'era3_engineer': ['ae2:controller', 'mekanism:ultimate_control_circuit', 'modern_industrialization:bronze_boiler',
+                      'pneumaticcraft:drone', 'computercraft:computer_normal', 'integrateddynamics:variable'],
+    'era4_engineer': ['draconicevolution:draconium_ingot', 'draconicevolution:wyvern_core'],
+    'era5_steward': ['minecolonies:blockhutmechanic'],
+    'era5_engineer': ['mekanism:pellet_antimatter'],
+    'era8_engineer': ['ad_astra:tier_1_rocket'],
 }
 
 

@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Draconic Evolution energy cores; End-grade tools" ],
-			tasks: [ { id: "967946A60C4077FE", type: "checkmark" } ]
+			tasks: [ { id: "AAB3CBE859E38185", type: "item", item: { id: "draconicevolution:draconium_ingot", count: 1 } }, { id: "0B42BFF8DC349ADC", type: "item", item: { id: "draconicevolution:wyvern_core", count: 1 } } ]
 		},
 		{
 			id: "D24CF05DD82646D3",

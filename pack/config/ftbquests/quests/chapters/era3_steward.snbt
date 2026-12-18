@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Expedition Kits, colony guards for anchors, style packs" ],
-			tasks: [ { id: "4ECDA61E112E143C", type: "checkmark" } ]
+			tasks: [ { id: "0FB37D7A7A64C190", type: "item", item: { id: "minecolonies:blockhutguardtower", count: 1 } }, { id: "22AA0FBA328B6B65", type: "item", item: { id: "minecolonies:blockhutarchery", count: 1 } } ]
 		},
 		{
 			id: "98A84AAD3FCB97B8",

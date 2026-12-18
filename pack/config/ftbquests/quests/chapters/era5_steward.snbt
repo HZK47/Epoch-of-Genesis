@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Colony Seal (level-5 crafter)" ],
-			tasks: [ { id: "2E6F47B80590EF85", type: "checkmark" } ]
+			tasks: [ { id: "EF414A975C001380", type: "item", item: { id: "minecolonies:blockhutmechanic", count: 1 } } ]
 		},
 		{
 			id: "90D4A7D65EAD1967",
