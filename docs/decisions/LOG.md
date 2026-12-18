@@ -471,3 +471,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Visuals: vanilla's leather armour layer tinted by a `dyed_color` default component per hazard, so no new armour art; the inventory icons are eight recoloured placeholders viewed enlarged by me only. Neither the worn rendering nor the icons have been seen in game.
 - Not done: gear that cuts the fill rate by 50% (the other counters in the doc's list), suits for realms without a meter, and a config for the numbers.
 - Rollback: delete `HazardSuits`, `HazardSuitItem`, the capability loop in `GadgetCells`, the registration in `CdgCore` and the suit branch in `HazardEvents.step`.
+
+## AD-059: Horologe Circlet and Return Kit (agent default, not owner-approved)
+
+- Decision: the last two Temporal drift counters from the structure doc's hazard table. `cdg:horologe_circlet` is helmet-slot gear (shares the Hazard Suit armour material, tinted gold) that cuts the Temporal drift rise by 50% (4 to 2 a second); this is the doc's "gear cuts the fill rate by 50%" rule, so `HazardMeter.next` gained a `riseReduction` overload (the decay and counter-drain numbers are unchanged). `cdg:return_kit` (stack of 4) clears the Temporal drift meter and teleports the user to their respawn point, or the world spawn when none is set. Placeholder recipes: circlet = 5 gold ingots and a clock; kit = ender pearl, clock, compass, paper.
+- Rationale: the doc gives no numbers; the 50% figure comes from the doc's general countermeasure rule, the Kit follows its name. Not built: the other realm hazards' gear (Cinder, Iceika, Umbral gear etc. come from other mods), and cross-dimension return (the Kit uses the respawn dimension).
+- Unverified: icons (self-reviewed placeholders), the worn Circlet rendering, teleport across dimensions in a real game.
+- Rollback: delete the two items, their registrations in `HazardSuits`, the `riseReduction` call in `HazardEvents.step` and the overload in `HazardMeter`.

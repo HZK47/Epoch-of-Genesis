@@ -14,11 +14,16 @@ public final class HazardMeter {
     private HazardMeter() {}
 
     public static double next(double meter, boolean exposed, boolean countered) {
+        return next(meter, exposed, countered, 0.0D);
+    }
+
+    /** As {@link #next(double, boolean, boolean)}, with gear that cuts the rise by {@code riseReduction} (0 to 1, AD-059). */
+    public static double next(double meter, boolean exposed, boolean countered, double riseReduction) {
         double value;
         if (countered) {
             value = meter - COUNTER_DRAIN_PER_SECOND;
         } else if (exposed) {
-            value = meter + RISE_PER_SECOND;
+            value = meter + RISE_PER_SECOND * (1.0D - Math.max(0.0D, Math.min(1.0D, riseReduction)));
         } else {
             value = meter - DECAY_PER_SECOND;
         }

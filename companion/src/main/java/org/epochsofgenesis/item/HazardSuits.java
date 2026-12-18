@@ -51,6 +51,15 @@ public final class HazardSuits {
         }
     }
 
+    /** Horologe Circlet (AD-059): Temporal drift gear. */
+    public static final DeferredItem<Item> HOROLOGE_CIRCLET = GadgetItems.ITEMS.register("horologe_circlet",
+            () -> new HorologeCircletItem(MATERIAL, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+                    .component(DataComponents.DYED_COLOR, new DyedItemColor(0xC9A227, false))));
+
+    /** Return Kit (AD-059): clears Temporal drift and returns the player to their respawn point. */
+    public static final DeferredItem<Item> RETURN_KIT = GadgetItems.ITEMS.register("return_kit",
+            () -> new ReturnKitItem(new Item.Properties().stacksTo(4).rarity(Rarity.UNCOMMON)));
+
     private HazardSuits() {}
 
     public static void register(IEventBus modBus) {

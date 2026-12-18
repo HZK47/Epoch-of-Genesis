@@ -2185,6 +2185,38 @@ public final class CdgRuntimeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void aHorologeCircletHalvesTemporalRiseAndAReturnKitClearsItAndSendsYouHome(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var temporal = org.epochsofgenesis.combat.HazardKind.TEMPORAL;
+        var heat = org.epochsofgenesis.combat.HazardKind.HEAT;
+        user.getPersistentData().putDouble(temporal.key(), 10.0D);
+        double bare = org.epochsofgenesis.events.HazardEvents.step(user, temporal, true);
+        user.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new ItemStack(org.epochsofgenesis.item.HazardSuits.HOROLOGE_CIRCLET.get()));
+        double geared = org.epochsofgenesis.events.HazardEvents.step(user, temporal, true);
+        user.getPersistentData().putDouble(heat.key(), 10.0D);
+        double heatGeared = org.epochsofgenesis.events.HazardEvents.step(user, heat, true);
+        user.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+        user.getPersistentData().putDouble(temporal.key(), 60.0D);
+        user.teleportTo(helper.getLevel(), helper.getLevel().getSharedSpawnPos().getX() + 500.0D, 80.0D, helper.getLevel().getSharedSpawnPos().getZ() + 500.0D, 0.0F, 0.0F);
+        ItemStack kit = new ItemStack(org.epochsofgenesis.item.HazardSuits.RETURN_KIT.get());
+        kit.getItem().finishUsingItem(kit, helper.getLevel(), user);
+        double cleared = user.getPersistentData().getDouble(temporal.key());
+        double homeDistance = Math.hypot(user.getX() - helper.getLevel().getSharedSpawnPos().getX(), user.getZ() - helper.getLevel().getSharedSpawnPos().getZ());
+        for (var kind : org.epochsofgenesis.combat.HazardKind.values()) {
+            user.getPersistentData().remove(kind.key());
+        }
+        release(helper, user);
+        helper.assertTrue(bare == 14.0D, "a bare Temporal second should rise 4 to 14 but was " + bare);
+        helper.assertTrue(geared == 16.0D, "with the Circlet the Temporal rise should be 2 (14 to 16) but was " + geared);
+        helper.assertTrue(heatGeared == 14.0D, "the Circlet must not slow Heat: " + heatGeared);
+        helper.assertTrue(cleared == 0.0D, "the Return Kit left Temporal drift at " + cleared);
+        helper.assertTrue(kit.isEmpty(), "the Return Kit was not consumed");
+        helper.assertTrue(homeDistance < 10.0D, "the Return Kit did not bring the player near spawn: " + homeDistance);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
     public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
         ServerPlayer user = survivalPlayer(helper);

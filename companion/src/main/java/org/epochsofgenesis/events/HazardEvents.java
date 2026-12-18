@@ -60,7 +60,7 @@ public final class HazardEvents {
         if (suit) {
             HazardSuits.drain(player);
         }
-        double meter = HazardMeter.next(before, exposed, suit || countered(player, kind));
+        double meter = HazardMeter.next(before, exposed, suit || countered(player, kind), riseReduction(player, kind));
         if (meter != before) {
             data.putDouble(kind.key(), meter);
         }
@@ -71,6 +71,15 @@ public final class HazardEvents {
             player.displayClientMessage(Component.translatable("cdg.hazard." + kind.name().toLowerCase(java.util.Locale.ROOT), (int) meter), true);
         }
         return meter;
+    }
+
+    /** Gear that cuts a hazard's rise (AD-059): the Horologe Circlet for Temporal drift. */
+    static double riseReduction(ServerPlayer player, HazardKind kind) {
+        if (kind == HazardKind.TEMPORAL
+                && player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem() instanceof org.epochsofgenesis.item.HorologeCircletItem) {
+            return org.epochsofgenesis.item.HorologeCircletItem.TEMPORAL_RISE_REDUCTION;
+        }
+        return 0.0D;
     }
 
     static boolean countered(ServerPlayer player, HazardKind kind) {
