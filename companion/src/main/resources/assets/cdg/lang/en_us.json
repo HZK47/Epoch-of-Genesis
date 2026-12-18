@@ -111,6 +111,7 @@
   "cdg.gem.element.sonic": "Element: Sonic",
   "item.cdg.resonance_tuner": "Resonance Tuner",
   "cdg.tuner.too_early": "The Resonance Tuner needs Era %s.",
+  "cdg.whistle.too_early": "The Dragon Whistle needs Era %s.",
   "cdg.tuner.no_gem": "Hold a realm gem in your other hand.",
   "cdg.tuner.not_a_realm": "The Tuner only works inside a realm.",
   "cdg.tuner.tuned": "Gem tuned to %s.",

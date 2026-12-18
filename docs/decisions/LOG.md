@@ -663,3 +663,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rollback: remove the `rewards` line from `quest_text` and regenerate.
 
 - Update 3 (AD-081): companion items (`cdg:`) added as tasks where an era's lane names them: Codex Lens and Colony Ledger (Era II), Expedition Beacon, Gadget Cell, Heat Hazard Suit and Grapple Coil (Era III), Aegis Nullifier I and Kinetic Dampener I (Era IV), Primordial Alloy and Arcane Anvil (Era V). Era assignment follows the Era each item is gated to in the code or my reading of the structure doc, not an exhaustive check. Boot 97 quests, validation 1406/0.
+
+## AD-083: The Dragon Whistle is gated to Era V by a right-click event (agent default, not owner-approved)
+
+- Decision: `WhistleGateEvents` cancels `PlayerInteractEvent.RightClickItem` for any `dmr:dragon_whistle*` item while the world's era (`EraData`) is below V, with an action-bar message (`cdg.whistle.too_early`). The rule is pure (`WhistleGate`). This implements the Era gate left open in AD-061; the range and recipe are still the mod's own and unverified.
+- Evidence: unit tests 216 run, 0 failures (two new in `WhistleGateTest`); item ids `dmr:dragon_whistle.<colour>` seen as model names in the jar, so the base item id is assumed to be `dmr:dragon_whistle` and the prefix match covers both. The event was not exercised in a GameTest or a client; whether the mod's whistle handles use through another event is unknown.
+- Rollback: delete `WhistleGateEvents`, `WhistleGate`, the test and the lang line.
