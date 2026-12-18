@@ -1,0 +1,11 @@
+{
+  "name": "III-9 Structure bosses",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cataclysm bosses cap damage per hit, punish ranged camping and can disable flight. The pack keeps this: the Codex warns Skyknights before they enter those arenas, and posture windows are the intended way in."
+    }
+  ]
+}

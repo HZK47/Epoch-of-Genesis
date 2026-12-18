@@ -1,0 +1,11 @@
+{
+  "name": "II-12 Player markets",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Trade Post buildings and Lightman's Currency shops let players sell to each other. Replicated and synthetic goods later carry a visible provenance tag."
+    }
+  ]
+}

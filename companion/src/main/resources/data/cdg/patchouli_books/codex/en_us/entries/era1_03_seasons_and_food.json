@@ -1,0 +1,11 @@
+{
+  "name": "I-3 Seasons and food",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Serene Seasons sets which crops grow in each season, and Farmer's Delight supplies the meals."
+    }
+  ]
+}

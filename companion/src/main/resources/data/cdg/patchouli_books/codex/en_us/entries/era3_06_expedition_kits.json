@@ -1,0 +1,11 @@
+{
+  "name": "III-6 Expedition Kits",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A colony crafter makes kits through MineColonies' datapack crafter recipes, which support a minimum building level. Kit contents: food, light, a return waystone charge and the realm's hazard consumable."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "V-3 Fused Alloys",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "One Terminite ingot and one realm alloy ingot, at superheated or arc-furnace level, make one Fused Alloy ingot."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "III-10 World Tiers 3 and 4",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Unlock with the first Tier II and Tier III Eyes."
+    }
+  ]
+}

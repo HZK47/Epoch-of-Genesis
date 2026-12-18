@@ -1,0 +1,11 @@
+{
+  "name": "V-7 Primordial fusion",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "In Draconic Evolution's Fusion Crafting Core: the tear in the core; four Fused Alloy blocks (one per tier) and four Concordium nuggets in eight injectors. About 1 billion FE per crystal (*proposal*)."
+    }
+  ]
+}

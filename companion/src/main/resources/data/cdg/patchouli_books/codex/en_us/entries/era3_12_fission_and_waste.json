@@ -1,0 +1,11 @@
+{
+  "name": "III-12 Fission and waste",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mekanism fission arrives here. Its waste has a pack sink: radioactive waste becomes a reagent for Genesis-era containment parts, so it is never just stored forever."
+    }
+  ]
+}

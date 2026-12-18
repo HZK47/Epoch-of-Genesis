@@ -15,12 +15,20 @@ CSV = ROOT / 'docs' / 'spec' / 'csv' / 'custom_content.csv'
 RES = ROOT / 'companion' / 'src' / 'main' / 'resources'
 BOOK = RES / 'data' / 'cdg' / 'patchouli_books' / 'codex'
 
+STRUCTURE = ROOT / 'docs' / 'spec' / '03 Structure doc.md'
+ERA_NAMES = ['Settlement', 'Industrialization', 'Dimensional science', 'End conquest', 'Convergence', 'Genesis',
+             'Matter and life', 'Mature civilization']
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+MILESTONE = re.compile(r'^\*\*(VIII|VII|VI|IV|V|III|II|I)-(\d+) ([^*]+?)\.?\*\*\s*(.*)$')
+PAGE_CHARS = 420
+
 CATEGORIES = [
     ('blocks', 'Blocks', 'minecraft:crafting_table', 'Placeable machines and stations.'),
     ('items', 'Items', 'minecraft:compass', 'Tools, charms and consumables.'),
     ('gadgets', 'Gadgets', 'minecraft:redstone', 'Belt gadgets: defence, lifeline and utility.'),
     ('systems', 'Systems', 'minecraft:book', 'Rules and mechanics that are not items.'),
-]
+] + [('era%d' % (i + 1), 'Era %s: %s' % (ROMAN[i], ERA_NAMES[i]), 'minecraft:clock',
+      'What the structure doc says happens in this era.') for i in range(8)]
 
 
 # Built behaviour that differs from the spec line (AD-060, AD-062, AD-064..066).
@@ -67,6 +75,45 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
 
 
+def clean(text):
+    text = re.sub(r'\*\*|`', '', text)
+    text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
+    return text.strip()
+
+
+def split_pages(text):
+    """Pages of at most PAGE_CHARS characters, broken at sentence ends where possible."""
+    pages, current = [], ''
+    for sentence in re.split(r'(?<=[.!?])\s+', text):
+        while len(sentence) > PAGE_CHARS:
+            cut = sentence.rfind(' ', 0, PAGE_CHARS)
+            cut = cut if cut > 0 else PAGE_CHARS
+            if current:
+                pages.append(current)
+                current = ''
+            pages.append(sentence[:cut])
+            sentence = sentence[cut:].lstrip()
+        if current and len(current) + 1 + len(sentence) > PAGE_CHARS:
+            pages.append(current)
+            current = sentence
+        else:
+            current = (current + ' ' + sentence).strip()
+    if current:
+        pages.append(current)
+    return pages
+
+
+def milestones():
+    """(era index 1-8, number, title, text) for every milestone line in the structure doc."""
+    out = []
+    with open(STRUCTURE, encoding='utf-8', errors='replace') as handle:
+        for line in handle:
+            m = MILESTONE.match(line.strip())
+            if m:
+                out.append((ROMAN.index(m.group(1)) + 1, int(m.group(2)), m.group(3).strip(), clean(m.group(4))))
+    return out
+
+
 def generate(book=BOOK):
     write(book / 'book.json', {
         'name': 'Codex',
@@ -91,6 +138,16 @@ def generate(book=BOOK):
             'icon': icon_for(registry_id),
             'category': 'cdg:' + category_of(row['Kind']),
             'pages': [{'type': 'patchouli:text', 'text': text}],
+        })
+        count += 1
+    for era, number, title, text in milestones():
+        key = 'era%d_%02d_%s' % (era, number, re.sub(r'[^a-z0-9]+', '_', title.lower()).strip('_')[:32].rstrip('_'))
+        write(lang / 'entries' / (key + '.json'), {
+            'name': '%s-%d %s' % (ROMAN[era - 1], number, title),
+            'icon': 'minecraft:clock',
+            'category': 'cdg:era%d' % era,
+            'pages': [{'type': 'patchouli:text', 'text': page} for page in split_pages(text)] or
+                     [{'type': 'patchouli:text', 'text': title}],
         })
         count += 1
     return count

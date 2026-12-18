@@ -1,0 +1,11 @@
+{
+  "name": "III-7 Programmable automation",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Programmable automation"
+    }
+  ]
+}

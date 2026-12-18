@@ -1,0 +1,11 @@
+{
+  "name": "II-4 Supply contracts (Create 6 ↔ colony)",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create 6 added packagers, cardboard packages, frogports, postboxes, stock links, stock tickers and redstone requesters, and trains can deliver packages. The pack connects these to MineColonies:"
+    }
+  ]
+}

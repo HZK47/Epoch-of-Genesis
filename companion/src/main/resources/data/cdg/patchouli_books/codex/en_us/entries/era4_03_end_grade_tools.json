@@ -1,0 +1,11 @@
+{
+  "name": "IV-3 End-grade tools",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Riftbreaker pickaxe is made only from End and earlier materials (Draconium, End stone, Dragon's Breath, chorus). It mines everything tagged #pack:needs_end_grade_tool: Terminite and the realm minerals."
+    }
+  ]
+}

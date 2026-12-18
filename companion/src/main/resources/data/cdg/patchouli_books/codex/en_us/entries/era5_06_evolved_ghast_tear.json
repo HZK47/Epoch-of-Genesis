@@ -1,0 +1,11 @@
+{
+  "name": "V-6 Evolved Ghast Tear",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "On Mystical Agriculture's Infusion Altar, whose recipes take one altar item and up to eight pedestal items: a Ghast Tear on the altar, two catalysts from each tier on the pedestals."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "III-2 AE2 gate",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The ME Controller needs four #pack:tier2_materials items, so digital storage arrives with Tier II from any of the four Tier II realms."
+    }
+  ]
+}

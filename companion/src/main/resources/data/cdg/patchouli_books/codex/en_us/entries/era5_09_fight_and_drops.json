@@ -1,0 +1,11 @@
+{
+  "name": "V-9 Fight and drops",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "As in the design doc: four modules, five phases, Aspects per kill, Hearts from nine Aspects, the Core on a first victory."
+    }
+  ]
+}

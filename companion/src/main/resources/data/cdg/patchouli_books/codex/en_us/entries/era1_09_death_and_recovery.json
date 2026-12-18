@@ -1,0 +1,11 @@
+{
+  "name": "I-9 Death and recovery",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Corpse keeps the inventory in a lootable body that does not despawn. Comforts sleeping bags let expeditions skip the night without moving the spawn point."
+    }
+  ]
+}

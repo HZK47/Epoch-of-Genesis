@@ -1,0 +1,11 @@
+{
+  "name": "VII-1 Replicator in practice",
+  "icon": "minecraft:clock",
+  "category": "cdg:era7",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The energy-only Replicator from the design doc, calibrated against the Stellar Tokamak: a copy costs at least 3× the marginal energy of the best factory route. Factories stay the bulk path; replication covers what factories cannot make."
+    }
+  ]
+}

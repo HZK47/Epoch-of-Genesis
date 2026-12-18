@@ -1,0 +1,11 @@
+{
+  "name": "I-11 First trade",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Villagers trade natively; cured zombie villagers can be hired at the colony Tavern; the Wandering Trader sometimes sells a survey map."
+    }
+  ]
+}

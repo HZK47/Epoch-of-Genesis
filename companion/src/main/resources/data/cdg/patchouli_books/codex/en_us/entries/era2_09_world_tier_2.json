@@ -1,0 +1,11 @@
+{
+  "name": "II-9 World Tier 2",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Apotheosis World Tier 2 becomes selectable after three Tier I Eyes. Each later tier of Eyes unlocks one more (see the World Tier table in the cross-cutting specs)."
+    }
+  ]
+}

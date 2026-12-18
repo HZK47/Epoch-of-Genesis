@@ -1,0 +1,11 @@
+{
+  "name": "VII-5 Provenance",
+  "icon": "minecraft:clock",
+  "category": "cdg:era7",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Replicated and synthetic items carry a visible provenance line. Markets and tournaments can filter on it."
+    }
+  ]
+}

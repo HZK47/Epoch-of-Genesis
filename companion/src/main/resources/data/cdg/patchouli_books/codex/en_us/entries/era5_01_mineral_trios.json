@@ -1,0 +1,11 @@
+{
+  "name": "V-1 Mineral trios",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Each realm has an ore vein, a crystal grown on a budding block, and a catalyst harvested with the Field Extractor (design doc). Crystal outposts need random ticks, so they run when a player is near or under a Live loader."
+    }
+  ]
+}

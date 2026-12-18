@@ -1,0 +1,11 @@
+{
+  "name": "IV-5 Return chapters open",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Each realm's Codex page gains a post-Dragon chapter. The Survey Scanner now marks mineral sites: veins, budding blocks and catalyst sources."
+    }
+  ]
+}

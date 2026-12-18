@@ -1,0 +1,11 @@
+{
+  "name": "II-5 Trains and outposts",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create trains with package schedules link the colony to mines, farms and realm outposts. Train stations are allowed inside colony borders."
+    }
+  ]
+}

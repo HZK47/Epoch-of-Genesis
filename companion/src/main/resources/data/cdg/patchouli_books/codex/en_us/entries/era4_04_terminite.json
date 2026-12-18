@@ -1,0 +1,11 @@
+{
+  "name": "IV-4 Terminite",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Generates only on the outer End islands, in End stone (*proposal*: 3–6 veins per chunk)."
+    }
+  ]
+}

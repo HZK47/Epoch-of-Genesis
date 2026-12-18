@@ -1,0 +1,11 @@
+{
+  "name": "II-3 Tier I Eyes",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "An Eye is granted only by the realm's Conquest or Survey objective and recorded in the ledger. It displays in the Eye Reliquary, which can re-issue a lost Eye from the ledger."
+    }
+  ]
+}

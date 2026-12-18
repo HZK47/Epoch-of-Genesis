@@ -1,0 +1,11 @@
+{
+  "name": "VI-4 Stellar Tokamak (first build)",
+  "icon": "minecraft:clock",
+  "category": "cdg:era6",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A 40-block ring with NbTi magnets and tungsten walls burns Mekanism deuterium and tritium for about 1.2e8 FE/t net. Bigger rings and Era VIII magnets scale it up to 7.8e9 FE/t; the Megaprojects section has the full table."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "VIII-2 Megacity milestones",
+  "icon": "minecraft:clock",
+  "category": "cdg:era8",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Colony targets (*proposal*): 100, 250 and 500 citizens, and every building type at level 5."
+    }
+  ]
+}

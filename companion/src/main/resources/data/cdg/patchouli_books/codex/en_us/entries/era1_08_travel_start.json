@@ -1,0 +1,11 @@
+{
+  "name": "I-8 Travel start",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Waystones generate in villages. A jump costs XP by distance plus FE from a Waystone Capacitor, has a cooldown, and stays inside one dimension until Era III (see Travel network)."
+    }
+  ]
+}

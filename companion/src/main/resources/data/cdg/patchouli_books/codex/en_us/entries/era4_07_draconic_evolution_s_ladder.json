@@ -1,0 +1,11 @@
+{
+  "name": "IV-7 Draconic Evolution's ladder",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Draconium and the Wyvern tier fit late Era III. The Awakened tier needs the Dragon Heart, so it lands here. Draconic energy cores become an alternative to Mekanism's Induction Matrix."
+    }
+  ]
+}

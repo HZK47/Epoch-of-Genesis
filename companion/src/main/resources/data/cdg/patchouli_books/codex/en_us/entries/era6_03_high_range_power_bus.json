@@ -1,0 +1,11 @@
+{
+  "name": "VI-3 High-Range Power Bus",
+  "icon": "minecraft:clock",
+  "category": "cdg:era6",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Carries power above what the standard FE interface handles per call. NeoForge 1.21.1's energy interface passes int amounts, so the most one call can move is 2,147,483,647 FE."
+    }
+  ]
+}

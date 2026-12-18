@@ -1,0 +1,11 @@
+{
+  "name": "VI-2 Genesis Core",
+  "icon": "minecraft:clock",
+  "category": "cdg:era6",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Made by a level-5 colony Mechanic from the Primordial Dragon Core, four Fused Alloy blocks and a Concordium ingot. The colony must have completed the custom University research \"Convergence Theory\" (MineColonies research datapacks; *verify* that crafter recipes can require a research). This makes Genesis a joint work of the Adventurer and Steward lanes."
+    }
+  ]
+}

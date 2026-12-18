@@ -1,0 +1,11 @@
+{
+  "name": "VII-3 Primordial predictions",
+  "icon": "minecraft:clock",
+  "category": "cdg:era7",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The single Primordial Data Model gains coverage from Aspects, and the Loot Fabricator produces Aspects and Scales for any covered combination."
+    }
+  ]
+}

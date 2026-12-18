@@ -1,0 +1,11 @@
+{
+  "name": "I-6 Combat start",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Better Combat movesets and Combat Roll are active from day one. The pack's elite rule uses Apotheosis' native Apothic Elites, configured to about 3% of hostile spawns, instead of a custom system."
+    }
+  ]
+}

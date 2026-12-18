@@ -1,0 +1,11 @@
+{
+  "name": "VIII-4 Tournaments",
+  "icon": "minecraft:clock",
+  "category": "cdg:era8",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Arena Cores host duels and brackets under the PvP ruleset, with provenance filters."
+    }
+  ]
+}

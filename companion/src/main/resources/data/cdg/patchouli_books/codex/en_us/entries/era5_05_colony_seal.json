@@ -1,0 +1,11 @@
+{
+  "name": "V-5 Colony Seal",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "MineColonies' datapack crafter recipes take a minimum building level. The Seal is a level-5 Mechanic recipe (*proposal* ingredients: a gold block, a Farmer's Delight feast and a colony-made gear part). Only a developed colony can make it, but any colony style can."
+    }
+  ]
+}

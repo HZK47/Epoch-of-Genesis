@@ -1,0 +1,11 @@
+{
+  "name": "VIII-6 Orbital branch",
+  "icon": "minecraft:clock",
+  "category": "cdg:era8",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ad Astra planets and stations add orbital solar and logistics. An Orbital Downlink (pack block) feeds the bus. Nothing on Earth requires it."
+    }
+  ]
+}

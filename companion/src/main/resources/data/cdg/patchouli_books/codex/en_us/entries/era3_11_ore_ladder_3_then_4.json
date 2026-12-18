@@ -1,0 +1,11 @@
+{
+  "name": "III-11 Ore ladder 3× then 4×",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Mekanism purification, then chemical injection."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "I-5 Storage",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sophisticated Backpacks and Storage cover personal and chest storage; Functional Storage covers bulk drawers and compacting. Storage Drawers adds plain drawers, Colossal Chests big storage with no power, and Tom's Simple Storage the first item network before AE2 or Refined Storage."
+    }
+  ]
+}

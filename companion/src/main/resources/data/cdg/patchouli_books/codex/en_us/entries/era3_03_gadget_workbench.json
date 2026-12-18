@@ -1,0 +1,11 @@
+{
+  "name": "III-3 Gadget Workbench",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Needs a Tier II material plus an advanced circuit (Mekanism *or* IE, rule 6). Gadgets and the Heat meter start here (combat design doc)."
+    }
+  ]
+}

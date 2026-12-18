@@ -1,0 +1,11 @@
+{
+  "name": "III-13 Twilight Forest stays itself",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Its native progression locks (curses on regions until the right boss falls) are kept untouched. The pack only adds the Eye at the Snow Queen and the castle vault."
+    }
+  ]
+}

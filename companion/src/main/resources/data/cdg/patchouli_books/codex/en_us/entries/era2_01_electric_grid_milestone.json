@@ -1,0 +1,11 @@
+{
+  "name": "II-1 Electric grid milestone",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The pack's handheld Grid Analyzer reads any connected FE network. The milestone counts when at least 1,000 FE/t (*proposal*) flows into storage for 60 seconds, from any mod: IE generators, Powah, Mekanism heat generators, or a Create alternator."
+    }
+  ]
+}

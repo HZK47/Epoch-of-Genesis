@@ -1,0 +1,11 @@
+{
+  "name": "V-8 Ritual validation",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Four identical Primordial Crystals on the exit portal. The player who places the last crystal is the summoner and must hold ledger mastery of all four realms in the crystal. Bought or traded crystals work only for someone who has earned those realms."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "VIII-3 Bestiary",
+  "icon": "minecraft:clock",
+  "category": "cdg:era8",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Milestones for 16, 81 and 256 Primordial dragons defeated."
+    }
+  ]
+}

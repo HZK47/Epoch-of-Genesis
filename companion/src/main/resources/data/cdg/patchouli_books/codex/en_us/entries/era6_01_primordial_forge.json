@@ -1,0 +1,11 @@
+{
+  "name": "VI-1 Primordial Forge",
+  "icon": "minecraft:clock",
+  "category": "cdg:era6",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A multiblock (Forge Core, Primordial Casing, Forge Vent) that makes weapon and armour frames from Primordial Scales and Fused Alloys. Every frame has three alloy-core sockets and one Heart socket."
+    }
+  ]
+}

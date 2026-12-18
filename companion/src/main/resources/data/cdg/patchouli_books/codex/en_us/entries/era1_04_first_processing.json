@@ -1,0 +1,11 @@
+{
+  "name": "I-4 First processing",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create's andesite age (press, mixer, crushing wheels) is the first automation. Crushing yields 1–1.5× under the ladder."
+    }
+  ]
+}

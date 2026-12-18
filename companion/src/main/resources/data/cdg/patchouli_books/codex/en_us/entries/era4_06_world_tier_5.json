@@ -1,0 +1,11 @@
+{
+  "name": "IV-6 World Tier 5",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The top Apotheosis World Tier becomes selectable after the Dragon."
+    }
+  ]
+}

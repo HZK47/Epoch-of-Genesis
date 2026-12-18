@@ -1,0 +1,11 @@
+{
+  "name": "II-11 Building tools",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Building Gadgets 2 (FE-powered) and Structurize's shape tool arrive with electricity."
+    }
+  ]
+}

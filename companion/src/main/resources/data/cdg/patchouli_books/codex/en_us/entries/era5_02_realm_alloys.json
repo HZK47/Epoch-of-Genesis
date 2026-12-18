@@ -1,0 +1,11 @@
+{
+  "name": "V-2 Realm alloys",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "One structural ingot, one crystal shard and one catalyst make one alloy ingot (*proposal*). This counts as the capability milestone \"realm metallurgy\", and any of these machines can do it:"
+    }
+  ]
+}

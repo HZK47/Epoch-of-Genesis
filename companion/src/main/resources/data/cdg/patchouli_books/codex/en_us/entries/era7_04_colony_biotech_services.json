@@ -1,0 +1,11 @@
+{
+  "name": "VII-4 Colony biotech services",
+  "icon": "minecraft:clock",
+  "category": "cdg:era7",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Scrap classes become colony inputs: a level-4 colony Alchemist turns biomass into fertiliser and food additives, and neural scrap into training items (crafter recipes, *proposal*)."
+    }
+  ]
+}

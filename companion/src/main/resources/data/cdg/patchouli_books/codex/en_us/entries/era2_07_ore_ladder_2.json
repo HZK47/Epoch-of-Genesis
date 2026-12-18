@@ -1,0 +1,11 @@
+{
+  "name": "II-7 Ore ladder 2×",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The IE crusher and Mekanism's Enrichment Chamber bring doubling."
+    }
+  ]
+}

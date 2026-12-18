@@ -1,0 +1,11 @@
+{
+  "name": "V-4 Concordium",
+  "icon": "minecraft:clock",
+  "category": "cdg:era5",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Fused in Draconic Evolution (Wyvern-tier injectors) from three inputs. One ingot = 9 nuggets; a dragon needs 16 nuggets (2 ingots)."
+    }
+  ]
+}

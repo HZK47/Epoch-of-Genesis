@@ -1,0 +1,11 @@
+{
+  "name": "III-5 Hazard meters",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "All eight meters switch on as realms require them (spec in the cross-cutting section)."
+    }
+  ]
+}

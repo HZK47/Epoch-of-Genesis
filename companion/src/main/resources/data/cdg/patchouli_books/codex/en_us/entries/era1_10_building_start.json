@@ -1,0 +1,11 @@
+{
+  "name": "I-10 Building start",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Structurize's scan tool, Handcrafted, Supplementaries and Chipped work from day one. Building Gadgets 2 arrives in Era II, when FE exists."
+    }
+  ]
+}

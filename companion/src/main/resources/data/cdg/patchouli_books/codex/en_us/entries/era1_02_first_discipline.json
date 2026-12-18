@@ -1,0 +1,11 @@
+{
+  "name": "I-2 First Discipline",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Discipline Altar is cheap in Era I (planks, copper, a book). The first sigil is free from the Codex, and any of the 8 can be chosen."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "II-8 Elemental reactions",
+  "icon": "minecraft:clock",
+  "category": "cdg:era2",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "After the first Tier I Eye, the Codex teaches the seven elements and their reactions. Mobs in Tier I realms carry their realm's element (Nether: Fire; Aether: Shock; Tropics: Nature; Undergarden: Corruption)."
+    }
+  ]
+}

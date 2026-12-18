@@ -1,0 +1,11 @@
+{
+  "name": "IV-2 Authentic victory and participation",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Credit goes to every player within 128 blocks who dealt damage, healed or tanked in the last 60 seconds (*proposal*). Each gets the ledger entry, and Draconic Evolution's Dragon Heart on their own first victory (*verify* DE's native drop in the pinned build)."
+    }
+  ]
+}

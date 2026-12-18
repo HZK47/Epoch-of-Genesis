@@ -1,0 +1,11 @@
+{
+  "name": "III-8 Stealth gets real tools",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Deeper and Darker's 1.4 update overhauled the Otherside and added a dampens_vibrations armour tag for other mods. The pack puts Hush alloy armour and Echo Damper users in that tag. Engineers have an alternative too: Pneumatic Armour can hack sculk sensors, disabling them for 10 seconds."
+    }
+  ]
+}

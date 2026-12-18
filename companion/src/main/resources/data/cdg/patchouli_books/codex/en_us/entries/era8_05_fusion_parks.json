@@ -1,0 +1,11 @@
+{
+  "name": "VIII-5 Fusion parks",
+  "icon": "minecraft:clock",
+  "category": "cdg:era8",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Several Mekanism fusion reactors and Stellar Tokamaks share a High-Range Bus."
+    }
+  ]
+}

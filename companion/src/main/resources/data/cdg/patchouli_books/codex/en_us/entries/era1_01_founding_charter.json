@@ -1,0 +1,11 @@
+{
+  "name": "I-1 Founding Charter",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "MineColonies' native Supply Camp and Town Hall start the colony. Placing the Town Hall gives the Codex (the pack journal) and opens the Founding quest chapter."
+    }
+  ]
+}

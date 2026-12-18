@@ -1,0 +1,11 @@
+{
+  "name": "III-1 One tier gate for every realm",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Realms are entered in very different ways: a diamond thrown into a Twilight pool, an ender pearl into a beehive, standing on bedrock for Voidscape, an hourglass for Chrono Dawn. Rather than patch each one, the pack cancels the dimension change itself (NeoForge's dimension-travel event; *verify* the exact event in the pinned build) when the player lacks three Eyes of the previous tier."
+    }
+  ]
+}

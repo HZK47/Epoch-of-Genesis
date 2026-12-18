@@ -1,0 +1,11 @@
+{
+  "name": "IV-1 The reworked Ender Dragon",
+  "icon": "minecraft:clock",
+  "category": "cdg:era4",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The fight stays recognisable, rebalanced for Tier IV gear:"
+    }
+  ]
+}

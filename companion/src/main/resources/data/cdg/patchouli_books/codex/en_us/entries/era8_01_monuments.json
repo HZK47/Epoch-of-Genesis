@@ -1,0 +1,11 @@
+{
+  "name": "VIII-1 Monuments",
+  "icon": "minecraft:clock",
+  "category": "cdg:era8",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Structures built from x7–x9 compressed blocks can be registered in the Codex as monuments, which gives a milestone and a map marker. They are the visible proof of a civilisation's scale."
+    }
+  ]
+}

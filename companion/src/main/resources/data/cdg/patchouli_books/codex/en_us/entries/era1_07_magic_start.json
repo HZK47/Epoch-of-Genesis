@@ -1,0 +1,11 @@
+{
+  "name": "I-7 Magic start",
+  "icon": "minecraft:clock",
+  "category": "cdg:era1",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Iron's Spells scrolls appear in Overworld loot (native), and Ars Nouveau starts from its novice spellbook and native source generation. An Arcanist can play a full Era I with scrolls and novice glyphs."
+    }
+  ]
+}

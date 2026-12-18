@@ -1,0 +1,11 @@
+{
+  "name": "III-4 Hybrid Discipline",
+  "icon": "minecraft:clock",
+  "category": "cdg:era3",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The first Tier III Eye opens the second sigil slot."
+    }
+  ]
+}

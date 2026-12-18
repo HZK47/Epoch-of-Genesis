@@ -1,0 +1,11 @@
+{
+  "name": "VII-2 Bio-Spawner, Neural Imprinter and Perfect generations",
+  "icon": "minecraft:clock",
+  "category": "cdg:era7",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "As specified in the design doc. The weighted entity caps (ordinary 1, elite 3, miniboss 10, boss 40) count against the owner's loader budget."
+    }
+  ]
+}
