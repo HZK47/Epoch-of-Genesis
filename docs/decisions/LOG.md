@@ -620,3 +620,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: QST-002 wants a Codex with a page per mechanic (about 90) plus the 16 module pages. The custom-content table is the one structured source of mechanics available, so it seeds the book; mechanic pages written from the master specification are a later, larger job. Patchouli is already in the pack.
 - Verification: JSON validity and the generator test (13 tests in `tests/pack` pass); the dedicated server boots with Patchouli and the jar (Done), but Patchouli parses books on the client, so no entry has been loaded or rendered. Not verified: the book format against Patchouli 93, how it looks, and any way to obtain the book item (no recipe or quest reward gives it yet).
 - Rollback: delete `data/cdg/patchouli_books`, the generator and its test.
+
+## AD-079: Every player is given the Codex once on first login (agent default, not owner-approved)
+
+- Decision: `CodexGrantEvents` gives a Patchouli guide book with the `patchouli:book` component set to `cdg:codex` the first time a player logs in (flag `cdg_codex_given` in the player's persistent data), only when Patchouli is loaded. Item and component are looked up in the registries by id, so there is no compile dependency; Patchouli 93's component type is `DataComponentType<ResourceLocation>` (read from its class signature). The book is dropped at the player's feet if the inventory is full.
+- Rationale: the Codex pages (AD-078) need a way into the player's hands, and the structure doc's quest design says the first sigil is free from the Codex, so the book belongs at the start. A recipe or quest reward can follow once quests exist.
+- Verification: unit tests (214) and headless GameTests (103) still pass (Patchouli is absent there, so the grant returns early). Not verified: the grant itself, the component name `patchouli:book` (the class holds a "book" registration name), or the book opening to the Codex.
+- Rollback: delete `CodexGrantEvents`.
