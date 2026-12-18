@@ -1,0 +1,4 @@
+#CAP-011 (AD-073): the Time Wand stops at 4x; its FE cost already scales with the multiplier.
+[time_wand]
+	time_wand_max_multiplier = 4
+	time_wand_fake_player_allowed = false

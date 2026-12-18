@@ -574,3 +574,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Consequences: dungeon spawners in the wild are inert unless someone powers them. Mob farms that do not use spawner blocks (Mob Grinding Utils, Industrial Foregoing, Create farms) are not covered. The scan is at most 17x17x17 blocks per spawner spawn.
 - Verification: unit tests (214, 0 failures) and headless GameTests (103 of 103): a spawner spawn with no energy nearby is cancelled, a natural spawn is untouched. Not verified: payment from a real energy block, real spawner blocks, Apothic Spawners behaviour.
 - Rollback: delete `SpawnerEvents`, `SpawnerToll`, the `[spawner]` config section and the tests.
+
+## AD-073: Just Dire Things Time Wand capped at 4x (agent default, not owner-approved)
+
+- Decision: `pack/config/justdirethings-server.toml` sets `[time_wand] time_wand_max_multiplier = 4` (default 256) and `time_wand_fake_player_allowed = false` (default true), so clickers and other fake players cannot run it. The mod already charges `time_wand_rf_cost` (100) times the multiplier in FE and Time Fluid, so cost rises with speed without further code. Keys, defaults and the power-of-two note were read from the file the mod generated in the disposable server.
+- Rationale: CAP-011 caps tick accelerators at 4x with FE cost rising with speed; this is the only accelerator the spec names.
+- Not covered: "any similar item" from other mods (none identified), machine-speed upgrades, and generator burn multipliers (left at their defaults of 4).
+- Verification: static pack validation after `packwiz refresh` (1362 checked, 0 failed, the TOML parses). Not verified: the mod honouring the partial file or the 4x limit in play.
+- Rollback: delete the file and run `packwiz refresh`.

@@ -9,6 +9,10 @@ file = "config/apotheosis/enchantments.cfg"
 hash = "57f11611c0ee2b59f270e7b7153ba50f122c6f6b58990c98ca835e21720bc019"
 
 [[files]]
+file = "config/justdirethings-server.toml"
+hash = "7aee6faa2efa2b57a99bebbd09dae5389e04da425dcca9007edc45f89c157c39"
+
+[[files]]
 file = "config/modern_industrialization-server.toml"
 hash = "cd0a90eb782a2531c3d5e223740eff3c8ea6e0898668713b09a232c9de3691ae"
 
