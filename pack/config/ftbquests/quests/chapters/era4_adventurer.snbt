@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Reworked Ender Dragon; Terminite" ],
-			tasks: [ { id: "337830C1D4A7316C", type: "checkmark" } ],
+			tasks: [ { id: "8718E73B468616F3", type: "item", item: { id: "cdg:aegis_nullifier_1", count: 1 } }, { id: "085C9D2BFF573734", type: "item", item: { id: "cdg:kinetic_dampener_1", count: 1 } } ],
 			rewards: [ { id: "6C99EB0F6D126D23", type: "xp", xp: 100 } ]
 		},
 		{

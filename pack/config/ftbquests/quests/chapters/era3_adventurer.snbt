@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Tier II–IV realms, Gadget Belt, hazard meters, hybrid Discipline, Cataclysm and BOMD bosses" ],
-			tasks: [ { id: "675A13729A734F90", type: "checkmark" } ],
+			tasks: [ { id: "44631A03A3D6F40C", type: "item", item: { id: "cdg:gadget_cell", count: 1 } }, { id: "FEB093C442628BFB", type: "item", item: { id: "cdg:hazard_suit_heat", count: 1 } }, { id: "59F57C68A7129C88", type: "item", item: { id: "cdg:grapple_coil", count: 1 } } ],
 			rewards: [ { id: "03423DCD742DB6EC", type: "xp", xp: 100 } ]
 		},
 		{

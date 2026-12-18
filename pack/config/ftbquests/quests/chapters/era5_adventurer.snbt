@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Return chapters in every realm; Primordial ritual and the 256 dragons" ],
-			tasks: [ { id: "8F93C9CEF7152156", type: "checkmark" } ],
+			tasks: [ { id: "D8774ACD3123B267", type: "item", item: { id: "cdg:primordial_alloy", count: 1 } }, { id: "948C7F73409450B8", type: "item", item: { id: "cdg:arcane_anvil", count: 1 } } ],
 			rewards: [ { id: "0BCC1ACF150E6721", type: "xp", xp: 100 } ]
 		},
 		{

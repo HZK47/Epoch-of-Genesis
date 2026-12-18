@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "University research, Trade Post markets, Lightman's Currency, CreateColonies" ],
-			tasks: [ { id: "65F0394F08D64C24", type: "item", item: { id: "minecolonies:blockhutuniversity", count: 1 } }, { id: "F989DF8CB1F36D56", type: "item", item: { id: "lightmanscurrency:coin_iron", count: 1 } }, { id: "AE40DB926DBEC3E0", type: "item", item: { id: "lightmanscurrency:trading_core", count: 1 } } ],
+			tasks: [ { id: "65F0394F08D64C24", type: "item", item: { id: "minecolonies:blockhutuniversity", count: 1 } }, { id: "F989DF8CB1F36D56", type: "item", item: { id: "lightmanscurrency:coin_iron", count: 1 } }, { id: "AE40DB926DBEC3E0", type: "item", item: { id: "lightmanscurrency:trading_core", count: 1 } }, { id: "87E5D963F389F009", type: "item", item: { id: "cdg:colony_ledger", count: 1 } } ],
 			rewards: [ { id: "FF4E018DCED0F9B4", type: "xp", xp: 100 } ]
 		},
 		{
