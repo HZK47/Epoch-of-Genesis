@@ -5601,6 +5601,11 @@ hash = "e61637bec5a42f78c9e8148753b0c9694b4d73ea6428dcc981b025193e8ecf48"
 metafile = true
 
 [[files]]
+file = "mods/silverlib.pw.toml"
+hash = "5acaf9e82d1611c56cfd5dcbd272ef82cea9e85e8cf4a0d30c8d146573a0fcd1"
+metafile = true
+
+[[files]]
 file = "mods/simple-backups.pw.toml"
 hash = "b977e537010ca295384fbc71815d08a3342e5ce92a8d18917703ac6dd46f6e61"
 metafile = true

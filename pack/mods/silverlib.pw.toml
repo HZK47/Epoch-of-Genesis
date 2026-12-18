@@ -1,0 +1,13 @@
+name = "SilverLib"
+filename = "silver_lib-1.3.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f3289dd75a0df543d1c6a5a3e3e96271b6b257cc"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9260171
+project-id = 1691772
