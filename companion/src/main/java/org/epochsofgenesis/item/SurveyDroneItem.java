@@ -26,6 +26,32 @@ public final class SurveyDroneItem extends Item {
         super(properties);
     }
 
+    /** Ore counts in the loaded chunks of the span centred on a chunk; {@code scanned[0]} receives the chunks counted. */
+    public static Map<String, Integer> scan(ServerLevel level, int centreChunkX, int centreChunkZ, int[] scanned) {
+        Map<String, Integer> counts = new TreeMap<>();
+        int firstX = SurveyDroneScan.firstChunk(centreChunkX);
+        int firstZ = SurveyDroneScan.firstChunk(centreChunkZ);
+        for (int cx = firstX; cx < firstX + SurveyDroneScan.CHUNK_SPAN; cx++) {
+            for (int cz = firstZ; cz < firstZ + SurveyDroneScan.CHUNK_SPAN; cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) {
+                    continue;
+                }
+                scanned[0]++;
+                for (LevelChunkSection section : chunk.getSections()) {
+                    if (!section.hasOnlyAir()) {
+                        section.getStates().count((state, n) -> {
+                            if (state.is(Tags.Blocks.ORES)) {
+                                counts.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(), n, Integer::sum);
+                            }
+                        });
+                    }
+                }
+            }
+        }
+        return counts;
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -39,30 +65,10 @@ public final class SurveyDroneItem extends Item {
         if (user.getCooldowns().isOnCooldown(this)) {
             return InteractionResultHolder.fail(stack);
         }
-        Map<String, Integer> counts = new TreeMap<>();
-        int scanned = 0;
-        int firstX = SurveyDroneScan.firstChunk(user.chunkPosition().x);
-        int firstZ = SurveyDroneScan.firstChunk(user.chunkPosition().z);
-        for (int cx = firstX; cx < firstX + SurveyDroneScan.CHUNK_SPAN; cx++) {
-            for (int cz = firstZ; cz < firstZ + SurveyDroneScan.CHUNK_SPAN; cz++) {
-                LevelChunk chunk = server.getChunkSource().getChunkNow(cx, cz);
-                if (chunk == null) {
-                    continue;
-                }
-                scanned++;
-                for (LevelChunkSection section : chunk.getSections()) {
-                    if (!section.hasOnlyAir()) {
-                        section.getStates().count((state, n) -> {
-                            if (state.is(Tags.Blocks.ORES)) {
-                                counts.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(), n, Integer::sum);
-                            }
-                        });
-                    }
-                }
-            }
-        }
+        int[] scanned = new int[1];
+        Map<String, Integer> counts = scan(server, user.chunkPosition().x, user.chunkPosition().z, scanned);
         user.getCooldowns().addCooldown(this, SurveyDroneScan.COOLDOWN_TICKS);
-        user.sendSystemMessage(Component.translatable("cdg.survey_drone.header", SurveyDroneScan.AREA_BLOCKS, scanned));
+        user.sendSystemMessage(Component.translatable("cdg.survey_drone.header", SurveyDroneScan.AREA_BLOCKS, scanned[0]));
         if (counts.isEmpty()) {
             user.sendSystemMessage(Component.translatable("cdg.survey_drone.none"));
         } else {

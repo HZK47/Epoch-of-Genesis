@@ -483,7 +483,7 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 
 - Decision: `cdg:survey_drone` (Era VI per the structure doc's gadget table: "maps a 512-block area and its ores, then returns"). Using it reports the most plentiful ores (top 12, ids and counts) in the loaded chunks of a 32x32-chunk (512-block) area centred on the user, with a 5-minute cooldown, and refuses below Era 6. It reads each chunk section's palette counts (`PalettedContainer.count`) instead of walking blocks, so a use costs about 25,000 palette reads and no per-block work. Placeholder recipe: iron, ender eye, redstone, compass.
 - Rationale: the doc gives no range numbers beyond 512 blocks and no flight model; an item that reports instantly keeps tick work bounded and needs no entity. Only generated, loaded chunks are counted (the scan never forces generation).
-- Not built: a flying drone entity, map drawing, a return trip, FE draw. Unverified: in-game output, icon (self-reviewed placeholder), and use against real worldgen ores (no GameTest).
+- Not built: a flying drone entity, map drawing, a return trip, FE draw. Unverified: in-game output, icon (self-reviewed placeholder), and use against real worldgen ores. A GameTest now places a diamond ore in a loaded chunk and confirms the palette-count scan (`SurveyDroneItem.scan`) reports it (99 of 99 headless tests passed).
 - Rollback: delete `SurveyDroneItem`, `SurveyDroneScan`, the registration in `GadgetItems`, and the model, recipe, texture and lang keys.
 
 ## AD-061: Dragon Bond Whistle maps to Dragon Mounts Remastered's Dragon Whistle (agent default, not owner-approved)

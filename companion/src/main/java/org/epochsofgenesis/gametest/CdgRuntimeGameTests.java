@@ -2217,6 +2217,20 @@ public final class CdgRuntimeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void theSurveyDroneCountsOresInLoadedChunksFromPaletteCounts(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        var before = level.getBlockState(pos);
+        level.setBlock(pos, net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState(), 2);
+        int[] chunks = new int[1];
+        var counts = org.epochsofgenesis.item.SurveyDroneItem.scan(level, pos.getX() >> 4, pos.getZ() >> 4, chunks);
+        level.setBlock(pos, before, 2);
+        helper.assertTrue(chunks[0] >= 1, "the Survey Drone counted no loaded chunk");
+        helper.assertTrue(counts.getOrDefault("minecraft:diamond_ore", 0) >= 1, "the Survey Drone missed a placed diamond ore: " + counts);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
     public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
         ServerPlayer user = survivalPlayer(helper);
