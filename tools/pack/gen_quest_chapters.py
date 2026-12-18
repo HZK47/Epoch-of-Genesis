@@ -21,6 +21,9 @@ LANES = [('steward', 'Steward', 'minecraft:wheat'), ('engineer', 'Engineer', 'mi
          ('adventurer', 'Adventurer', 'minecraft:iron_sword')]
 REALMS = ['nether', 'aether', 'tropics', 'undergarden', 'twilight_forest', 'iceika', 'bumblezone', 'chrono_dawn',
           'otherside', 'arcana', 'divine_twilight', 'abyss', 'eternal_starlight', 'voidscape', 'vethea', 'astral']
+# Experience-level-free XP points granted per quest (AD-082): exit milestones pay more. Placeholder balance numbers.
+XP_DEFAULT = 100
+XP_REWARD = {'Exit milestone': 500, 'Conquest': 300}
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 # Item tasks for the Era I-V and VIII lane content quests (AD-081). Ids were checked against the item models of the installed jars;
@@ -170,7 +173,8 @@ def quest_text(quest, filename=''):
              '\t\t\tdescription: [ "%s" ],' % esc(description)]
     if dependency:
         lines.append('\t\t\tdependencies: [ "%s" ],' % dependency)
-    lines.append('\t\t\ttasks: [ %s ]' % task_lines(qid, filename))
+    lines.append('\t\t\ttasks: [ %s ],' % task_lines(qid, filename))
+    lines.append('\t\t\trewards: [ { id: "%s", type: "xp", xp: %d } ]' % (quest_id('reward:' + qid), XP_REWARD.get(title, XP_DEFAULT)))
     lines.append('\t\t}')
     return '\n'.join(lines)
 

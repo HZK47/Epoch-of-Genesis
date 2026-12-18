@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Primordial Forge, Genesis Core, High-Range Power Bus, first Stellar Tokamak" ],
-			tasks: [ { id: "79B26AE9EB485728", type: "checkmark" } ]
+			tasks: [ { id: "79B26AE9EB485728", type: "checkmark" } ],
+			rewards: [ { id: "0A13C6BD49A0A100", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "7A29B1DB4422FFDA",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "First Stellar Tokamak online" ],
 			dependencies: [ "1FD3A6D45FD8CEB1" ],
-			tasks: [ { id: "9F6E384AA400B16D", type: "checkmark" } ]
+			tasks: [ { id: "9F6E384AA400B16D", type: "checkmark" } ],
+			rewards: [ { id: "8C88BEC11924A7EF", type: "xp", xp: 500 } ]
 		}
 	]
 }

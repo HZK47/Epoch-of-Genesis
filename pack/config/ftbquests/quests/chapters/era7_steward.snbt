@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Colony biotech services" ],
-			tasks: [ { id: "621D65F6C1EF83D4", type: "checkmark" } ]
+			tasks: [ { id: "621D65F6C1EF83D4", type: "checkmark" } ],
+			rewards: [ { id: "828B6F1F522A4415", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "A2631C78B0AB42DE",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Working replication and synthesis plants" ],
 			dependencies: [ "546EB30E10AFCB7C" ],
-			tasks: [ { id: "7678C430E88608CC", type: "checkmark" } ]
+			tasks: [ { id: "7678C430E88608CC", type: "checkmark" } ],
+			rewards: [ { id: "F61B0242D3E1ED6B", type: "xp", xp: 500 } ]
 		}
 	]
 }

@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Expedition Kits, colony guards for anchors, style packs" ],
-			tasks: [ { id: "0FB37D7A7A64C190", type: "item", item: { id: "minecolonies:blockhutguardtower", count: 1 } }, { id: "22AA0FBA328B6B65", type: "item", item: { id: "minecolonies:blockhutarchery", count: 1 } } ]
+			tasks: [ { id: "0FB37D7A7A64C190", type: "item", item: { id: "minecolonies:blockhutguardtower", count: 1 } }, { id: "22AA0FBA328B6B65", type: "item", item: { id: "minecolonies:blockhutarchery", count: 1 } } ],
+			rewards: [ { id: "34194066D991F8DE", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "98A84AAD3FCB97B8",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "12 Eyes and the End portal" ],
 			dependencies: [ "E376F82085FD40AF" ],
-			tasks: [ { id: "5F93B8188C99CC2B", type: "checkmark" } ]
+			tasks: [ { id: "5F93B8188C99CC2B", type: "checkmark" } ],
+			rewards: [ { id: "46FEF8503C711D8D", type: "xp", xp: 500 } ]
 		}
 	]
 }

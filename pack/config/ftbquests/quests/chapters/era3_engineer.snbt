@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "AE2, Mekanism ×4×5 and fission, Modern Industrialization, PneumaticCraft drones, CC: Tweaked, Integrated Dynamics, GregTech Modern" ],
-			tasks: [ { id: "79DEE38E7DDD14FF", type: "item", item: { id: "ae2:controller", count: 1 } }, { id: "F496C085084FB13D", type: "item", item: { id: "mekanism:ultimate_control_circuit", count: 1 } }, { id: "CB492D002B159C59", type: "item", item: { id: "modern_industrialization:bronze_boiler", count: 1 } }, { id: "6D3878177BE32DDB", type: "item", item: { id: "pneumaticcraft:drone", count: 1 } }, { id: "3EAAB01A8EA27ABE", type: "item", item: { id: "computercraft:computer_normal", count: 1 } }, { id: "79369998DADC14ED", type: "item", item: { id: "integrateddynamics:variable", count: 1 } } ]
+			tasks: [ { id: "79DEE38E7DDD14FF", type: "item", item: { id: "ae2:controller", count: 1 } }, { id: "F496C085084FB13D", type: "item", item: { id: "mekanism:ultimate_control_circuit", count: 1 } }, { id: "CB492D002B159C59", type: "item", item: { id: "modern_industrialization:bronze_boiler", count: 1 } }, { id: "6D3878177BE32DDB", type: "item", item: { id: "pneumaticcraft:drone", count: 1 } }, { id: "3EAAB01A8EA27ABE", type: "item", item: { id: "computercraft:computer_normal", count: 1 } }, { id: "79369998DADC14ED", type: "item", item: { id: "integrateddynamics:variable", count: 1 } } ],
+			rewards: [ { id: "CE01D80999EB8D0D", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "294147C8BC9F2A5C",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "12 Eyes and the End portal" ],
 			dependencies: [ "D3DB88AF14962B62" ],
-			tasks: [ { id: "227D7765055FC9EF", type: "checkmark" } ]
+			tasks: [ { id: "227D7765055FC9EF", type: "checkmark" } ],
+			rewards: [ { id: "49764FF13CC3A021", type: "xp", xp: 500 } ]
 		}
 	]
 }

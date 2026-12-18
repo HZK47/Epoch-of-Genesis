@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Mineral trios, alloys, Fused Alloys, Mekanism SPS antimatter, Concordium, Draconic fusion" ],
-			tasks: [ { id: "D6337708F5316C19", type: "item", item: { id: "mekanism:pellet_antimatter", count: 1 } } ]
+			tasks: [ { id: "D6337708F5316C19", type: "item", item: { id: "mekanism:pellet_antimatter", count: 1 } } ],
+			rewards: [ { id: "129FFBB973B3C51D", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "5A15C46BC73A5E6C",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "First Primordial victory (Core)" ],
 			dependencies: [ "DA9A7956DD0CD016" ],
-			tasks: [ { id: "EE996E92FEC4BFB2", type: "checkmark" } ]
+			tasks: [ { id: "EE996E92FEC4BFB2", type: "checkmark" } ],
+			rewards: [ { id: "624EF67CA102F496", type: "xp", xp: 500 } ]
 		}
 	]
 }

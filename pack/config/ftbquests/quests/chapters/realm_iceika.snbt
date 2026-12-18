@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the Iceika boss" ],
-			tasks: [ { id: "F6E626E7D3FC24AD", type: "checkmark" } ]
+			tasks: [ { id: "F6E626E7D3FC24AD", type: "checkmark" } ],
+			rewards: [ { id: "CCF32D1F7EDBAC85", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "C0DBC7C633896390",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Have a Workshop Tinkerer upgrade a weapon with Snowflakes, loot an icy-brick dungeon, survive a surface night" ],
-			tasks: [ { id: "3F3F7F5132BB0500", type: "checkmark" } ]
+			tasks: [ { id: "3F3F7F5132BB0500", type: "checkmark" } ],
+			rewards: [ { id: "E49AABFCC81F2C6B", type: "xp", xp: 100 } ]
 		}
 	]
 }

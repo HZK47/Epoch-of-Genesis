@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the Sun Spirit" ],
-			tasks: [ { id: "14934CBEDC3EFD05", type: "checkmark" } ]
+			tasks: [ { id: "14934CBEDC3EFD05", type: "checkmark" } ],
+			rewards: [ { id: "9F61556A938207B8", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "7D47CA99676F1708",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Clear the Bronze dungeon, tame a Moa, visit 4 island types, mine zanite and ambrosium" ],
-			tasks: [ { id: "301CE6EF8EB8E33F", type: "checkmark" } ]
+			tasks: [ { id: "301CE6EF8EB8E33F", type: "checkmark" } ],
+			rewards: [ { id: "479AA3F53F5BF086", type: "xp", xp: 100 } ]
 		}
 	]
 }

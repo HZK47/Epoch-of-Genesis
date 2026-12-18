@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Draconic Evolution energy cores; End-grade tools" ],
-			tasks: [ { id: "AAB3CBE859E38185", type: "item", item: { id: "draconicevolution:draconium_ingot", count: 1 } }, { id: "0B42BFF8DC349ADC", type: "item", item: { id: "draconicevolution:wyvern_core", count: 1 } } ]
+			tasks: [ { id: "AAB3CBE859E38185", type: "item", item: { id: "draconicevolution:draconium_ingot", count: 1 } }, { id: "0B42BFF8DC349ADC", type: "item", item: { id: "draconicevolution:wyvern_core", count: 1 } } ],
+			rewards: [ { id: "6D73E72652737BCD", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "D24CF05DD82646D3",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Authentic Dragon victory" ],
 			dependencies: [ "27FC14EC186055D1" ],
-			tasks: [ { id: "CC06B931C92A41D6", type: "checkmark" } ]
+			tasks: [ { id: "CC06B931C92A41D6", type: "checkmark" } ],
+			rewards: [ { id: "DBA47C547B969329", type: "xp", xp: 500 } ]
 		}
 	]
 }

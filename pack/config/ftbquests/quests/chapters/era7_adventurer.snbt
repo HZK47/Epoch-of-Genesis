@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Apex re-fights" ],
-			tasks: [ { id: "5795B79693AF4E94", type: "checkmark" } ]
+			tasks: [ { id: "5795B79693AF4E94", type: "checkmark" } ],
+			rewards: [ { id: "5A9AF97654353D73", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "4C9E9F28376A590A",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Working replication and synthesis plants" ],
 			dependencies: [ "D44225D7C4228E34" ],
-			tasks: [ { id: "A2D0F8C1F01CA1C9", type: "checkmark" } ]
+			tasks: [ { id: "A2D0F8C1F01CA1C9", type: "checkmark" } ],
+			rewards: [ { id: "2CCBFF1DDC802F7B", type: "xp", xp: 500 } ]
 		}
 	]
 }

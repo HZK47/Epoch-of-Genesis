@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat each layer's boss and the Twilight Demon" ],
-			tasks: [ { id: "2080965B41EA47C5", type: "checkmark" } ]
+			tasks: [ { id: "2080965B41EA47C5", type: "checkmark" } ],
+			rewards: [ { id: "5B72315214EBB96A", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "B80C42F20E38B9CE",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "— (Conquest only: hearts build the portals)" ],
-			tasks: [ { id: "EF26C71ADB35EB43", type: "checkmark" } ]
+			tasks: [ { id: "EF26C71ADB35EB43", type: "checkmark" } ],
+			rewards: [ { id: "14DD2CBB195B5552", type: "xp", xp: 100 } ]
 		}
 	]
 }

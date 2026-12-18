@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Megacity milestones, monuments (x7–x9 compressed blocks)" ],
-			tasks: [ { id: "42595AF258C9BC29", type: "checkmark" } ]
+			tasks: [ { id: "42595AF258C9BC29", type: "checkmark" } ],
+			rewards: [ { id: "C6C45B4A5C3AA7E3", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "CAAE58049602B43F",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Open-ended" ],
 			dependencies: [ "2E1F6B0D291628C3" ],
-			tasks: [ { id: "B687269931853529", type: "checkmark" } ]
+			tasks: [ { id: "B687269931853529", type: "checkmark" } ],
+			rewards: [ { id: "2904619C16C5903A", type: "xp", xp: 500 } ]
 		}
 	]
 }

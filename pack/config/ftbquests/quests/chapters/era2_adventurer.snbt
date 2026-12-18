@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Tier I realms (Nether, Aether, Tropics, Undergarden), elemental reactions, Ars Nouveau, Occultism basics" ],
-			tasks: [ { id: "C5AEEE136028B4D0", type: "item", item: { id: "ars_nouveau:novice_spell_book", count: 1 } }, { id: "A91AB9AA005DDDB4", type: "item", item: { id: "occultism:book_of_binding_empty", count: 1 } } ]
+			tasks: [ { id: "C5AEEE136028B4D0", type: "item", item: { id: "ars_nouveau:novice_spell_book", count: 1 } }, { id: "A91AB9AA005DDDB4", type: "item", item: { id: "occultism:book_of_binding_empty", count: 1 } } ],
+			rewards: [ { id: "5B00C15FA6A05F21", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "4B1347C0327D358C",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
 			dependencies: [ "062378828D86BC51" ],
-			tasks: [ { id: "90B248D6CD6490CE", type: "checkmark" } ]
+			tasks: [ { id: "90B248D6CD6490CE", type: "checkmark" } ],
+			rewards: [ { id: "2D246C39205E974F", type: "xp", xp: 500 } ]
 		}
 	]
 }

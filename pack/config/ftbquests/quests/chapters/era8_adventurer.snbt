@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "All 256 dragons, tournaments" ],
-			tasks: [ { id: "1D3F1B2243A45913", type: "checkmark" } ]
+			tasks: [ { id: "1D3F1B2243A45913", type: "checkmark" } ],
+			rewards: [ { id: "EA47A505F6544CF2", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "5A1C8ADAA8B931C5",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Open-ended" ],
 			dependencies: [ "834517207CD83AB7" ],
-			tasks: [ { id: "446898898B326895", type: "checkmark" } ]
+			tasks: [ { id: "446898898B326895", type: "checkmark" } ],
+			rewards: [ { id: "3E5C16B2F656AA10", type: "xp", xp: 500 } ]
 		}
 	]
 }

@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Complete 3 Sanctum events of different colours" ],
-			tasks: [ { id: "80FCDCBCDDE9C4DD", type: "checkmark" } ]
+			tasks: [ { id: "80FCDCBCDDE9C4DD", type: "checkmark" } ],
+			rewards: [ { id: "99D5712C5420AC15", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "C47013DEF4929B28",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Reach the Bee Queen's top trades, find a Sanctum with a Honey Compass, consume an Essence of the Bees" ],
-			tasks: [ { id: "C8B1073832C98147", type: "checkmark" } ]
+			tasks: [ { id: "C8B1073832C98147", type: "checkmark" } ],
+			rewards: [ { id: "C3D098933D41BA6D", type: "xp", xp: 100 } ]
 		}
 	]
 }

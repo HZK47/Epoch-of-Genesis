@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the Forgotten Guardian" ],
-			tasks: [ { id: "C3260E344432C19A", type: "checkmark" } ]
+			tasks: [ { id: "C3260E344432C19A", type: "checkmark" } ],
+			rewards: [ { id: "0CFBEC035BBA0641", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "9827091C0B9E52B2",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Trade with the Stoneborn, ride a Dweller, visit 5 biomes including the Depths, infuse armour with Rogdorium" ],
-			tasks: [ { id: "16C08DA1789E192F", type: "checkmark" } ]
+			tasks: [ { id: "16C08DA1789E192F", type: "checkmark" } ],
+			rewards: [ { id: "6BA2D51854A3CD0D", type: "xp", xp: 100 } ]
 		}
 	]
 }

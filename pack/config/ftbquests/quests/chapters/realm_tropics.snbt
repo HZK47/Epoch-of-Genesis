@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "— (Survey only)" ],
-			tasks: [ { id: "DBC4118C8299A9DB", type: "checkmark" } ]
+			tasks: [ { id: "DBC4118C8299A9DB", type: "checkmark" } ],
+			rewards: [ { id: "C06998E891A709FD", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "26DD175DA268012F",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Visit 4 zones, trade with a Koa town, obtain an Ashen mask, build scuba gear and an air compressor, recover a reef relic" ],
-			tasks: [ { id: "7187B924D9489D3E", type: "checkmark" } ]
+			tasks: [ { id: "7187B924D9489D3E", type: "checkmark" } ],
+			rewards: [ { id: "C1249C76660DD256", type: "xp", xp: 100 } ]
 		}
 	]
 }

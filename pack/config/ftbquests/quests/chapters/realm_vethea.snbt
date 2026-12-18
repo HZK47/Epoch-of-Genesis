@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat Quadro and either Wreck or Lady Luna" ],
-			tasks: [ { id: "F8B96F0C6A77CA25", type: "checkmark" } ]
+			tasks: [ { id: "F8B96F0C6A77CA25", type: "checkmark" } ],
+			rewards: [ { id: "23CEA37E0120B9ED", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "BF66DD32CEAFAA15",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Reach the top layer and forge a Vethean weapon from lumps" ],
-			tasks: [ { id: "3D2D3C6882E25262", type: "checkmark" } ]
+			tasks: [ { id: "3D2D3C6882E25262", type: "checkmark" } ],
+			rewards: [ { id: "B06DF2D78FD5B0A5", type: "xp", xp: 100 } ]
 		}
 	]
 }

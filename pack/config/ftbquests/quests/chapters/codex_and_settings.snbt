@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "The pack journal: one page per mechanic, dragon module and realm." ],
-			tasks: [ { id: "04B4D4DCF70AEEFE", type: "checkmark" } ]
+			tasks: [ { id: "04B4D4DCF70AEEFE", type: "checkmark" } ],
+			rewards: [ { id: "173C1A257C70AC3B", type: "xp", xp: 100 } ]
 		}
 	]
 }

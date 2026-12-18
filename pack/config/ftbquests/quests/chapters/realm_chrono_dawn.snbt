@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat all three" ],
-			tasks: [ { id: "BB42A4B5706D34F6", type: "checkmark" } ]
+			tasks: [ { id: "BB42A4B5706D34F6", type: "checkmark" } ],
+			rewards: [ { id: "12CC10852163F2FD", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "58536E66D86D90B6",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Stabilise the portal from Forgotten Library blueprints and claim Enhanced Clockstone in the Desert Clock Tower" ],
-			tasks: [ { id: "712F9DEE52B01ED6", type: "checkmark" } ]
+			tasks: [ { id: "712F9DEE52B01ED6", type: "checkmark" } ],
+			rewards: [ { id: "78B97DE228F51F83", type: "xp", xp: 100 } ]
 		}
 	]
 }

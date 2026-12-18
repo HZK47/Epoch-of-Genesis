@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat Dramix and Parasecta" ],
-			tasks: [ { id: "85D67F7CC50EF211", type: "checkmark" } ]
+			tasks: [ { id: "85D67F7CC50EF211", type: "checkmark" } ],
+			rewards: [ { id: "0F85DB79E8A65550", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "B269C90957EF8A62",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Extract Arcanium, trade Lord Vatticus for a Wizard's Book, clear 10 trap rooms, build an Arcanium Reflector" ],
-			tasks: [ { id: "6232664F899F231E", type: "checkmark" } ]
+			tasks: [ { id: "6232664F899F231E", type: "checkmark" } ],
+			rewards: [ { id: "444746B6F659605D", type: "xp", xp: 100 } ]
 		}
 	]
 }

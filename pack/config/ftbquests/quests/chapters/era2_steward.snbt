@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "University research, Trade Post markets, Lightman's Currency, CreateColonies" ],
-			tasks: [ { id: "65F0394F08D64C24", type: "item", item: { id: "minecolonies:blockhutuniversity", count: 1 } }, { id: "F989DF8CB1F36D56", type: "item", item: { id: "lightmanscurrency:coin_iron", count: 1 } }, { id: "AE40DB926DBEC3E0", type: "item", item: { id: "lightmanscurrency:trading_core", count: 1 } } ]
+			tasks: [ { id: "65F0394F08D64C24", type: "item", item: { id: "minecolonies:blockhutuniversity", count: 1 } }, { id: "F989DF8CB1F36D56", type: "item", item: { id: "lightmanscurrency:coin_iron", count: 1 } }, { id: "AE40DB926DBEC3E0", type: "item", item: { id: "lightmanscurrency:trading_core", count: 1 } } ],
+			rewards: [ { id: "FF4E018DCED0F9B4", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "204160697B3BC6C3",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
 			dependencies: [ "72F39860AC043B1A" ],
-			tasks: [ { id: "B1253AD995E929DB", type: "checkmark" } ]
+			tasks: [ { id: "B1253AD995E929DB", type: "checkmark" } ],
+			rewards: [ { id: "6DE723FF79FDD1A5", type: "xp", xp: 500 } ]
 		}
 	]
 }

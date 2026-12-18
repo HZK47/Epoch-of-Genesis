@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the Void Giant" ],
-			tasks: [ { id: "4481D2CB666DF209", type: "checkmark" } ]
+			tasks: [ { id: "4481D2CB666DF209", type: "checkmark" } ],
+			rewards: [ { id: "2B5CF699B8E46EFA", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "644EB316818C7455",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Open the Astral Transmitter with Velka and visit both dimensions' main biomes" ],
-			tasks: [ { id: "11176BFDF36DE2B1", type: "checkmark" } ]
+			tasks: [ { id: "11176BFDF36DE2B1", type: "checkmark" } ],
+			rewards: [ { id: "6E2E212E1A933BA8", type: "xp", xp: 100 } ]
 		}
 	]
 }

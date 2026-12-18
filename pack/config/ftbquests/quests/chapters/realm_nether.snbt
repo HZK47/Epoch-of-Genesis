@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the Wither" ],
-			tasks: [ { id: "9BC980476F4A1E5C", type: "checkmark" } ]
+			tasks: [ { id: "9BC980476F4A1E5C", type: "checkmark" } ],
+			rewards: [ { id: "1A3C8B5ECCFD98CE", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "D19EC77C21E63376",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Visit 4 Nether biomes, enter a fortress and a bastion, brew 8 Fire Resistance potions" ],
-			tasks: [ { id: "2377374C27BFE16C", type: "checkmark" } ]
+			tasks: [ { id: "2377374C27BFE16C", type: "checkmark" } ],
+			rewards: [ { id: "08145EB125CBE927", type: "xp", xp: 100 } ]
 		}
 	]
 }

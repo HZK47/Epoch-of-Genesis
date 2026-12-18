@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Civic projects" ],
-			tasks: [ { id: "9C80BE64EA3E7F15", type: "checkmark" } ]
+			tasks: [ { id: "9C80BE64EA3E7F15", type: "checkmark" } ],
+			rewards: [ { id: "45693F317892F855", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "4FA63B510DF30115",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "First Stellar Tokamak online" ],
 			dependencies: [ "2F0DC206E9CC042D" ],
-			tasks: [ { id: "69485B860BEE9722", type: "checkmark" } ]
+			tasks: [ { id: "69485B860BEE9722", type: "checkmark" } ],
+			rewards: [ { id: "D621F05B4C8B9F61", type: "xp", xp: 500 } ]
 		}
 	]
 }

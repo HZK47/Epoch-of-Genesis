@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Snow Queen, then the castle vault" ],
-			tasks: [ { id: "7D41C14D3435A259", type: "checkmark" } ]
+			tasks: [ { id: "7D41C14D3435A259", type: "checkmark" } ],
+			rewards: [ { id: "FDD8AB87168E61E6", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "EA7BA2785C19B9E3",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "— (Conquest only: native locks)" ],
-			tasks: [ { id: "DA0F6D419C4CFAD6", type: "checkmark" } ]
+			tasks: [ { id: "DA0F6D419C4CFAD6", type: "checkmark" } ],
+			rewards: [ { id: "54629080575F5F1D", type: "xp", xp: 100 } ]
 		}
 	]
 }

@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the Corrupted Pawn and one augmented Servant" ],
-			tasks: [ { id: "018B558DC946D1CC", type: "checkmark" } ]
+			tasks: [ { id: "018B558DC946D1CC", type: "checkmark" } ],
+			rewards: [ { id: "626C0445B87162B1", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "A646665E99718620",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Purify Titanite, obtain an Astral Crystal, keep Paranoia below its peak for one in-game day" ],
-			tasks: [ { id: "86F546741B49250F", type: "checkmark" } ]
+			tasks: [ { id: "86F546741B49250F", type: "checkmark" } ],
+			rewards: [ { id: "5D3DFFF043590ADA", type: "xp", xp: 100 } ]
 		}
 	]
 }

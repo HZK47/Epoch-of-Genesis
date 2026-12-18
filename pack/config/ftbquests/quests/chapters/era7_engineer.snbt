@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Replicator, Bio-Spawner, Neural Imprinter, HNN Primordial model" ],
-			tasks: [ { id: "9BF3F153AB8BB922", type: "checkmark" } ]
+			tasks: [ { id: "9BF3F153AB8BB922", type: "checkmark" } ],
+			rewards: [ { id: "283F0C4C38D6A8E0", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "E2CC6C4A8B721669",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Working replication and synthesis plants" ],
 			dependencies: [ "0305537B7451B616" ],
-			tasks: [ { id: "0032521C166BBD1B", type: "checkmark" } ]
+			tasks: [ { id: "0032521C166BBD1B", type: "checkmark" } ],
+			rewards: [ { id: "6F88D34990CDD23C", type: "xp", xp: 500 } ]
 		}
 	]
 }

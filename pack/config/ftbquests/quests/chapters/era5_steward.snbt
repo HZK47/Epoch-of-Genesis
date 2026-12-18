@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Colony Seal (level-5 crafter)" ],
-			tasks: [ { id: "EF414A975C001380", type: "item", item: { id: "minecolonies:blockhutmechanic", count: 1 } } ]
+			tasks: [ { id: "EF414A975C001380", type: "item", item: { id: "minecolonies:blockhutmechanic", count: 1 } } ],
+			rewards: [ { id: "08ACF834AE323476", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "90D4A7D65EAD1967",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "First Primordial victory (Core)" ],
 			dependencies: [ "632C35E39BB21FE8" ],
-			tasks: [ { id: "8348B3D67C1A6C38", type: "checkmark" } ]
+			tasks: [ { id: "8348B3D67C1A6C38", type: "checkmark" } ],
+			rewards: [ { id: "88F012FFEA90A315", type: "xp", xp: 500 } ]
 		}
 	]
 }

@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat both" ],
-			tasks: [ { id: "1B10F3FBF4E9BE69", type: "checkmark" } ]
+			tasks: [ { id: "1B10F3FBF4E9BE69", type: "checkmark" } ],
+			rewards: [ { id: "3EC6994154736EC3", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "A3D953051B0DDDB3",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Visit 4 ocean biomes and recover treasure from the deepest pressure zone" ],
-			tasks: [ { id: "33789F86746428E7", type: "checkmark" } ]
+			tasks: [ { id: "33789F86746428E7", type: "checkmark" } ],
+			rewards: [ { id: "0C504190DFA6E734", type: "xp", xp: 100 } ]
 		}
 	]
 }

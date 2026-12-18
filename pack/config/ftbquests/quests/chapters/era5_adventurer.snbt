@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Return chapters in every realm; Primordial ritual and the 256 dragons" ],
-			tasks: [ { id: "8F93C9CEF7152156", type: "checkmark" } ]
+			tasks: [ { id: "8F93C9CEF7152156", type: "checkmark" } ],
+			rewards: [ { id: "0BCC1ACF150E6721", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "EC9B2902F2F9EE34",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "First Primordial victory (Core)" ],
 			dependencies: [ "994588B69751E6C0" ],
-			tasks: [ { id: "BF9ACF5CF6419EE3", type: "checkmark" } ]
+			tasks: [ { id: "BF9ACF5CF6419EE3", type: "checkmark" } ],
+			rewards: [ { id: "0B805B5BD4510C36", type: "xp", xp: 500 } ]
 		}
 	]
 }

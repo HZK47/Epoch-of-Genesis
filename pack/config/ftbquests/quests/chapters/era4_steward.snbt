@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Colony trophies, End outposts" ],
-			tasks: [ { id: "E614E815B2266954", type: "checkmark" } ]
+			tasks: [ { id: "E614E815B2266954", type: "checkmark" } ],
+			rewards: [ { id: "6BC088BCB9F336F0", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "8B5C62D167E36AFD",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Authentic Dragon victory" ],
 			dependencies: [ "BA0260C8ABE989D8" ],
-			tasks: [ { id: "41839ACF21A2CF70", type: "checkmark" } ]
+			tasks: [ { id: "41839ACF21A2CF70", type: "checkmark" } ],
+			rewards: [ { id: "B7157EBA5CB0845D", type: "xp", xp: 500 } ]
 		}
 	]
 }

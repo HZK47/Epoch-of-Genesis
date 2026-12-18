@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "MineColonies Town Hall, builder, farmer; Farmer's Delight; Serene Seasons; Handcrafted, Supplementaries" ],
-			tasks: [ { id: "E2EA73B707BDA1C0", type: "item", item: { id: "minecolonies:blockhuttownhall", count: 1 } }, { id: "D949E40E5E5E63D4", type: "item", item: { id: "minecolonies:blockhutbuilder", count: 1 } }, { id: "E49CACBFC38496E6", type: "item", item: { id: "minecolonies:blockhutfarmer", count: 1 } }, { id: "D1CF3A6153053DB5", type: "item", item: { id: "farmersdelight:cooking_pot", count: 1 } } ]
+			tasks: [ { id: "E2EA73B707BDA1C0", type: "item", item: { id: "minecolonies:blockhuttownhall", count: 1 } }, { id: "D949E40E5E5E63D4", type: "item", item: { id: "minecolonies:blockhutbuilder", count: 1 } }, { id: "E49CACBFC38496E6", type: "item", item: { id: "minecolonies:blockhutfarmer", count: 1 } }, { id: "D1CF3A6153053DB5", type: "item", item: { id: "farmersdelight:cooking_pot", count: 1 } } ],
+			rewards: [ { id: "ACAA9E3D66D54379", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "03191FDE5C0212A7",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Settlement founded" ],
 			dependencies: [ "95934370749F1DE4" ],
-			tasks: [ { id: "B566AFD6FD22FD2F", type: "checkmark" } ]
+			tasks: [ { id: "B566AFD6FD22FD2F", type: "checkmark" } ],
+			rewards: [ { id: "42DEEFF4A1740774", type: "xp", xp: 500 } ]
 		}
 	]
 }

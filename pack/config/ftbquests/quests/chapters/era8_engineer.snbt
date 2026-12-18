@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Fusion parks, orbital branch (Ad Astra)" ],
-			tasks: [ { id: "B76F4A04007F17C1", type: "item", item: { id: "ad_astra:tier_1_rocket", count: 1 } } ]
+			tasks: [ { id: "B76F4A04007F17C1", type: "item", item: { id: "ad_astra:tier_1_rocket", count: 1 } } ],
+			rewards: [ { id: "95F2E8FCDEF0BC02", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "E8EC1D924AA58FCA",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Open-ended" ],
 			dependencies: [ "986E24743C2AAE66" ],
-			tasks: [ { id: "8C9E82C1B63517B8", type: "checkmark" } ]
+			tasks: [ { id: "8C9E82C1B63517B8", type: "checkmark" } ],
+			rewards: [ { id: "BED3F7A592C83ED7", type: "xp", xp: 500 } ]
 		}
 	]
 }

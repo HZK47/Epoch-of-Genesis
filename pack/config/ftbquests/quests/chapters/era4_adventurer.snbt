@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Reworked Ender Dragon; Terminite" ],
-			tasks: [ { id: "337830C1D4A7316C", type: "checkmark" } ]
+			tasks: [ { id: "337830C1D4A7316C", type: "checkmark" } ],
+			rewards: [ { id: "6C99EB0F6D126D23", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "8C1A41A22FBF7B66",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "Authentic Dragon victory" ],
 			dependencies: [ "7AD909CCBD0AA4D5" ],
-			tasks: [ { id: "3872C08C0BD68EFF", type: "checkmark" } ]
+			tasks: [ { id: "3872C08C0BD68EFF", type: "checkmark" } ],
+			rewards: [ { id: "6F6539D0BEF0F395", type: "xp", xp: 500 } ]
 		}
 	]
 }

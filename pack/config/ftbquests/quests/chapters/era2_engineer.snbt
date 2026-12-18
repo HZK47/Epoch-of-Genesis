@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Create brass, trains and packages; Immersive Engineering steel and wires; Mekanism ×2×3 processing; Powah; Pipez, Laser IO" ],
-			tasks: [ { id: "47D5885C52A9DE67", type: "item", item: { id: "create:brass_ingot", count: 1 } }, { id: "1C31808EDC5243A5", type: "item", item: { id: "immersiveengineering:ingot_steel", count: 1 } }, { id: "B1EE5A71047383BA", type: "item", item: { id: "mekanism:metallurgic_infuser", count: 1 } }, { id: "BD9094F712C5978E", type: "item", item: { id: "powah:energizing_orb", count: 1 } }, { id: "DFE5F7705C57284F", type: "item", item: { id: "pipez:item_pipe", count: 1 } }, { id: "D6E6A04F47F4356F", type: "item", item: { id: "pipez:energy_pipe", count: 1 } } ]
+			tasks: [ { id: "47D5885C52A9DE67", type: "item", item: { id: "create:brass_ingot", count: 1 } }, { id: "1C31808EDC5243A5", type: "item", item: { id: "immersiveengineering:ingot_steel", count: 1 } }, { id: "B1EE5A71047383BA", type: "item", item: { id: "mekanism:metallurgic_infuser", count: 1 } }, { id: "BD9094F712C5978E", type: "item", item: { id: "powah:energizing_orb", count: 1 } }, { id: "DFE5F7705C57284F", type: "item", item: { id: "pipez:item_pipe", count: 1 } }, { id: "D6E6A04F47F4356F", type: "item", item: { id: "pipez:energy_pipe", count: 1 } } ],
+			rewards: [ { id: "D65CF26787E4C71C", type: "xp", xp: 100 } ]
 		},
 		{
 			id: "BD5C7F8BB4A5DEB6",
@@ -24,7 +25,8 @@
 			y: 0.0d,
 			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
 			dependencies: [ "A15E559BE606AEEF" ],
-			tasks: [ { id: "A6B3AFF09F24DF58", type: "checkmark" } ]
+			tasks: [ { id: "A6B3AFF09F24DF58", type: "checkmark" } ],
+			rewards: [ { id: "4466D548E26A66D4", type: "xp", xp: 500 } ]
 		}
 	]
 }

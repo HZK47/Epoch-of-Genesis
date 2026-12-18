@@ -14,7 +14,8 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Defeat the three in-realm bosses" ],
-			tasks: [ { id: "FABA9F26059F28F7", type: "checkmark" } ]
+			tasks: [ { id: "FABA9F26059F28F7", type: "checkmark" } ],
+			rewards: [ { id: "96B72A216D82884B", type: "xp", xp: 300 } ]
 		},
 		{
 			id: "B33993D12C39D087",
@@ -23,7 +24,8 @@
 			x: 2.0d,
 			y: 0.0d,
 			description: [ "Finish the Starlight Story and survey 3 meteor-shower impacts" ],
-			tasks: [ { id: "48E6E5DA99343D0F", type: "checkmark" } ]
+			tasks: [ { id: "48E6E5DA99343D0F", type: "checkmark" } ],
+			rewards: [ { id: "2CFB6A910D655D97", type: "xp", xp: 100 } ]
 		}
 	]
 }
