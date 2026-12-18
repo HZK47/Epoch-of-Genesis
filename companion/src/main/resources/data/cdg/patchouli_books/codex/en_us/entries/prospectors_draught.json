@@ -1,0 +1,11 @@
+{
+  "name": "Prospector's Draughts (4)",
+  "icon": "minecraft:book",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ore sight by family; radius 24/20/16/12; 90/60/45/30 s; 3 min lockout\n$(br2)Era: I, II, III, V\n$(br2)Potion / effect"
+    }
+  ]
+}

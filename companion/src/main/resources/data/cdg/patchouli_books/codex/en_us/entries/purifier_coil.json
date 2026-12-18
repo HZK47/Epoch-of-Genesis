@@ -1,0 +1,11 @@
+{
+  "name": "Purifier Coil",
+  "icon": "minecraft:book",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cancels a harmful effect as it lands; 250 kFE; 10 Heat; 2 s per effect type\n$(br2)Era: III\n$(br2)Gadget (defence)"
+    }
+  ]
+}

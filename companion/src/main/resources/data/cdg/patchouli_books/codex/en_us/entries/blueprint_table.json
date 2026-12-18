@@ -1,0 +1,11 @@
+{
+  "name": "Blueprint Table",
+  "icon": "cdg:blueprint_table",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hands out the Structurize Scan Tool and Build Tool you lack. Scans are built by a MineColonies Builder.\n$(br2)Era: III\n$(br2)Block"
+    }
+  ]
+}

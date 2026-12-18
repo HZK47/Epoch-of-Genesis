@@ -1,0 +1,11 @@
+{
+  "name": "Seismic Charge",
+  "icon": "cdg:seismic_charge",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Blast that pings ores in a 9×9×9 cube\n$(br2)Era: II\n$(br2)Item"
+    }
+  ]
+}

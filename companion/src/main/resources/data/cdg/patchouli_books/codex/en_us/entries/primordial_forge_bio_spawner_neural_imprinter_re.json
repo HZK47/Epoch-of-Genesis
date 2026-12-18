@@ -1,0 +1,11 @@
+{
+  "name": "Primordial Forge, Bio-Spawner, Neural Imprinter, replicator, Codex, Discipline Sigils and Altar, Eyes and the 12-Eye portal, hazard meters, Rift Incursions, Arena Core / Boundary / Spawn Pad, 16 alloys and cores, Dragon modules, Site Office hut, megaproject multiblocks",
+  "icon": "minecraft:book",
+  "category": "cdg:systems",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Designed in the structure and pack design docs; build them from the Design items and Spec tables tabs\n$(br2)Era: various\n$(br2)Systems"
+    }
+  ]
+}

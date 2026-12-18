@@ -1,0 +1,6 @@
+{
+  "name": "Items",
+  "description": "Tools, charms and consumables.",
+  "icon": "minecraft:compass",
+  "sortnum": 1
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Charm slot and Gadget Belt",
+  "icon": "minecraft:book",
+  "category": "cdg:systems",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "1 Lifeline slot; 4 belt slots (+1 Artificer); ≤3 defence\n$(br2)Era: —\n$(br2)Slot types"
+    }
+  ]
+}

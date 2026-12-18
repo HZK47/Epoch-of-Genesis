@@ -1,0 +1,11 @@
+{
+  "name": "Combat lock",
+  "icon": "minecraft:book",
+  "category": "cdg:systems",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "15 s after player or boss damage\n$(br2)Era: —\n$(br2)Player state"
+    }
+  ]
+}

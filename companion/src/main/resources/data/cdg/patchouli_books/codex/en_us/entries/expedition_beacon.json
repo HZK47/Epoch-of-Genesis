@@ -1,0 +1,11 @@
+{
+  "name": "Expedition Beacon",
+  "icon": "cdg:expedition_beacon",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Realm camp; respawn point with a 30 min cooldown\n$(br2)Era: III\n$(br2)Block"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Blocks",
+  "description": "Placeable machines and stations.",
+  "icon": "minecraft:crafting_table",
+  "sortnum": 0
+}

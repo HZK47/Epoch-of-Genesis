@@ -1,0 +1,11 @@
+{
+  "name": "Accord Sigil",
+  "icon": "cdg:accord_sigil",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Switches a structure boss fight to Assisted mode within 30 s of its start\n$(br2)Era: I+\n$(br2)Item"
+    }
+  ]
+}

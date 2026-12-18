@@ -1,0 +1,11 @@
+{
+  "name": "Reinforced Anvil",
+  "icon": "cdg:reinforced_anvil",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Applies up to vanilla maximum +2\n$(br2)Era: II\n$(br2)Block"
+    }
+  ]
+}

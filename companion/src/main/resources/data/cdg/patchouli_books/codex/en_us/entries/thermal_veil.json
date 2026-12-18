@@ -1,0 +1,11 @@
+{
+  "name": "Thermal Veil",
+  "icon": "minecraft:book",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cancels fire and freezing damage; 20 kFE/s; 1 Heat/s\n$(br2)Era: IV\n$(br2)Gadget (defence)"
+    }
+  ]
+}

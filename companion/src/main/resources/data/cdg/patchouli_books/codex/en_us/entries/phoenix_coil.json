@@ -1,0 +1,11 @@
+{
+  "name": "Phoenix Coil",
+  "icon": "cdg:phoenix_coil",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Revive 4 hearts + 2 s Resistance; 2 MFE; 10 min cooldown\n$(br2)Era: III\n$(br2)Gadget (lifeline)"
+    }
+  ]
+}

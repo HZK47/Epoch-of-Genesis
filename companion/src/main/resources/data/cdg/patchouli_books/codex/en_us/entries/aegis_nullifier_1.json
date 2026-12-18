@@ -1,0 +1,11 @@
+{
+  "name": "Aegis Nullifier I",
+  "icon": "cdg:aegis_nullifier_1",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cancels whole hits up to 1,000 damage per minute; 1 MFE per point; 10 Heat per hit\n$(br2)Era: IV\n$(br2)Gadget (defence)"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Kinetic Dampener I–III",
+  "icon": "minecraft:book",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cancels 20 / 40 / 60% of every hit before armour; 50 kFE per heart; 2 Heat per hit\n$(br2)Era: III / V / VII\n$(br2)Gadget (defence)"
+    }
+  ]
+}

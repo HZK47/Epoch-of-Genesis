@@ -1,0 +1,11 @@
+{
+  "name": "Gadget battery / belt cell",
+  "icon": "minecraft:book",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Worn FE store for gadgets; capacities are a proposal\n$(br2)Era: III+\n$(br2)Item"
+    }
+  ]
+}

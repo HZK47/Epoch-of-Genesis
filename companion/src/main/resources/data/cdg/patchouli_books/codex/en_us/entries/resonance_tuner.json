@@ -1,0 +1,11 @@
+{
+  "name": "Resonance Tuner",
+  "icon": "cdg:resonance_tuner",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tunes a gem or element to a realm\n$(br2)Era: V\n$(br2)Block"
+    }
+  ]
+}

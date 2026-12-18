@@ -1,0 +1,11 @@
+{
+  "name": "Aegis Nullifier II",
+  "icon": "cdg:aegis_nullifier_2",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Budget 10,000 per minute\n$(br2)Era: VI\n$(br2)Gadget (defence)"
+    }
+  ]
+}

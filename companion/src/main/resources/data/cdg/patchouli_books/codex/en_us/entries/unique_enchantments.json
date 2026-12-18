@@ -1,0 +1,11 @@
+{
+  "name": "Unique enchantments",
+  "icon": "minecraft:book",
+  "category": "cdg:systems",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Realmbound, Resonant, Anchored, Cartographer's, Oathkeeper, Phoenix Bond; cap V\n$(br2)Era: found only\n$(br2)Enchantments (data)"
+    }
+  ]
+}

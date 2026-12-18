@@ -1,0 +1,11 @@
+{
+  "name": "Survey Drone",
+  "icon": "cdg:survey_drone",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Counts ores in the loaded chunks around you and lists the top results; five minute cooldown.\n$(br2)Era: VI\n$(br2)Item / entity"
+    }
+  ]
+}

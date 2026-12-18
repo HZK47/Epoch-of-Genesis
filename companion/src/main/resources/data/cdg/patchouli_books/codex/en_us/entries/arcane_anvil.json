@@ -1,0 +1,11 @@
+{
+  "name": "Arcane Anvil",
+  "icon": "cdg:arcane_anvil",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Applies up to X\n$(br2)Era: III\n$(br2)Block"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Chrono Anchor",
+  "icon": "cdg:chrono_anchor",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Keeps one chunk loaded for 1 hour, paid in FE\n$(br2)Era: V\n$(br2)Block"
+    }
+  ]
+}

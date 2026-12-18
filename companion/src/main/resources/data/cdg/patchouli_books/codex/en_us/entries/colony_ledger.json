@@ -1,0 +1,11 @@
+{
+  "name": "Colony Ledger",
+  "icon": "cdg:colony_ledger",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lists the MineColonies colonies you own: name, id, centre and citizen count.\n$(br2)Era: II\n$(br2)Item"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Cracked Lifeline",
+  "icon": "cdg:cracked_lifeline",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Evoker drop that replaces the totem\n$(br2)Era: I\n$(br2)Item"
+    }
+  ]
+}

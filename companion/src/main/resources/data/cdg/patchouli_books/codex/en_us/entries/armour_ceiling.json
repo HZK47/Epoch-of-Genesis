@@ -1,0 +1,11 @@
+{
+  "name": "Armour Ceiling",
+  "icon": "minecraft:book",
+  "category": "cdg:systems",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "0.60 → 0.75 → 0.90 by victories\n$(br2)Era: —\n$(br2)Player attribute / data"
+    }
+  ]
+}

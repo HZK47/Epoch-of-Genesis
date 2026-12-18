@@ -1,0 +1,11 @@
+{
+  "name": "Realm gems",
+  "icon": "minecraft:book",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "One per realm: Nether, Aether, Tropics, Undergarden, Twilight Forest, Iceika, Bumblezone, Chrono Dawn, Otherside, Arcana, Divine Twilight, Abyss, Eternal Starlight, Voidscape, Vethea, Astral\n$(br2)Era: per realm tier\n$(br2)Apotheosis gems"
+    }
+  ]
+}

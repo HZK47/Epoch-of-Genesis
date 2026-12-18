@@ -613,3 +613,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Verification: a five-jar boot (FTB Quests, FTB Library, FTB Teams, Architectury, FTB Filter System) logged "Loaded 3 chapter groups, 42 chapters, 0 quests, 0 reward tables" (the third group is FTB's default group); static pack validation 1406 checked, 0 failed; `tests/pack` 12 tests pass. Not verified: the in-game quest book, chapter order and icons.
 - Not done: quests, tasks, rewards, the Codex book (QST-002), recipe labels (QST-003), EasyNPC compat.
 - Rollback: delete `pack/config/ftbquests`, the generator and its test, and run `packwiz refresh`.
+
+## AD-078: First Codex pages generated as a Patchouli book (agent default, not owner-approved)
+
+- Decision: `tools/pack/gen_codex.py` writes a Patchouli book `cdg:codex` into `cdg_core`'s data (`data/cdg/patchouli_books/codex/`): `book.json`, four categories (Blocks, Items, Gadgets, Systems) and 42 entries, one per `custom_content.csv` row. Entry text is the row's description, era and kind; five rows whose built behaviour differs from the spec line (Codex Lens, Colony Ledger, Blueprint Table, Field Lab, Survey Drone) use a text describing what was built. Icons are the item itself when `cdg_core` has an item model for it, otherwise a book. Output is committed and a test compares the generator with the files.
+- Rationale: QST-002 wants a Codex with a page per mechanic (about 90) plus the 16 module pages. The custom-content table is the one structured source of mechanics available, so it seeds the book; mechanic pages written from the master specification are a later, larger job. Patchouli is already in the pack.
+- Verification: JSON validity and the generator test (13 tests in `tests/pack` pass); the dedicated server boots with Patchouli and the jar (Done), but Patchouli parses books on the client, so no entry has been loaded or rendered. Not verified: the book format against Patchouli 93, how it looks, and any way to obtain the book item (no recipe or quest reward gives it yet).
+- Rollback: delete `data/cdg/patchouli_books`, the generator and its test.

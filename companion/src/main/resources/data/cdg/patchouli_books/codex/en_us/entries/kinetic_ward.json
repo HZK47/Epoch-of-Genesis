@@ -1,0 +1,11 @@
+{
+  "name": "Kinetic Ward",
+  "icon": "cdg:kinetic_ward",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Halves the fall bonus of one mace smash; 5 MFE; 15 Heat; 30 s recharge\n$(br2)Era: V\n$(br2)Gadget (defence)"
+    }
+  ]
+}

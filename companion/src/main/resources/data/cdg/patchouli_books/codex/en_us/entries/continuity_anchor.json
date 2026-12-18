@@ -1,0 +1,11 @@
+{
+  "name": "Continuity Anchor",
+  "icon": "cdg:continuity_anchor",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Revive half health + 3 s immunity, clears effects; 50 MFE; 20 min cooldown\n$(br2)Era: VI\n$(br2)Gadget (lifeline)"
+    }
+  ]
+}

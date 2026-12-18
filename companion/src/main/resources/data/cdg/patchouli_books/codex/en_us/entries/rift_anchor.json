@@ -1,0 +1,11 @@
+{
+  "name": "Rift Anchor",
+  "icon": "cdg:rift_anchor",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Personal cross-realm return; 1 GFE per jump; 10 min cooldown; one per player\n$(br2)Era: VI\n$(br2)Item"
+    }
+  ]
+}

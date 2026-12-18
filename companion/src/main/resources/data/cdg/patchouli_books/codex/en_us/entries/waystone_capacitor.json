@@ -1,0 +1,11 @@
+{
+  "name": "Waystone Capacitor",
+  "icon": "cdg:waystone_capacitor",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "1 MFE buffer; 2 FE per block jumped; dry = warp refused\n$(br2)Era: I\n$(br2)Block"
+    }
+  ]
+}

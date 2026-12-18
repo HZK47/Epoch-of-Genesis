@@ -1,0 +1,11 @@
+{
+  "name": "Draconic Anvil",
+  "icon": "minecraft:book",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Applies up to XV; Binding Ritual site\n$(br2)Era: V\n$(br2)Block (from Enhanced Anvil)"
+    }
+  ]
+}

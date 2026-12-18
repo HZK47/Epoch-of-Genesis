@@ -1,0 +1,11 @@
+{
+  "name": "Field Lab",
+  "icon": "cdg:field_lab",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hold a sample in the other hand: reports its provenance and, for a realm gem, its realm and element.\n$(br2)Era: IV\n$(br2)Item"
+    }
+  ]
+}

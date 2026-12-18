@@ -1,0 +1,11 @@
+{
+  "name": "Arriving (Arrival Shield)",
+  "icon": "minecraft:book",
+  "category": "cdg:systems",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "See SHD-001\n$(br2)Era: —\n$(br2)Effect"
+    }
+  ]
+}

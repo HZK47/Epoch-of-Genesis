@@ -1,0 +1,11 @@
+{
+  "name": "Lifeline Charm",
+  "icon": "cdg:lifeline_charm",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Prevents one death, 2 hearts, single use\n$(br2)Era: I\n$(br2)Gadget (lifeline)"
+    }
+  ]
+}

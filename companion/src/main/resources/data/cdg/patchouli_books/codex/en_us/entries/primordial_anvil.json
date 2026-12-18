@@ -1,0 +1,11 @@
+{
+  "name": "Primordial Anvil",
+  "icon": "cdg:primordial_anvil",
+  "category": "cdg:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Applies up to XX; Binding Ritual site\n$(br2)Era: VII\n$(br2)Block"
+    }
+  ]
+}

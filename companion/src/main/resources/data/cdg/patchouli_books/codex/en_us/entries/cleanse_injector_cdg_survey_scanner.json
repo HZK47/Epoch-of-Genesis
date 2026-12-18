@@ -1,0 +1,11 @@
+{
+  "name": "15 utility gadgets",
+  "icon": "minecraft:book",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cleanse Injector, Stim Projector, Medi-Beam, Disruptor, EMP Charge, Grav Anchor, Gravity Snare, Blink Module, Grapple Coil, Repulsor Pulse, Thermal Regulator, Pressure Seal, Echo Damper, Void Tether, Survey Scanner (numbers in Pack design doc)\n$(br2)Era: III+\n$(br2)Gadget (utility)"
+    }
+  ]
+}

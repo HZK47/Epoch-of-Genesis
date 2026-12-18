@@ -1,0 +1,11 @@
+{
+  "name": "Aegis Nullifier III",
+  "icon": "cdg:aegis_nullifier_3",
+  "category": "cdg:gadgets",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Budget 100,000 per minute; needs Flux wireless charging at full use (up to 100 GFE a minute)\n$(br2)Era: VIII\n$(br2)Gadget (defence)"
+    }
+  ]
+}

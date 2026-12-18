@@ -1,0 +1,11 @@
+{
+  "name": "Binding Ritual",
+  "icon": "minecraft:book",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Joins incompatible enchantments; realm gem + 30 levels + bound spirit; max 3 per item\n$(br2)Era: V\n$(br2)Ritual recipe"
+    }
+  ]
+}

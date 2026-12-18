@@ -1,0 +1,11 @@
+{
+  "name": "Dragon Bond Whistle",
+  "icon": "minecraft:book",
+  "category": "cdg:items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Calls a bonded dragon from up to 256 blocks\n$(br2)Era: V\n$(br2)Item"
+    }
+  ]
+}
