@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Primordial modular gear, Hearts" ],
-			tasks: [ { id: "5BAA6B158778F889", type: "checkmark" } ],
+			tasks: [ { id: "7B00612E76D1DD5A", type: "item", item: { id: "cdg:primordial_anvil", count: 1 } } ],
 			rewards: [ { id: "089B766705065E6B", type: "xp", xp: 100 } ]
 		},
 		{

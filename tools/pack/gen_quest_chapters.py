@@ -49,6 +49,7 @@ ITEM_TASKS = {
     'era4_engineer': ['draconicevolution:draconium_ingot', 'draconicevolution:wyvern_core'],
     'era5_steward': ['minecolonies:blockhutmechanic'],
     'era5_engineer': ['mekanism:pellet_antimatter'],
+    'era6_adventurer': ['cdg:primordial_anvil'],
     'era8_engineer': ['ad_astra:tier_1_rocket'],
 }
 

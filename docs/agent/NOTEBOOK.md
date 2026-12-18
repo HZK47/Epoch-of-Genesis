@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-18): Codex, quests, presets
+﻿## Development checkpoint (2026-12-18): quest tasks and rewards
+
+Branch `task/mod-research-index`. Quests (AD-077, AD-080..082): 42 chapters, 97 quests; item tasks on the content quests of Eras I-V, VI Adventurer and VIII Engineer (ids checked against jar item models, not resolved in game); every quest pays placeholder XP (100; 300 realm Conquest; 500 exit milestones). Generator `tools/pack/gen_quest_chapters.py` (`ITEM_TASKS`, `XP_REWARD`); verify with `.tmp/rcon_ftbq.sh` (five-jar boot, expect "Loaded 3 chapter groups, 42 chapters, 97 quests"), `packwiz refresh` in `pack/`, validation (Node on PATH), `tests/pack`.
+Checks this stretch: validation 1406/0, pack tests 16/16, boot loaded 97 quests. Unit/GameTests unchanged (214/0, 103/103).
+Next: item/currency rewards after balance; remaining lanes' tasks; CAP-009 FE drain; Dragon Whistle range check; BOS-003/004/005 need a boss system; QST-003 needs an EMI plugin; client and Curios checks; release.json stays promotable:false.
+
+## Development checkpoint (2026-12-18): Codex, quests, presets
 
 HEAD 0dfce88 on `task/mod-research-index` (pushed). Since the previous checkpoint: Apothic Breach/Unbreaking config confirmed read by Apothic in a five-jar boot (evidence 51); 42 FTB Quests chapters with 97 checkmark quests generated from the structure doc (AD-077, AD-080) and loaded by FTB Quests in a boot; a Patchouli Codex with 141 entries (custom content, era milestones, 16 dragon modules, 16 realms; AD-078) given when a Town Hall is placed (AD-079); performance preset table (AD-075). The disposable server's mods folder was emptied by a script bug and rebuilt (evidence 50).
 Method that works for small boots: `.tmp/rcon_ftbq.sh` style scripts (set -e, restore trap, run from /c/EoG, small jar set, 5 GB heap). Generators: `tools/pack/gen_quest_chapters.py`, `tools/pack/gen_codex.py`; both are compared with the committed output by `tests/pack`. After editing `pack/`, run `.tools/bin/packwiz.exe refresh` inside `pack/`; validate with Node on PATH.
