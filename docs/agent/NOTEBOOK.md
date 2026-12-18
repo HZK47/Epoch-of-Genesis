@@ -1,4 +1,9 @@
-﻿## Development checkpoint (2026-12-18): Blueprint Table
+﻿## Development checkpoint (2026-12-18): CAP-009 first slice
+
+Unbreakable gear carried by survival players is stripped of the flag once a second (AD-067). Unit 211/0, headless GameTests 101/101. Latest handoff `20261218T204312Z-cf95279badaa466aba82d6395f0b8090.json`.
+Open: Unbreaking cap and FE drain per use (CAP-009), CAP-014 replicated items ceiling, Dragon Whistle details, client and Curios checks, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): Blueprint Table
 
 Blueprint Table built (AD-066): Era III block that hands out Structurize's Scan Tool and Build Tool, looked up by registry id (no compile dependency). Unit 210/0, headless GameTests 100/100. Hand-out untested (Structurize absent from the GameTest runtime).
 Open: Dragon Bond Whistle details (AD-061), client and Curios checks, Colony Ledger against a real colony, release.json promotable:false.

@@ -2232,6 +2232,24 @@ public final class CdgRuntimeGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void unbreakableToolsCarriedBySurvivalPlayersBecomeBreakable(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        ItemStack pick = new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE);
+        pick.set(net.minecraft.core.component.DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(true));
+        ItemStack stone = new ItemStack(net.minecraft.world.item.Items.STONE);
+        stone.set(net.minecraft.core.component.DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(true));
+        player.getInventory().setItem(0, pick);
+        player.getInventory().setItem(1, stone);
+        org.epochsofgenesis.events.CdgGameplayEvents.stripUnbreakable(player);
+        boolean pickStripped = !pick.has(net.minecraft.core.component.DataComponents.UNBREAKABLE);
+        boolean stoneUntouched = stone.has(net.minecraft.core.component.DataComponents.UNBREAKABLE);
+        release(helper, player);
+        helper.assertTrue(pickStripped, "a carried unbreakable pickaxe should become breakable");
+        helper.assertTrue(stoneUntouched, "an item without durability is left alone");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void theFieldLabReportsProvenanceAndRealmGemData(GameTestHelper helper) {
         var empty = org.epochsofgenesis.item.FieldLabItem.analyse(ItemStack.EMPTY);
         ItemStack sample = new ItemStack(net.minecraft.world.item.Items.DIAMOND);

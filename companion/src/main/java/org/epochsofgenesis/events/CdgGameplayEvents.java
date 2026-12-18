@@ -457,6 +457,7 @@ public final class CdgGameplayEvents {
         if (health == null) {
             return;
         }
+        stripUnbreakable(player);
         capSpeed(player);
         anchoredTick(player);
         health.removeModifier(MAX_HEALTH_CAP_ID);
@@ -464,6 +465,28 @@ public final class CdgGameplayEvents {
         if (excess > 0.0D) {
             health.addTransientModifier(new AttributeModifier(MAX_HEALTH_CAP_ID, -excess,
                     AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
+    /** CAP-009 first slice (AD-067): unbreakable tools and armour carried by survival players become breakable. */
+    public static void stripUnbreakable(ServerPlayer player) {
+        boolean creative = player.getAbilities().instabuild;
+        for (var stack : player.getInventory().items) {
+            stripOne(stack, creative);
+        }
+        for (var stack : player.getInventory().armor) {
+            stripOne(stack, creative);
+        }
+        for (var stack : player.getInventory().offhand) {
+            stripOne(stack, creative);
+        }
+    }
+
+    private static void stripOne(net.minecraft.world.item.ItemStack stack, boolean creative) {
+        if (!stack.isEmpty() && org.epochsofgenesis.combat.DurabilityCaps.shouldStripUnbreakable(
+                stack.getItem().components().has(net.minecraft.core.component.DataComponents.MAX_DAMAGE),
+                stack.has(net.minecraft.core.component.DataComponents.UNBREAKABLE), creative)) {
+            stack.remove(net.minecraft.core.component.DataComponents.UNBREAKABLE);
         }
     }
 

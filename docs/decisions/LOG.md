@@ -528,3 +528,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the spec line "Turns Structurize scans into MineColonies build orders" is satisfied by the existing Structurize and MineColonies flow; the missing piece is a pack-specific, era-gated entry point. Item ids were read from structurize-1.0.840-1.21.1 (lang and item models). No custom build-order code, so nothing to break on MineColonies updates.
 - Verification: pure test `BlueprintTableRulesTest` (210 unit tests, 0 failures); headless GameTests 100 of 100 (block, loot, recipe, model load). Not verified: the hand-out itself (Structurize is absent from the GameTest runtime), the textures (self-reviewed), the Builder flow.
 - Rollback: delete the block classes, `CdgCore` registration, blockstate, models, loot table, recipe, textures, lang keys, the axe tag file and the test.
+
+## AD-067: CAP-009 first slice, unbreakable gear becomes breakable (agent default, not owner-approved)
+
+- Decision: once a second per player (the existing CAP-006 tick), any damageable item with the `minecraft:unbreakable` component in the main inventory, armour or offhand is stripped of it, unless the player is in creative mode. Logic is the pure `DurabilityCaps.shouldStripUnbreakable`; the walk is `CdgGameplayEvents.stripUnbreakable`.
+- Rationale: CAP-009 says no item may be unbreakable without upkeep. The spec's "Unbreaking caps at X" has no value for X and the "drain FE per use instead" path needs a per-use hook with an FE source on arbitrary tools; neither is invented here. Stripping is the conservative, reversible subset: it removes true invulnerability from gear that carries the flag (mods, commands, loot).
+- Not done: the Unbreaking level cap, the FE drain per use, items in containers or on the ground. The ledger row stays "In progress".
+- Verification: `DurabilityCapsTest` (211 unit tests, 0 failures); headless GameTests 101 of 101 (a carried unbreakable pickaxe is stripped, a stone item is untouched).
+- Rollback: delete `DurabilityCaps`, `stripUnbreakable`/`stripOne` and the call in `onPlayerTick`, and the two tests.
