@@ -3061,16 +3061,6 @@ hash = "f8b355d8254e4f06f1a8877984b7ef97fdec39ccb4ed676b953f571d33d8a6f6"
 metafile = true
 
 [[files]]
-file = "mods/greglink.pw.toml"
-hash = "4f4731331ddcf50869e0a4f94b3b55bcb0aa3dd4cf6a5af2c677ec9215b7968b"
-metafile = true
-
-[[files]]
-file = "mods/gregtech-ceu-modern.pw.toml"
-hash = "9de346c356c1dd1d711be998ad253f7e8190bfcc9ed9f6f4f79941a9decfb4b0"
-metafile = true
-
-[[files]]
 file = "mods/grim-kingdoms-lost-structures-ruins-vanilla-edition.pw.toml"
 hash = "616e8cdc0120c458b261a46555ad4882c5a8be2b1ef108cd704b6390cc70bd4c"
 metafile = true
@@ -3783,11 +3773,6 @@ metafile = true
 [[files]]
 file = "mods/lava-fishing.pw.toml"
 hash = "4133e5bf2ee7c86312e10f72f344ee0e87f6c889a8ea6321c3f454278d3e886d"
-metafile = true
-
-[[files]]
-file = "mods/ldlib.pw.toml"
-hash = "3003a19861efe1f6838551c9d5e0f71c503737e7b31d6960cf0ae6e55bbb7b40"
 metafile = true
 
 [[files]]

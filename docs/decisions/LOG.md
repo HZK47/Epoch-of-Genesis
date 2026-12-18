@@ -449,3 +449,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 ## AD-055 amendment: install path is `config/paxi/datapacks/`
 
 - The `datapacks/` folder at the pack root is not read by Minecraft, so the Structory: Towers datapack entry now lives at `pack/config/paxi/datapacks/structory-towers.pw.toml` (installed to `config/paxi/datapacks/Structory_Towers_v1.0.17.zip`, read by the pinned Paxi 5.1.3). Evidence: the update 39 boot logs `Found new data pack Structory_Towers_v1.0.17.zip, loading it automatically` and reaches `Done`. Whether its structures actually generate is unverified.
+
+## AD-056: Remove GregTech CEu Modern, GregLink and LDLib2 (cannot boot on a dedicated server)
+
+- Status: agent default, not owner-approved. Applies the constitution's rule for infeasible constraints: document a reversible equivalent and the affected requirements.
+- Decision: remove `gregtech-ceu-modern`, `greglink` and `ldlib` from `pack/mods`. LDLib2 was only needed by GregTech (no other manifest jar depends on LDLib, checked from the mod descriptors).
+- Evidence (boot-triage updates 29, 30, 38): GTCEu 7.0.2 stops mod construction on a dedicated server (`ClientLevel` loaded in `CommonInit.init`) with LDLib2 2.2.50, 1.0.35.a and 1.0.41; GTCEu 1.4.6 stops on a Create class the pinned Create does not have. The pack requires a bootable server ZIP.
+- Affected: the structure doc's GregTech mentions (ore processing, chemistry tier, EU to FE) and UNIT-001/UNIT-002 text about GregTech's `eu-to-fe` setting become inapplicable for GregTech itself; the same tiers are covered by Modern Industrialization, Mekanism, Create: The Factory Must Grow and Create: Chemistry, which stay. Any KubeJS recipe or quest content that mentions GregTech items is unknown (a grep of `pack` for gtceu found only manifest entries).
+- Alternatives: keep GregTech and ship an unbootable server (rejected); wait for a fixed GregTech build. Rollback: `git revert` restores the three manifest entries once a build boots.
