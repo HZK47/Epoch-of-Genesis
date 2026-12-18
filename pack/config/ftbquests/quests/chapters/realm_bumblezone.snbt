@@ -6,5 +6,24 @@
 	title: "Bumblezone",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "008E08FF0E5BE2E8",
+			title: "Conquest",
+			subtitle: "Bosses: Sempiternal Sanctum events (the white one is the Cosmic Crystal fight)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Complete 3 Sanctum events of different colours" ],
+			tasks: [ { id: "80FCDCBCDDE9C4DD", type: "checkmark" } ]
+		},
+		{
+			id: "C47013DEF4929B28",
+			title: "Survey",
+			subtitle: "Zones: Floral Meadow, Pollinated Field, Hanging Gardens, hive caverns",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Reach the Bee Queen's top trades, find a Sanctum with a Honey Compass, consume an Essence of the Bees" ],
+			tasks: [ { id: "C8B1073832C98147", type: "checkmark" } ]
+		}
+	]
 }

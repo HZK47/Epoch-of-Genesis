@@ -6,5 +6,24 @@
 	title: "Tropics",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "230AADBB9E2DAA2E",
+			title: "Conquest",
+			subtitle: "Bosses: None (the Ashen tribe is neutral)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "— (Survey only)" ],
+			tasks: [ { id: "DBC4118C8299A9DB", type: "checkmark" } ]
+		},
+		{
+			id: "26DD175DA268012F",
+			title: "Survey",
+			subtitle: "Zones: Beaches, rainforest, mangroves, reefs and ocean, Koa towns, Ashen home trees",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Visit 4 zones, trade with a Koa town, obtain an Ashen mask, build scuba gear and an air compressor, recover a reef relic" ],
+			tasks: [ { id: "7187B924D9489D3E", type: "checkmark" } ]
+		}
+	]
 }

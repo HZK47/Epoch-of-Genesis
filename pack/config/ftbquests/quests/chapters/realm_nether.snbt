@@ -6,5 +6,24 @@
 	title: "Nether",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "D17906BDD49C3004",
+			title: "Conquest",
+			subtitle: "Bosses: Wither; optional Cataclysm structures",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the Wither" ],
+			tasks: [ { id: "9BC980476F4A1E5C", type: "checkmark" } ]
+		},
+		{
+			id: "D19EC77C21E63376",
+			title: "Survey",
+			subtitle: "Zones: Crimson and warped forests, soul sand valley, basalt deltas, wastes, Incendium and Luminous biomes",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Visit 4 Nether biomes, enter a fortress and a bastion, brew 8 Fire Resistance potions" ],
+			tasks: [ { id: "2377374C27BFE16C", type: "checkmark" } ]
+		}
+	]
 }

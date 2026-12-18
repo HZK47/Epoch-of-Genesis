@@ -33,6 +33,13 @@ class QuestChapterTest(unittest.TestCase):
             total += len(quests)
         self.assertEqual(48, total)
 
+    def test_every_realm_chapter_has_a_conquest_and_a_survey_quest(self):
+        rows = gen.realm_rows()
+        self.assertEqual(16, len(rows))
+        for filename, _, _, _ in gen.chapters():
+            if filename.startswith('realm_'):
+                self.assertEqual(2, len(gen.realm_quests(filename, rows)), filename)
+
     def test_output_is_deterministic_and_matches_the_committed_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

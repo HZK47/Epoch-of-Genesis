@@ -6,5 +6,24 @@
 	title: "Chrono Dawn",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "695CEC5C14801690",
+			title: "Conquest",
+			subtitle: "Bosses: Chronos Warden, Clockwork Colossus, Temporal Phantom",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat all three" ],
+			tasks: [ { id: "BB42A4B5706D34F6", type: "checkmark" } ]
+		},
+		{
+			id: "58536E66D86D90B6",
+			title: "Survey",
+			subtitle: "Zones: Faded Plains, temporal ocean, swamp, desert",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Stabilise the portal from Forgotten Library blueprints and claim Enhanced Clockstone in the Desert Clock Tower" ],
+			tasks: [ { id: "712F9DEE52B01ED6", type: "checkmark" } ]
+		}
+	]
 }

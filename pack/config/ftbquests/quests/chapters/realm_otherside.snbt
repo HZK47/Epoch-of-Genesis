@@ -6,5 +6,24 @@
 	title: "Otherside",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "E282C56258CEB686",
+			title: "Conquest",
+			subtitle: "Bosses: The Stalker (has a boss bar)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the Stalker" ],
+			tasks: [ { id: "290E1D3040A37D0E", type: "checkmark" } ]
+		},
+		{
+			id: "DDAB04FF80CB2A14",
+			title: "Survey",
+			subtitle: "Zones: Deeplands, Echoing Forest, Overcast Columns, Blooming Caverns; ancient temples",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Visit all 4 biomes, loot an ancient temple, craft vibration-dampening armour" ],
+			tasks: [ { id: "2668122DD1F2BB35", type: "checkmark" } ]
+		}
+	]
 }

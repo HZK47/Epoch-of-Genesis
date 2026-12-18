@@ -6,5 +6,24 @@
 	title: "Iceika",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "FFBFD1024BDFE6DE",
+			title: "Conquest",
+			subtitle: "Bosses: Iceika boss (DivineRPG 1.10.3+)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the Iceika boss" ],
+			tasks: [ { id: "F6E626E7D3FC24AD", type: "checkmark" } ]
+		},
+		{
+			id: "C0DBC7C633896390",
+			title: "Survey",
+			subtitle: "Zones: Frozen surface, ice forests, workshop villages, icy-brick dungeons",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Have a Workshop Tinkerer upgrade a weapon with Snowflakes, loot an icy-brick dungeon, survive a surface night" ],
+			tasks: [ { id: "3F3F7F5132BB0500", type: "checkmark" } ]
+		}
+	]
 }

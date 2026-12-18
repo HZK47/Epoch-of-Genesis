@@ -6,5 +6,24 @@
 	title: "Vethea",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "090EFF2F39C38C93",
+			title: "Conquest",
+			subtitle: "Bosses: Hive Queen (layer 2), Quadro (layer 3), Dr. Karos, Wreck, Lady Luna (top layer)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat Quadro and either Wreck or Lady Luna" ],
+			tasks: [ { id: "F8B96F0C6A77CA25", type: "checkmark" } ]
+		},
+		{
+			id: "BF66DD32CEAFAA15",
+			title: "Survey",
+			subtitle: "Zones: Four dream layers",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Reach the top layer and forge a Vethean weapon from lumps" ],
+			tasks: [ { id: "3D2D3C6882E25262", type: "checkmark" } ]
+		}
+	]
 }

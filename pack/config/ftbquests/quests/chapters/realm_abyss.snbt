@@ -6,5 +6,24 @@
 	title: "Abyss",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "D3A37A161595572C",
+			title: "Conquest",
+			subtitle: "Bosses: Kraken, Abyssal Serpent",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat both" ],
+			tasks: [ { id: "1B10F3FBF4E9BE69", type: "checkmark" } ]
+		},
+		{
+			id: "A3D953051B0DDDB3",
+			title: "Survey",
+			subtitle: "Zones: Abyssal Planet's ocean biomes",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Visit 4 ocean biomes and recover treasure from the deepest pressure zone" ],
+			tasks: [ { id: "33789F86746428E7", type: "checkmark" } ]
+		}
+	]
 }

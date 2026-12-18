@@ -2,7 +2,7 @@
 
 8 eras x 3 lanes (Steward, Engineer, Adventurer), one chapter per realm (16), one for the Primordial Dragon and one for
 the Codex and settings. Era lane chapters hold two checkmark quests built from the structure doc's era table: the
-lane's content and the era's exit milestone (which depends on the first). Other chapters are empty skeletons.
+lane's content and the era's exit milestone (which depends on the first). Realm chapters hold a Conquest and a Survey quest from the realm tables. Other chapters are empty skeletons.
 Output goes to pack/config/ftbquests/quests/ (chapters/*.snbt, chapter_groups.snbt). Ids are derived from names, so
 reruns are byte-identical. Values are comma separated: FTB Quests accepts them and nbtlib (the repository validator)
 needs them.
@@ -76,6 +76,35 @@ def lane_quests(filename, rows):
     ]
 
 
+def realm_rows(structure=STRUCTURE):
+    """Realm tables of the structure doc: realm id -> (zones, bosses, conquest, survey)."""
+    rows, inside = {}, False
+    with open(structure, encoding='utf-8', errors='replace') as handle:
+        for line in handle:
+            line = line.strip()
+            if line.startswith('| Realm | Zones | Bosses | Conquest | Survey |'):
+                inside = True
+            elif inside and not line.startswith('|'):
+                inside = False
+            elif inside and not set(line) <= set('|- '):
+                cells = [c.strip().replace('**', '').replace('`', '') for c in line.strip('|').split('|')]
+                if len(cells) == 5:
+                    rows[cells[0].lower().replace(' ', '_')] = tuple(cells[1:])
+    return rows
+
+
+def realm_quests(filename, rows):
+    """Conquest and Survey quests of a realm chapter, from the realm tables."""
+    realm = filename[len('realm_'):] if filename.startswith('realm_') else None
+    if realm not in rows:
+        return []
+    zones, bosses, conquest, survey = rows[realm]
+    return [
+        (quest_id('quest:' + filename + ':conquest'), 'Conquest', 'Bosses: ' + bosses, conquest, 0.0, 0.0, None),
+        (quest_id('quest:' + filename + ':survey'), 'Survey', 'Zones: ' + zones, survey, 2.0, 0.0, None),
+    ]
+
+
 def quest_text(quest):
     qid, title, subtitle, description, x, y, dependency = quest
     lines = ['\t\t{', '\t\t\tid: "%s",' % qid, '\t\t\ttitle: "%s",' % esc(title),
@@ -106,10 +135,12 @@ def groups_text():
 def generate(out=OUT):
     (out / 'chapters').mkdir(parents=True, exist_ok=True)
     rows = era_rows()
+    realms = realm_rows()
     items = chapters()
     for index, (filename, title, icon, group) in enumerate(items):
         (out / 'chapters' / (filename + '.snbt')).write_text(
-            chapter_text(index, filename, title, icon, group, lane_quests(filename, rows)),
+            chapter_text(index, filename, title, icon, group,
+                         lane_quests(filename, rows) + realm_quests(filename, realms)),
             encoding='utf-8', newline='\n')
     (out / 'chapter_groups.snbt').write_text(groups_text(), encoding='utf-8', newline='\n')
     return len(items)

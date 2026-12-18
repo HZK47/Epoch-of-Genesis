@@ -6,5 +6,24 @@
 	title: "Voidscape",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "FB1C84F79F7CED17",
+			title: "Conquest",
+			subtitle: "Bosses: The Corrupted Pawn; augmented Null Servants (Titanite, Ichor, Astral)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the Corrupted Pawn and one augmented Servant" ],
+			tasks: [ { id: "018B558DC946D1CC", type: "checkmark" } ]
+		},
+		{
+			id: "A646665E99718620",
+			title: "Survey",
+			subtitle: "Zones: Void regions; native Paranoia (a heartbeat that quickens as it rises)",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Purify Titanite, obtain an Astral Crystal, keep Paranoia below its peak for one in-game day" ],
+			tasks: [ { id: "86F546741B49250F", type: "checkmark" } ]
+		}
+	]
 }

@@ -6,5 +6,24 @@
 	title: "Eternal Starlight",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "19089EEF6DFB5098",
+			title: "Conquest",
+			subtitle: "Bosses: Gatekeeper (Overworld), Starlight Golem, Lunar Monstrosity, Permafrost",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the three in-realm bosses" ],
+			tasks: [ { id: "FABA9F26059F28F7", type: "checkmark" } ]
+		},
+		{
+			id: "B33993D12C39D087",
+			title: "Survey",
+			subtitle: "Zones: 20+ biomes, including Starlight, Permafrost and Scarlet forests and the Crystallized Desert",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Finish the Starlight Story and survey 3 meteor-shower impacts" ],
+			tasks: [ { id: "48E6E5DA99343D0F", type: "checkmark" } ]
+		}
+	]
 }

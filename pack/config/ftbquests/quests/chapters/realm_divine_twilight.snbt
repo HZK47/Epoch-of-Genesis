@@ -6,5 +6,24 @@
 	title: "Divine Twilight",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "5DDCA1E372B81431",
+			title: "Conquest",
+			subtitle: "Bosses: Sunstorm, Termasect, Eternal Archer, Experienced Cori; Mortum: Densos, Reyvor, Karot, Vamacheron, Soul Fiend, Twilight Demon",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat each layer's boss and the Twilight Demon" ],
+			tasks: [ { id: "2080965B41EA47C5", type: "checkmark" } ]
+		},
+		{
+			id: "B80C42F20E38B9CE",
+			title: "Survey",
+			subtitle: "Zones: Eden → Wildwood → Apalachia → Skythern → Mortum",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "— (Conquest only: hearts build the portals)" ],
+			tasks: [ { id: "EF26C71ADB35EB43", type: "checkmark" } ]
+		}
+	]
 }

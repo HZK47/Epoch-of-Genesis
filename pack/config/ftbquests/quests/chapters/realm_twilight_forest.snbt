@@ -6,5 +6,24 @@
 	title: "Twilight Forest",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "C313D06D93B4229B",
+			title: "Conquest",
+			subtitle: "Bosses: Naga → Snow Queen (8); Castle Keeper (addon)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Snow Queen, then the castle vault" ],
+			tasks: [ { id: "7D41C14D3435A259", type: "checkmark" } ]
+		},
+		{
+			id: "EA7BA2785C19B9E3",
+			title: "Survey",
+			subtitle: "Zones: Enchanted Forest, Swamp, Fire Swamp, Dark Forest, Snowy Forest, Glacier, Highlands, Final Plateau",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "— (Conquest only: native locks)" ],
+			tasks: [ { id: "DA0F6D419C4CFAD6", type: "checkmark" } ]
+		}
+	]
 }

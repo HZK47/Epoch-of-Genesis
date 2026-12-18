@@ -6,5 +6,24 @@
 	title: "Undergarden",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "6598C55013077A68",
+			title: "Conquest",
+			subtitle: "Bosses: Forgotten Guardian (Catacombs)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the Forgotten Guardian" ],
+			tasks: [ { id: "C3260E344432C19A", type: "checkmark" } ]
+		},
+		{
+			id: "9827091C0B9E52B2",
+			title: "Survey",
+			subtitle: "Zones: 16 biomes, including Depths, Infected Depths, Barren Abyss, Smog Spires, Forgotten Fields, Frostfields, Puff Mushroom Forest",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Trade with the Stoneborn, ride a Dweller, visit 5 biomes including the Depths, infuse armour with Rogdorium" ],
+			tasks: [ { id: "16C08DA1789E192F", type: "checkmark" } ]
+		}
+	]
 }

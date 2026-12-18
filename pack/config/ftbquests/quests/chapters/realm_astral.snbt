@@ -6,5 +6,24 @@
 	title: "Astral",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "E78074E17C6D6D14",
+			title: "Conquest",
+			subtitle: "Bosses: Void Giant",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat the Void Giant" ],
+			tasks: [ { id: "4481D2CB666DF209", type: "checkmark" } ]
+		},
+		{
+			id: "644EB316818C7455",
+			title: "Survey",
+			subtitle: "Zones: Setback and Astral: Lunar Spikes, Electric Swamps, Astral Arboretum, Crystal Pool",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Open the Astral Transmitter with Velka and visit both dimensions' main biomes" ],
+			tasks: [ { id: "11176BFDF36DE2B1", type: "checkmark" } ]
+		}
+	]
 }

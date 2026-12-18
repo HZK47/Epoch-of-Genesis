@@ -6,5 +6,24 @@
 	title: "Arcana",
 	icon: { id: "minecraft:ender_eye" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "D3C230680EA6EC04",
+			title: "Conquest",
+			subtitle: "Bosses: Dramix (5,000 HP, goes invisible), Parasecta (flying)",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Defeat Dramix and Parasecta" ],
+			tasks: [ { id: "85D67F7CC50EF211", type: "checkmark" } ]
+		},
+		{
+			id: "B269C90957EF8A62",
+			title: "Survey",
+			subtitle: "Zones: Infinite Dungeon of Arcana: endless rooms, parkour traps, boss rooms, 5 NPCs",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Extract Arcanium, trade Lord Vatticus for a Wizard's Book, clear 10 trap rooms, build an Arcanium Reflector" ],
+			tasks: [ { id: "6232664F899F231E", type: "checkmark" } ]
+		}
+	]
 }
