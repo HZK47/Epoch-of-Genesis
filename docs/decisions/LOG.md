@@ -431,3 +431,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: NERB is an "Include (test)" performance extra (the recipe book is replaced by EMI anyway) while Biomancy is content; Bits 'n Bobs is a small Create add-on and TFMG is the content the structure doc names; Kaleidoscope End only adds End foods to Kaleidoscope Cookery. Each removal is reversible and none is named in the requirements ledger.
 - Open: Quality API 1.9.0 (named in the requirements) needs `silver_lib` 1.2.1+, not found on Modrinth; CurseForge lookup needs a key, so it is unresolved. Structory Towers "not a valid mod file" is unresolved.
 - Rollback: `git revert` restores the manifest files.
+
+## AD-054: Remove the MineColonies Tweaks and Compatibility add-ons; pin Malfu Combat Animation 3.0
+
+- Decision: remove `tweaks-addon-for-minecolonies` (MineColonies Tweaks 3.15) and `compatibility-addon-for-minecolonies` (MineColonies Compatibility 3.13) from `pack/mods`; change the Malfu Combat Animation pin from 3.1-1.21.1+ (`t2YSQBvl`) to 3.0 (`6kKftwaA`).
+- Evidence: full server boot. Tweaks' mixin `AbstractEntityMinecoloniesRaiderMixin` fails (`@Shadow field envDamageImmunity` not found in MineColonies 1.1.1445-snapshot), which stops mod construction; Compatibility declares Tweaks 3.12+ as a required dependency. Malfu 3.1-1.21.1+ is the newest 1.21.1 NeoForge build but its declared version `3.1-1.21.1+` throws `IllegalArgumentException: Empty pre-release` before any mod loads, so no server can start with it; 3.0 loads.
+- Rationale: both add-ons are optional MineColonies extras not named in the requirements ledger. A different Tweaks build might fit the snapshot (the pin is CurseForge, which I cannot list without a key) and can be retried.
+- Rollback: `git revert` restores the three manifest entries.

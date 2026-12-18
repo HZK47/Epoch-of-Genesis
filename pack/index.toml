@@ -1281,11 +1281,6 @@ hash = "522894e00b3d8454cd97b11ae551b22cc963e8bc98baf0acae820aced5c629e4"
 metafile = true
 
 [[files]]
-file = "mods/compatibility-addon-for-minecolonies.pw.toml"
-hash = "2906d21413a25da65efde3124c6d3362f99b3db6151abb6f8f162078dc86a152"
-metafile = true
-
-[[files]]
 file = "mods/completionist-s-index.pw.toml"
 hash = "354a4292ad5a0e4695848afc4745fe34eea4407ec33875c2fdae0698e273e430"
 metafile = true
@@ -4097,7 +4092,7 @@ metafile = true
 
 [[files]]
 file = "mods/malfu-combat-animation.pw.toml"
-hash = "f5666315abb466a75b073557cf7b015cfa629deec60cd1c19100b7015cff507b"
+hash = "47b5ce7a2b727e12d7705c44e4665972b53fd3a6ee966bb30c0e9c8e54a931cb"
 metafile = true
 
 [[files]]
@@ -6293,11 +6288,6 @@ metafile = true
 [[files]]
 file = "mods/turtle-charging-station.pw.toml"
 hash = "70e077f529cab428c8813bcdfc90f8b9dd8bd5d72d58df53caced72dbc20b7aa"
-metafile = true
-
-[[files]]
-file = "mods/tweaks-addon-for-minecolonies.pw.toml"
-hash = "49f317a56d76ae15f038e7864912540b89fbd071976fffedddab9385f3eeb2a5"
 metafile = true
 
 [[files]]
