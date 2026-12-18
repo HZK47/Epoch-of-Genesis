@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Mekanism/common.toml"
+hash = "5c99964f9aaa27aef0f6b70b49cfdf67dbc9a8bd5022ce1dbbaaf64d5f7a5ecf"
+
+[[files]]
+file = "config/modern_industrialization-server.toml"
+hash = "cd0a90eb782a2531c3d5e223740eff3c8ea6e0898668713b09a232c9de3691ae"
+
+[[files]]
 file = "config/paxi/datapacks/structory-towers.pw.toml"
 hash = "698144ab5d1ac3d85d127d4250e483def38d1963138b4948c593c74d158864ce"
 metafile = true

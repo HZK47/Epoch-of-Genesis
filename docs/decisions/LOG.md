@@ -552,3 +552,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Limit: the tag duplicates the script's id list, so the two must be edited together (a generator script is not committed). Items placed directly in structure chests by a mod's own code are not covered.
 - Verification: headless GameTests 102 of 102 (modifier leaves ordinary loot alone; the tag loads). Not verified: removal of a real creative item from a real loot table, since none of those mods are in the GameTest runtime.
 - Rollback: delete `LootCreativeStrip`, its serializer line, the tag, the modifier json, its entry in `global_loot_modifiers.json` and the test.
+
+## AD-070: Energy unit configs shipped in the pack (agent default, not owner-approved)
+
+- Decision: `pack/config/modern_industrialization-server.toml` sets `forgeEnergyPerEu = 1` (the mod's default is 10) and `pack/config/Mekanism/common.toml` sets `energyType = "FORGE_ENERGY"` (already the default, now explicit). Both files hold only the changed key; NeoForge fills the rest from defaults. Key names, defaults and ranges were read from the files a full-set boot generated in the disposable server. `packwiz refresh` regenerated `index.toml` and `pack.toml`.
+- Rationale: UNIT-002 fixes these two values; GregTech's setting no longer applies (AD-056).
+- Verification: static pack validation 1361 checked, 0 failed. Not verified: that MI reads the partial file and runs at 1 FE per EU (no machine was run).
+- Rollback: delete the two files and run `packwiz refresh`.

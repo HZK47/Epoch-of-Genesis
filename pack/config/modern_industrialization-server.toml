@@ -1,0 +1,2 @@
+#UNIT-002 (AD-070): one FE per EU, so MI machines and cables read as FE.
+forgeEnergyPerEu = 1

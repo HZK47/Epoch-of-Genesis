@@ -1,0 +1,2 @@
+#UNIT-001/002 (AD-070): show FE, never Joules.
+energyType = "FORGE_ENERGY"
