@@ -6,5 +6,25 @@
 	title: "Era VI: Genesis (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "CC7FF265E7B2E2EF",
+			title: "Era VI Adventurer",
+			subtitle: "Entry gate: Primordial Core",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Primordial modular gear, Hearts" ],
+			tasks: [ { id: "5BAA6B158778F889", type: "checkmark" } ]
+		},
+		{
+			id: "3DD2A9683F83C67A",
+			title: "Exit milestone",
+			subtitle: "Era VI",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "First Stellar Tokamak online" ],
+			dependencies: [ "CC7FF265E7B2E2EF" ],
+			tasks: [ { id: "B4AC69EA142C0AEC", type: "checkmark" } ]
+		}
+	]
 }

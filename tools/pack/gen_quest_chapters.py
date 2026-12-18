@@ -1,15 +1,18 @@
-"""Generate the 42 FTB Quests chapter skeletons (QST-001, AD-077).
+"""Generate the 42 FTB Quests chapters (QST-001, AD-077, AD-080).
 
 8 eras x 3 lanes (Steward, Engineer, Adventurer), one chapter per realm (16), one for the Primordial Dragon and one for
-the Codex and settings. Chapters are empty skeletons: ids, titles, icons and order only. Quest content is a later job.
-Output goes to pack/config/ftbquests/quests/ (chapters/*.snbt, chapter_groups.snbt). Ids are derived from the chapter
-file name, so reruns are byte-identical.
+the Codex and settings. Era lane chapters hold two checkmark quests built from the structure doc's era table: the
+lane's content and the era's exit milestone (which depends on the first). Other chapters are empty skeletons.
+Output goes to pack/config/ftbquests/quests/ (chapters/*.snbt, chapter_groups.snbt). Ids are derived from names, so
+reruns are byte-identical. Values are comma separated: FTB Quests accepts them and nbtlib (the repository validator)
+needs them.
 """
 import hashlib
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+STRUCTURE = ROOT / 'docs' / 'spec' / '03 Structure doc.md'
 OUT = ROOT / 'pack' / 'config' / 'ftbquests' / 'quests'
 
 ERAS = ['Settlement', 'Industrialization', 'Dimensional science', 'End conquest', 'Convergence', 'Genesis',
@@ -25,6 +28,10 @@ def quest_id(key):
     return hashlib.sha256(key.encode('utf-8')).hexdigest()[:16].upper()
 
 
+def esc(text):
+    return text.replace('\\', '\\\\').replace('"', '\\"')
+
+
 def chapters():
     """(filename, title, icon, group) in display order."""
     out = []
@@ -38,25 +45,72 @@ def chapters():
     return out
 
 
-def chapter_text(index, filename, title, icon, group):
-    # Values are comma separated: FTB Quests accepts both forms and the repository SNBT validator (nbtlib) needs commas.
+def era_rows(structure=STRUCTURE):
+    """Era table of the structure doc: era index (0-7) -> (entry gate, steward, engineer, adventurer, exit)."""
+    rows = {}
+    with open(structure, encoding='utf-8', errors='replace') as handle:
+        for line in handle:
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            if len(cells) == 6 and ' ' in cells[0]:
+                numeral, name = cells[0].split(' ', 1)
+                if numeral in ROMAN and name in ERAS:
+                    rows[ROMAN.index(numeral)] = tuple(cells[1:])
+    return rows
+
+
+def lane_quests(filename, rows):
+    """Quests of an era lane chapter as tuples (id, title, subtitle, description, x, y, dependency)."""
+    if not filename.startswith('era'):
+        return []
+    era = int(filename[3]) - 1
+    lane = filename.split('_', 1)[1]
+    if era not in rows:
+        return []
+    gate, steward, engineer, adventurer, exit_ = rows[era]
+    content = {'steward': steward, 'engineer': engineer, 'adventurer': adventurer}[lane]
+    first = quest_id('quest:' + filename + ':content')
+    second = quest_id('quest:' + filename + ':exit')
+    return [
+        (first, 'Era %s %s' % (ROMAN[era], lane.title()), 'Entry gate: ' + gate, content, 0.0, 0.0, None),
+        (second, 'Exit milestone', 'Era %s' % ROMAN[era], exit_, 2.0, 0.0, first),
+    ]
+
+
+def quest_text(quest):
+    qid, title, subtitle, description, x, y, dependency = quest
+    lines = ['\t\t{', '\t\t\tid: "%s",' % qid, '\t\t\ttitle: "%s",' % esc(title),
+             '\t\t\tsubtitle: "%s",' % esc(subtitle), '\t\t\tx: %sd,' % x, '\t\t\ty: %sd,' % y,
+             '\t\t\tdescription: [ "%s" ],' % esc(description)]
+    if dependency:
+        lines.append('\t\t\tdependencies: [ "%s" ],' % dependency)
+    lines.append('\t\t\ttasks: [ { id: "%s", type: "checkmark" } ]' % quest_id('task:' + qid))
+    lines.append('\t\t}')
+    return '\n'.join(lines)
+
+
+def chapter_text(index, filename, title, icon, group, quests=()):
+    body = '[ ]' if not quests else '[\n' + ',\n'.join(quest_text(q) for q in quests) + '\n\t]'
     return ('{\n\tid: "%s",\n\tgroup: "%s",\n\torder_index: %d,\n\tfilename: "%s",\n\ttitle: "%s",\n'
-            '\ticon: { id: "%s" },\n\tdefault_quest_shape: "",\n\tquests: [ ]\n}\n'
-            % (quest_id('chapter:' + filename), quest_id('group:' + group) if group else '', index, filename, title, icon))
+            '\ticon: { id: "%s" },\n\tdefault_quest_shape: "",\n\tquests: %s\n}\n'
+            % (quest_id('chapter:' + filename), quest_id('group:' + group) if group else '', index, filename,
+               esc(title), icon, body))
 
 
 def groups_text():
     names = [('eras', 'Eras'), ('realms', 'Realms')]
-    body = ',\n'.join('\t\t{\n\t\t\tid: "%s",\n\t\t\ttitle: "%s"\n\t\t}' % (quest_id('group:' + key), title) for key, title in names)
+    body = ',\n'.join('\t\t{\n\t\t\tid: "%s",\n\t\t\ttitle: "%s"\n\t\t}' % (quest_id('group:' + key), title)
+                      for key, title in names)
     return '{\n\tchapter_groups: [\n' + body + '\n\t]\n}\n'
 
 
 def generate(out=OUT):
     (out / 'chapters').mkdir(parents=True, exist_ok=True)
+    rows = era_rows()
     items = chapters()
     for index, (filename, title, icon, group) in enumerate(items):
         (out / 'chapters' / (filename + '.snbt')).write_text(
-            chapter_text(index, filename, title, icon, group), encoding='utf-8', newline='\n')
+            chapter_text(index, filename, title, icon, group, lane_quests(filename, rows)),
+            encoding='utf-8', newline='\n')
     (out / 'chapter_groups.snbt').write_text(groups_text(), encoding='utf-8', newline='\n')
     return len(items)
 

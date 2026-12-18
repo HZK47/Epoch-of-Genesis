@@ -19,6 +19,20 @@ class QuestChapterTest(unittest.TestCase):
         self.assertEqual(42, len({c[0] for c in items}))
         self.assertEqual(42, len({gen.quest_id('chapter:' + c[0]) for c in items}))
 
+    def test_every_era_lane_chapter_has_a_content_quest_and_an_exit_quest(self):
+        rows = gen.era_rows()
+        self.assertEqual(8, len(rows))
+        total = 0
+        for filename, _, _, _ in gen.chapters():
+            quests = gen.lane_quests(filename, rows)
+            if filename.startswith('era'):
+                self.assertEqual(2, len(quests), filename)
+                self.assertEqual(quests[0][0], quests[1][6])
+            else:
+                self.assertEqual([], quests, filename)
+            total += len(quests)
+        self.assertEqual(48, total)
+
     def test_output_is_deterministic_and_matches_the_committed_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

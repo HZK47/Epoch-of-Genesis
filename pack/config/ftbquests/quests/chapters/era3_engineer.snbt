@@ -6,5 +6,25 @@
 	title: "Era III: Dimensional science (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "D3DB88AF14962B62",
+			title: "Era III Engineer",
+			subtitle: "Entry gate: 3 Tier I Eyes",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "AE2, Mekanism ×4×5 and fission, Modern Industrialization, PneumaticCraft drones, CC: Tweaked, Integrated Dynamics, GregTech Modern" ],
+			tasks: [ { id: "E5016D7A692735BD", type: "checkmark" } ]
+		},
+		{
+			id: "294147C8BC9F2A5C",
+			title: "Exit milestone",
+			subtitle: "Era III",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "12 Eyes and the End portal" ],
+			dependencies: [ "D3DB88AF14962B62" ],
+			tasks: [ { id: "227D7765055FC9EF", type: "checkmark" } ]
+		}
+	]
 }

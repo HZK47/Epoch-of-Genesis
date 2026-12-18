@@ -6,5 +6,25 @@
 	title: "Era VIII: Mature civilization (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "986E24743C2AAE66",
+			title: "Era VIII Engineer",
+			subtitle: "Entry gate: Both plants running",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Fusion parks, orbital branch (Ad Astra)" ],
+			tasks: [ { id: "5D0DCAA88D307D01", type: "checkmark" } ]
+		},
+		{
+			id: "E8EC1D924AA58FCA",
+			title: "Exit milestone",
+			subtitle: "Era VIII",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Open-ended" ],
+			dependencies: [ "986E24743C2AAE66" ],
+			tasks: [ { id: "8C9E82C1B63517B8", type: "checkmark" } ]
+		}
+	]
 }

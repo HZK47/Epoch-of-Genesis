@@ -6,5 +6,25 @@
 	title: "Era IV: End conquest (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "7AD909CCBD0AA4D5",
+			title: "Era IV Adventurer",
+			subtitle: "Entry gate: 12 Eyes",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Reworked Ender Dragon; Terminite" ],
+			tasks: [ { id: "337830C1D4A7316C", type: "checkmark" } ]
+		},
+		{
+			id: "8C1A41A22FBF7B66",
+			title: "Exit milestone",
+			subtitle: "Era IV",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Authentic Dragon victory" ],
+			dependencies: [ "7AD909CCBD0AA4D5" ],
+			tasks: [ { id: "3872C08C0BD68EFF", type: "checkmark" } ]
+		}
+	]
 }

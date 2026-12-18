@@ -6,5 +6,25 @@
 	title: "Era II: Industrialization (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "72F39860AC043B1A",
+			title: "Era II Steward",
+			subtitle: "Entry gate: Settlement founded",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "University research, Trade Post markets, Lightman's Currency, CreateColonies" ],
+			tasks: [ { id: "25C9A5B87CCF3856", type: "checkmark" } ]
+		},
+		{
+			id: "204160697B3BC6C3",
+			title: "Exit milestone",
+			subtitle: "Era II",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
+			dependencies: [ "72F39860AC043B1A" ],
+			tasks: [ { id: "B1253AD995E929DB", type: "checkmark" } ]
+		}
+	]
 }

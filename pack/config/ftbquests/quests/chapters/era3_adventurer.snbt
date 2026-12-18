@@ -6,5 +6,25 @@
 	title: "Era III: Dimensional science (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "2DBD54714725A91B",
+			title: "Era III Adventurer",
+			subtitle: "Entry gate: 3 Tier I Eyes",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Tier II–IV realms, Gadget Belt, hazard meters, hybrid Discipline, Cataclysm and BOMD bosses" ],
+			tasks: [ { id: "675A13729A734F90", type: "checkmark" } ]
+		},
+		{
+			id: "BDBDD96A9778939A",
+			title: "Exit milestone",
+			subtitle: "Era III",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "12 Eyes and the End portal" ],
+			dependencies: [ "2DBD54714725A91B" ],
+			tasks: [ { id: "A4482218EBA347F6", type: "checkmark" } ]
+		}
+	]
 }

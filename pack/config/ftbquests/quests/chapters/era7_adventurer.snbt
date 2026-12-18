@@ -6,5 +6,25 @@
 	title: "Era VII: Matter and life (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "D44225D7C4228E34",
+			title: "Era VII Adventurer",
+			subtitle: "Entry gate: Genesis Core",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Apex re-fights" ],
+			tasks: [ { id: "5795B79693AF4E94", type: "checkmark" } ]
+		},
+		{
+			id: "4C9E9F28376A590A",
+			title: "Exit milestone",
+			subtitle: "Era VII",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Working replication and synthesis plants" ],
+			dependencies: [ "D44225D7C4228E34" ],
+			tasks: [ { id: "A2D0F8C1F01CA1C9", type: "checkmark" } ]
+		}
+	]
 }

@@ -6,5 +6,25 @@
 	title: "Era II: Industrialization (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "062378828D86BC51",
+			title: "Era II Adventurer",
+			subtitle: "Entry gate: Settlement founded",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Tier I realms (Nether, Aether, Tropics, Undergarden), elemental reactions, Ars Nouveau, Occultism basics" ],
+			tasks: [ { id: "D6E5459B39A58050", type: "checkmark" } ]
+		},
+		{
+			id: "4B1347C0327D358C",
+			title: "Exit milestone",
+			subtitle: "Era II",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
+			dependencies: [ "062378828D86BC51" ],
+			tasks: [ { id: "90B248D6CD6490CE", type: "checkmark" } ]
+		}
+	]
 }

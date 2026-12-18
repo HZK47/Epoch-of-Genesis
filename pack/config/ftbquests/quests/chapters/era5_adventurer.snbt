@@ -6,5 +6,25 @@
 	title: "Era V: Convergence (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "994588B69751E6C0",
+			title: "Era V Adventurer",
+			subtitle: "Entry gate: Dragon victory",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Return chapters in every realm; Primordial ritual and the 256 dragons" ],
+			tasks: [ { id: "8F93C9CEF7152156", type: "checkmark" } ]
+		},
+		{
+			id: "EC9B2902F2F9EE34",
+			title: "Exit milestone",
+			subtitle: "Era V",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "First Primordial victory (Core)" ],
+			dependencies: [ "994588B69751E6C0" ],
+			tasks: [ { id: "BF9ACF5CF6419EE3", type: "checkmark" } ]
+		}
+	]
 }

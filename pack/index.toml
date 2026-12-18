@@ -22,99 +22,99 @@ hash = "61504ad1f2f000a80308b50c3ea4effbd31fa3b0323f22c5b2f02d3388cde054"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_adventurer.snbt"
-hash = "bd1d8d64140c7af9bcdc2ff8bb448e0dd751a6df544200c05bef7aa7f00e43ed"
+hash = "ad3066568042b32a2b9e804849225a3054cb22e8db611137db3e5f85893fd649"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_engineer.snbt"
-hash = "ba2125a744ad0b3b4154759041e12f7b0e75f9d007810c12fe1a9ebe9a17e4f0"
+hash = "6817f3ecde466b21141b1d70bbc04152409c4d985a31a70027f38abe25556935"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_steward.snbt"
-hash = "c8187637b6629b5cf9fc40ce0fc157e60cb3eb6bd50d9bfb94dd57734abd089a"
+hash = "6c249354ea0eacf1b5a3d171204816428c15bb2050c8fe42ec9ec7b71780ed75"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_adventurer.snbt"
-hash = "b9709de9f0d3111b69378115697786893770603bee83577e8a4b2fe8271c12a9"
+hash = "b021085052ffd24edff2b20bf864064593043884b7490d443d8ccc49b004f2d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_engineer.snbt"
-hash = "fafed6e31df93abd4acff76726a34b781b729f531c1ef94c424588d6900d4a11"
+hash = "bbe60587137157dcc835db0e949fa9a059d890c1069f1da2323ace075a4bbbc4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_steward.snbt"
-hash = "a3060124d94fbc4d4240c0d1f28715ddb771d01fb569c75f206550776a94a955"
+hash = "d514f22b78963eda2c497b39b4bcf5bfdab4ef8374f346f9dd41d08426a13dd8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era3_adventurer.snbt"
-hash = "0a56b998e2c88d26e5a5eb2d33483e07d2299c7a58aed85aebccbf803aaf0a3a"
+hash = "7ecd20413eaa02fd5d7113244d174370df9d7646e01a97a9940cb006438a08c6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era3_engineer.snbt"
-hash = "58d61531f16051f48b9c21f2e894b2ced3f8a58eead629423a91a4665c77f3dc"
+hash = "4e41b9cf6e55a36a5a73544c6ec878e08705289e140db5ba8ea7345241ac93bd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era3_steward.snbt"
-hash = "7c443a93eeb9524dccb8d95d4a29e074762becdd39977ac2b8fc17b11916b6c9"
+hash = "ec897713f38b6e683c49cf8d481b40e59ab6c6e23899fb6bb129b7c99f4c4eea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era4_adventurer.snbt"
-hash = "6541cfec5c1088ff5e9d8ef4ca2c2ed4702aece0a84a4ef115042133b3ae9f32"
+hash = "0b78e5ed3c562996aeb41269e5101a530cf21c9827bf3fe58cd18f9f7879da72"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era4_engineer.snbt"
-hash = "afc8e48d380ec7adf6401b25c9d80256faf3110e855f0171f84116de3de7d07d"
+hash = "d69f8a4aa131128070812a526bdb115992cd428041746e62ae80da01811939b1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era4_steward.snbt"
-hash = "9e1cc462c42c8915a99cdd20dbae7b2f9d2d74b02ef0c34eaae1917328f9fbf0"
+hash = "9664237829785531390e2fe574200094bf5d54b421a4389a120567beaffddf03"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era5_adventurer.snbt"
-hash = "1a83e727c86f9ad4b687cfb661bf9f7f53b3e1fe13da53a27817714634571e1d"
+hash = "5c6c74630440898ab1bc1b66a986d7499ddee6c0537cad3e16a67da9aaf12270"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era5_engineer.snbt"
-hash = "b7dcc0c115aba6fff158b3d062a9d1bc1871d1ae61b9e0260607c4cd3dd81c50"
+hash = "cf1c41fe5754241387cf0940a7719d581b79ad1082eda0a6018c672811f62fbf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era5_steward.snbt"
-hash = "2a8aac3424aa2df17a0625bcd79830b7dabac1607df66014f838c4b5b0bc49b4"
+hash = "10a14d5d5afc26268ac8ca8d64d84f5f997d06ad38c6629985c294651f3871ec"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_adventurer.snbt"
-hash = "32e8771514b998a791c9018c574f924a91a7a72fc61b303698e655a19c0e8fb2"
+hash = "94aae01a71a28d6c09ae35ce03de5b15e9285b6c2378967a6b01a7d801f163a7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_engineer.snbt"
-hash = "2ab45b872f26da77c244f91372bb748d7d2f45dad1363cfcb3af82f4eca05865"
+hash = "b80dadc360c4deb78d03f953ae0e04ca8d460643f9a5295fe975e3134e6a9dfd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era6_steward.snbt"
-hash = "44ab48bc37a64ba39e6c67ebd0ee0eb3791e09d12311a9f6f2e9e1979c4031a5"
+hash = "e49eb349b8ba3b03ed5a2f28f585e7513c0c864bde5eccb797b22ea9fef59416"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era7_adventurer.snbt"
-hash = "aa40895adf99c3970a55b2f8de95ba71d5cadaaa34a7ceb9372c00da7aabc151"
+hash = "f08d69ab30f558b81321ace9c0907e31c2404b7bfed142a101a132b4eba72a1a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era7_engineer.snbt"
-hash = "1a1fc70edfcf986bafe50aaa8d8f314b7c82385817fad3549ec6672ed971c502"
+hash = "a1865901da332927d6ee119c965b0317340c6023d744008e052c71ffcb2f7cfa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era7_steward.snbt"
-hash = "f869334dab4034e36758fb4c3ed8d6d385eae2597ef21e7e904a634fa60f4f4f"
+hash = "0f6bd605e4465257a464cfcc12416bf31d0d3aeb8ed5cc35aae2cee3d00c2822"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era8_adventurer.snbt"
-hash = "fe70abebe6cfe8c674d9c2f38081a29afdbe03628f3c88d5c9f1d53abd20b16a"
+hash = "64032dbab82e09260b0f29102a75d786e847d4c3556dd384fcbf4fb88084cab3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era8_engineer.snbt"
-hash = "6ff1ce1bf1ee9ebd76a6ddb39e2fa21316f51a10c738f7337b45923abd3cebca"
+hash = "ccaba14caa084890529c227982d8a4dfc39ab2282a9b004e5583bbf1b556036a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era8_steward.snbt"
-hash = "c6319ad45034022da0daee69d5a16446f23ba94004966b37203f1c4787f5c438"
+hash = "772029297b7dff8001ed0797e7a31dd196350e51a79b5749b38ad8df5b7b0589"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/primordial_dragon.snbt"

@@ -6,5 +6,25 @@
 	title: "Era V: Convergence (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "DA9A7956DD0CD016",
+			title: "Era V Engineer",
+			subtitle: "Entry gate: Dragon victory",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Mineral trios, alloys, Fused Alloys, Mekanism SPS antimatter, Concordium, Draconic fusion" ],
+			tasks: [ { id: "D66167C3485C4B34", type: "checkmark" } ]
+		},
+		{
+			id: "5A15C46BC73A5E6C",
+			title: "Exit milestone",
+			subtitle: "Era V",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "First Primordial victory (Core)" ],
+			dependencies: [ "DA9A7956DD0CD016" ],
+			tasks: [ { id: "EE996E92FEC4BFB2", type: "checkmark" } ]
+		}
+	]
 }

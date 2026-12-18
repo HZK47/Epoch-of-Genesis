@@ -6,5 +6,25 @@
 	title: "Era I: Settlement (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "201296F3BF774A75",
+			title: "Era I Engineer",
+			subtitle: "Entry gate: None",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Create kinetics (andesite), Sophisticated Storage, Functional Storage" ],
+			tasks: [ { id: "A3E848EB47DC92BB", type: "checkmark" } ]
+		},
+		{
+			id: "0DEEB8E220A00C91",
+			title: "Exit milestone",
+			subtitle: "Era I",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Settlement founded" ],
+			dependencies: [ "201296F3BF774A75" ],
+			tasks: [ { id: "5439046F5D6F6DB0", type: "checkmark" } ]
+		}
+	]
 }

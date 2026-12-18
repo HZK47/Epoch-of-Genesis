@@ -6,5 +6,25 @@
 	title: "Era VIII: Mature civilization (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "2E1F6B0D291628C3",
+			title: "Era VIII Steward",
+			subtitle: "Entry gate: Both plants running",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Megacity milestones, monuments (x7–x9 compressed blocks)" ],
+			tasks: [ { id: "42595AF258C9BC29", type: "checkmark" } ]
+		},
+		{
+			id: "CAAE58049602B43F",
+			title: "Exit milestone",
+			subtitle: "Era VIII",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Open-ended" ],
+			dependencies: [ "2E1F6B0D291628C3" ],
+			tasks: [ { id: "B687269931853529", type: "checkmark" } ]
+		}
+	]
 }

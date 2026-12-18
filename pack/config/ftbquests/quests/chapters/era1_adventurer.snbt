@@ -6,5 +6,25 @@
 	title: "Era I: Settlement (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "E163B5CE72FAA9FC",
+			title: "Era I Adventurer",
+			subtitle: "Entry gate: None",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Overworld structures (YUNG's, Dungeons and Taverns), Better Combat, Combat Roll, Apotheosis World Tier 1, Iron's Spells scrolls, first Discipline" ],
+			tasks: [ { id: "D71B4A7FE3478D9F", type: "checkmark" } ]
+		},
+		{
+			id: "F7D97DBB69E35697",
+			title: "Exit milestone",
+			subtitle: "Era I",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Settlement founded" ],
+			dependencies: [ "E163B5CE72FAA9FC" ],
+			tasks: [ { id: "9DCBCE27291B12CB", type: "checkmark" } ]
+		}
+	]
 }

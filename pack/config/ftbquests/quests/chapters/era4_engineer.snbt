@@ -6,5 +6,25 @@
 	title: "Era IV: End conquest (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "27FC14EC186055D1",
+			title: "Era IV Engineer",
+			subtitle: "Entry gate: 12 Eyes",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Draconic Evolution energy cores; End-grade tools" ],
+			tasks: [ { id: "967946A60C4077FE", type: "checkmark" } ]
+		},
+		{
+			id: "D24CF05DD82646D3",
+			title: "Exit milestone",
+			subtitle: "Era IV",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Authentic Dragon victory" ],
+			dependencies: [ "27FC14EC186055D1" ],
+			tasks: [ { id: "CC06B931C92A41D6", type: "checkmark" } ]
+		}
+	]
 }

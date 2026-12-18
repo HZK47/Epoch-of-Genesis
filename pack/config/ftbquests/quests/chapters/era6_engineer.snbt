@@ -6,5 +6,25 @@
 	title: "Era VI: Genesis (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "1FD3A6D45FD8CEB1",
+			title: "Era VI Engineer",
+			subtitle: "Entry gate: Primordial Core",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Primordial Forge, Genesis Core, High-Range Power Bus, first Stellar Tokamak" ],
+			tasks: [ { id: "79B26AE9EB485728", type: "checkmark" } ]
+		},
+		{
+			id: "7A29B1DB4422FFDA",
+			title: "Exit milestone",
+			subtitle: "Era VI",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "First Stellar Tokamak online" ],
+			dependencies: [ "1FD3A6D45FD8CEB1" ],
+			tasks: [ { id: "9F6E384AA400B16D", type: "checkmark" } ]
+		}
+	]
 }

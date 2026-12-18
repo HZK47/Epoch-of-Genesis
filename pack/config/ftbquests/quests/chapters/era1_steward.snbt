@@ -6,5 +6,25 @@
 	title: "Era I: Settlement (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "95934370749F1DE4",
+			title: "Era I Steward",
+			subtitle: "Entry gate: None",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "MineColonies Town Hall, builder, farmer; Farmer's Delight; Serene Seasons; Handcrafted, Supplementaries" ],
+			tasks: [ { id: "57A737F8279E2398", type: "checkmark" } ]
+		},
+		{
+			id: "03191FDE5C0212A7",
+			title: "Exit milestone",
+			subtitle: "Era I",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Settlement founded" ],
+			dependencies: [ "95934370749F1DE4" ],
+			tasks: [ { id: "B566AFD6FD22FD2F", type: "checkmark" } ]
+		}
+	]
 }

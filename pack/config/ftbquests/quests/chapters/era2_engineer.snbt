@@ -6,5 +6,25 @@
 	title: "Era II: Industrialization (Engineer)",
 	icon: { id: "minecraft:redstone" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "A15E559BE606AEEF",
+			title: "Era II Engineer",
+			subtitle: "Entry gate: Settlement founded",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Create brass, trains and packages; Immersive Engineering steel and wires; Mekanism ×2×3 processing; Powah; Pipez, Laser IO" ],
+			tasks: [ { id: "9D4D5751F8EA7CC2", type: "checkmark" } ]
+		},
+		{
+			id: "BD5C7F8BB4A5DEB6",
+			title: "Exit milestone",
+			subtitle: "Era II",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
+			dependencies: [ "A15E559BE606AEEF" ],
+			tasks: [ { id: "A6B3AFF09F24DF58", type: "checkmark" } ]
+		}
+	]
 }

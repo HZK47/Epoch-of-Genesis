@@ -6,5 +6,25 @@
 	title: "Era VIII: Mature civilization (Adventurer)",
 	icon: { id: "minecraft:iron_sword" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "834517207CD83AB7",
+			title: "Era VIII Adventurer",
+			subtitle: "Entry gate: Both plants running",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "All 256 dragons, tournaments" ],
+			tasks: [ { id: "1D3F1B2243A45913", type: "checkmark" } ]
+		},
+		{
+			id: "5A1C8ADAA8B931C5",
+			title: "Exit milestone",
+			subtitle: "Era VIII",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Open-ended" ],
+			dependencies: [ "834517207CD83AB7" ],
+			tasks: [ { id: "446898898B326895", type: "checkmark" } ]
+		}
+	]
 }

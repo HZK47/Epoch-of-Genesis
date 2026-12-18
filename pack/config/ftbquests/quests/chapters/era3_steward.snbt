@@ -6,5 +6,25 @@
 	title: "Era III: Dimensional science (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "E376F82085FD40AF",
+			title: "Era III Steward",
+			subtitle: "Entry gate: 3 Tier I Eyes",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Expedition Kits, colony guards for anchors, style packs" ],
+			tasks: [ { id: "4ECDA61E112E143C", type: "checkmark" } ]
+		},
+		{
+			id: "98A84AAD3FCB97B8",
+			title: "Exit milestone",
+			subtitle: "Era III",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "12 Eyes and the End portal" ],
+			dependencies: [ "E376F82085FD40AF" ],
+			tasks: [ { id: "5F93B8188C99CC2B", type: "checkmark" } ]
+		}
+	]
 }

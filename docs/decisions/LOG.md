@@ -629,3 +629,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: the Codex pages (AD-078) need a way into the player's hands; structure doc I-1: "Placing the Town Hall gives the Codex". A recipe or quest reward can follow once quests exist.
 - Verification: unit tests (214) and headless GameTests (103) passed on the login version; the Town Hall version compiles and was not re-run (Patchouli and MineColonies are absent from the GameTest runtime, so the handler returns early). Not verified: the grant itself, the component name `patchouli:book` (the class holds a "book" registration name), or the book opening to the Codex.
 - Rollback: delete `CodexGrantEvents`.
+
+## AD-080: Era lane chapters get two quests each from the structure doc's era table (agent default, not owner-approved)
+
+- Decision: `gen_quest_chapters.py` now reads the era table at the top of the structure doc (entry gate, Steward, Engineer and Adventurer lane content, exit milestone) and gives each of the 24 era lane chapters two checkmark quests: the lane's content (subtitle shows the entry gate) and the era's exit milestone, which depends on the first. 48 quests in all. Realm, Primordial Dragon and Codex chapters stay empty. Quests have no rewards and no real tasks, only a checkmark.
+- Rationale: QST-001 needs chapters; the table is the one place the spec ties lane content to eras, so the quests mirror it without inventing tasks. Real tasks and rewards need item ids and balance work that belong with the era design.
+- Verification: a five-jar boot (FTB Quests, Library, Teams, Architectury, Filter System) logged "Loaded 3 chapter groups, 42 chapters, 48 quests, 0 reward tables"; static pack validation 1406 checked, 0 failed; `tests/pack` 14 tests pass. Not verified: the quest book in game, positions, quest dependencies drawn correctly.
+- Rollback: restore the AD-077 generator output (empty chapters) and run `packwiz refresh`.

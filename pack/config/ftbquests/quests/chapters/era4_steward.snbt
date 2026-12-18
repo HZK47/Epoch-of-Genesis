@@ -6,5 +6,25 @@
 	title: "Era IV: End conquest (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "BA0260C8ABE989D8",
+			title: "Era IV Steward",
+			subtitle: "Entry gate: 12 Eyes",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Colony trophies, End outposts" ],
+			tasks: [ { id: "E614E815B2266954", type: "checkmark" } ]
+		},
+		{
+			id: "8B5C62D167E36AFD",
+			title: "Exit milestone",
+			subtitle: "Era IV",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Authentic Dragon victory" ],
+			dependencies: [ "BA0260C8ABE989D8" ],
+			tasks: [ { id: "41839ACF21A2CF70", type: "checkmark" } ]
+		}
+	]
 }

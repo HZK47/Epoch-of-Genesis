@@ -6,5 +6,25 @@
 	title: "Era V: Convergence (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "632C35E39BB21FE8",
+			title: "Era V Steward",
+			subtitle: "Entry gate: Dragon victory",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Colony Seal (level-5 crafter)" ],
+			tasks: [ { id: "2E6F47B80590EF85", type: "checkmark" } ]
+		},
+		{
+			id: "90D4A7D65EAD1967",
+			title: "Exit milestone",
+			subtitle: "Era V",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "First Primordial victory (Core)" ],
+			dependencies: [ "632C35E39BB21FE8" ],
+			tasks: [ { id: "8348B3D67C1A6C38", type: "checkmark" } ]
+		}
+	]
 }

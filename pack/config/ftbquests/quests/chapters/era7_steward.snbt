@@ -6,5 +6,25 @@
 	title: "Era VII: Matter and life (Steward)",
 	icon: { id: "minecraft:wheat" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "546EB30E10AFCB7C",
+			title: "Era VII Steward",
+			subtitle: "Entry gate: Genesis Core",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Colony biotech services" ],
+			tasks: [ { id: "621D65F6C1EF83D4", type: "checkmark" } ]
+		},
+		{
+			id: "A2631C78B0AB42DE",
+			title: "Exit milestone",
+			subtitle: "Era VII",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Working replication and synthesis plants" ],
+			dependencies: [ "546EB30E10AFCB7C" ],
+			tasks: [ { id: "7678C430E88608CC", type: "checkmark" } ]
+		}
+	]
 }
