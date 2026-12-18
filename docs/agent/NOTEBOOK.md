@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-18): Colony Ledger
+﻿## Development checkpoint (2026-12-18): Field Lab
+
+HEAD cdd7387 on `task/mod-research-index` (pushed). Since the Colony Ledger checkpoint: Survey Drone scan GameTest (AD-060), Blueprint Table deferred (AD-063), Field Lab built as a provenance and realm-gem analyser (AD-064), ITM-001 ledger row updated, Botany Pots finding corrected to log noise (evidence 44), reduced MineColonies boot at 5 GB reached Done with cdg_core (evidence 45). Verification: headless GameTests 100/100, unit suite 207/0 (last full run before the Field Lab; Field Lab has no pure-logic test). Owner limit: every test must fit in 8 GB; the 9 GB full-set boot needs a check first.
+
+Open: Codex Lens (client side, unverified by design), Blueprint Table (deferred), client and Curios checks, Colony Ledger against a real colony, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): Colony Ledger
 
 HEAD c7927e6 on `task/mod-research-index` (pushed). New owner instruction: full autonomy on tests and implementation; every test must fit in 8 GB or less (anything higher needs a check first); never stop processes I did not start (saved to memory). Added the Colony Ledger (AD-062) with a compile-only MineColonies dependency from the LDTeam Maven (needs one online Gradle resolve on a fresh machine), the Survey Drone (AD-060) and the Dragon Whistle mapping (AD-061). Verification: unit suite 207/0, headless GameTests 98/98, static pack validation 1358/0. The ledger was not run against a real colony.
 
