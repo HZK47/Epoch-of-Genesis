@@ -1,4 +1,11 @@
-﻿## Development checkpoint (2026-12-18): configs, loot, spawners, Lite selector
+﻿## Development checkpoint (2026-12-18): Codex, quests, presets
+
+HEAD 0dfce88 on `task/mod-research-index` (pushed). Since the previous checkpoint: Apothic Breach/Unbreaking config confirmed read by Apothic in a five-jar boot (evidence 51); 42 FTB Quests chapters with 97 checkmark quests generated from the structure doc (AD-077, AD-080) and loaded by FTB Quests in a boot; a Patchouli Codex with 141 entries (custom content, era milestones, 16 dragon modules, 16 realms; AD-078) given when a Town Hall is placed (AD-079); performance preset table (AD-075). The disposable server's mods folder was emptied by a script bug and rebuilt (evidence 50).
+Method that works for small boots: `.tmp/rcon_ftbq.sh` style scripts (set -e, restore trap, run from /c/EoG, small jar set, 5 GB heap). Generators: `tools/pack/gen_quest_chapters.py`, `tools/pack/gen_codex.py`; both are compared with the committed output by `tests/pack`. After editing `pack/`, run `.tools/bin/packwiz.exe refresh` inside `pack/`; validate with Node on PATH.
+Checks: unit 214/0, GameTests 103/103, pack validation 1406/0, pack tests 16/16.
+Open: real quest tasks and rewards, QST-003 recipe labels, CAP-009 FE drain, PERF-001 buttons and Lite ZIP, DH-002, BOS-003/004/005, Dragon Whistle details, client and Curios checks, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): configs, loot, spawners, Lite selector
 
 HEAD d08f6fd on `task/mod-research-index` (pushed). Since the CAP-009 checkpoint: creative-item recipes removed by a KubeJS script, 102 ids, loaded in a full-set boot (AD-068); creative-only loot stripped by a global loot modifier and the `cdg:creative_only` tag (AD-069); pack configs for Modern Industrialization and Mekanism energy (AD-070), Apothic Breach and Unbreaking caps (AD-071), Just Dire Things Time Wand 4x (AD-073), Distant Horizons threads and rate (AD-074); spawner blocks pay FE from a nearby energy block (AD-072); JVM flag table per preset (AD-075); Lite profile selector (AD-076).
 Checks: unit 214/0, headless GameTests 103/103, static pack validation 1363/0 (needs Node on PATH: `C:\Program Files\nodejs`), pack tests 10/10. `packwiz refresh` run from `pack/` regenerates `index.toml` and `pack.toml` (`.tools/bin/packwiz.exe`). A full-set boot to check the Apothic config was killed by the host low-memory protection; no retry.
