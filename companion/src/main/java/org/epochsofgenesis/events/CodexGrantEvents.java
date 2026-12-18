@@ -10,22 +10,25 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import org.epochsofgenesis.bootstrap.CdgCore;
 
 /**
- * QST-002 (AD-079): every player gets the Codex (a Patchouli guide book, book id {@code cdg:codex}) once, on first
- * login. The grant is recorded in the player's persistent data, so a player who drops the book is not given another.
+ * QST-002 (AD-079): a player gets the Codex (a Patchouli guide book, book id {@code cdg:codex}) once, when they place
+ * a MineColonies Town Hall (structure doc I-1). The grant is recorded in the player's persistent data, so a player who
+ * drops the book is not given another.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
 public final class CodexGrantEvents {
     public static final String GIVEN_KEY = "cdg_codex_given";
+    public static final String TOWN_HALL = "minecolonies:blockhuttownhall";
 
     private CodexGrantEvents() {}
 
     @SubscribeEvent
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !ModList.get().isLoaded("patchouli")) {
+    public static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !ModList.get().isLoaded("patchouli")
+                || !TOWN_HALL.equals(BuiltInRegistries.BLOCK.getKey(event.getPlacedBlock().getBlock()).toString())) {
             return;
         }
         CompoundTag data = player.getPersistentData();
