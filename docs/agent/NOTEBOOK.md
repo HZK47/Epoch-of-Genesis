@@ -1,4 +1,9 @@
-﻿## Development checkpoint (2026-12-18): Codex Lens
+﻿## Development checkpoint (2026-12-18): Blueprint Table
+
+Blueprint Table built (AD-066): Era III block that hands out Structurize's Scan Tool and Build Tool, looked up by registry id (no compile dependency). Unit 210/0, headless GameTests 100/100. Hand-out untested (Structurize absent from the GameTest runtime).
+Open: Dragon Bond Whistle details (AD-061), client and Curios checks, Colony Ledger against a real colony, release.json promotable:false.
+
+## Development checkpoint (2026-12-18): Codex Lens
 
 Codex Lens built server-side (AD-065): block name, id (click-to-copy), source mod and tags; recipe, model, icon, lang, `CodexLensLinesTest`. Unit 209/0, headless GameTests 100/100. Opening Codex/EMI screens (client) not built.
 Open: Blueprint Table (deferred, AD-063), client and Curios checks, Colony Ledger against a real colony, release.json promotable:false.
