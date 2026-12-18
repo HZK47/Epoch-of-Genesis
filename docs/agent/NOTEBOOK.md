@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-18): Temporal drift counters
+﻿## Development checkpoint (2026-12-18): Survey Drone
+
+HEAD 44d9c17 on `task/mod-research-index` (pushed). Added the Survey Drone (AD-060): Era VI, reports the top 12 ores in the loaded chunks of a 512-block area via chunk-section palette counts, 5-minute cooldown. Verification: unit suite 206/0, headless GameTests 98/98, static pack validation 1358/0. No GameTest for the drone; in-game output and icon unverified.
+
+Open: Codex Lens, Blueprint Table, Field Lab, Dragon Bond Whistle, Colony Ledger (each needs another mod's API: Codex/EMI, Structurize/MineColonies, dragon mod); full-set `cdg` command boot (three attempts failed, evidence 43; rerun only when asked); client checks (not authorized); Botany Pots/H&H data; release.json promotable:false. Latest handoff 20261218T035011Z.
+
+## Development checkpoint (2026-12-18): Temporal drift counters
 
 HEAD 63656bf on `task/mod-research-index` (pushed). Added the Horologe Circlet (50% rise cut, `HazardMeter.next` rise-reduction overload) and the Return Kit (clears Temporal drift, teleports to respawn) with the Stillglass Vial, so all Temporal counters in the hazard table exist (AD-057, AD-059). Verification: unit suite 204/0, headless GameTests 98/98. Placeholders: recipes and icons; worn rendering and cross-dimension return unverified.
 
