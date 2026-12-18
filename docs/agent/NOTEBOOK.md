@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-18): quest tasks and rewards
+﻿## Development checkpoint (2026-12-18): whistle gate, teleport commands, FE upkeep
+
+HEAD 1fc12bf on `task/mod-research-index` (pushed). AD-083 Dragon Whistle gated to Era V (`WhistleGateEvents`); AD-084 FTB Essentials /home /warp /spawn /back /tpa /rtp disabled (`pack/config/ftbessentials.snbt`, confirmed rewritten in a five-jar boot); AD-085 powered tools pay `[upkeep] fePerUse` (50) per block broken (`FeUpkeepEvents`). Unit tests 218/0; pack validation 1407/0; GameTests not re-run (103/103 earlier).
+Not verified in game: whistle gate (Dragon Mounts absent from the GameTest runtime), FE upkeep, quest items, Codex, FTB Essentials refusals. The rebuilt 1,120-jar full set has not been booted (host memory protection killed earlier full boots; ask before retrying, 14 GB was free at the last check).
+Next: full-set boot when allowed; TRV-007 remaining sources (Tempad, Mekanism teleporters, Iron's Spells, Ars Nouveau, Ad Astra, Compact Machines); BOS-003/004/005 need a boss system; QST-003 EMI plugin; quest lanes and rewards; client checks; release.json stays promotable:false.
+
+## Development checkpoint (2026-12-18): quest tasks and rewards
 
 Branch `task/mod-research-index`. Quests (AD-077, AD-080..082): 42 chapters, 97 quests; item tasks on the content quests of Eras I-V, VI Adventurer and VIII Engineer (ids checked against jar item models, not resolved in game); every quest pays placeholder XP (100; 300 realm Conquest; 500 exit milestones). Generator `tools/pack/gen_quest_chapters.py` (`ITEM_TASKS`, `XP_REWARD`); verify with `.tmp/rcon_ftbq.sh` (five-jar boot, expect "Loaded 3 chapter groups, 42 chapters, 97 quests"), `packwiz refresh` in `pack/`, validation (Node on PATH), `tests/pack`.
 Checks this stretch: validation 1406/0, pack tests 16/16, boot loaded 97 quests. Unit/GameTests unchanged (214/0, 103/103).
