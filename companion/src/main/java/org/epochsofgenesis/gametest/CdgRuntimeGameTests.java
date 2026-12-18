@@ -2131,6 +2131,30 @@ public final class CdgRuntimeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void aStillglassVialWardCountersTemporalDriftUntilItExpires(GameTestHelper helper) {
+        ServerPlayer user = survivalPlayer(helper);
+        var temporal = org.epochsofgenesis.combat.HazardKind.TEMPORAL;
+        var vial = org.epochsofgenesis.item.GadgetItems.STILLGLASS_VIAL.get();
+        ItemStack stack = new ItemStack(vial);
+        vial.finishUsingItem(stack, helper.getLevel(), user);
+        long until = user.getPersistentData().getLong(org.epochsofgenesis.item.StillglassVialItem.WARD_UNTIL_KEY);
+        user.getPersistentData().putDouble(temporal.key(), 50.0D);
+        double warded = org.epochsofgenesis.events.HazardEvents.step(user, temporal, true);
+        user.getPersistentData().putLong(org.epochsofgenesis.item.StillglassVialItem.WARD_UNTIL_KEY, 0L);
+        double expired = org.epochsofgenesis.events.HazardEvents.step(user, temporal, true);
+        for (var kind : org.epochsofgenesis.combat.HazardKind.values()) {
+            user.getPersistentData().remove(kind.key());
+        }
+        user.getPersistentData().remove(org.epochsofgenesis.item.StillglassVialItem.WARD_UNTIL_KEY);
+        release(helper, user);
+        helper.assertTrue(until > helper.getLevel().getGameTime(), "the vial did not set a future expiry: " + until);
+        helper.assertTrue(stack.isEmpty(), "the vial was not consumed");
+        helper.assertTrue(warded == 30.0D, "a warded second should drain 20 to 30 but was " + warded);
+        helper.assertTrue(expired == 34.0D, "after the ward expires the meter should rise 4 to 34 but was " + expired);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
     public static void fullColdPressureSoundAndDarknessMetersHaveTheirEffects(GameTestHelper helper) {
         ServerPlayer user = survivalPlayer(helper);

@@ -76,7 +76,9 @@ public final class HazardEvents {
             case PRESSURE -> ToggleGadgets.isOn(player, UtilityGadget.PRESSURE_SEAL);
             case DARKNESS -> player.hasEffect(MobEffects.NIGHT_VISION);
             case VOID -> player.getPersistentData().getBoolean(VoidTetherEvents.WORN_KEY);
-            case CORRUPTION, TEMPORAL -> false; // only a Cleanse Injector clears Darkness/Corruption for now, see cleanse(); Temporal needs Horologe gear (not built)
+            case TEMPORAL -> org.epochsofgenesis.item.StillglassVialItem.wardActive(
+                    player.getPersistentData().getLong(org.epochsofgenesis.item.StillglassVialItem.WARD_UNTIL_KEY), player.level().getGameTime());
+            case CORRUPTION -> false; // only a Cleanse Injector clears Darkness/Corruption for now, see cleanse(); Temporal is countered by a Stillglass Vial ward (Horologe gear and Return Kit are not built)
         };
     }
 

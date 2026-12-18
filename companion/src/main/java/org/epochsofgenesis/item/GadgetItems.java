@@ -110,6 +110,10 @@ public final class GadgetItems {
     public static final DeferredItem<Item> DRAUGHT_RARE = draught("prospectors_draught_rare", ProspectorDraught.Tier.RARE, Rarity.RARE);
     public static final DeferredItem<Item> DRAUGHT_EXOTIC = draught("prospectors_draught_exotic", ProspectorDraught.Tier.EXOTIC, Rarity.EPIC);
 
+    /** Stillglass Vial (AD-057): ten minutes of Temporal drift protection. */
+    public static final DeferredItem<Item> STILLGLASS_VIAL = ITEMS.register("stillglass_vial",
+            () -> new StillglassVialItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+
     private GadgetItems() {}
 
     private static DeferredItem<Item> gadget(String name, Rarity rarity) {

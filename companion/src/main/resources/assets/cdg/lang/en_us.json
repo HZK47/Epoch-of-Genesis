@@ -165,7 +165,9 @@
   "cdg.hazard.darkness": "Darkness %1$s%%: use a Cleanse Injector",
   "cdg.hazard.corruption": "Corruption %1$s%%: use a Cleanse Injector",
   "cdg.hazard.void": "Void %1$s%%: wear a Void Tether",
-  "cdg.hazard.temporal": "Temporal drift %1$s%%: leave the Chrono Dawn",
+  "cdg.hazard.temporal": "Temporal drift %1$s%%: drink a Stillglass Vial or leave the Chrono Dawn",
+  "cdg.stillglass.drunk": "Stillglass ward active for %1$s minutes",
+  "item.cdg.stillglass_vial": "Stillglass Vial",
   "block.cdg.arcane_dynamo": "Arcane Dynamo",
   "cdg.combat_log.killed": "You logged out in combat and your body was killed. Your items were lost.",
   "entity.cdg_core.combat_log_body": "Combat Log Body"

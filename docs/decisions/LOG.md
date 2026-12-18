@@ -457,3 +457,9 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Evidence (boot-triage updates 29, 30, 38): GTCEu 7.0.2 stops mod construction on a dedicated server (`ClientLevel` loaded in `CommonInit.init`) with LDLib2 2.2.50, 1.0.35.a and 1.0.41; GTCEu 1.4.6 stops on a Create class the pinned Create does not have. The pack requires a bootable server ZIP.
 - Affected: the structure doc's GregTech mentions (ore processing, chemistry tier, EU to FE) and UNIT-001/UNIT-002 text about GregTech's `eu-to-fe` setting become inapplicable for GregTech itself; the same tiers are covered by Modern Industrialization, Mekanism, Create: The Factory Must Grow and Create: Chemistry, which stay. Any KubeJS recipe or quest content that mentions GregTech items is unknown (a grep of `pack` for gtceu found only manifest entries).
 - Alternatives: keep GregTech and ship an unbootable server (rejected); wait for a fixed GregTech build. Rollback: `git revert` restores the three manifest entries once a build boots.
+
+## AD-057: Stillglass Vial counters Temporal drift (agent default, not owner-approved)
+
+- Decision: `cdg:stillglass_vial` is a drinkable consumable (stack of 16, uncommon) that sets a 10-minute ward (`cdg_stillglass_until`, an expiry game tick on the player). While the ward lasts the Temporal drift meter is countered (-20 per second instead of +4), per the structure doc's hazard table (Stillglass consumables counter Temporal drift). Placeholder recipe: clock, 2 glass, glass bottle, quartz. Texture is the draught bottle recoloured (placeholder, self-reviewed only). Horologe gear and the Return Kit are not built.
+- Rationale: the doc gives no duration, recipe or era; 10 minutes matches a Chrono Dawn visit. Duration is a constant in `StillglassVialItem`, not yet in a config.
+- Rollback: delete the item, its registration and the `TEMPORAL` branch in `HazardEvents.countered`.
