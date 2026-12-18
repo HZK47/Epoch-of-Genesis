@@ -18,7 +18,7 @@ hash = "07ee9c2e92602f94d0b0dd55150b6dd7598690c9945cb6e747c05c805907477b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex_and_settings.snbt"
-hash = "61504ad1f2f000a80308b50c3ea4effbd31fa3b0323f22c5b2f02d3388cde054"
+hash = "4378ea2be8fd76b7dad5da788fa3e95a6ed3513c7e3d0f262fc64c0ee8024fcc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era1_adventurer.snbt"
@@ -118,7 +118,7 @@ hash = "772029297b7dff8001ed0797e7a31dd196350e51a79b5749b38ad8df5b7b0589"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/primordial_dragon.snbt"
-hash = "617e30e888d06477e930b392b2d206cad73116105b0ea04d833464ad5403f4e2"
+hash = "4757ac922c3fac351bcd6bbef88e8159ddaf43c8cbe9b3ec590136305df4cb86"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/realm_abyss.snbt"

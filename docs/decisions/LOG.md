@@ -640,3 +640,5 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rollback: restore the AD-077 generator output (empty chapters) and run `packwiz refresh`.
 
 - Update (AD-080): the 16 realm chapters also get a Conquest quest and a Survey quest each, from the structure doc's four realm tables (boss and zone lists in the subtitle, the conquest and survey conditions in the description), 32 more checkmark quests. A five-jar boot logged "Loaded 3 chapter groups, 42 chapters, 80 quests, 0 reward tables"; validation 1406 checked, 0 failed; 15 pack tests pass. The Primordial Dragon and Codex chapters are still empty.
+
+- Update 2 (AD-080): the Primordial Dragon chapter now holds 16 module quests (4 x 4 grid, tier and phase in the subtitle, the module's counterplay in the description) and the Codex chapter one "Open the Codex" quest. All 42 chapters now carry quests: 97 in total, confirmed by a five-jar boot ("Loaded 3 chapter groups, 42 chapters, 97 quests, 0 reward tables"); validation 1406 checked, 0 failed. Every quest is still a plain checkmark with no reward.

@@ -2,7 +2,7 @@
 
 8 eras x 3 lanes (Steward, Engineer, Adventurer), one chapter per realm (16), one for the Primordial Dragon and one for
 the Codex and settings. Era lane chapters hold two checkmark quests built from the structure doc's era table: the
-lane's content and the era's exit milestone (which depends on the first). Realm chapters hold a Conquest and a Survey quest from the realm tables. Other chapters are empty skeletons.
+lane's content and the era's exit milestone (which depends on the first). Realm chapters hold a Conquest and a Survey quest from the realm tables. The Primordial Dragon chapter has one quest per module and the Codex chapter one reading quest.
 Output goes to pack/config/ftbquests/quests/ (chapters/*.snbt, chapter_groups.snbt). Ids are derived from names, so
 reruns are byte-identical. Values are comma separated: FTB Quests accepts them and nbtlib (the repository validator)
 needs them.
@@ -105,6 +105,35 @@ def realm_quests(filename, rows):
     ]
 
 
+def module_rows(structure=STRUCTURE):
+    """The 16 dragon modules: (tier and phase, module, attacks, counterplay) from 'The 16 modules' table."""
+    rows, inside = [], False
+    with open(structure, encoding='utf-8', errors='replace') as handle:
+        for line in handle:
+            line = line.strip()
+            if line.startswith('| Tier / phase | Module |'):
+                inside = True
+            elif inside and not line.startswith('|'):
+                inside = False
+            elif inside and not set(line) <= set('|- '):
+                cells = [c.strip().replace('**', '').replace('`', '') for c in line.strip('|').split('|')]
+                if len(cells) == 4:
+                    rows.append(tuple(cells))
+    return rows
+
+
+def dragon_quests(filename, modules):
+    """One checkmark quest per module in a 4 x 4 grid; the Codex chapter gets a single reading quest."""
+    if filename == 'codex_and_settings':
+        return [(quest_id('quest:codex:open'), 'Open the Codex', 'Given when you place a Town Hall',
+                 'The pack journal: one page per mechanic, dragon module and realm.', 0.0, 0.0, None)]
+    if filename != 'primordial_dragon':
+        return []
+    return [(quest_id('quest:dragon:' + module.lower()), module + ' module', 'Tier / phase: ' + tier,
+             'Counterplay: ' + counter, float(i % 4 * 2), float(i // 4 * 2), None)
+            for i, (tier, module, attacks, counter) in enumerate(modules)]
+
+
 def quest_text(quest):
     qid, title, subtitle, description, x, y, dependency = quest
     lines = ['\t\t{', '\t\t\tid: "%s",' % qid, '\t\t\ttitle: "%s",' % esc(title),
@@ -136,11 +165,12 @@ def generate(out=OUT):
     (out / 'chapters').mkdir(parents=True, exist_ok=True)
     rows = era_rows()
     realms = realm_rows()
+    modules = module_rows()
     items = chapters()
     for index, (filename, title, icon, group) in enumerate(items):
         (out / 'chapters' / (filename + '.snbt')).write_text(
             chapter_text(index, filename, title, icon, group,
-                         lane_quests(filename, rows) + realm_quests(filename, realms)),
+                         lane_quests(filename, rows) + realm_quests(filename, realms) + dragon_quests(filename, modules)),
             encoding='utf-8', newline='\n')
     (out / 'chapter_groups.snbt').write_text(groups_text(), encoding='utf-8', newline='\n')
     return len(items)

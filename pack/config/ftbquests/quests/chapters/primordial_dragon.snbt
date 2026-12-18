@@ -6,5 +6,150 @@
 	title: "The Primordial Dragon",
 	icon: { id: "minecraft:dragon_head" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "592F7797C6E77B3D",
+			title: "Infernal module",
+			subtitle: "Tier / phase: I / Awakening",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "Counterplay: Fire Resistance, Thermal Regulator; Frost hits on its heated scales deal double posture" ],
+			tasks: [ { id: "B8767A5998CB1F39", type: "checkmark" } ]
+		},
+		{
+			id: "AB45015022C2C010",
+			title: "Celestial module",
+			subtitle: "Tier / phase: I / Awakening",
+			x: 2.0d,
+			y: 0.0d,
+			description: [ "Counterplay: Glide and Grav Anchor; Gravity Snare pulls it down for a posture window" ],
+			tasks: [ { id: "C8725CDB270D88D8", type: "checkmark" } ]
+		},
+		{
+			id: "91A2CDA33B7713AF",
+			title: "Verdant module",
+			subtitle: "Tier / phase: I / Awakening",
+			x: 4.0d,
+			y: 0.0d,
+			description: [ "Counterplay: Break the three Sun Lenses to stop the healing; Fire burns the vines" ],
+			tasks: [ { id: "AE98C2A6B8FEDCA3", type: "checkmark" } ]
+		},
+		{
+			id: "24349B3DC99FA3EB",
+			title: "Gloom module",
+			subtitle: "Tier / phase: I / Awakening",
+			x: 6.0d,
+			y: 0.0d,
+			description: [ "Counterplay: Light sources, Night Vision, Umbral gear" ],
+			tasks: [ { id: "2F825CC8C6C15312", type: "checkmark" } ]
+		},
+		{
+			id: "81030FE40E9D4A73",
+			title: "Ancient module",
+			subtitle: "Tier / phase: II / Breath",
+			x: 0.0d,
+			y: 2.0d,
+			description: [ "Counterplay: Players who know the Twilight bosses read the patterns" ],
+			tasks: [ { id: "7E54033FA849309A", type: "checkmark" } ]
+		},
+		{
+			id: "7E7313180E5A1D68",
+			title: "Glacial module",
+			subtitle: "Tier / phase: II / Breath",
+			x: 2.0d,
+			y: 2.0d,
+			description: [ "Counterplay: Fire, Thermal Regulator; hide behind pillars" ],
+			tasks: [ { id: "1D3D3894E793A47A", type: "checkmark" } ]
+		},
+		{
+			id: "E3D92BC0CAAB9E12",
+			title: "Hive module",
+			subtitle: "Tier / phase: II / Breath",
+			x: 4.0d,
+			y: 2.0d,
+			description: [ "Counterplay: Cleanse Injector, Repulsor Pulse" ],
+			tasks: [ { id: "BC3BEC1CFDA7CF2F", type: "checkmark" } ]
+		},
+		{
+			id: "B68F9A59C09C6917",
+			title: "Chrono module",
+			subtitle: "Tier / phase: II / Breath",
+			x: 6.0d,
+			y: 2.0d,
+			description: [ "Counterplay: Read the echo marker; Horologe gear" ],
+			tasks: [ { id: "1FFF1D6219B2B8C9", type: "checkmark" } ]
+		},
+		{
+			id: "2893D5D1D8FB2812",
+			title: "Silent module",
+			subtitle: "Tier / phase: III / Bulwark",
+			x: 0.0d,
+			y: 4.0d,
+			description: [ "Counterplay: Sneak, Echo Damper; hits from undetected players deal triple posture" ],
+			tasks: [ { id: "4B2C68E479C492B4", type: "checkmark" } ]
+		},
+		{
+			id: "AA3517A87A367DFC",
+			title: "Arcane module",
+			subtitle: "Tier / phase: III / Bulwark",
+			x: 2.0d,
+			y: 4.0d,
+			description: [ "Counterplay: Bring two or more elements" ],
+			tasks: [ { id: "617009B684B726E2", type: "checkmark" } ]
+		},
+		{
+			id: "CF6A35ED624970EB",
+			title: "Radiant module",
+			subtitle: "Tier / phase: III / Bulwark",
+			x: 4.0d,
+			y: 4.0d,
+			description: [ "Counterplay: Kill the guardians in the shadows; stay out of the beams" ],
+			tasks: [ { id: "8C6F388C944EBD01", type: "checkmark" } ]
+		},
+		{
+			id: "401A75AB707BE703",
+			title: "Abyssal module",
+			subtitle: "Tier / phase: III / Bulwark",
+			x: 6.0d,
+			y: 4.0d,
+			description: [ "Counterplay: Pressure Seal; Shock on the soaked Dragon triggers Conduct" ],
+			tasks: [ { id: "0DF2BBB355893745", type: "checkmark" } ]
+		},
+		{
+			id: "7602BE08E55C787B",
+			title: "Stellar module",
+			subtitle: "Tier / phase: IV / Cataclysm",
+			x: 0.0d,
+			y: 6.0d,
+			description: [ "Counterplay: Move with the grid gaps; leave the circles" ],
+			tasks: [ { id: "778B07BCE165BC9A", type: "checkmark" } ]
+		},
+		{
+			id: "B0C84FAA633E2A28",
+			title: "Void module",
+			subtitle: "Tier / phase: IV / Cataclysm",
+			x: 2.0d,
+			y: 6.0d,
+			description: [ "Counterplay: Void Tether, Nexus core, Grav Anchor" ],
+			tasks: [ { id: "8FCD4647E7E9BADD", type: "checkmark" } ]
+		},
+		{
+			id: "3EA92CC9AFB9AEE7",
+			title: "Nightmare module",
+			subtitle: "Tier / phase: IV / Cataclysm",
+			x: 4.0d,
+			y: 6.0d,
+			description: [ "Counterplay: Watch the shadows; illusions vanish on one hit" ],
+			tasks: [ { id: "122F1B1B8BB9380C", type: "checkmark" } ]
+		},
+		{
+			id: "252458A815D9AAB0",
+			title: "Nexus module",
+			subtitle: "Tier / phase: IV / Cataclysm",
+			x: 6.0d,
+			y: 6.0d,
+			description: [ "Counterplay: Nexus core gives immunity; Grav Anchor" ],
+			tasks: [ { id: "4EE4C4C8F566AA9E", type: "checkmark" } ]
+		}
+	]
 }

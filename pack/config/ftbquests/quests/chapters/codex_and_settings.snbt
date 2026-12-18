@@ -6,5 +6,15 @@
 	title: "Codex and settings",
 	icon: { id: "minecraft:book" },
 	default_quest_shape: "",
-	quests: [ ]
+	quests: [
+		{
+			id: "FBBD6856959921A4",
+			title: "Open the Codex",
+			subtitle: "Given when you place a Town Hall",
+			x: 0.0d,
+			y: 0.0d,
+			description: [ "The pack journal: one page per mechanic, dragon module and realm." ],
+			tasks: [ { id: "04B4D4DCF70AEEFE", type: "checkmark" } ]
+		}
+	]
 }
