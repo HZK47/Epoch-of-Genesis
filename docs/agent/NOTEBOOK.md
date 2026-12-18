@@ -1,4 +1,10 @@
-﻿## Development checkpoint (2026-12-17): GregTech dropped, DivineRPG boots, Stillglass Vial
+﻿## Development checkpoint (2026-12-17): Hazard Suits
+
+HEAD d7b3186 on `task/mod-research-index` (pushed). Eight FE-powered Hazard Suits, one per hazard meter (AD-058; amends AD-051: an unpowered suit does nothing), reusing the leather armour layer tinted per hazard, placeholder recipes and icons, GameTest-covered. Verification: unit suite 203/0, headless GameTests 97/97. Not seen in game: worn rendering, icons, recipes.
+
+Open: Horologe gear, Return Kit and 50%-cut gear (spec gives no numbers); command-driven full-set boot (killed once by host low-memory protection, rerun only when asked); Botany Pots/Herbs and Harvest data mismatch; client and real Curios behaviour; release.json promotable:false. The latest context handoff (20261218T025344Z) predates the suits but its open items are otherwise current.
+
+## Development checkpoint (2026-12-17): GregTech dropped, DivineRPG boots, Stillglass Vial
 
 HEAD f86d23e on `task/mod-research-index` (pushed). GregTech, GregLink and LDLib2 removed (AD-056; no build boots on a dedicated server; UNIT-001/002 notes updated). DivineRPG and its Boss Checklist add-on boot in the full set with Supplementaries absent (AD-029). BrandonsCore multiblock errors are foreign-format noise (evidence 41). Stillglass Vial counters Temporal drift (AD-057). Verification: unit suite 203/0, headless GameTests 96/96; disposable server (1,118-1,120 jars) reaches Done with 0 FATAL, server load only.
 
