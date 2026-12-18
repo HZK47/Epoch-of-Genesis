@@ -34,15 +34,15 @@ hash = "aec581ea255bcf9c26f349b62de46801e330ff1593d88e7deef5744ccecce10a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_adventurer.snbt"
-hash = "b021085052ffd24edff2b20bf864064593043884b7490d443d8ccc49b004f2d0"
+hash = "8012356fdf396c2953b81e6ec53621b810905a1372301427807068ab56422194"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_engineer.snbt"
-hash = "bbe60587137157dcc835db0e949fa9a059d890c1069f1da2323ace075a4bbbc4"
+hash = "9d4707c69ae93ab9ebbceba0ad87713731d05b73c15670abce94d9d43e8826c2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era2_steward.snbt"
-hash = "d514f22b78963eda2c497b39b4bcf5bfdab4ef8374f346f9dd41d08426a13dd8"
+hash = "28ffe63d62b6b4e98627ee7a7ab60ff5c6aa4f94f1c0bfcb0b16f6c81710b115"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/era3_adventurer.snbt"

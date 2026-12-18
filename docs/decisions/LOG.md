@@ -651,3 +651,5 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rationale: Era I has no gate and its content is cheap and well defined; later eras need design before real tasks.
 - Verification: five-jar boot loaded 97 quests with no FTB Quests error (Create, Sophisticated Storage and MineColonies were not in that boot, so the item ids were not resolved in game); validation 1406/0; 16 pack tests pass.
 - Rollback: empty `ITEM_TASKS` in `gen_quest_chapters.py` and regenerate.
+
+- Update (AD-081): Era II lane quests also get item tasks. Steward: University hut, Iron Coin, Trading Core. Engineer: Brass Ingot, Steel Ingot, Metallurgic Infuser, Energizing Orb, Item Pipe, Energy Pipe. Adventurer: Novice Spell Book, empty Book of Binding. Ids checked against jar item models; the Marketplace hut and a CreateColonies item had no matching model and were left out. Boot loaded 97 quests without error; validation 1406/0; pack tests pass. Item ids not resolved in game.

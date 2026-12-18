@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Tier I realms (Nether, Aether, Tropics, Undergarden), elemental reactions, Ars Nouveau, Occultism basics" ],
-			tasks: [ { id: "D6E5459B39A58050", type: "checkmark" } ]
+			tasks: [ { id: "C5AEEE136028B4D0", type: "item", item: { id: "ars_nouveau:novice_spell_book", count: 1 } }, { id: "A91AB9AA005DDDB4", type: "item", item: { id: "occultism:book_of_binding_empty", count: 1 } } ]
 		},
 		{
 			id: "4B1347C0327D358C",

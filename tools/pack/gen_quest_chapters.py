@@ -23,7 +23,7 @@ REALMS = ['nether', 'aether', 'tropics', 'undergarden', 'twilight_forest', 'icei
           'otherside', 'arcana', 'divine_twilight', 'abyss', 'eternal_starlight', 'voidscape', 'vethea', 'astral']
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
-# Item tasks for the Era I lane content quests (AD-081). Ids were checked against the item models of the installed jars;
+# Item tasks for the Era I and II lane content quests (AD-081). Ids were checked against the item models of the installed jars;
 # every other quest stays a checkmark until its era is designed in detail.
 ITEM_TASKS = {
     'era1_steward': ['minecolonies:blockhuttownhall', 'minecolonies:blockhutbuilder', 'minecolonies:blockhutfarmer',
@@ -31,6 +31,10 @@ ITEM_TASKS = {
     'era1_engineer': ['create:andesite_alloy', 'create:water_wheel', 'create:mechanical_press',
                       'sophisticatedstorage:chest'],
     'era1_adventurer': ['irons_spellbooks:scroll', 'apotheosis:gem'],
+    'era2_steward': ['minecolonies:blockhutuniversity', 'lightmanscurrency:coin_iron', 'lightmanscurrency:trading_core'],
+    'era2_engineer': ['create:brass_ingot', 'immersiveengineering:ingot_steel', 'mekanism:metallurgic_infuser',
+                      'powah:energizing_orb', 'pipez:item_pipe', 'pipez:energy_pipe'],
+    'era2_adventurer': ['ars_nouveau:novice_spell_book', 'occultism:book_of_binding_empty'],
 }
 
 
