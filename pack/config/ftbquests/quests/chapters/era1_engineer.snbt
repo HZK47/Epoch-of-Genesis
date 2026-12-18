@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Create kinetics (andesite), Sophisticated Storage, Functional Storage" ],
-			tasks: [ { id: "A3E848EB47DC92BB", type: "checkmark" } ]
+			tasks: [ { id: "66A420C2C3821E94", type: "item", item: { id: "create:andesite_alloy", count: 1 } }, { id: "EFEEF60E0DD46BA5", type: "item", item: { id: "create:water_wheel", count: 1 } }, { id: "5F269D7E159BF80B", type: "item", item: { id: "create:mechanical_press", count: 1 } }, { id: "00454846CFB654B9", type: "item", item: { id: "sophisticatedstorage:chest", count: 1 } } ]
 		},
 		{
 			id: "0DEEB8E220A00C91",

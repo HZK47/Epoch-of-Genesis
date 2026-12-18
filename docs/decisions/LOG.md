@@ -644,3 +644,10 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Update 2 (AD-080): the Primordial Dragon chapter now holds 16 module quests (4 x 4 grid, tier and phase in the subtitle, the module's counterplay in the description) and the Codex chapter one "Open the Codex" quest. All 42 chapters now carry quests: 97 in total, confirmed by a five-jar boot ("Loaded 3 chapter groups, 42 chapters, 97 quests, 0 reward tables"); validation 1406 checked, 0 failed. Every quest is still a plain checkmark with no reward.
 
 - Update (AD-075): `jvm_presets.PRESETS` now also holds the PERF-001 preset values from the structure doc (system RAM, heap, render and simulation distance, Distant Horizons radius, shader level, texture cap, Lite profile) as data, with a test that the heap column matches the flag table and grows with the tier. Still no FancyMenu buttons or launcher profile applies them (PERF-001 stays open); Low's Distant Horizons and shader values are read as off because the spec names none.
+
+## AD-081: Era I lane quests use item tasks (agent default, not owner-approved)
+
+- Decision: the content quests of the three Era I lane chapters get item tasks instead of a checkmark: Steward (Town Hall, Builder and Farmer huts, Cooking Pot), Engineer (Andesite Alloy, Water Wheel, Mechanical Press, Sophisticated Storage chest), Adventurer (Iron's Spells scroll, Apotheosis gem). Every item id was found in the item models of the installed jars. All other quests stay checkmarks.
+- Rationale: Era I has no gate and its content is cheap and well defined; later eras need design before real tasks.
+- Verification: five-jar boot loaded 97 quests with no FTB Quests error (Create, Sophisticated Storage and MineColonies were not in that boot, so the item ids were not resolved in game); validation 1406/0; 16 pack tests pass.
+- Rollback: empty `ITEM_TASKS` in `gen_quest_chapters.py` and regenerate.

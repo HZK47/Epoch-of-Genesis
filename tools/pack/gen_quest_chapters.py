@@ -23,6 +23,16 @@ REALMS = ['nether', 'aether', 'tropics', 'undergarden', 'twilight_forest', 'icei
           'otherside', 'arcana', 'divine_twilight', 'abyss', 'eternal_starlight', 'voidscape', 'vethea', 'astral']
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
+# Item tasks for the Era I lane content quests (AD-081). Ids were checked against the item models of the installed jars;
+# every other quest stays a checkmark until its era is designed in detail.
+ITEM_TASKS = {
+    'era1_steward': ['minecolonies:blockhuttownhall', 'minecolonies:blockhutbuilder', 'minecolonies:blockhutfarmer',
+                     'farmersdelight:cooking_pot'],
+    'era1_engineer': ['create:andesite_alloy', 'create:water_wheel', 'create:mechanical_press',
+                      'sophisticatedstorage:chest'],
+    'era1_adventurer': ['irons_spellbooks:scroll', 'apotheosis:gem'],
+}
+
 
 def quest_id(key):
     return hashlib.sha256(key.encode('utf-8')).hexdigest()[:16].upper()
@@ -134,20 +144,28 @@ def dragon_quests(filename, modules):
             for i, (tier, module, attacks, counter) in enumerate(modules)]
 
 
-def quest_text(quest):
+def task_lines(qid, filename):
+    items = ITEM_TASKS.get(filename) if qid == quest_id('quest:' + filename + ':content') else None
+    if not items:
+        return '{ id: "%s", type: "checkmark" }' % quest_id('task:' + qid)
+    return ', '.join('{ id: "%s", type: "item", item: { id: "%s", count: 1 } }' % (quest_id('task:' + qid + ':' + i), i)
+                     for i in items)
+
+
+def quest_text(quest, filename=''):
     qid, title, subtitle, description, x, y, dependency = quest
     lines = ['\t\t{', '\t\t\tid: "%s",' % qid, '\t\t\ttitle: "%s",' % esc(title),
              '\t\t\tsubtitle: "%s",' % esc(subtitle), '\t\t\tx: %sd,' % x, '\t\t\ty: %sd,' % y,
              '\t\t\tdescription: [ "%s" ],' % esc(description)]
     if dependency:
         lines.append('\t\t\tdependencies: [ "%s" ],' % dependency)
-    lines.append('\t\t\ttasks: [ { id: "%s", type: "checkmark" } ]' % quest_id('task:' + qid))
+    lines.append('\t\t\ttasks: [ %s ]' % task_lines(qid, filename))
     lines.append('\t\t}')
     return '\n'.join(lines)
 
 
 def chapter_text(index, filename, title, icon, group, quests=()):
-    body = '[ ]' if not quests else '[\n' + ',\n'.join(quest_text(q) for q in quests) + '\n\t]'
+    body = '[ ]' if not quests else '[\n' + ',\n'.join(quest_text(q, filename) for q in quests) + '\n\t]'
     return ('{\n\tid: "%s",\n\tgroup: "%s",\n\torder_index: %d,\n\tfilename: "%s",\n\ttitle: "%s",\n'
             '\ticon: { id: "%s" },\n\tdefault_quest_shape: "",\n\tquests: %s\n}\n'
             % (quest_id('chapter:' + filename), quest_id('group:' + group) if group else '', index, filename,

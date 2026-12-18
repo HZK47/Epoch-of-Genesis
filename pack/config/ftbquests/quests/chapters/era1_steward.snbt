@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "MineColonies Town Hall, builder, farmer; Farmer's Delight; Serene Seasons; Handcrafted, Supplementaries" ],
-			tasks: [ { id: "57A737F8279E2398", type: "checkmark" } ]
+			tasks: [ { id: "E2EA73B707BDA1C0", type: "item", item: { id: "minecolonies:blockhuttownhall", count: 1 } }, { id: "D949E40E5E5E63D4", type: "item", item: { id: "minecolonies:blockhutbuilder", count: 1 } }, { id: "E49CACBFC38496E6", type: "item", item: { id: "minecolonies:blockhutfarmer", count: 1 } }, { id: "D1CF3A6153053DB5", type: "item", item: { id: "farmersdelight:cooking_pot", count: 1 } } ]
 		},
 		{
 			id: "03191FDE5C0212A7",

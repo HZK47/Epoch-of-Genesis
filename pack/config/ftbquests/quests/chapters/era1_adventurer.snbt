@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Overworld structures (YUNG's, Dungeons and Taverns), Better Combat, Combat Roll, Apotheosis World Tier 1, Iron's Spells scrolls, first Discipline" ],
-			tasks: [ { id: "D71B4A7FE3478D9F", type: "checkmark" } ]
+			tasks: [ { id: "37A112BF141DDB64", type: "item", item: { id: "irons_spellbooks:scroll", count: 1 } }, { id: "961FC85971662967", type: "item", item: { id: "apotheosis:gem", count: 1 } } ]
 		},
 		{
 			id: "F7D97DBB69E35697",
