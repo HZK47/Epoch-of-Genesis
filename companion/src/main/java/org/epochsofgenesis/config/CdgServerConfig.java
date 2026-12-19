@@ -32,6 +32,7 @@ public final class CdgServerConfig {
     private final ModConfigSpec.LongValue relayFePerBlock, riftFee, riftCooldownTicks;
     private final ModConfigSpec.IntValue riftAnchors;
     private final ModConfigSpec.IntValue spawnerFe, spawnerRadius, upkeepFe;
+    private final ModConfigSpec.ConfigValue<java.util.List<? extends String>> bossArenas;
     private final ModConfigSpec.IntValue relayDimensionMultiplier, relayCooldown, relayDimensionPenalty;
     private final ModConfigSpec.IntValue lockSeconds, maxFreeTeleport, mobilityMax, mobilityCooldown;
 
@@ -70,6 +71,11 @@ public final class CdgServerConfig {
         b.push("upkeep");
         upkeepFe = b.comment("FE a damageable item with its own energy storage pays per block broken to avoid the wear; 0 disables (CAP-009)")
                 .defineInRange("fePerUse", 50, 0, 1_000_000);
+        b.pop();
+        b.push("bossArenas");
+        bossArenas = b.comment("BOS-004 story-boss arenas: id|dimension|minX,minY,minZ|maxX,maxY,maxZ|entranceX,entranceY,entranceZ. "
+                + "A player who would die inside one returns to the entrance with their gear and the hostile mobs inside are cleared.")
+                .defineListAllowEmpty("arenas", java.util.List.of(), () -> "", o -> o instanceof String);
         b.pop();
         b.push("caps");
         maxDamage = b.defineInRange("maxDamagePerHit", k.maxDamagePerHit(), 1.0D, 1.0E12D);
@@ -130,6 +136,11 @@ public final class CdgServerConfig {
     /** FE per spawner-block spawn (CAP-012). */
     public int spawnerFe() {
         return spawnerFe.get();
+    }
+
+    /** Configured story-boss arenas (BOS-004). */
+    public java.util.List<? extends String> bossArenas() {
+        return bossArenas.get();
     }
 
     /** FE per use that keeps a powered tool from wearing (CAP-009). */

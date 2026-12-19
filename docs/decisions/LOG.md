@@ -692,3 +692,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - **Rationale:** Ties quest progress to the Era II trade economy. Placeholder balance, not owner-approved.
 - **Evidence:** Small boot loads 42 chapters / 97 quests with no error. The item reward key layout (`item`, `count`) matches strings in the ItemReward class, but the reward is not confirmed to pay in game.
 - **Rollback:** Empty `COIN_REWARD` and regenerate.
+
+## AD-087 — Boss arena death return (BOS-004) (2026-12-19)
+
+- **Decision:** `[bossArenas] arenas` in the server config lists arenas (`id|dimension|min|max|entrance`). `BossArenaEvents` cancels a player death inside one, restores full health, teleports the player to the entrance (inventory untouched) and heals and de-targets every hostile mob inside. Empty by default, so nothing changes until arenas are configured.
+- **Alternatives:** Corpse or grave mod (conflicts with "gear returns"); discarding the boss (would not respawn without a spawner).
+- **Rationale:** No arena system exists yet; a config box is the smallest reversible design. Arena coordinates await boss structures.
+- **Evidence:** `BossArenasTest` (4 tests); unit suite 222/0. Not exercised in a GameTest or in game.
+- **Rollback:** Leave the arena list empty or delete `BossArenaEvents`.
