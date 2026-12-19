@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat all three" ],
 			tasks: [ { id: "BB42A4B5706D34F6", type: "checkmark" } ],
-			rewards: [ { id: "12CC10852163F2FD", type: "xp", xp: 300 } ]
+			rewards: [ { id: "12CC10852163F2FD", type: "xp", xp: 300 }, { id: "32471B77B09405B1", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "58536E66D86D90B6",

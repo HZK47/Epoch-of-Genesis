@@ -26,7 +26,7 @@
 			description: [ "Authentic Dragon victory" ],
 			dependencies: [ "7AD909CCBD0AA4D5" ],
 			tasks: [ { id: "3872C08C0BD68EFF", type: "checkmark" } ],
-			rewards: [ { id: "6F6539D0BEF0F395", type: "xp", xp: 500 } ]
+			rewards: [ { id: "6F6539D0BEF0F395", type: "xp", xp: 500 }, { id: "E7ACF6695EEBF7DA", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

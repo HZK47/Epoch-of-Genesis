@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Void Giant" ],
 			tasks: [ { id: "4481D2CB666DF209", type: "checkmark" } ],
-			rewards: [ { id: "2B5CF699B8E46EFA", type: "xp", xp: 300 } ]
+			rewards: [ { id: "2B5CF699B8E46EFA", type: "xp", xp: 300 }, { id: "FF808891BCE5EEBF", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "644EB316818C7455",

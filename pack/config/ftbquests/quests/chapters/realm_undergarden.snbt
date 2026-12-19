@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Forgotten Guardian" ],
 			tasks: [ { id: "C3260E344432C19A", type: "checkmark" } ],
-			rewards: [ { id: "0CFBEC035BBA0641", type: "xp", xp: 300 } ]
+			rewards: [ { id: "0CFBEC035BBA0641", type: "xp", xp: 300 }, { id: "90653ACDB8900FF0", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "9827091C0B9E52B2",

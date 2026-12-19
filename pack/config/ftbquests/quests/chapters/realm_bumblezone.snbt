@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Complete 3 Sanctum events of different colours" ],
 			tasks: [ { id: "80FCDCBCDDE9C4DD", type: "checkmark" } ],
-			rewards: [ { id: "99D5712C5420AC15", type: "xp", xp: 300 } ]
+			rewards: [ { id: "99D5712C5420AC15", type: "xp", xp: 300 }, { id: "27AAFC94A7E29C31", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "C47013DEF4929B28",

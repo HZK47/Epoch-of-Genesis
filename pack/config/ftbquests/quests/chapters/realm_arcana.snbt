@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat Dramix and Parasecta" ],
 			tasks: [ { id: "85D67F7CC50EF211", type: "checkmark" } ],
-			rewards: [ { id: "0F85DB79E8A65550", type: "xp", xp: 300 } ]
+			rewards: [ { id: "0F85DB79E8A65550", type: "xp", xp: 300 }, { id: "6A18924029CB3EA2", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "B269C90957EF8A62",

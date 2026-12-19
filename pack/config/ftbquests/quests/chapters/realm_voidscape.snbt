@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Corrupted Pawn and one augmented Servant" ],
 			tasks: [ { id: "018B558DC946D1CC", type: "checkmark" } ],
-			rewards: [ { id: "626C0445B87162B1", type: "xp", xp: 300 } ]
+			rewards: [ { id: "626C0445B87162B1", type: "xp", xp: 300 }, { id: "5B8573C413EB9D20", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "A646665E99718620",

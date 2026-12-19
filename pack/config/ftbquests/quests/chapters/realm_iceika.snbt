@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Iceika boss" ],
 			tasks: [ { id: "F6E626E7D3FC24AD", type: "checkmark" } ],
-			rewards: [ { id: "CCF32D1F7EDBAC85", type: "xp", xp: 300 } ]
+			rewards: [ { id: "CCF32D1F7EDBAC85", type: "xp", xp: 300 }, { id: "017DB3B45C51864A", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "C0DBC7C633896390",

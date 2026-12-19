@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat both" ],
 			tasks: [ { id: "1B10F3FBF4E9BE69", type: "checkmark" } ],
-			rewards: [ { id: "3EC6994154736EC3", type: "xp", xp: 300 } ]
+			rewards: [ { id: "3EC6994154736EC3", type: "xp", xp: 300 }, { id: "503230BCCAF90401", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "A3D953051B0DDDB3",

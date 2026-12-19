@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Stalker" ],
 			tasks: [ { id: "290E1D3040A37D0E", type: "checkmark" } ],
-			rewards: [ { id: "D6C3A721D78A8430", type: "xp", xp: 300 } ]
+			rewards: [ { id: "D6C3A721D78A8430", type: "xp", xp: 300 }, { id: "E11FC3FB1B691B5B", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "DDAB04FF80CB2A14",

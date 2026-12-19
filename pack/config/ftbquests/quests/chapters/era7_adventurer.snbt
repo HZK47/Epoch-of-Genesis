@@ -26,7 +26,7 @@
 			description: [ "Working replication and synthesis plants" ],
 			dependencies: [ "D44225D7C4228E34" ],
 			tasks: [ { id: "A2D0F8C1F01CA1C9", type: "checkmark" } ],
-			rewards: [ { id: "2CCBFF1DDC802F7B", type: "xp", xp: 500 } ]
+			rewards: [ { id: "2CCBFF1DDC802F7B", type: "xp", xp: 500 }, { id: "A20850B5387C439E", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

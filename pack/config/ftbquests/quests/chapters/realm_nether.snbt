@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Wither" ],
 			tasks: [ { id: "9BC980476F4A1E5C", type: "checkmark" } ],
-			rewards: [ { id: "1A3C8B5ECCFD98CE", type: "xp", xp: 300 } ]
+			rewards: [ { id: "1A3C8B5ECCFD98CE", type: "xp", xp: 300 }, { id: "50EEC9A35AB4BEC5", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "D19EC77C21E63376",

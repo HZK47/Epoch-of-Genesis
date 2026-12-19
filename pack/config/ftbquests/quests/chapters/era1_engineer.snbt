@@ -26,7 +26,7 @@
 			description: [ "Settlement founded" ],
 			dependencies: [ "201296F3BF774A75" ],
 			tasks: [ { id: "5439046F5D6F6DB0", type: "checkmark" } ],
-			rewards: [ { id: "5FC9817535050EC9", type: "xp", xp: 500 } ]
+			rewards: [ { id: "5FC9817535050EC9", type: "xp", xp: 500 }, { id: "2B8DD4C4F057432F", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

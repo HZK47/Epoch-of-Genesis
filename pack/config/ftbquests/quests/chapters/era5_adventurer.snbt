@@ -26,7 +26,7 @@
 			description: [ "First Primordial victory (Core)" ],
 			dependencies: [ "994588B69751E6C0" ],
 			tasks: [ { id: "BF9ACF5CF6419EE3", type: "checkmark" } ],
-			rewards: [ { id: "0B805B5BD4510C36", type: "xp", xp: 500 } ]
+			rewards: [ { id: "0B805B5BD4510C36", type: "xp", xp: 500 }, { id: "E48A1711CE5EAC75", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

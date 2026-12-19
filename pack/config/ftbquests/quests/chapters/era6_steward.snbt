@@ -26,7 +26,7 @@
 			description: [ "First Stellar Tokamak online" ],
 			dependencies: [ "2F0DC206E9CC042D" ],
 			tasks: [ { id: "69485B860BEE9722", type: "checkmark" } ],
-			rewards: [ { id: "D621F05B4C8B9F61", type: "xp", xp: 500 } ]
+			rewards: [ { id: "D621F05B4C8B9F61", type: "xp", xp: 500 }, { id: "9A6B4F407AA167E1", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

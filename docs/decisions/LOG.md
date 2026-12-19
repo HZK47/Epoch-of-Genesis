@@ -684,3 +684,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - Rollback: delete `FeUpkeepEvents`, `FeUpkeep`, its test and the `[upkeep]` config entry.
 
 - Update (AD-076): I reviewed the 45-mod Lite list by reading the names and kept six in Lite through a `KEEP` set: Certain Questing Additions (quest content), Reese's Sodium Options, Better World Loading, Lighty, Sodium Shadowy Path Blocks and Euphoria Patches (options, loading, lighting or shader-compat fixes). The list is now 39 mods, checked by name only, not by each mod's page or behaviour. No Lite ZIP is built and no join test has run.
+
+## AD-086 — Gold coin quest rewards (2026-12-19)
+
+- **Decision:** Exit milestone quests pay 2 and Conquest quests pay 1 Lightman's Currency gold coin on top of XP (40 reward entries; `COIN_REWARD` in `tools/pack/gen_quest_chapters.py`). Also added item tasks for the remaining era lanes (AD-081).
+- **Alternatives:** XP only (no economy link); loot-table rewards (needs reward-table design).
+- **Rationale:** Ties quest progress to the Era II trade economy. Placeholder balance, not owner-approved.
+- **Evidence:** Small boot loads 42 chapters / 97 quests with no error. The item reward key layout (`item`, `count`) matches strings in the ItemReward class, but the reward is not confirmed to pay in game.
+- **Rollback:** Empty `COIN_REWARD` and regenerate.

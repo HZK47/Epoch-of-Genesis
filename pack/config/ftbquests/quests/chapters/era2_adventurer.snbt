@@ -26,7 +26,7 @@
 			description: [ "3 Tier I Eyes + electric grid demonstrated" ],
 			dependencies: [ "062378828D86BC51" ],
 			tasks: [ { id: "90B248D6CD6490CE", type: "checkmark" } ],
-			rewards: [ { id: "2D246C39205E974F", type: "xp", xp: 500 } ]
+			rewards: [ { id: "2D246C39205E974F", type: "xp", xp: 500 }, { id: "583AA59D32F7E265", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

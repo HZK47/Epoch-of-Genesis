@@ -26,7 +26,7 @@
 			description: [ "12 Eyes and the End portal" ],
 			dependencies: [ "2DBD54714725A91B" ],
 			tasks: [ { id: "A4482218EBA347F6", type: "checkmark" } ],
-			rewards: [ { id: "CF8F5D6B1EF213CC", type: "xp", xp: 500 } ]
+			rewards: [ { id: "CF8F5D6B1EF213CC", type: "xp", xp: 500 }, { id: "4016FC0CB2726133", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

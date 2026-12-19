@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "— (Survey only)" ],
 			tasks: [ { id: "DBC4118C8299A9DB", type: "checkmark" } ],
-			rewards: [ { id: "C06998E891A709FD", type: "xp", xp: 300 } ]
+			rewards: [ { id: "C06998E891A709FD", type: "xp", xp: 300 }, { id: "4B64394189A972F2", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "26DD175DA268012F",

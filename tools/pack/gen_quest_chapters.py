@@ -23,6 +23,8 @@ REALMS = ['nether', 'aether', 'tropics', 'undergarden', 'twilight_forest', 'icei
           'otherside', 'arcana', 'divine_twilight', 'abyss', 'eternal_starlight', 'voidscape', 'vethea', 'astral']
 # Experience-level-free XP points granted per quest (AD-082): exit milestones pay more. Placeholder balance numbers.
 XP_DEFAULT = 100
+# Lightman's Currency gold coins paid for major quests (placeholder balance, AD-082).
+COIN_REWARD = {'Exit milestone': 2, 'Conquest': 1}
 XP_REWARD = {'Exit milestone': 500, 'Conquest': 300}
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
@@ -187,7 +189,11 @@ def quest_text(quest, filename=''):
     if dependency:
         lines.append('\t\t\tdependencies: [ "%s" ],' % dependency)
     lines.append('\t\t\ttasks: [ %s ],' % task_lines(qid, filename))
-    lines.append('\t\t\trewards: [ { id: "%s", type: "xp", xp: %d } ]' % (quest_id('reward:' + qid), XP_REWARD.get(title, XP_DEFAULT)))
+    rewards = ['{ id: "%s", type: "xp", xp: %d }' % (quest_id('reward:' + qid), XP_REWARD.get(title, XP_DEFAULT))]
+    if title in COIN_REWARD:
+        rewards.append('{ id: "%s", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: %d }'
+                       % (quest_id('coin:' + qid), COIN_REWARD[title]))
+    lines.append('\t\t\trewards: [ %s ]' % ', '.join(rewards))
     lines.append('\t\t}')
     return '\n'.join(lines)
 

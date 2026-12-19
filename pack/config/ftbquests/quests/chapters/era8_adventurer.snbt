@@ -26,7 +26,7 @@
 			description: [ "Open-ended" ],
 			dependencies: [ "834517207CD83AB7" ],
 			tasks: [ { id: "446898898B326895", type: "checkmark" } ],
-			rewards: [ { id: "3E5C16B2F656AA10", type: "xp", xp: 500 } ]
+			rewards: [ { id: "3E5C16B2F656AA10", type: "xp", xp: 500 }, { id: "EBFF2C046B42B1DE", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 2 } ]
 		}
 	]
 }

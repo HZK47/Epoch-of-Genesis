@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the Sun Spirit" ],
 			tasks: [ { id: "14934CBEDC3EFD05", type: "checkmark" } ],
-			rewards: [ { id: "9F61556A938207B8", type: "xp", xp: 300 } ]
+			rewards: [ { id: "9F61556A938207B8", type: "xp", xp: 300 }, { id: "566309E07D00B69F", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "7D47CA99676F1708",

@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat the three in-realm bosses" ],
 			tasks: [ { id: "FABA9F26059F28F7", type: "checkmark" } ],
-			rewards: [ { id: "96B72A216D82884B", type: "xp", xp: 300 } ]
+			rewards: [ { id: "96B72A216D82884B", type: "xp", xp: 300 }, { id: "02B1DC6E407A4E4B", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "B33993D12C39D087",

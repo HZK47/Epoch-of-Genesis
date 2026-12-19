@@ -15,7 +15,7 @@
 			y: 0.0d,
 			description: [ "Defeat each layer's boss and the Twilight Demon" ],
 			tasks: [ { id: "2080965B41EA47C5", type: "checkmark" } ],
-			rewards: [ { id: "5B72315214EBB96A", type: "xp", xp: 300 } ]
+			rewards: [ { id: "5B72315214EBB96A", type: "xp", xp: 300 }, { id: "73A367E8FA1DAEF3", type: "item", item: { id: "lightmanscurrency:coin_gold" }, count: 1 } ]
 		},
 		{
 			id: "B80C42F20E38B9CE",
