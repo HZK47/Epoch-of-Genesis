@@ -250,3 +250,9 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 ## Update 58 - item reward format checked in bytecode (2026-12-19)
 
 - `javap -c` of `ItemReward.readData` in FTB Quests 2101.1.41 shows it reads the `item` tag through `itemOrMissingFromNBT`, then an int `count` (applied with `setCount`), then `random_bonus` and `only_one`. The generated rewards (`item: { id: "lightmanscurrency:coin_gold" }, count: N`) match that layout. Still not seen paying out in a game.
+
+## Update 59 - KubeJS loads the pack scripts on the full set (2026-12-19)
+
+- Full 1,117-jar boot (`-Xmx8G`, `Done (151.2s)`) with `pack/kubejs/server_scripts/*.js` copied in: the KubeJS server log reports `Loaded 3/3 KubeJS server scripts in 0.142 s with 0 errors and 0 warnings` (the example `main.js`, `creative_items_removed.js`, `boss_materials_craft.js`) and `Found 173,120 recipes (skipped 9,150)`. That is 1,749 fewer than the vanilla count reached without scripts (174,869 earlier), consistent with the creative-item removals but not attributed per script.
+- The registered boss-ingot recipes are not individually confirmed (no recipe dump or `/recipe` query yet).
+- The script copies were removed afterwards; no Java process remains.
