@@ -709,3 +709,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - **Alternatives:** Keep and wait (unbounded startup for every player); older versions (1.4.0 has the same hook); patch the mod (not ours to redistribute).
 - **Rationale:** It is a Farmer's Delight compatibility add-on for Eternal Starlight; the realm itself and Farmer's Cutting: Eternal Starlight stay. Catalog and rights lists are kept for provenance.
 - **Rollback:** Restore the `.pw.toml` and refresh the index if the author fixes the hook (retest with a full boot).
+
+## AD-089 — Accept the post-start server-thread stall for now (2026-12-19)
+
+- **Decision:** Keep WorldEdit 7.3.8 and MEGA Cells 4.11.0. The stall they cause after `Done` (evidence 56: block-state map and recipe compression scan on the server thread) is recorded as a known start-up cost, not fixed. Agent decision, not owner-approved.
+- **Alternatives:** Remove WorldEdit (tested: the stall remained because of MEGA Cells); remove MEGA Cells (a core AE2 storage extension); wait for upstream fixes (MEGA Cells 4.11.0 is already the newest release).
+- **Rationale:** Neither mod can be dropped without losing content or an admin tool, and removing one does not fix the delay. The cost is one time per server or world start and was measured on a 8 GB-heap disposable server only; it is not measured on a client.
+- **Re-test:** Re-measure time from `Done` to the first answered command after any change to either mod or to the recipe count. Revisit if a client join test shows a long freeze.
+- **Rollback:** Add an AD that removes or replaces the mod.
