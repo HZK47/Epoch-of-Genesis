@@ -15,18 +15,25 @@ import org.epochsofgenesis.config.CdgServerConfig;
 /**
  * BOS-004: a player who would die inside a configured boss arena is returned to its entrance at full health with
  * their gear, and every hostile mob inside is healed and loses its target, so the boss resets. Disabled while
- * {@code [bossArenas] arenas} is empty. Runtime behavior is not yet exercised in a GameTest or in game.
+ * {@code [bossArenas] arenas} is empty. The player half is covered by a GameTest; the boss heal and in-game behavior are not exercised.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
 public final class BossArenaEvents {
     private BossArenaEvents() {}
+
+    /** Arena entries that replace the configured list while a GameTest runs. */
+    private static volatile java.util.List<String> testArenas;
+
+    public static void setArenasForTests(java.util.List<String> entries) {
+        testArenas = entries;
+    }
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel level)) {
             return;
         }
-        BossArenas arenas = BossArenas.parse(CdgServerConfig.get().bossArenas());
+        BossArenas arenas = BossArenas.parse(testArenas != null ? testArenas : CdgServerConfig.get().bossArenas());
         if (arenas.size() == 0) {
             return;
         }

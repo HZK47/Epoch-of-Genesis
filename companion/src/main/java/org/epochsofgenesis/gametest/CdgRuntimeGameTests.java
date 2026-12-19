@@ -2352,4 +2352,29 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(pushed == 18_000, "the neighbour got " + pushed + " FE, expected all 18000");
         helper.succeed();
     }
+
+    /** BOS-004: a player who takes lethal damage inside a configured arena survives at its entrance. */
+    @GameTest(template = "empty", timeoutTicks = DAMAGE_TEST_TIMEOUT_TICKS)
+    public static void deathInsideABossArenaReturnsThePlayer(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var here = player.blockPosition();
+        String dim = helper.getLevel().dimension().location().toString();
+        String entry = "test|" + dim + "|" + (here.getX() - 5) + "," + (here.getY() - 5) + "," + (here.getZ() - 5) + "|"
+                + (here.getX() + 5) + "," + (here.getY() + 5) + "," + (here.getZ() + 5) + "|"
+                + (here.getX() + 3) + "," + here.getY() + "," + (here.getZ() + 3);
+        org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(java.util.List.of(entry));
+        player.getInventory().add(new ItemStack(Items.DIAMOND));
+        helper.runAfterDelay(SPAWN_PROTECTION_WAIT_TICKS, () -> {
+            try {
+                player.hurt(player.damageSources().genericKill(), 1.0E6F);
+                helper.assertTrue(player.isAlive() && player.getHealth() > 0.0F, "the player died inside the arena");
+                helper.assertTrue(player.getInventory().contains(new ItemStack(Items.DIAMOND)), "the player lost their gear");
+                helper.assertTrue(Math.abs(player.getX() - (here.getX() + 3)) < 1.5, "the player was not moved to the entrance, x=" + player.getX());
+            } finally {
+                org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(null);
+                release(helper, player);
+            }
+            helper.succeed();
+        });
+    }
 }
