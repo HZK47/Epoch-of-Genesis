@@ -2696,11 +2696,6 @@ hash = "d1e1570c91c634ed93ca6c0ddef393a4d8b78f33427a8d8a6e132f555e9ffa10"
 metafile = true
 
 [[files]]
-file = "mods/eternal-starlight-s-delight.pw.toml"
-hash = "161b86c30f1e31af1d7cad4af0c0e6f54b1a784164cd272aafd42494fdc0de51"
-metafile = true
-
-[[files]]
 file = "mods/eternal-starlight.pw.toml"
 hash = "3c8c944e8b9296260dad97aef3b981692b266804b1734b02dd949c5158bed4e6"
 metafile = true

@@ -700,3 +700,12 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - **Rationale:** No arena system exists yet; a config box is the smallest reversible design. Arena coordinates await boss structures.
 - **Evidence:** `BossArenasTest` (4 tests); unit suite 222/0. Not exercised in a GameTest or in game.
 - **Rollback:** Leave the arena list empty or delete `BossArenaEvents`.
+
+## AD-088 — Remove Eternal Starlight's Delight (2026-12-19)
+
+- **Decision:** Removed `eternal-starlight-s-delight.pw.toml` (Modrinth YylITkmH, versions 1.5.0 and 1.4.0 both tested) from the pack.
+- **Problem:** Its `RecipeManager.apply` injection calls `HashMap.containsValue` once per recipe over the whole recipe set. With the pack's 174,869 recipes that is quadratic; the server main thread sat in it for more than 12 minutes (thread dump, 1.5.0) and more than 3.5 minutes without finishing (thread dump, 1.4.0) after "Loaded recipes".
+- **Evidence:** Without it the same 1,117-jar set reaches `Done (207.650s)` (evidence update 53).
+- **Alternatives:** Keep and wait (unbounded startup for every player); older versions (1.4.0 has the same hook); patch the mod (not ours to redistribute).
+- **Rationale:** It is a Farmer's Delight compatibility add-on for Eternal Starlight; the realm itself and Farmer's Cutting: Eternal Starlight stay. Catalog and rights lists are kept for provenance.
+- **Rollback:** Restore the `.pw.toml` and refresh the index if the author fixes the hook (retest with a full boot).
