@@ -1,5 +1,8 @@
 ﻿## Development checkpoint (2026-12-18): whistle gate, teleport commands, FE upkeep
 
+- 2026-12-19 later: item tasks for all era lanes and gold coin rewards (AD-086), BOS-004 config-driven arena death return (AD-087, unit suite 222/0, no arenas configured), TRV-007 ledger note. BOS-003 needs no code until boss arenas exist (guards fight hostile mobs already); BOS-005 needs a boss-material list and Lightman's trader data, not yet designed. Next: BOS-005 design, full-set boot when memory allows, remaining TRV-007 sources via runtime test.
+
+
 - 2026-12-19 verification: GameTests re-run on HEAD 7aad0f4 code, 103/103 passed (log .cache/agent/logs/da2fe5e38f6144499f732b5ec0241b57.log); context handoff refreshed (.cache/agent/context-handoffs/20261219T183929Z-f358994471dc4695a35e1d06e5fd1d6a.json). Lite KEEP review (AD-076) and evidence 52 (full-set boot not reached) are recorded in their own files.
 
 
