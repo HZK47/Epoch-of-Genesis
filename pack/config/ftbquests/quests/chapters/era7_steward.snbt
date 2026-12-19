@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Colony biotech services" ],
-			tasks: [ { id: "621D65F6C1EF83D4", type: "checkmark" } ],
+			tasks: [ { id: "19023266B282212C", type: "item", item: { id: "minecolonies:blockhutcrusher", count: 1 } } ],
 			rewards: [ { id: "828B6F1F522A4415", type: "xp", xp: 100 } ]
 		},
 		{

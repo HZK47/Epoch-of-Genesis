@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Colony trophies, End outposts" ],
-			tasks: [ { id: "E614E815B2266954", type: "checkmark" } ],
+			tasks: [ { id: "908EB63CF53E3B06", type: "item", item: { id: "minecolonies:blockhutcook", count: 1 } } ],
 			rewards: [ { id: "6BC088BCB9F336F0", type: "xp", xp: 100 } ]
 		},
 		{

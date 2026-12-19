@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Replicator, Bio-Spawner, Neural Imprinter, HNN Primordial model" ],
-			tasks: [ { id: "9BF3F153AB8BB922", type: "checkmark" } ],
+			tasks: [ { id: "4080DC5875173780", type: "item", item: { id: "hostilenetworks:sim_chamber", count: 1 } }, { id: "D7548DE6DD6609EF", type: "item", item: { id: "hostilenetworks:loot_fabricator", count: 1 } }, { id: "D79DCAAD8A1CFA49", type: "item", item: { id: "modern_industrialization:replicator", count: 1 } } ],
 			rewards: [ { id: "283F0C4C38D6A8E0", type: "xp", xp: 100 } ]
 		},
 		{

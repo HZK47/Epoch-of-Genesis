@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Primordial Forge, Genesis Core, High-Range Power Bus, first Stellar Tokamak" ],
-			tasks: [ { id: "79B26AE9EB485728", type: "checkmark" } ],
+			tasks: [ { id: "62A2055FAD906CE3", type: "item", item: { id: "draconicevolution:awakened_core", count: 1 } } ],
 			rewards: [ { id: "0A13C6BD49A0A100", type: "xp", xp: 100 } ]
 		},
 		{

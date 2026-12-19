@@ -51,6 +51,13 @@ ITEM_TASKS = {
     'era5_engineer': ['mekanism:pellet_antimatter'],
     'era6_adventurer': ['cdg:primordial_anvil'],
     'era8_engineer': ['ad_astra:tier_1_rocket'],
+    'era4_steward': ['minecolonies:blockhutcook'],
+    'era6_engineer': ['draconicevolution:awakened_core'],
+    'era6_steward': ['minecolonies:blockhuthospital'],
+    'era7_engineer': ['hostilenetworks:sim_chamber', 'hostilenetworks:loot_fabricator', 'modern_industrialization:replicator'],
+    'era7_steward': ['minecolonies:blockhutcrusher'],
+    'era7_adventurer': ['cdg:reinforced_anvil'],
+    'era8_adventurer': ['cdg:continuity_anchor'],
 }
 
 

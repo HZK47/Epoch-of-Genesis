@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Civic projects" ],
-			tasks: [ { id: "9C80BE64EA3E7F15", type: "checkmark" } ],
+			tasks: [ { id: "ECFFFF4808481B7F", type: "item", item: { id: "minecolonies:blockhuthospital", count: 1 } } ],
 			rewards: [ { id: "45693F317892F855", type: "xp", xp: 100 } ]
 		},
 		{

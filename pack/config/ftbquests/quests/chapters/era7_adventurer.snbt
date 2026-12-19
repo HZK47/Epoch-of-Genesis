@@ -14,7 +14,7 @@
 			x: 0.0d,
 			y: 0.0d,
 			description: [ "Apex re-fights" ],
-			tasks: [ { id: "5795B79693AF4E94", type: "checkmark" } ],
+			tasks: [ { id: "E315EDF2AF938E0A", type: "item", item: { id: "cdg:reinforced_anvil", count: 1 } } ],
 			rewards: [ { id: "5A9AF97654353D73", type: "xp", xp: 100 } ]
 		},
 		{
