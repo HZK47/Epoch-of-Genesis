@@ -2377,4 +2377,29 @@ public final class CdgRuntimeGameTests {
             helper.succeed();
         });
     }
+
+    /** DRA-002: only ores of the tier's families inside its radius are revealed. */
+    @GameTest(template = "empty")
+    public static void draughtRevealsOnlyNearbyOresOfItsFamilies(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var center = helper.absolutePos(new net.minecraft.core.BlockPos(2, 2, 2));
+        var near = center.offset(5, 0, 0);
+        var far = center.offset(30, 0, 0);
+        var wrongFamily = center.offset(0, 0, 5);
+        var oldNear = level.getBlockState(near);
+        var oldFar = level.getBlockState(far);
+        var oldWrong = level.getBlockState(wrongFamily);
+        level.setBlockAndUpdate(near, net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState());
+        level.setBlockAndUpdate(far, net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState());
+        level.setBlockAndUpdate(wrongFamily, net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState());
+        var found = org.epochsofgenesis.events.DraughtRevealEvents.revealedOres(level, center,
+                org.epochsofgenesis.item.ProspectorDraught.Tier.COMMON);
+        level.setBlockAndUpdate(near, oldNear);
+        level.setBlockAndUpdate(far, oldFar);
+        level.setBlockAndUpdate(wrongFamily, oldWrong);
+        helper.assertTrue(found.contains(near), "the iron ore 5 blocks away was not revealed");
+        helper.assertTrue(!found.contains(far), "the iron ore 30 blocks away was revealed beyond the 24 block radius");
+        helper.assertTrue(!found.contains(wrongFamily), "a diamond ore was revealed by a common draught");
+        helper.succeed();
+    }
 }

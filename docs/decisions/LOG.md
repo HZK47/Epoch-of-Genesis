@@ -725,3 +725,12 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - **Rationale:** Smallest verifiable slice of BOS-005 ("a costlier craft"). Placeholder balance, agent default, not owner-approved. The market and expedition routes stay open.
 - **Evidence:** Static validation 1407/0 (JavaScript syntax only). The recipes are not run in a KubeJS boot or in game; the item ids were checked against the jar item models.
 - **Rollback:** Delete the script.
+
+## AD-091 — Server-side draught reveal (DRA-002) (2026-12-19)
+
+- **Decision:** `DraughtRevealEvents` re-sends, every 100 ticks while a draught lasts, the real block state of each ore tagged `c:ores/<family>` for the tier's families inside the tier's spherical radius, using block-update packets. Beyond the radius nothing is sent.
+- **Alternatives:** Client-only highlight (cannot see ores an anti-xray plugin hides from chunk data); resend the original chunk when the effect ends (not built).
+- **Rationale:** DRA-002 requires that with Anti-Xray on, a draught reveals real blocks only inside its radius. The anti-xray mod's own API was not read; the packets carry the true state either way.
+- **Limits:** The highlight through stone is client work and not built. Revealed blocks stay true on the client until their chunk is sent again. Not tested together with the Anti-Xray mod.
+- **Evidence:** GameTest `draughtRevealsOnlyNearbyOresOfItsFamilies` (iron ore 5 blocks away found; 30 blocks away, and a diamond ore, not found); GameTests 105/105.
+- **Rollback:** Delete the class.
