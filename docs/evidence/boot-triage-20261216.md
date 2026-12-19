@@ -246,3 +246,7 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 
 - Full 1,117-jar boot (`-Xmx8G`) with `pack/config/ftbquests/quests` copied in: FTB Quests logs `Loaded 3 chapter groups, 42 chapters, 97 quests, 0 reward tables` at 18:23:14 with no FTB Quests warning or error line; `list` and `cdg era get` answered (Era 1). The reward tables count is the separate loot-reward feature, not our item and XP rewards, so reward parsing is still unconfirmed.
 - The copy was removed afterwards; no Java process remains.
+
+## Update 58 - item reward format checked in bytecode (2026-12-19)
+
+- `javap -c` of `ItemReward.readData` in FTB Quests 2101.1.41 shows it reads the `item` tag through `itemOrMissingFromNBT`, then an int `count` (applied with `setCount`), then `random_bonus` and `only_one`. The generated rewards (`item: { id: "lightmanscurrency:coin_gold" }, count: N`) match that layout. Still not seen paying out in a game.
