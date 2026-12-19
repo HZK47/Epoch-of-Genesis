@@ -241,3 +241,8 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 - So the post-`Done` stall is several mods each doing whole-registry or whole-recipe work (WorldEdit block-state map, MEGA Cells compression scan). Removing WorldEdit alone does not fix it, so WorldEdit stays in the pack and the test set; no AD entry. The cost applies to every server and integrated-server start; mitigation (if any) needs a per-mod check, e.g. a newer MEGA Cells or a config switch.
 - Held-out jar `worldedit-mod-7.3.8.jar` is back in `.tmp/prod-server/mods` (1,117 jars).
 - Checked 2026-12-19: MEGA Cells 4.11.0 (Modrinth RPG4EriK, 2026-04-19) is already the newest 1.21.1 NeoForge release, so no upgrade removes its recipe scan. Left as is; the delay is recorded, not fixed.
+
+## Update 57 - quests load on the full set (2026-12-19)
+
+- Full 1,117-jar boot (`-Xmx8G`) with `pack/config/ftbquests/quests` copied in: FTB Quests logs `Loaded 3 chapter groups, 42 chapters, 97 quests, 0 reward tables` at 18:23:14 with no FTB Quests warning or error line; `list` and `cdg era get` answered (Era 1). The reward tables count is the separate loot-reward feature, not our item and XP rewards, so reward parsing is still unconfirmed.
+- The copy was removed afterwards; no Java process remains.
