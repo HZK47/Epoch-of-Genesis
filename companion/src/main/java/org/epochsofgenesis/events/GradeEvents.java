@@ -18,7 +18,7 @@ import org.epochsofgenesis.gear.GradeRules.Grade;
 /**
  * Grades weapons, tools and armour a player crafts (GRD-001, GRD-002) and shows the grade. Durability,
  * attack damage and attack speed are applied (armour only durability); cooldown is not;
- * the Smithing level is 0 until Project MMO is read, and machine/colony makers are not yet detectable.
+ * the Smithing level comes from Project MMO when it is installed (else 0), and machine/colony makers are not yet detectable.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
 public final class GradeEvents {
@@ -28,7 +28,7 @@ public final class GradeEvents {
     public static void onCrafted(PlayerEvent.ItemCraftedEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             var source = player.getRandom();
-            grade(event.getCrafting(), player.getGameProfile().getName(), 0, new RandomGenerator() {
+            grade(event.getCrafting(), player.getGameProfile().getName(), smithingLevel(player), new RandomGenerator() {
                 @Override
                 public long nextLong() {
                     return source.nextLong();
@@ -39,6 +39,26 @@ public final class GradeEvents {
                     return source.nextDouble();
                 }
             });
+        }
+    }
+
+    private static java.lang.reflect.Method pmmoGetLevel;
+    private static boolean pmmoLooked;
+
+    /** Project MMO "smithing" level of the player (APIUtils.getLevel), read by reflection; 0 when the mod is absent. */
+    static int smithingLevel(ServerPlayer player) {
+        try {
+            if (!pmmoLooked) {
+                pmmoLooked = true;
+                pmmoGetLevel = Class.forName("harmonised.pmmo.api.APIUtils")
+                        .getMethod("getLevel", String.class, net.minecraft.world.entity.player.Player.class);
+            }
+            if (pmmoGetLevel == null) {
+                return 0;
+            }
+            return (int) Math.max(0L, Math.min(1000L, (Long) pmmoGetLevel.invoke(null, "smithing", player)));
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            return 0;
         }
     }
 
