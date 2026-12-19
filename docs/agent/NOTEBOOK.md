@@ -1,5 +1,8 @@
 ﻿## Development checkpoint (2026-12-18): whistle gate, teleport commands, FE upkeep
 
+- 2026-12-19 end of day: GRD-002 reads Project MMO smithing (reflection, 071931f); AD-088 removed Eternal Starlight's Delight (recipe hook stalled startup); the rebuilt full set (1,117 jars) now boots to Done in about 170 s and answers RCON (evidence 53-57; post-Done start-up work in WorldEdit and MEGA Cells delays commands by minutes, unresolved); quests load on the full set (42 chapters, 97 quests); BOS-004 has a passing GameTest (104/104). Held-out jars for the test server: MineColonies Tweaks, Quality API, silver_lib, Eternal Starlight's Delight (`.tmp/held-out/`). Next: reward parsing check, post-Done delay options, BOS-003/005 design, client checks.
+
+
 - 2026-12-19 later: item tasks for all era lanes and gold coin rewards (AD-086), BOS-004 config-driven arena death return (AD-087, unit suite 222/0, no arenas configured), TRV-007 ledger note. BOS-003 needs no code until boss arenas exist (guards fight hostile mobs already); BOS-005 needs a boss-material list and Lightman's trader data, not yet designed. Next: BOS-005 design, full-set boot when memory allows, remaining TRV-007 sources via runtime test.
 
 
