@@ -1,5 +1,8 @@
 ﻿## Development checkpoint (2026-12-18): whistle gate, teleport commands, FE upkeep
 
+- 2026-12-19 verification: GameTests re-run on HEAD 7aad0f4 code, 103/103 passed (log .cache/agent/logs/da2fe5e38f6144499f732b5ec0241b57.log); context handoff refreshed (.cache/agent/context-handoffs/20261219T183929Z-f358994471dc4695a35e1d06e5fd1d6a.json). Lite KEEP review (AD-076) and evidence 52 (full-set boot not reached) are recorded in their own files.
+
+
 HEAD 1fc12bf on `task/mod-research-index` (pushed). AD-083 Dragon Whistle gated to Era V (`WhistleGateEvents`); AD-084 FTB Essentials /home /warp /spawn /back /tpa /rtp disabled (`pack/config/ftbessentials.snbt`, confirmed rewritten in a five-jar boot); AD-085 powered tools pay `[upkeep] fePerUse` (50) per block broken (`FeUpkeepEvents`). Unit tests 218/0; pack validation 1407/0; GameTests not re-run (103/103 earlier).
 Not verified in game: whistle gate (Dragon Mounts absent from the GameTest runtime), FE upkeep, quest items, Codex, FTB Essentials refusals. The rebuilt 1,120-jar full set has not been booted (host memory protection killed earlier full boots; ask before retrying, 14 GB was free at the last check).
 Next: full-set boot when allowed; TRV-007 remaining sources (Tempad, Mekanism teleporters, Iron's Spells, Ars Nouveau, Ad Astra, Compact Machines); BOS-003/004/005 need a boss system; QST-003 EMI plugin; quest lanes and rewards; client checks; release.json stays promotable:false.
