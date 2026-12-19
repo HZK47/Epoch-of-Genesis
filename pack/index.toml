@@ -202,6 +202,10 @@ hash = "698144ab5d1ac3d85d127d4250e483def38d1963138b4948c593c74d158864ce"
 metafile = true
 
 [[files]]
+file = "kubejs/server_scripts/boss_materials_craft.js"
+hash = "a1be5fd28059c1f5097aa5b0ce04b69513b13551a7d10ea844eca6298b383ad3"
+
+[[files]]
 file = "kubejs/server_scripts/creative_items_removed.js"
 hash = "edb40a49b7df201dc507a03499b197b20d758ce75734e6d74815aa9d1596a29a"
 

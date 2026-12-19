@@ -717,3 +717,11 @@ Correction (2026-12-17, to AD-037): the first commit of the Binding Charter ritu
 - **Rationale:** Neither mod can be dropped without losing content or an admin tool, and removing one does not fix the delay. The cost is one time per server or world start and was measured on a 8 GB-heap disposable server only; it is not measured on a client.
 - **Re-test:** Re-measure time from `Done` to the first answered command after any change to either mod or to the recipe count. Revisit if a client join test shows a long freeze.
 - **Rollback:** Add an AD that removes or replaces the mod.
+
+## AD-090 — Crafted route for Cataclysm boss ingots (BOS-005) (2026-12-19)
+
+- **Decision:** `pack/kubejs/server_scripts/boss_materials_craft.js` adds shapeless recipes for the five Cataclysm boss ingots (ignitium, witherite, cursium, enderite, black steel): 3 netherite ingots + 2 diamond blocks each, id `cdg:bos005/<name>_without_the_fight`.
+- **Alternatives:** Lightman's market trades (trader data format unverified without a game); colony expedition rewards (no expedition loot design yet).
+- **Rationale:** Smallest verifiable slice of BOS-005 ("a costlier craft"). Placeholder balance, agent default, not owner-approved. The market and expedition routes stay open.
+- **Evidence:** Static validation 1407/0 (JavaScript syntax only). The recipes are not run in a KubeJS boot or in game; the item ids were checked against the jar item models.
+- **Rollback:** Delete the script.
