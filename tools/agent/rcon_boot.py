@@ -8,6 +8,8 @@ PROPS = SERVER / 'server.properties'
 PORT = 25575
 PASSWORD = 'eogdisposable'
 BOOT_SECONDS = 1500
+SETTLE_SECONDS = 45
+REPLY_SECONDS = 1500
 commands = sys.argv[1:]
 
 def rcon(sock, ptype, body, rid=1):
@@ -43,7 +45,8 @@ try:
         time.sleep(5)
     report.append('boot: ' + ('Done' if done else 'NOT REACHED'))
     if done:
-        sock = socket.create_connection(('127.0.0.1', PORT), timeout=30)
+        time.sleep(SETTLE_SECONDS)  # a big pack keeps the server thread busy for a while after 'Done'
+        sock = socket.create_connection(('127.0.0.1', PORT), timeout=REPLY_SECONDS)
         (_, t), _ = rcon(sock, 3, PASSWORD)
         for c in commands:
             (_, _), reply = rcon(sock, 2, c, 2)
