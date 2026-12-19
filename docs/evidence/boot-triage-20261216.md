@@ -221,3 +221,10 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 - With Eternal Starlight's Delight held out (1,117 jars, `-Xmx8G`, the held-out Tweaks/Quality API/silver_lib still out) the server reached `Done (207.650s)` at 16:17. The RCON `list` command then timed out while the server was still starting its ticks, so no command result was captured; the process was stopped by the harness and `server.properties` was verified restored.
 - The log has about 1,200 ERROR lines (known recipe-parse failures for absent ingredients, Sable tag warnings); not yet triaged in this update.
 - Decision: AD-088 removes the add-on from the pack.
+
+## Update 54 - triage of the full-set boot log (2026-12-19)
+
+- Second full boot of the 1,117-jar set (Eternal Starlight's Delight absent, `-Xmx8G`): `Done (166.449s)`. RCON `list` again timed out right after `Done`, so no command output was captured.
+- Error lines by source (about 1,200): 463 loot-table parse failures (`dndecor` blocks), 390 recipe parse failures (Mystical Agriculture and others referencing absent ingredients), 131 Sable physics-property entries, 51 Brandon's Core multiblock definitions, 40 "Cannot get config value before config is loaded" in event handlers during mod loading (not from `cdg_core`), 16 Curios "not a registered slot type", 15 client-class loads under `DEDICATED_SERVER`, 15 KubeJS tag reference gaps, 14 KleeSlabs missing Quark slabs, 13 data-map entries for `modid:example`.
+- `cdg_core` logs no error or warning; its lines are discovery and registry listings only.
+- These are upstream data errors, not boot blockers. Not triaged one by one; none is attributed to a pack config yet.
