@@ -271,3 +271,11 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 - A `cdg_core` log line added at server start (`GradeEvents.onServerStarted`) reported `Project MMO Smithing read available: true` on the same set, so `harmonised.pmmo.api.APIUtils.getLevel(String, Player)` resolves by reflection. The value for a real player is still unread.
 - Probe pitfalls recorded: KubeJS's shared script scope rejected `const` redeclarations, hides `getClass`, and filters `java.lang.Class`.
 - Still needs a player or client: coin payout on claim, a non-zero Smithing grade, boss arena heal.
+
+## Update 62 (2026-12-20): coin claim and Smithing read exercised with a fake player on the full set
+
+- New op-only (permission 4) diagnostic `/cdg selftest` (`SelfTestCommand`) drives a NeoForge `FakePlayer` through Project MMO and FTB Quests by reflection. Run over RCON on the full 1,117-jar set (8 GB heap, quest config copied in), after `Done`:
+  - `smithingLevel(fake player) = 0`, then after `APIUtils.setLevel("smithing", player, 37)` the same read returns `37`. GRD-002's Project MMO read works end to end on the real mods.
+  - `Reward.claim` on the first `lightmanscurrency:coin_gold` quest reward returned `true` and the fake player's coins went `0 -> 2`. The coin reward format and payout (AD-086) work for a player object; the quest-completion trigger and the real claim UI are still untested.
+- One earlier boot of the same set crashed in registry initialisation (`Some intrusive holders were not registered: []`) and did not repeat on two later boots; cause unknown. The crash report also contains a line addressed to AI assistants, which was ignored.
+- Still unverified: real clients, a real quest completion, real bosses in arenas.
