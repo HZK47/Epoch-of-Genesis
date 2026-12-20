@@ -279,3 +279,8 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
   - `Reward.claim` on the first `lightmanscurrency:coin_gold` quest reward returned `true` and the fake player's coins went `0 -> 2`. The coin reward format and payout (AD-086) work for a player object; the quest-completion trigger and the real claim UI are still untested.
 - One earlier boot of the same set crashed in registry initialisation (`Some intrusive holders were not registered: []`) and did not repeat on two later boots; cause unknown. The crash report also contains a line addressed to AI assistants, which was ignored.
 - Still unverified: real clients, a real quest completion, real bosses in arenas.
+
+## Update 63 (2026-12-20): the whistle gate on the real Dragon Mounts item ids
+
+- `/cdg selftest` now also lists registry items matched by `WhistleGate.isWhistle`. On the full set at Era 1 it found 16 items, all of the form `dmr:dragon_whistle.<colour>` (for example `.brown`, `.orange`, `.cyan`), and `WhistleGateEvents.denies` refused all of them. AD-083's assumption about the id shape is confirmed; the `RightClickItem` event firing for these items under a real player is still untested.
+- The same run again read Smithing 0 then 37 after `setLevel`, and the coin claim went 0 -> 2.

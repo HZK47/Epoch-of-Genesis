@@ -44,6 +44,14 @@ public final class SelfTestCommand {
     static List<String> run(ServerPlayer player) {
         List<String> out = new ArrayList<>();
         out.add("selftest smithingLevel(fake player) = " + GradeEvents.smithingLevel(player));
+        List<String> whistles = new ArrayList<>();
+        for (var id : net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet()) {
+            if (WhistleGate.isWhistle(id.getNamespace(), id.getPath())) {
+                whistles.add(id + "=" + WhistleGateEvents.denies(player, id));
+            }
+        }
+        out.add("selftest whistle items (era " + org.epochsofgenesis.progression.EraData.get(player.server).era()
+                + ") " + whistles.size() + ": " + (whistles.size() > 6 ? whistles.subList(0, 6) : whistles));
         try {
             Class.forName("harmonised.pmmo.api.APIUtils").getMethod("setLevel", String.class,
                     net.minecraft.world.entity.player.Player.class, int.class).invoke(null, "smithing", player, 37);
