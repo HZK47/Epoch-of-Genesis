@@ -2362,7 +2362,7 @@ public final class CdgRuntimeGameTests {
         String entry = "test|" + dim + "|" + (here.getX() - 5) + "," + (here.getY() - 5) + "," + (here.getZ() - 5) + "|"
                 + (here.getX() + 5) + "," + (here.getY() + 5) + "," + (here.getZ() + 5) + "|"
                 + (here.getX() + 3) + "," + here.getY() + "," + (here.getZ() + 3);
-        org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(java.util.List.of(entry));
+        org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(java.util.List.of(entry), player.getUUID());
         player.getInventory().add(new ItemStack(Items.DIAMOND));
         helper.runAfterDelay(SPAWN_PROTECTION_WAIT_TICKS, () -> {
             net.minecraft.world.entity.monster.Zombie boss = EntityType.ZOMBIE.create(helper.getLevel());
@@ -2378,7 +2378,7 @@ public final class CdgRuntimeGameTests {
                 helper.assertTrue(player.getInventory().contains(new ItemStack(Items.DIAMOND)), "the player lost their gear");
                 helper.assertTrue(Math.abs(player.getX() - (here.getX() + 3)) < 1.5, "the player was not moved to the entrance, x=" + player.getX());
             } finally {
-                org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(null);
+                org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(null, null);
                 boss.discard();
                 release(helper, player);
             }

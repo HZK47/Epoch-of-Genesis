@@ -24,13 +24,20 @@ public final class BossArenaEvents {
     /** Arena entries that replace the configured list while a GameTest runs. */
     private static volatile java.util.List<String> testArenas;
 
-    public static void setArenasForTests(java.util.List<String> entries) {
+    /** Only this player is affected while test arenas are set (mock players of parallel GameTests share one spot). */
+    private static volatile java.util.UUID testPlayer;
+
+    public static void setArenasForTests(java.util.List<String> entries, java.util.UUID onlyPlayer) {
         testArenas = entries;
+        testPlayer = onlyPlayer;
     }
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        if (testArenas != null && !player.getUUID().equals(testPlayer)) {
             return;
         }
         BossArenas arenas = BossArenas.parse(testArenas != null ? testArenas : CdgServerConfig.get().bossArenas());
