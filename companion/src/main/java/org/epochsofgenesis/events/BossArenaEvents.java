@@ -15,7 +15,7 @@ import org.epochsofgenesis.config.CdgServerConfig;
 /**
  * BOS-004: a player who would die inside a configured boss arena is returned to its entrance at full health with
  * their gear, and every hostile mob inside is healed and loses its target, so the boss resets. Disabled while
- * {@code [bossArenas] arenas} is empty. The player half is covered by a GameTest; the boss heal and in-game behavior are not exercised.
+ * {@code [bossArenas] arenas} is empty. A GameTest covers the player return and the heal-and-de-target of a zombie standing in for the boss; real bosses are not exercised.
  */
 @EventBusSubscriber(modid = CdgCore.MOD_ID)
 public final class BossArenaEvents {

@@ -2365,13 +2365,21 @@ public final class CdgRuntimeGameTests {
         org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(java.util.List.of(entry));
         player.getInventory().add(new ItemStack(Items.DIAMOND));
         helper.runAfterDelay(SPAWN_PROTECTION_WAIT_TICKS, () -> {
+            net.minecraft.world.entity.monster.Zombie boss = EntityType.ZOMBIE.create(helper.getLevel());
+            boss.moveTo(here.getX() + 1.5, here.getY(), here.getZ() + 1.5, 0.0F, 0.0F);
+            helper.getLevel().addFreshEntity(boss);
             try {
+                boss.setHealth(1.0F);
+                boss.setTarget(player);
                 player.hurt(player.damageSources().genericKill(), 1.0E6F);
+                helper.assertTrue(boss.getHealth() >= boss.getMaxHealth() - 0.01F, "the boss was not healed: " + boss.getHealth() + " alive=" + boss.isAlive() + " pos=" + boss.blockPosition() + " player=" + here + " removed=" + boss.isRemoved());
+                helper.assertTrue(boss.getTarget() == null, "the boss kept its target");
                 helper.assertTrue(player.isAlive() && player.getHealth() > 0.0F, "the player died inside the arena");
                 helper.assertTrue(player.getInventory().contains(new ItemStack(Items.DIAMOND)), "the player lost their gear");
                 helper.assertTrue(Math.abs(player.getX() - (here.getX() + 3)) < 1.5, "the player was not moved to the entrance, x=" + player.getX());
             } finally {
                 org.epochsofgenesis.events.BossArenaEvents.setArenasForTests(null);
+                boss.discard();
                 release(helper, player);
             }
             helper.succeed();
