@@ -45,6 +45,13 @@ public final class GradeEvents {
     private static java.lang.reflect.Method pmmoGetLevel;
     private static boolean pmmoLooked;
 
+    /** True when Project MMO's level lookup resolved, so the Smithing read can work; logs the result once at server start. */
+    @SubscribeEvent
+    public static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        smithingLevel(null);
+        org.slf4j.LoggerFactory.getLogger("cdg_core").info("Project MMO Smithing read available: {}", pmmoGetLevel != null);
+    }
+
     /** Project MMO "smithing" level of the player (APIUtils.getLevel), read by reflection; 0 when the mod is absent. */
     static int smithingLevel(ServerPlayer player) {
         try {
