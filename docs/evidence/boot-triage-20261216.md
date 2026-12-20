@@ -256,3 +256,11 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 - Full 1,117-jar boot (`-Xmx8G`, `Done (151.2s)`) with `pack/kubejs/server_scripts/*.js` copied in: the KubeJS server log reports `Loaded 3/3 KubeJS server scripts in 0.142 s with 0 errors and 0 warnings` (the example `main.js`, `creative_items_removed.js`, `boss_materials_craft.js`) and `Found 173,120 recipes (skipped 9,150)`. The vanilla recipe manager reported 174,869 earlier; the two counts are not comparable (KubeJS skips and counts differently), so no recipe removal is attributed to any script.
 - The registered boss-ingot recipes are not individually confirmed (no recipe dump or `/recipe` query yet).
 - The script copies were removed afterwards; no Java process remains.
+
+## Update 60 (2026-12-20): probe of the full set after the KubeJS scripts load
+
+- Full 1,117-jar set, 8 GB heap, `pack/kubejs/server_scripts/*.js` plus a temporary probe script (removed afterwards) that ran on `ServerEvents.loaded` and listed `recipeManager.getRecipeIds()`.
+- All five `cdg:bos005/<ingot>_without_the_fight` recipes are registered (BOS-005 route 1 confirmed at the recipe-manager level). 177,491 recipes total, 58 under `cdg:`. A first probe version printed one id five times (a loop-closure quirk) and was discarded.
+- `lightmanscurrency:coin_gold` exists as an item and Project MMO is loaded. This does not prove the coin reward pays out or that `APIUtils.getLevel` returns a Smithing level: both need a player.
+- Headless GameTests 107/107 on ed45fff, including new tests for the whistle gate (refused in Era 1, allowed in Era 5, other items never refused) and FE upkeep (charged tool pays 20 FE and repairs one wear point; short charge changes nothing). One earlier run failed `lifelinecharmpreventsexactlyonedeath` and passed on rerun, so that test may be timing-sensitive.
+- Still unverified: coin payout, Smithing read with Project MMO, boss arena heal, anything needing a real client.
