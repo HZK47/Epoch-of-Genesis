@@ -2402,4 +2402,46 @@ public final class CdgRuntimeGameTests {
         helper.assertTrue(!found.contains(wrongFamily), "a diamond ore was revealed by a common draught");
         helper.succeed();
     }
+
+    /** AD-083: the Dragon Whistle is refused before Era V, allowed from it, and other items are never refused. */
+    @GameTest(template = "empty")
+    public static void whistleIsRefusedBeforeEraFive(GameTestHelper helper) {
+        ServerPlayer player = survivalPlayer(helper);
+        var data = org.epochsofgenesis.progression.EraData.get(helper.getLevel().getServer());
+        int before = data.era();
+        var whistle = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("dmr", "dragon_whistle");
+        var stick = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(Items.STICK);
+        data.set(1);
+        boolean early = org.epochsofgenesis.events.WhistleGateEvents.denies(player, whistle);
+        boolean other = org.epochsofgenesis.events.WhistleGateEvents.denies(player, stick);
+        var click = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem(
+                player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        NeoForge.EVENT_BUS.post(click);
+        data.set(5);
+        boolean late = org.epochsofgenesis.events.WhistleGateEvents.denies(player, whistle);
+        data.set(before);
+        release(helper, player);
+        helper.assertTrue(early, "the whistle worked in Era 1");
+        helper.assertTrue(!other, "a stick was refused");
+        helper.assertTrue(!click.isCanceled(), "an empty-handed click was cancelled");
+        helper.assertTrue(!late, "the whistle was refused in Era 5");
+        helper.succeed();
+    }
+
+    /** CAP-009: a charged powered tool pays FE and loses no wear; an empty one wears normally. */
+    @GameTest(template = "empty")
+    public static void poweredToolPaysFeInsteadOfWear(GameTestHelper helper) {
+        ItemStack tool = new ItemStack(Items.DIAMOND_PICKAXE);
+        tool.setDamageValue(10);
+        var charged = new net.neoforged.neoforge.energy.EnergyStorage(1000, 1000, 1000, 500);
+        var empty = new net.neoforged.neoforge.energy.EnergyStorage(1000, 1000, 1000, 5);
+        boolean paid = org.epochsofgenesis.events.FeUpkeepEvents.pay(tool, charged, 20);
+        int wearAfterPaid = tool.getDamageValue();
+        boolean refused = org.epochsofgenesis.events.FeUpkeepEvents.pay(tool, empty, 20);
+        helper.assertTrue(paid && wearAfterPaid == 9, "a charged tool did not repair the wear: " + wearAfterPaid);
+        helper.assertTrue(charged.getEnergyStored() == 480, "the upkeep was not 20 FE: " + charged.getEnergyStored());
+        helper.assertTrue(!refused && tool.getDamageValue() == 9 && empty.getEnergyStored() == 5,
+                "a short charge changed the tool or the cell");
+        helper.succeed();
+    }
 }

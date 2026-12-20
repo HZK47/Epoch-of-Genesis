@@ -33,9 +33,16 @@ public final class FeUpkeepEvents {
         if (cost <= 0 || energy == null || !energy.canExtract()) {
             return;
         }
-        if (FeUpkeep.covered(energy.extractEnergy(cost, true), cost)) {
-            energy.extractEnergy(cost, false);
-            tool.setDamageValue(tool.getDamageValue() - 1);
+        pay(tool, energy, cost);
+    }
+
+    /** Takes {@code cost} FE and repairs one point of wear; returns false (tool untouched) when the charge falls short. */
+    public static boolean pay(ItemStack tool, IEnergyStorage energy, int cost) {
+        if (!FeUpkeep.covered(energy.extractEnergy(cost, true), cost)) {
+            return false;
         }
+        energy.extractEnergy(cost, false);
+        tool.setDamageValue(tool.getDamageValue() - 1);
+        return true;
     }
 }

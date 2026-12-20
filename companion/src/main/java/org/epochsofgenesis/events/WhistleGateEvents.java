@@ -2,6 +2,7 @@ package org.epochsofgenesis.events;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -19,12 +20,18 @@ public final class WhistleGateEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        var id = BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
+        if (denies(player, BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()))) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** True (and tells the player) when {@code id} is a Dragon Whistle used before Era V. */
+    public static boolean denies(ServerPlayer player, ResourceLocation id) {
         if (!WhistleGate.isWhistle(id.getNamespace(), id.getPath())
                 || !WhistleGate.blocked(EraData.get(player.server).era())) {
-            return;
+            return false;
         }
-        event.setCanceled(true);
         player.displayClientMessage(Component.translatable("cdg.whistle.too_early", WhistleGate.ERA), true);
+        return true;
     }
 }
