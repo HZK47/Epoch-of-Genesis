@@ -264,3 +264,10 @@ Update 52 (2026-12-18): first boot of the rebuilt disposable set (evidence 50), 
 - `lightmanscurrency:coin_gold` exists as an item and Project MMO is loaded. This does not prove the coin reward pays out or that `APIUtils.getLevel` returns a Smithing level: both need a player.
 - Headless GameTests 107/107 on ed45fff, including new tests for the whistle gate (refused in Era 1, allowed in Era 5, other items never refused) and FE upkeep (charged tool pays 20 FE and repairs one wear point; short charge changes nothing). One earlier run failed `lifelinecharmpreventsexactlyonedeath` and passed on rerun, so that test may be timing-sensitive.
 - Still unverified: coin payout, Smithing read with Project MMO, boss arena heal, anything needing a real client.
+
+## Update 61 (2026-12-20): coin rewards loaded and Smithing lookup resolved on the full set
+
+- KubeJS probe on the first server tick (full 1,117-jar set, quest config copied in): FTB Quests holds 97 quests, 40 of them with a `lightmanscurrency:coin_gold` item reward, 64 coins in total, none with a count below 1. This is the parsed data, not a payout to a player.
+- A `cdg_core` log line added at server start (`GradeEvents.onServerStarted`) reported `Project MMO Smithing read available: true` on the same set, so `harmonised.pmmo.api.APIUtils.getLevel(String, Player)` resolves by reflection. The value for a real player is still unread.
+- Probe pitfalls recorded: KubeJS's shared script scope rejected `const` redeclarations, hides `getClass`, and filters `java.lang.Class`.
+- Still needs a player or client: coin payout on claim, a non-zero Smithing grade, boss arena heal.
